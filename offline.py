@@ -234,6 +234,18 @@ def distributed_rank(rank, world, name, sources, output):
         assert full.intersect("version", ("request", 1), ["stable"] if rank == world - 1 else ["stable", "pay"]) == ("stable",)
         req = NS(rid="req", cache_request_handle=NS(attempt_id=3))
         proposal = NS(shape=NS(head=0, missing=1024, tail=256), anchor_hash="same")
+        load("rolling_capacity_cost", sources["rolling_capacity_cost.py"])
+        guard = load("ceiling_guard", sources["ceiling_guard.py"])
+        assert guard.WAIT_PRICES is None and guard.owner_limit() == 1
+        req.sampling_params, req.output_ids = NS(max_new_tokens=10), []
+        adder = NS(running_batch=NS(batch_size=lambda: 7, reqs=[]), can_run_list=[],
+                   page_size=256, tree_cache=tree, rem_total_tokens=0)
+        emit = lambda *args, **kwargs: None
+        assert guard.allow_rolling(adder, req, {}, {}, emit)
+        assert not guard.allow_rolling(adder, req, {}, {"pending": True} if rank == world-1 else {}, emit)
+        adder.can_run_list = [req] if rank == world-1 else []
+        assert not guard.allow_rolling(adder, req, {}, {}, emit)
+        assert not guard.wait_for_native_capacity(adder, req, proposal.shape, 256, {}, emit)
         rollbacks = []
         for rejected, result in (("pending", None), ("missing", False), ("ready", True)):
             status = rejected if rank == world - 1 else "ready"
@@ -281,13 +293,13 @@ def distributed_rank(rank, world, name, sources, output):
         write_json(Path(output) / f"rank-{rank}.json", dict(
             rank=rank, passed=True, commit=True, delayed=True, rejected=True, version=True,
             checkpoint=768, rollback=len(releases), physical_drain=True, cross_phase=(world == 8),
-            tp8_vote_median_us=cost, tp8_forward_vote_routes=forward))
+            v3_owner_and_mixed_row_cap=True, tp8_vote_median_us=cost, tp8_forward_vote_routes=forward))
     finally:
         dist.destroy_process_group()
 
 
 def launch_dist(work, output, world):
-    expected = {"tp2_storage.py", "full_tp.py", "tp2_checkpoint.py"}
+    expected = {"tp2_storage.py", "full_tp.py", "tp2_checkpoint.py", "ceiling_guard.py", "rolling_capacity_cost.py"}
     sources = {}
     for p in (work / "worker/launch-sources").rglob("*.py"):
         if p.name in expected and ("tp2-storage" not in p.parts or "helper" in p.parts):
@@ -304,6 +316,59 @@ def launch_dist(work, output, world):
     mp.spawn(distributed_rank, args=(world, str(output / "gloo"), sources, str(output)),
              nprocs=world, join=True)
     return [json.loads((output / f"rank-{i}.json").read_text()) for i in range(world)]
+
+
+def v3_peer_probe(source):
+    """Test row ordering, stock graph padding and fault detection with CPU tensors."""
+    from unittest.mock import patch
+    import osdi_tp8_live as live
+
+    rids = ("smoke-pure-peer-0", "smoke-pure-reader-0", "smoke-pure-peer-1", "smoke-pure-peer-2")
+    owner = {"id": rids[1], "layers": (3,)}
+    frame = NS(owners=[(1, owner)], graph_bs=4)
+    graph = NS(REPLAY_MISSING=NS(get=lambda: frame))
+    batch = NS(forward_iter=13, seq_lens_cpu=torch.tensor([3, 8, 1, 4]), seq_lens=torch.tensor([3, 8, 1, 4]))
+    runner = NS(disable_padding=False, _pad_to_bucket=lambda n, bins: next(x for x in bins if x >= n),
+                capture_bs=[1, 2, 4], seq_len_fill_value=1)
+    frame.native_split_runner, frame.batch = runner, batch
+    cuts = torch.tensor([9, 7, 8, 6], dtype=torch.int32)
+    md = NS(kv_indices=torch.arange(16), kv_indptr=torch.tensor([0,3,11,12,16]),
+            num_kv_splits=cuts, attn_logits=torch.empty(4,4,16,256), attn_lse=torch.empty(4,4,16))
+    plan = NS(rows=[NS(obj=owner if i == 1 else None) for i in range(4)], native_decode_splits=None)
+    model = NS(static_kv_splits=False, enable_deterministic=False, forward_metadata=md,
+               req_to_token=torch.tensor([[5]]), max_kv_splits=16, use_pdl=False, page_size=256)
+    frame.triton = model
+    def splits(dest, lengths):
+        assert lengths.tolist() == [3, 1, 4, 1]
+        dest.copy_(lengths)
+    def native(q, k, v, out, offsets, ids, tiles, norms, splits, *args, **kwargs):
+        assert offsets.tolist() == [0, 3, 4, 8, 9]
+        assert ids.tolist() == [0, 1, 2, 11, 12, 13, 14, 15, 5]
+        assert splits.tolist() == [3, 1, 4, 1] and q.shape == (4,4,256)
+        out.copy_(q)
+    model.get_num_kv_splits, model.decode_attention_fwd = splits, native
+    events = []
+    stubs = {"missing_decode_graph": graph, "full_tp": NS(trace_fields=lambda: {}),
+             "resident": NS(write=lambda event, **row: events.append(row)),
+             "native_decode_page": NS(eligible=lambda *unused: False), "page_plan": NS(build=None)}
+    tree = ast.parse((source / "worker/launch-sources/multi_worker.py").read_text())
+    prime, = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "_osdi_prime_native_decode_splits"]
+    scope = {"torch": torch}
+    exec(compile(ast.Module([prime], []), "multi_worker", "exec"), scope)
+    with patch.dict(sys.modules, stubs), patch.dict(os.environ, OSDI_TP8_SHARED_NUMERICS="1"), \
+            patch.object(live, "_shared_witness", None), patch.object(live, "_peer_frame", None):
+        scope[prime.name](model, batch, plan)
+        assert cuts.tolist() == [9, 7, 8, 6] and plan.native_decode_splits.tolist() == [3, 7, 1, 4]
+        live.mark_peer_frame(13, rids)
+        q = torch.arange(4).to(torch.bfloat16)[:, None, None].expand(4,4,256).contiguous()
+        out = q.clone()
+        arguments = (model, NS(layer_id=3, scaling=1/16), batch, plan, q, None, None, out)
+        out[2,0,0] += 1
+        expect_error(lambda: live.verify_native_peers(*arguments))
+        assert events[-1]["mismatched_bf16_words"] == [0,1,0]
+        out.copy_(q)
+        live.verify_native_peers(*arguments)
+        assert events[-1]["passed"] and live.is_shared_witness(13)
 
 
 def main():
@@ -327,6 +392,7 @@ def main():
     sys.path.insert(0, str(out / "full/work" / SITE))
     parsed = {arm: cli_parser(argv, construct=True) for arm, argv in commands.items()}
     source = out / "full/work"
+    v3_peer_probe(source)
     from math import prod
     def get_file(name):
         return next(p for p in source.rglob(name) if "backend-a3" in p.parts)
@@ -369,7 +435,7 @@ def main():
     rank8 = launch_dist(source, out / "gloo-tp8", 8)
     result = dict(passed=True, torch=torch.__version__, geometry=g.receipt(), socket_ranks=sorted(RANKS),
                   tensor_geometry=tensor_geometry, budget={arm:g.budget(profile, arm=arm) for arm in ORIGINS},
-                  parser=parsed, gloo_tp8=rank8, codec_layout=True, sse_receipts=True,
+                  parser=parsed, gloo_tp8=rank8, codec_layout=True, sse_receipts=True, v3_stock_peer_probe=True,
                   service_trace_hooks={"full": ["mechanism", "replay"], "strong-gg": ["mechanism", "replay"]},
                   rolling_workspace=dict(output_shape=list(output.shape), lse_shape=list(lse.shape),
                                          double_buffer_bytes=batch_workspace.WORKSPACE_BYTES,

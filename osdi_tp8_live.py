@@ -106,3 +106,73 @@ def verify_shared(layer, group, selected, row, query, k, v, output, lse, splits,
     require(good, "shared decompression changed reader attention against FP32")
     if row == selected[-1][0]:
         _shared_witness = forward_iter
+
+
+_peer_frame = None
+
+
+def mark_peer_frame(forward, rids):
+    """Keep scheduler request order so the smoke can identify each ordinary output."""
+    global _peer_frame
+    _peer_frame = (forward, tuple(rids))
+
+
+def verify_native_peers(backend, layer, batch, plan, q, k, v, output):
+    """Run stock decode on the ordinary sub-batch, including stock graph padding."""
+    global _shared_witness
+    if not wants_shared_witness() or not _peer_frame or _peer_frame[0] != batch.forward_iter:
+        return
+    from missing_decode_graph import REPLAY_MISSING
+    frame = REPLAY_MISSING.get()
+    if frame is None or frame.batch is not batch or len(frame.owners) != 1:
+        return
+    rids = _peer_frame[1]
+    owner = frame.owners[0][1]
+    if layer.layer_id != owner["layers"][0] or len(plan.rows) != len(rids):
+        return
+    ordinary = [i for i, row in enumerate(plan.rows) if row.obj is None]
+    if not any("-peer-" in rids[i] for i in ordinary) or "-reader-" not in owner["id"]:
+        return
+    import torch
+    import resident
+    from itertools import accumulate
+    from full_tp import trace_fields
+    from native_decode_page import eligible
+    from page_plan import build
+
+    runner = frame.native_split_runner
+    real = len(ordinary)
+    bucket = real if runner.disable_padding else runner._pad_to_bucket(real, runner.capture_bs)
+    require(bucket in runner.capture_bs and real <= bucket <= frame.graph_bs, "missing stock peer bucket")
+    require(tuple(rids[i] for i, row in enumerate(plan.rows) if row.obj is not None) == (owner["id"],),
+            "mixed graph owner differs from scheduler row order")
+    md = backend.forward_metadata
+    # Use the live stock CSR, independently of the indices and split vector built by Full.
+    lens = batch.seq_lens_cpu.tolist()
+    starts = list(accumulate(lens, initial=0))
+    pads = bucket - real
+    pad_len = int(runner.seq_len_fill_value)
+    lengths = [lens[i] for i in ordinary] + [pad_len] * pads
+    indices = torch.cat([md.kv_indices[starts[i]:starts[i+1]] for i in ordinary]
+                        + [backend.req_to_token[0, :pad_len]] * pads)
+    offsets = md.kv_indptr.new_tensor(list(accumulate(lengths, initial=0)))
+    cuts = md.num_kv_splits.new_empty(bucket)
+    backend.get_num_kv_splits(cuts, batch.seq_lens.new_tensor(lengths))
+    query = q.new_zeros((bucket, *q.shape[1:]))
+    query[:real] = q[ordinary]
+    answer = torch.empty_like(query)
+    tiles = md.attn_logits.new_empty((bucket, *md.attn_logits.shape[1:]))
+    norms = md.attn_lse.new_empty((bucket, *md.attn_lse.shape[1:]))
+    bases = build(offsets, indices) if eligible(backend, bucket) else None
+    backend.decode_attention_fwd(query, k, v, answer, offsets, indices, tiles, norms, cuts,
+                                 backend.max_kv_splits, layer.scaling, 1., 1., has_mla=False,
+                                 use_pdl=backend.use_pdl, page_size=backend.page_size, page_bases=bases)
+    actual, expected = output[ordinary].contiguous(), answer[:real].contiguous()
+    mismatch = (actual.view(torch.int16) != expected.view(torch.int16)).flatten(1).sum(1).tolist()
+    good = not any(mismatch) and bool(torch.isfinite(actual).all())
+    resident.write("tp8_native_peer_numerics", **trace_fields(), rid=owner["id"], rids=list(rids),
+                   ordinary_rids=[rids[i] for i in ordinary], forward_iter=batch.forward_iter,
+                   layer=layer.layer_id, graph_batch_size=frame.graph_bs, stock_batch_size=bucket,
+                   mismatched_bf16_words=mismatch, passed=good)
+    require(good, "mixed decode ordinary outputs differ from stock Triton")
+    _shared_witness = batch.forward_iter

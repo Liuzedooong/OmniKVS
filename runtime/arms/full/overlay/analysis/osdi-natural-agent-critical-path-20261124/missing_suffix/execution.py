@@ -433,9 +433,9 @@ def try_admission(adder, req, total_tokens, mamba_reserve, args, verdict, *, cho
     from full_tp import SIZE, active_ledger, agreed, request as tp_request
     if SIZE > 1:
         agreed("private_admission_entry", tp_request(req), active_ledger(resident.ACTIVE, PENDING))
-    if native_rejected and PARTIAL_NATIVE_PAGES and partial_native.reclaim_for_capacity(
-            resident.ACTIVE, req, adder.rem_total_tokens, total_tokens, 'native_admission'):
-        return verdict.OTHER
+    import ceiling_guard
+    if not ceiling_guard.allow_rolling(adder, req, resident.ACTIVE, PENDING, resident.write):
+        return verdict.NO_TOKEN if native_rejected else None
     if getattr(req, 'session_id', None) is not None or (TARGET and req.rid != TARGET):
         return None
     from sglang.srt.mem_cache.unified_cache.components.base import ComponentType
@@ -453,7 +453,7 @@ def try_admission(adder, req, total_tokens, mamba_reserve, args, verdict, *, cho
                 return verdict.OTHER if wait_branch("pending_private_turn", tp_request(req),
                                                     pending_status is not None) else None
             return None if native_rejected else verdict.OTHER
-        if len(resident.ACTIVE) >= 4:
+        if len(resident.ACTIVE) >= ceiling_guard.owner_limit():
             return None
     else:
         owner = next(iter(resident.ACTIVE.values()), None) or next(iter(PENDING.values()), None)
@@ -475,7 +475,7 @@ def try_admission(adder, req, total_tokens, mamba_reserve, args, verdict, *, cho
         if held:
             return verdict.OTHER
     if native_rejected and os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") != "1":
-        from rolling_capacity_cost import wait_for_native_capacity
+        from ceiling_guard import wait_for_native_capacity
         if wait_for_native_capacity(adder, req, proposal.shape, total_tokens, resident.ACTIVE, resident.write, proposal=proposal):
             return verdict.OTHER
     charged = proposal.shape.packed_budget(total_tokens)
@@ -528,12 +528,15 @@ def try_admission(adder, req, total_tokens, mamba_reserve, args, verdict, *, cho
 
 
 def bind(batch):
+    import ceiling_guard
     from missing_suffix.consumer import certify
     for req in batch.reqs:
         obj = PENDING.get(req.rid)
         if obj is None:
             continue
         slot = int(req.kv.req_pool_idx)
+        if len(resident.ACTIVE) >= ceiling_guard.owner_limit():
+            raise RuntimeError("ceiling private owner limit crossed at bind")
         certify(batch, req, obj, slot)
         obj.update(owner=slot, status='compressed')
         resident.ACTIVE[slot] = obj
@@ -643,31 +646,43 @@ def try_promote(scheduler, req, obj):
 
     observation = obj['observation']
     from full_tp import SIZE, unanimous, request as tp_request, promotion_eligible
-    if not unanimous("ceiling_promote_entry", tp_request(req),
-                     scheduler.chunked_req is None and not req.finished() and obj.get('status') == 'compressed'):
-        observation.conversion(req, 'scheduler_has_waiters_or_chunk',
+    from full_tp import gather
+    scope = tp_request(req)
+    eligible = scheduler.chunked_req is None and not req.finished() and obj.get("status") == "compressed"
+    shape = obj["shape"]
+    has_view = fits = False
+    if eligible:
+        running = scheduler.running_batch
+        estimate = sum(min(max(0, r.sampling_params.max_new_tokens - len(r.output_ids)), CLIP_MAX_NEW_TOKENS)
+                       * scheduler.new_token_ratio_tracker.current for r in running.reqs if not r.finished())
+        reserve = math.ceil(max(estimate, running.new_tokens_required_next_decode()) / PAGE) * PAGE
+        allocator, cache = scheduler.token_to_kv_pool_allocator, scheduler.tree_cache
+        observed_promotion_begin = time.monotonic_ns()
+        available = allocator.available_size()
+        needed = shape.missing + reserve
+        evictable = int(cache.full_evictable_size())
+        has_view = bool(PARTIAL_NATIVE_PAGES and any(
+            owner.get("native_reuse") is not None for owner in resident.ACTIVE.values()))
+        fits = available + evictable >= needed
+    # One exchange covers the common no-view case. An asymmetric lease sends
+    # both ranks through the original exact reclaim protocol.
+    votes = gather("promotion_capacity_snapshot", scope, (eligible, has_view, fits))
+    if not all(row[0] for row in votes):
+        observation.conversion(req, "scheduler_has_waiters_or_chunk",
                                waiting_requests=len(scheduler.waiting_queue),
                                has_chunked_request=scheduler.chunked_req is not None)
         return
-    shape = obj['shape']
-    running = scheduler.running_batch
-    estimate = sum(min(max(0, r.sampling_params.max_new_tokens - len(r.output_ids)), CLIP_MAX_NEW_TOKENS)
-                   * scheduler.new_token_ratio_tracker.current for r in running.reqs if not r.finished())
-    reserve = math.ceil(max(estimate, running.new_tokens_required_next_decode()) / PAGE) * PAGE
-    allocator, cache = scheduler.token_to_kv_pool_allocator, scheduler.tree_cache
-    observed_promotion_begin = time.monotonic_ns()
-    available = allocator.available_size()
-    if PARTIAL_NATIVE_PAGES and partial_native.reclaim_for_capacity(
-            resident.ACTIVE, req, available, shape.missing + reserve, 'full_promotion'):
-        available = allocator.available_size()
-    evictable = int(cache.full_evictable_size())
-    needed = shape.missing + reserve
+    if any(row[1] for row in votes):
+        if PARTIAL_NATIVE_PAGES and partial_native.reclaim_for_capacity(
+                resident.ACTIVE, req, available, needed, "full_promotion", evictable=evictable):
+            available = allocator.available_size()
+        evictable = int(cache.full_evictable_size())
+        supply_ok = unanimous("promote_supply", scope, available + evictable >= needed)
+    else:
+        supply_ok = all(row[2] for row in votes)
     pages = dict(missing_tokens=shape.missing, growth_reserve_tokens=reserve,
                  free_native_tokens=available, evictable_native_tokens=evictable,
                  shortfall_native_tokens=max(0, needed - available))
-    supply_ok = available + evictable >= needed
-    if SIZE > 1:
-        supply_ok = unanimous("promote_supply", tp_request(req), supply_ok)
     if not supply_ok:
         observation.conversion(req, 'native_pages_even_with_victims_insufficient', **pages)
         return
@@ -723,6 +738,7 @@ def try_promote(scheduler, req, obj):
         # Never advertise a destination after an unknown CUDA read or write.
         raise
     resident.ACTIVE.pop(obj['owner'])
+    running.batch_is_full = False
     resident.FA_WORK = None
     obj['status'] = 'promoted'
     req._osdi_host_resident = None

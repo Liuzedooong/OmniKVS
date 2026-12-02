@@ -340,6 +340,72 @@ def _paths_conflict(binding,left,right,*,suffix=None,namespace=None):
     return left_tokens[:length]==right_tokens[:length]
 
 
+class ConflictSnapshot:
+    def __init__(self, binding):
+        self.get_node = binding.rev15_conflict_node
+        self.paths = {}
+
+    def path(self, node):
+        chain = []
+        seen = set()
+        cursor = node
+        while cursor is not None and cursor not in self.paths:
+            if cursor in seen or len(seen) >= 65536:
+                raise RuntimeError("invalid native ancestry")
+            seen.add(cursor)
+            parent, tokens, extra, salt, bigram, _pending = self.get_node(cursor)
+            if type(bigram) is not bool or bigram:
+                raise NotReady("bigram conflict identity not supported")
+            if parent is None:
+                self.paths[cursor] = (None, ())
+                break
+            chain.append((cursor, (extra, salt or None), tuple(tokens)))
+            cursor = parent
+        namespace, edges = self.paths.get(cursor, (None, ()))
+        if len(edges) + len(chain) >= 65536:
+            raise RuntimeError("invalid native ancestry")
+        for key, edge_ns, tokens in reversed(chain):
+            if namespace is not None and namespace != edge_ns:
+                raise RuntimeError("native namespace changed in path")
+            namespace = edge_ns
+            edges = (*edges, tokens)
+            self.paths[key] = namespace, edges
+        return namespace, edges
+
+    def conflicts(self, left, right, *, suffix=None, namespace=None):
+        left_ns, a = self.path(left)
+        right_ns, b = self.path(right)
+        if suffix is not None:
+            if namespace is None:
+                raise NotReady("missing prefetch namespace")
+            namespace = (namespace[0], namespace[1] or None)
+            if left_ns is not None and left_ns != namespace:
+                raise NotReady("prefetch anchor namespace mismatch")
+            left_ns = namespace
+            a = (*a, tuple(suffix))
+        if left_ns is None or right_ns is None:
+            raise NotReady("root namespace is ambiguous")
+        if left_ns != right_ns:
+            return False
+        i = j = left_offset = right_offset = 0
+        while i < len(a) and j < len(b):
+            x, y = a[i], b[j]
+            count = min(len(x) - left_offset, len(y) - right_offset)
+            if (x is not y or left_offset != right_offset) and (
+                x[left_offset:left_offset + count] != y[right_offset:right_offset + count]
+            ):
+                return False
+            left_offset += count
+            right_offset += count
+            if left_offset == len(x):
+                i += 1
+                left_offset = 0
+            if right_offset == len(y):
+                j += 1
+                right_offset = 0
+        return True
+
+
 def install_native():
     """Install scheduler ownership and operation-local conservative SSD fences.
 
@@ -522,7 +588,7 @@ def install_native():
                 except NotReady:continue
                 except KeyError:pass
                 self.to_retire.remove(seq)
-        def operation_conflict(self,nodes,*,prefetch_key=None):
+        def operation_conflict(self,nodes,*,prefetch_key=None,snapshot=None):
             unsealed=[]
             # commit_backup exposes Host identities before capture/early-release;
             # protect every native pending write, not only transitioned receipts.
@@ -532,29 +598,34 @@ def install_native():
                 unsealed.extend(set(item.publish_node_ids)|{item.node_id})
             if not unsealed:return False
             try:
-                binding=self.tree.tree_core._binding
+                if snapshot is None:
+                    snapshot=ConflictSnapshot(self.tree.tree_core._binding)
                 for node in nodes:
                     for pending in unsealed:
                         if prefetch_key is None:
-                            conflict=_paths_conflict(binding,node,pending)
+                            conflict=snapshot.conflicts(node,pending)
                         else:
                             if getattr(prefetch_key,'is_bigram',False):raise NotReady('bigram prefetch unsupported')
-                            conflict=_paths_conflict(binding,node,pending,suffix=prefetch_key.token_ids,
+                            conflict=snapshot.conflicts(node,pending,suffix=prefetch_key.token_ids,
                                 namespace=(prefetch_key.extra_key,prefetch_key.cache_salt))
                         if conflict:return True
             except Exception:
                 self.unknown_defers+=1;return True
             return False
         def drain_operations(self):
+            if not (self.deferred_storage or self.deferred_prefetch):return
+            snapshot=ConflictSnapshot(self.tree.tree_core._binding)
             for node in tuple(self.deferred_storage):
-                if self.operation_conflict({node}):continue
+                if self.operation_conflict({node},snapshot=snapshot):continue
                 self.deferred_storage.remove(node);old_storage(self.tree,node)
+                snapshot.paths.clear()
             for handle,operation in tuple(self.deferred_prefetch.items()):
                 info=self.tree.ongoing_prefetch.get(handle)
                 if info is None or info.operation is not operation:
                     del self.deferred_prefetch[handle];continue
-                if self.operation_conflict({info.anchor_node_id},prefetch_key=info.prefetch_key):continue
+                if self.operation_conflict({info.anchor_node_id},prefetch_key=info.prefetch_key,snapshot=snapshot):continue
                 del self.deferred_prefetch[handle];old_handle(self.tree,operation)
+                snapshot.paths.clear()
         def final(self,ack_id):
             seq=self.ack_sequences.pop(ack_id,None)
             self.after_final(ack_id)

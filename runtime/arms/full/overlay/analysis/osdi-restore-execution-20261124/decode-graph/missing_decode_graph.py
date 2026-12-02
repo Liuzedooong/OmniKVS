@@ -15,6 +15,10 @@ CAPTURE_MISSING = ContextVar('capture_missing_decode_graph', default=False)
 REPLAY_MISSING = ContextVar('replay_missing_decode_graph', default=None)
 
 
+from osdi_tp8_live import is_shared_witness
+_SMOKE_NUMERICS = os.getenv("OSDI_TP8_SHARED_NUMERICS") == "1"
+
+
 def create_backend(runner, base_backend):
     from sglang.srt.layers.logits_processor import LogitsProcessorOutput
     from sglang.srt.model_executor.runner_backend.full_cuda_graph_backend import FullCudaGraphBackend
@@ -26,6 +30,9 @@ def create_backend(runner, base_backend):
     runner._missing_peer_bucket = 8 if 8 in actual else 7 if 7 in actual else 0
     if not runner._missing_peer_bucket:
         raise RuntimeError(f'no eligible B7 or B8 in actual native buckets: {actual}')
+    from ceiling_guard import GRAPH_ROWS
+    if runner._missing_peer_bucket != GRAPH_ROWS:
+        raise RuntimeError("ceiling scheduler requires the certified private decode bucket")
     runner._missing_capture_batches = (1, 2, 4, runner._missing_peer_bucket)
     runner._missing_peer_route = True
     runner._missing_enable_route = os.environ['OSDI_MISSING_DECODE_GRAPH_ROUTE'] == '1'
@@ -225,7 +232,7 @@ def replay(runner, batch, selection):
     if not 0 < logical_tokens <= live_meta.kv_indices.numel():
         raise RuntimeError('invalid live CSR length in missing-suffix decode')
     triton.forward_metadata = replace(live_meta, kv_indices=live_meta.kv_indices[:logical_tokens])
-    frame = SimpleNamespace(batch=batch, graph_bs=runner.bs, triton=triton, owners=owners, layers=[])
+    frame = SimpleNamespace(batch=batch, graph_bs=runner.bs, triton=triton, owners=owners, layers=[], native_split_runner=runner)
     marker = REPLAY_MISSING.set(frame)
     before = resident.COUNTS['materialized_decode']
     mixed_before = resident.COUNTS['mixed_decode']
@@ -239,13 +246,25 @@ def replay(runner, batch, selection):
         for slot, owner in owners:
             steps = owner.get('breakable_decode_steps', 0) + 1
             owner['breakable_decode_steps'] = steps
-            mode = (batch.batch_size, len(owners))
-            if steps in (1, 2, 8, 16, 31) or mode != owner.get('last_breakable_decode_mode'):
+            plan = getattr(batch, "_osdi_rolling_triton_decode", None)
+            entry = next((row for row in plan.rows if row.obj is owner), None) if plan else None
+            lease = entry.reuse if entry is not None else None
+            read_pages = entry.retained_pages if entry is not None else 0
+            if plan and len(owners) == 1 and 1 <= batch.batch_size <= runner.bs <= 8:
+                owner["_osdi_v3_completed_graph_view"] = (
+                    batch.batch_size, runner.bs, owner.get("strict_multi_steps", {}).get("decode"))
+            elif "_osdi_v3_completed_graph_view" in owner:
+                del owner["_osdi_v3_completed_graph_view"]
+            mode = (batch.batch_size, len(owners), read_pages)
+            if (steps in (1, 2, 8, 16, 31) or mode != owner.get('last_breakable_decode_mode')
+                    or (_SMOKE_NUMERICS and is_shared_witness(batch.forward_iter))):
                 owner['last_breakable_decode_mode'] = mode
                 resident.write('missing_suffix_decode_graph_replay', rid=owner['id'], batch_size=batch.batch_size,
-                               step=steps, graph_batch_size=runner.bs, layer_calls=len(frame.layers), request_slot=slot,
+                               step=steps, forward_iter=batch.forward_iter, graph_batch_size=runner.bs, layer_calls=len(frame.layers), request_slot=slot,
                                missing_tokens=owner['shape'].missing, kv_logical_tokens=logical_tokens,
-                               unchanged_gdn_graph=True, private_owner_count=len(owners),
+                               unchanged_gdn_graph=True, private_owner_count=len(owners), native_view_pages_read=read_pages,
+                               native_view_lease_id=lease.lease_id if lease is not None else None,
+                               keeps_host_merge_order=bool(lease and lease.preserve_order),
                                private_rids=[live['id'] for _, live in owners])
     finally:
         REPLAY_MISSING.reset(marker)

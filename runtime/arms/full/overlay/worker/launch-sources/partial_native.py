@@ -23,6 +23,11 @@ class NativeLease:
     readers: dict = field(default_factory=dict)
     uses: dict = field(default_factory=dict)
     closed: bool = False
+    preserve_order: bool = False
+    decode_indices: object = None
+    decode_bases: object = None
+    decode_bases_wide: object = None
+    decode_metadata: object = None
 
     def attach(self, obj):
         proof = obj["host_read_proof"]
@@ -65,9 +70,17 @@ class NativeLease:
         self.emit("partial_native_detach", rid=rid, lease_id=self.lease_id, live_readers=list(self.readers))
         if self.readers:
             return
-        self.ready.synchronize()
-        for event in self.uses.values():
-            event.synchronize()
+        try:
+            self.ready.synchronize()
+            for event in self.uses.values():
+                event.synchronize()
+        except BaseException as error:
+            if self.decode_metadata is not None:
+                self.decode_metadata.quarantine(error)
+            raise
+        if self.decode_metadata is not None:
+            self.decode_metadata.release()
+            self.decode_indices = self.decode_bases = self.decode_bases_wide = self.decode_metadata = None
         self.allocator.free(self.slots)
         self.closed = True
         self.emit("partial_native_free", lease_id=self.lease_id, pages=self.pages,
@@ -99,7 +112,7 @@ def _reserve(scheduler, requests):
     return max(remaining, imminent)
 
 
-def update(scheduler, batch, active, emit, pages):
+def update(scheduler, batch, active, emit, pages, *, minimum_free=0, queue_proof=None):
     import torch
     import full_tp
     from missing_suffix.mapped import expand
@@ -111,14 +124,15 @@ def update(scheduler, batch, active, emit, pages):
     scope = full_tp.cohort_scope(batch)
     ids = tuple(obj["id"] for obj in candidates)
     if full_tp.common("native_view_queue", scope,
-                      (ids, pages, scheduler.chunked_req is not None)) is None:
+                      (ids, pages, scheduler.chunked_req is not None, queue_proof)) is None:
         return
     if not candidates or scheduler.chunked_req is not None:
         return
     allocator = scheduler.token_to_kv_pool_allocator
     if allocator.page_size != PAGE:
         raise RuntimeError("partial native reuse requires the original page allocator")
-    reserve = _reserve(scheduler, requests)
+    growth = _reserve(scheduler, requests)
+    reserve = max(growth, minimum_free)
     leases = {obj["native_reuse"].key: obj["native_reuse"] for obj in active.values() if obj.get("native_reuse")}
     for obj in candidates:
         mark = None
@@ -136,8 +150,15 @@ def update(scheduler, batch, active, emit, pages):
             if full_tp.wait_branch("native_view_other_lease", (*scope, obj["id"]), bool(leases)):
                 continue
             free_before = allocator.available_size()
+            def queue_current():
+                if queue_proof is None:
+                    return not scheduler.waiting_queue
+                from elastic_prefix import queued_view_state
+                room, witness = queued_view_state(scheduler,batch,obj,allocator.available_size(),growth)
+                return witness == queue_proof and pages * PAGE <= room
+
             fit = full_tp.unanimous("native_view_free_budget", (*scope, obj["id"]),
-                                    free_before >= reserve + pages * PAGE)
+                                    free_before >= reserve + pages * PAGE and queue_current())
             if not fit:
                 if not obj.get("native_reuse_capacity_logged"):
                     emit("partial_native_capacity_declined", rid=obj["id"], pages=pages,
@@ -145,8 +166,10 @@ def update(scheduler, batch, active, emit, pages):
                     obj["native_reuse_capacity_logged"] = True
                 continue
             from joint_runtime import materialized, result, view_build
-            allow, mark = view_build(scheduler, batch, active, obj, key, pages, reserve, emit, _signature)
-            if not full_tp.unanimous("native_view_plan", (*scope, obj["id"]), allow):
+            allow, mark = view_build(scheduler, batch, active, obj, key, pages, reserve, emit,
+                                     _signature, queue_proof=queue_proof)
+            ready = allow and queue_current() and _signature(obj, pages) == key
+            if not full_tp.unanimous("native_view_plan", (*scope, obj["id"]), ready):
                 result(emit, mark, None, "peer_rank_declined")
                 continue
             slots = allocator.alloc(pages * PAGE)
@@ -159,44 +182,101 @@ def update(scheduler, batch, active, emit, pages):
             stream = torch.cuda.current_stream(slots.device)
             pool = allocator.get_kvcache()
             failure = None
+            decode_indices = decode_bases = decode_bases_wide = decode_metadata = None
             try:
                 if slots.ndim != 1 or slots.dtype != torch.int64 or slots.numel() != pages * PAGE:
                     raise RuntimeError("invalid real native slots")
                 for offset, layer in enumerate(obj["layers"]):
                     expand(addresses, offset, pool.get_kv_buffer(layer), slots)
+                if queue_proof is not None and pages >= 32 and allocator.size + PAGE <= 2**31:
+                    # Keep original GG allowance, including ordinary frame
+                    # headroom. Compact indices and both widths of page
+                    # bases share one fenced lease. Wide token slots alias the allocator.
+                    arena = obj["arena_owner"].batch
+                    indices_bytes, bases_bytes = slots.numel() * 4, pages * 4
+                    decode_metadata = arena._lease_class.try_acquire(
+                        arena.backup, indices_bytes + 3 * bases_bytes + 7, arena.ordinary_reserve)
+                    if decode_metadata is not None:
+                        decode_indices = decode_metadata.view(0, indices_bytes).view(torch.int32)
+                        decode_bases = decode_metadata.view(indices_bytes, bases_bytes).view(torch.int32)
+                        # The paged allocator supplied aligned pages and
+                        # increasing token slots within each page.
+                        wide_offset = (indices_bytes + bases_bytes + 7) // 8 * 8
+                        decode_bases_wide = decode_metadata.view(wide_offset, 2*bases_bytes).view(torch.int64)
+                        decode_bases_wide.copy_(slots[::PAGE])
+                        decode_indices.copy_(slots)
+                        decode_bases.copy_(decode_indices[::PAGE])
                 ready = torch.cuda.Event()
                 ready.record(stream)
             except Exception as exc:
                 failure = exc
             if not full_tp.unanimous("native_view_staged", (*scope, obj["id"]), failure is None):
-                stream.synchronize()
+                try:
+                    stream.synchronize()
+                except BaseException as error:
+                    if decode_metadata is not None:
+                        decode_metadata.quarantine(error)
+                    raise
+                if decode_metadata is not None:
+                    decode_metadata.release()
                 allocator.free(slots)
                 if failure is not None:
                     raise failure
                 raise RuntimeError("other rank could not build the native view")
+            if queue_proof is not None and pages >= 32 and not full_tp.unanimous(
+                    "native_view_direct_metadata", (*scope, obj["id"]), decode_metadata is not None):
+                if decode_metadata is not None:
+                    decode_metadata.release(ready)
+                decode_indices = decode_bases = decode_bases_wide = decode_metadata = None
             lease_id = getattr(scheduler, "_partial_native_lease_id", 0) + 1
             scheduler._partial_native_lease_id = lease_id
-            leases[key] = NativeLease(allocator, slots, pages, ready, key, emit, lease_id, obj["id"])
+            leases[key] = NativeLease(allocator, slots, pages, ready, key, emit, lease_id, obj["id"],
+                                      preserve_order=queue_proof is not None, decode_indices=decode_indices,
+                                      decode_bases=decode_bases, decode_bases_wide=decode_bases_wide, decode_metadata=decode_metadata)
             emit("partial_native_allocated", rid=obj["id"], lease_id=lease_id, pages=pages,
-                 free_before_tokens=free_before, free_after_tokens=allocator.available_size(), reserve_tokens=reserve)
+                 free_before_tokens=free_before, free_after_tokens=allocator.available_size(), reserve_tokens=reserve,
+                 waiting_count=len(scheduler.waiting_queue), keeps_host_merge_order=queue_proof is not None,
+                 direct_metadata_gg_bytes=decode_metadata.lease.size if decode_metadata is not None else 0)
         leases[key].attach(obj)
         if mark is not None:
             materialized(obj, leases[key], emit, mark, "build")
 
 
-def reclaim_for_capacity(active, req, available, needed, reason):
-    # All entries in the current qualification refer to one charged allocation.
-    lease = next((obj["native_reuse"] for obj in active.values() if obj.get("native_reuse")), None)
+def recall_boundary(raw, capacity, needed, tokens, reason):
+    if reason == "full_promotion":
+        crosses = (raw < needed <= raw + tokens
+                   or capacity < needed <= capacity + tokens)
+        return needed <= capacity + tokens, crosses
+    if reason == "native_load_back":
+        return needed <= raw + tokens, raw < needed <= raw + tokens
+    return needed < capacity + tokens, capacity <= needed < capacity + tokens
+
+
+def reclaim_for_capacity(active, req, available, needed, reason, *, evictable=0):
     import full_tp
-    candidate = None
-    if lease is not None and lease.allocator.free_group is None:
-        projected = available + lease.pages * PAGE
-        if (available < needed <= projected if reason == "full_promotion" else available <= needed < projected):
-            candidate = full_tp.lease_key(lease)
-    if full_tp.common("native_view_reclaim", (full_tp.request(req), reason), candidate) is None:
+
+    leases = {id(lease): lease for obj in active.values()
+              if (lease := obj.get("native_reuse")) is not None}
+    lease = next(iter(leases.values())) if len(leases) == 1 else None
+    candidate = (None, False, False)
+    if lease is not None and not lease.closed and lease.allocator.free_group is None:
+        free_before = lease.allocator.available_size()
+        # Adder capacity already includes evictable leaves and native budget
+        # offsets. Promotion alone supplies its separate read-only estimate.
+        projected_supply = available + evictable
+        possible, crosses = recall_boundary(free_before, projected_supply, needed, lease.pages * PAGE, reason)
+        candidate = (full_tp.lease_key(lease), possible, crosses)
+    votes = full_tp.gather("native_view_reclaim", (full_tp.request(req), reason), candidate)
+    key = votes[0][0]
+    if (key is None or not all(row[0] == key and row[1] for row in votes)
+            or not any(row[2] for row in votes)):
         return False
-    free_before = lease.allocator.available_size()
+    raw = lease.allocator.available_size()
     lease.reclaim(reason, req.rid, needed, available)
-    if lease.allocator.available_size() - free_before != lease.pages * PAGE:
+    actual = lease.allocator.available_size()
+    if actual - raw != lease.pages * PAGE:
         raise RuntimeError("native reuse reclaimed without returning its physical pages")
+    lease.emit("partial_native_recall_capacity", rid=req.rid, reason=reason, lease_id=lease.lease_id,
+               raw_before=raw, raw_after=actual, needed_tokens=needed,
+               observed_capacity=available, separate_evictable_tokens=evictable)
     return True

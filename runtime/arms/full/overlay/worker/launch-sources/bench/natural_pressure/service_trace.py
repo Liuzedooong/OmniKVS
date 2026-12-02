@@ -146,9 +146,11 @@ def install(*, native_clock=False):
         live = (strict_native_types(runner, runner.attn_backend)
                 if _anchor is not None and (extend or decode) and rids else {})
         probe = False
-        if _TP8_NUMERICS and decode and len(rids) >= 3:
-            from osdi_tp8_live import wants_shared_witness
+        if _TP8_NUMERICS and decode and len(rids) >= 2:
+            from osdi_tp8_live import wants_shared_witness, mark_peer_frame
             probe = wants_shared_witness()
+            if probe:
+                mark_peer_frame(batch.forward_iter, rids)
         mixed_sample = decode and rids not in strict_decode_observed
         if mixed_sample:
             strict_decode_observed.add(rids)

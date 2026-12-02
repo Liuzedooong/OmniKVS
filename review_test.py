@@ -16,7 +16,7 @@ from unittest.mock import call, patch
 import run
 
 from assemble import ORIGINS, REPLAY_ENV, digest, write_json
-from evidence import (DRAIN, audit, compare, host_pairs, joined_numerics, paired_forwards,
+from evidence import (mixed_graph_witnesses, DRAIN, audit, compare, host_pairs, joined_numerics, paired_forwards,
                       replay_gpu_trace, triton_replay_changes, verify_replay_arrivals)
 from run import model_file_identity, model_mounts, triton_artifacts
 from workload import dispatch_replay, token_hash, validate_replay
@@ -384,7 +384,7 @@ def service_trace_hooks(path, *, full, replay):
         "native_decode_page": {"observe_rebuilds": observe,
                                "graph_replayed": lambda pages, **kw: decode_windows.append(pages)},
         "resident": {"ACTIVE": {}},
-        "osdi_tp8_live": {"wants_shared_witness": lambda: True, "is_shared_witness": lambda step: step == 2},
+        "osdi_tp8_live": {"mark_peer_frame": lambda *args: None, "wants_shared_witness": lambda: True, "is_shared_witness": lambda step: step == 2},
     }
     stubs = {name: ModuleType(name) for name in modules}
     for name, attrs in modules.items():
@@ -424,6 +424,25 @@ def service_trace_hooks(path, *, full, replay):
     assert [kind for kind, _ in receipts] == expected
     assert decode_windows == ([["sample"]] if full and not replay else [])
     assert receipts[-1][1]["extend_tokens"] == 6
+
+
+def single_owner_join():
+    owner, peer = "smoke-pure-reader-0", "smoke-pure-peer-0"
+    rids = [peer, owner]
+    graph = dict(event="missing_suffix_decode_graph_replay", private_rids=[owner], rid=owner,
+                 forward_iter=7, private_owner_count=1, unchanged_gdn_graph=True, layer_calls=12,
+                 batch_size=2, graph_batch_size=2)
+    gpu = dict(event="hq_cuda_interval", dense="TritonAttnBackend", operation="strict_triton_decode",
+               forward_iter=7, graph_bs=2, used_graph=True, start_ns=1, end_ns=2, rids=rids)
+    row = dict(event="tp8_native_peer_numerics", rid=owner, rids=rids, ordinary_rids=[peer], layer=3,
+               passed=True, mismatched_bf16_words=[0], forward_iter=7, graph_batch_size=2)
+    assert mixed_graph_witnesses([row, graph, gpu], 12) == ({(7, owner, tuple(rids), 2, 3): row}, [])
+    for change in (dict(layer_calls=11), dict(forward_iter=8), dict(graph_batch_size=4)):
+        assert not mixed_graph_witnesses([row, dict(graph, **change), gpu], 12)[0]
+    for change in (dict(private_owner_count=2), dict(graph_batch_size=9)):
+        assert mixed_graph_witnesses([row, dict(graph, **change), gpu], 12)[1]
+    assert mixed_graph_witnesses([dict(row, mismatched_bf16_words=[1]), graph, gpu], 12)[1]
+    assert not mixed_graph_witnesses([row, graph, dict(gpu, rids=rids[::-1])], 12)[0]
 
 
 def ranking_and_join():
@@ -594,6 +613,7 @@ if __name__ == "__main__":
         agentx_builder(root / "agentx")
         pressure_probe(root / "probe")
         triton_census(root / "census")
+        single_owner_join()
         ranking_and_join()
         adoption_audit(root / "audit")
         replay_audit(root / "replay")

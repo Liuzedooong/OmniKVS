@@ -5,6 +5,8 @@ from itertools import accumulate
 from math import prod
 from os import environ
 
+_SMOKE_PEER_NUMERICS = environ.get("OSDI_TP8_SHARED_NUMERICS") == "1"
+
 _HISTORY_DISPATCH_PROFILE = environ.get("OSDI_HISTORY_DISPATCH_PROFILE")
 _TP8_NUMERICS = environ.get('OSDI_TP8_SHARED_NUMERICS') == '1'
 
@@ -38,7 +40,11 @@ class Row:
 
     @property
     def borrowed(self):
-        return self.reuse if self.reuse is not None and self.reuse.sponsor_rid != self.obj["id"] else None
+        if self.reuse is None:
+            return None
+        if self.reuse.preserve_order or self.reuse.sponsor_rid != self.obj["id"]:
+            return self.reuse
+        return None
 
     @property
     def native_prefix_pages(self):
@@ -59,6 +65,7 @@ class Plan:
     step_reads: tuple | None
     page_state: IndexState = field(default_factory=IndexState)
     history_range: object = None
+    native_decode_splits: torch.Tensor | None = None
 
 
 def require(condition, message):
@@ -146,7 +153,7 @@ def bind(backend, batch, active, phase):
                 reuse.wait(compute)
                 try:
                     raw = (torch.cat((native_segments[0], borrowed.to(kv.dtype), native_segments[1]))
-                           if reuse.sponsor_rid == obj["id"] else torch.cat(native_segments))
+                           if reuse.sponsor_rid == obj["id"] and not reuse.preserve_order else torch.cat(native_segments))
                 finally:
                     # Keep the borrowed index storage alive even if this bind fails.
                     reuse.use(compute)
@@ -203,10 +210,10 @@ class ArenaPipe:
         self.addresses = obj["addresses"][:, skip:skip + pages]
         if use_packed:
             state = getattr(obj["arena_owner"], "_packed_frames", None)
-            if state is not None and state.first_page <= skip:
-                delta = skip-state.first_page
-                self.addresses = state.table[:, delta:delta + pages]
-                self.packed_pages = min(pages, max(0, state.filled - delta))
+            if state is not None and state.filled:
+                self.addresses = state.table[:, skip:skip + pages]
+                self.packed_pages = retained_overlap(skip, pages, self.borrowed_pages,
+                                                     state.first_page, state.filled)
         self.reads = reads
         self.owner = obj["arena_owner"]
         self.stream = self.owner.batch._strict_copy
@@ -222,7 +229,7 @@ class ArenaPipe:
         with rolling_blocks(self.owner,self.addresses,layer,self.stream,self.compute,expand_range=callback) as active:
             def measured():
                 if self.packed_pages:
-                    self.reads[2] += max(0, self.packed_pages-self.borrowed_pages)
+                    self.reads[2] += self.packed_pages
                 for (lo, hi), (pages, work) in zip(self.ranges, active, strict=True):
                     host_pages = hi-max(lo,min(hi,self.borrowed_pages))
                     self.reads[0] += host_pages
@@ -231,6 +238,79 @@ class ArenaPipe:
 
             yield measured()
 
+
+    @contextmanager
+    def attention_blocks(self, layer, index_dtype, *, direct=False, page_plan=False, instrument=None):
+        """Yield (pages, staged BF16 banks, native tokens, optional page bases)."""
+        index = None
+        bases = None
+        if direct and self.borrowed is not None and self.borrowed.decode_indices is not None:
+            # Stock decode and split-graph replay build the CSR independently.
+            # The real page allocator already owns contiguous int64 token indices.
+            if index_dtype == torch.int64 and self.borrowed.slots.dtype == torch.int64:
+                index = self.borrowed.slots
+                bases = getattr(self.borrowed, "decode_bases_wide", None) if page_plan else None
+            else:
+                index = self.borrowed.decode_indices
+                bases = self.borrowed.decode_bases if page_plan else None
+        limit = 0
+        if (index is not None and index.dtype == index_dtype
+                and (not page_plan or (bases is not None and bases.dtype == index_dtype))):
+            # A queued view keeps the original block and merge order. A
+            # partial first cold block uses the existing split source copy.
+            limit = self.borrowed_pages // BLOCK_PAGES * BLOCK_PAGES
+        if not limit:
+            with self.blocks(layer) as blocks:
+                yield ((n, target, None, None) for n, target in blocks)
+            return
+
+        from missing_suffix.mapped import expand
+        native_begin = self.skip
+        native_end = native_begin + limit
+        require(index.is_contiguous() and index.numel() >= native_end * PAGE,
+                "direct native token indices lost their lease geometry")
+        if bases is not None:
+            require(bases.is_contiguous() and bases.numel() >= native_end,
+                    "direct native page bases lost their lease geometry")
+        cold_ranges = self.ranges[limit // BLOCK_PAGES:]
+
+        def cold_expand(addresses, layer_index, target, lo, hi):
+            lo, hi = lo + limit, hi + limit
+
+            def submit():
+                if lo < self.borrowed_pages:
+                    self.expand_with_view(addresses, layer_index, target, lo, hi)
+                else:
+                    expand(addresses, layer_index, target)
+
+            if instrument is None:
+                submit()
+            else:
+                instrument(submit)
+
+        def ordered(cold):
+            if self.packed_pages:
+                self.reads[2] += self.packed_pages
+            for start in range(native_begin, native_end, BLOCK_PAGES):
+                stop = start + BLOCK_PAGES
+                self.reads[3] += BLOCK_PAGES
+                yield BLOCK_PAGES, None, index[start*PAGE:stop*PAGE], (
+                    bases[start:stop] if bases is not None else None)
+            for (lo, hi), (n, target) in zip(cold_ranges, cold, strict=True):
+                host_pages = hi - max(lo, min(hi, self.borrowed_pages))
+                self.reads[0] += host_pages
+                self.reads[1] += host_pages > 0
+                yield n, target, None, None
+
+        # Entering launches the first cold/mixed block on the producer before
+        # the first native attention launch. The direct blocks need no slots,
+        # copy-stream events or per-block ready/use fences.
+        if cold_ranges:
+            with rolling_blocks(self.owner, self.addresses[:, limit:], layer, self.stream, self.compute,
+                                expand_range=cold_expand) as cold:
+                yield ordered(cold)
+        else:
+            yield ordered(())
 
     def expand_with_view(self, addresses, layer, target, lo, hi):
         # Preserve the original K/V blocks, attention kernels and merge
@@ -319,10 +399,30 @@ def decode(backend, layer, plan, q, out, kcache, vcache, stock, reducer, workspa
         start = entry.native_prefix_pages if skip is None else skip
         pipe = ArenaPipe(entry.obj,compute,reads,skip=start,use_packed=True,count=count,
                          borrowed=entry.borrowed,banks=(kcache,vcache))
-        with pipe.blocks(entry.obj["layers"].index(layer.layer_id)) as blocks:
-            for count, chunk in blocks:
-                k,v = (bank.view(-1,HEADS,WIDTH) for bank in chunk)
-                partial_attention(row,k,v,part,part_lse,plan.block_offsets[count],plan.local_slots[:count*PAGE],rolling_bases)
+        direct = (len(private) == 1 and skip is None and count is None and entry.borrowed is not None
+                  and entry.borrowed.preserve_order
+                  and environ.get("OSDI_CEILING_DIRECT_VIEW", "1") == "1"
+                  and kcache.ndim == vcache.ndim == 3
+                  and kcache.is_contiguous() and vcache.is_contiguous())
+        if entry.borrowed is not None and layer.layer_id == entry.obj["layers"][0]:
+            view_key = (entry.borrowed.lease_id, direct, str(plan.local_slots.dtype), rolling_bases is not None)
+            if entry.obj.get("_direct_view_witness") != view_key:
+                import resident
+                resident.write("native_view_decode_binding", rid=entry.obj["id"], lease_id=entry.borrowed.lease_id,
+                               eligible=direct, index_dtype=str(plan.local_slots.dtype),
+                               physical_slots_dtype=str(entry.borrowed.slots.dtype),
+                               bases_required=rolling_bases is not None, metadata=entry.borrowed.decode_metadata is not None,
+                               contiguous_banks=kcache.is_contiguous() and vcache.is_contiguous(),
+                               retained_pages=entry.borrowed.pages)
+                entry.obj["_direct_view_witness"] = view_key
+        with pipe.attention_blocks(entry.obj["layers"].index(layer.layer_id), plan.local_slots.dtype,
+                                   direct=direct, page_plan=rolling_bases is not None) as blocks:
+            for count, chunk, native_ids, native_bases in blocks:
+                if native_ids is not None:
+                    partial_attention(row,kcache,vcache,part,part_lse,plan.block_offsets[count],native_ids,native_bases)
+                else:
+                    k,v = (bank.view(-1,HEADS,WIDTH) for bank in chunk)
+                    partial_attention(row,k,v,part,part_lse,plan.block_offsets[count],plan.local_slots[:count*PAGE],rolling_bases)
                 merge_state_triton(accumulator,lse,part,part_lse,output=accumulator,output_lse=lse)
 
     if workspace is None:
@@ -331,7 +431,9 @@ def decode(backend, layer, plan, q, out, kcache, vcache, stock, reducer, workspa
         for row, entry in enumerate(plan.rows):
             sl = slice(row,row+1)
             if entry.obj is None:
-                triton_decode(backend,layer,q[sl],out[sl],kcache,vcache,entry.offsets,entry.indices,row,row+1)
+                cuts = None if plan.native_decode_splits is None else plan.native_decode_splits[sl]
+                triton_decode(backend,layer,q[sl],out[sl],kcache,vcache,entry.offsets,entry.indices,
+                              row,row+1,native_splits=cuts)
             else:
                 owner = entry.obj["arena_owner"]
                 with owner.scratch(compute):
@@ -362,7 +464,9 @@ def decode(backend, layer, plan, q, out, kcache, vcache, stock, reducer, workspa
     n = q.size(0)
     accum,lse = accum[:n],lse[:n]
     attend(stock,reducer,layer,q,kcache,vcache,accum,lse,plan.offsets,plan.indices,
-           md.num_kv_splits[:n],md.attn_logits[:n],md.attn_lse[:n],backend.use_pdl,native_bases)
+           md.num_kv_splits[:n] if plan.native_decode_splits is None else plan.native_decode_splits,
+           md.attn_logits[:n],md.attn_lse[:n],backend.use_pdl,native_bases)
+
 
     def accumulate_private(entries, tails, segment):
         for (row, entry), intervals in zip(entries, tails, strict=True):
@@ -515,6 +619,8 @@ def forward(phase,backend,q,k,v,layer,batch,save,options,write_loc):
     plan = getattr(batch,key,None)
     if plan is None:
         plan = bind(backend,batch,resident.ACTIVE,phase) or False
+        if plan and phase == "decode":
+            _osdi_prime_native_decode_splits(backend, batch, plan)
         setattr(batch,key,plan)
     if plan is False:
         return None
@@ -550,7 +656,7 @@ def forward(phase,backend,q,k,v,layer,batch,save,options,write_loc):
     require(kcache.shape==vcache.shape and kcache.shape[-2:]==(HEADS,WIDTH) and kcache.dtype==vcache.dtype==q.dtype,
             "invalid strict native K/V backing")
     compute = torch.cuda.current_stream(q.device)
-    reads = [0, 0, 0]
+    reads = [0, 0, 0, 0]
     if phase == "decode":
         stock = import_module("sglang.kernels.ops.attention.decode_attention")
         reducers = import_module("multi_epilogue")
@@ -575,6 +681,9 @@ def forward(phase,backend,q,k,v,layer,batch,save,options,write_loc):
         finally:
             for lease in leases:
                 lease.use(compute)
+        if _SMOKE_PEER_NUMERICS:
+            from osdi_tp8_live import verify_native_peers
+            verify_native_peers(backend, layer, batch, plan, q, kcache, vcache, output)
         resident.COUNTS["decode"] += 1
         resident.COUNTS["mixed_decode"] += len(plan.rows)>1
         resident.COUNTS["materialized_decode"] += 1
@@ -619,6 +728,7 @@ def forward(phase,backend,q,k,v,layer,batch,save,options,write_loc):
                            independent_private_rows=separate,
                            host_expanded_pages=reads[0], host_expansion_launches=reads[1],
                            packed_cache_gpu_source_pages=reads[2],
+                           native_direct_pages=reads[3],
                            packed_cache_host_source_pages=reads[0]-reads[2],
                            native_reuse_pages_by_rid=retained_by_reader,
                            native_reuse_unique_pages=sum({id(entry.reuse): entry.retained_pages
@@ -627,3 +737,40 @@ def forward(phase,backend,q,k,v,layer,batch,save,options,write_loc):
                            shared_expansion_bytes=arena.expansion.lease.size,
                            ordinary_frame_reserve_bytes=arena.ordinary_reserve)
     return output.view(real,QUERY_HEADS*WIDTH)
+
+
+def _osdi_prime_native_decode_splits(backend, batch, plan):
+    from missing_decode_graph import REPLAY_MISSING
+
+    frame = REPLAY_MISSING.get()
+    if (frame is None or frame.batch is not batch or frame.triton is not backend
+            or len(frame.owners) != 1 or len(plan.rows) <= 1
+            or backend.static_kv_splits or backend.enable_deterministic):
+        return
+    ordinary = tuple(i for i, row in enumerate(plan.rows) if row.obj is None)
+    if len(ordinary) != len(plan.rows) - 1:
+        return
+    runner = frame.native_split_runner
+    real = len(ordinary)
+    if runner.disable_padding:
+        bucket = real if real in runner.capture_bs else None
+    else:
+        bucket = runner._pad_to_bucket(real, runner.capture_bs)
+    if bucket is None or not real <= bucket <= frame.graph_bs:
+        return
+    lengths = batch.seq_lens_cpu.tolist()
+    padded = [lengths[i] for i in ordinary] + [int(runner.seq_len_fill_value)] * (bucket - real)
+    stock_splits = backend.forward_metadata.num_kv_splits
+    staged = stock_splits.new_empty((bucket,))
+    native_lengths = torch.tensor(padded, device=stock_splits.device, dtype=batch.seq_lens.dtype)
+    rows = torch.tensor(ordinary, device=stock_splits.device, dtype=torch.int64)
+    backend.get_num_kv_splits(staged, native_lengths)
+    # The split replay has live views of stock graph buffers. Leave them
+    # untouched, including the private owner's original split count.
+    selected = stock_splits[:len(plan.rows)].clone()
+    selected.index_copy_(0, rows, staged[:real])
+    # Bind adds live owner witnesses to this exact Plan object.
+    object.__setattr__(plan, "native_decode_splits", selected)
+
+def retained_overlap(start, count, native, offset, filled):
+    return max(0, min(start + count, offset + filled) - max(start + native, offset))

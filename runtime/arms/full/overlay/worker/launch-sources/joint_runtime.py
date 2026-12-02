@@ -172,12 +172,12 @@ def materialized(obj, lease, emit, mark, actual):
     result(emit, mark, actual, "committed", lease_id=lease.lease_id)
 
 
-def view_build(scheduler, batch, active, obj, key, pages, reserve, emit, signature):
+def view_build(scheduler, batch, active, obj, key, pages, reserve, emit, signature, *, queue_proof=None):
     from types import SimpleNamespace
 
     rows, objects, private = batch_context(batch, active)
     if not batch.forward_mode.is_decode() or obj["id"] not in private:
-        return True, None  # The stock allocation is still legal.
+        return not scheduler.waiting_queue, None  # The stock allocation is still legal.
     retained = actual_retained(objects)
     before = remaining_work(private, retained)
     candidate = SimpleNamespace(pages=pages, lease_id=None)
@@ -193,8 +193,11 @@ def view_build(scheduler, batch, active, obj, key, pages, reserve, emit, signatu
                  private_build_conflict=after["expansions"] > before["expansions"],
                  free_slots=scheduler.token_to_kv_pool_allocator.available_size(), reserve_slots=reserve,
                  version_checked=True,
-                 same_progress=(len(objects) == len(active) == len(private) and not scheduler.waiting_queue),
-                 commit_ready=(len(objects) == len(active) == len(private) and not scheduler.waiting_queue),
+                 same_progress=(len(objects) == len(active) == len(private)
+                                and (not scheduler.waiting_queue or queue_proof is not None)),
+                 commit_ready=(len(objects) == len(active) == len(private)
+                               and (not scheduler.waiting_queue or queue_proof is not None)),
+                 protected_queue=queue_proof, keeps_host_merge_order=queue_proof is not None,
                  plans={"rolling": before, "build": after})
     proof = live_proof(obj)
     action, mark = decision("view_build", ("rolling", "build"), facts, "build", emit,

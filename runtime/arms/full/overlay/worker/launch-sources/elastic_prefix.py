@@ -11,7 +11,7 @@ def update(scheduler,batch,active,emit,cap):
     obj=next(iter(active.values()))
     if obj.get('native_reuse') is not None or obj.get('native_reuse_reclaimed'):
         return
-    if not batch.forward_mode.is_decode() or scheduler.chunked_req is not None or scheduler.waiting_queue:
+    if not batch.forward_mode.is_decode() or scheduler.chunked_req is not None:
         return
     import full_tp
     proof=obj.get('host_read_proof')
@@ -25,17 +25,25 @@ def update(scheduler,batch,active,emit,cap):
     allocator=scheduler.token_to_kv_pool_allocator
     free=allocator.available_size()
     reserve=_reserve(scheduler,requests)
-    pages=native_page_count(obj['shape'].missing_pages,free,reserve,cap,allocator.page_size)
+    queue = scheduler.waiting_queue
+    if queue:
+        room, queue_proof = queued_view_state(scheduler, batch, obj, free, reserve, emit=emit)
+    else:
+        room = max(0, free - reserve)
+        queue_proof = None
+    pages=native_page_count(obj['shape'].missing_pages,room,0,cap,allocator.page_size)
     import full_tp
     pages=min(full_tp.gather("native_view_target_pages", full_tp.cohort_scope(batch), pages))
     if pages<1:
         return
-    allocate(scheduler,batch,active,emit,pages)
+    allocate(scheduler,batch,active,emit,pages,minimum_free=free-room,
+             queue_proof=queue_proof)
     lease=obj.get('native_reuse')
     if lease is not None:
         emit('elastic_native_prefix',rid=obj['id'],source_pages=obj['shape'].missing_pages,
              requested=pages,acquired=lease.pages,free_before=free,full_growth_reserve=reserve,
-             free_after=allocator.available_size(),victims=0)
+             free_after=allocator.available_size(),victims=0,waiting_count=len(queue),
+             preserved_native_tokens=free-room)
 
 
 # Appended to the frozen elastic_prefix.py by run_pair.py.
@@ -108,7 +116,70 @@ def update(scheduler, batch, active, emit, cap):
     # decode owns all new attachments so allocation cannot override its quote.
     if any(obj.get("native_reuse") is not None for obj in active.values()):
         return
-    if scheduler.waiting_queue or scheduler.chunked_req is not None:
+    if scheduler.chunked_req is not None or (scheduler.waiting_queue and len(active) != 1):
         return
     limit = int(environ.get("OSDI_ONLINE_COHORT_INITIAL_PAGES", str(cap)))
     return _frozen_update(scheduler, batch, active, emit, min(cap, limit))
+
+
+def checked_demand(req):
+    snapshot = getattr(req, "_osdi_v3_native_view_demand", None)
+    if snapshot is None:
+        return None
+    stamp = (req.cache_request_handle, req.last_node, req.best_match_node,
+             len(req.prefix_indices), req.host_hit_length, len(req.full_untruncated_fill_ids),
+             len(req.output_ids))
+    return snapshot[1] if snapshot[0] == stamp else None
+
+
+def spare_pages_budget(free, evictable, growth, checked):
+    """Keep current native opportunities and all active generation growth."""
+    room = max(0, free - growth)
+    effective = free + evictable - growth
+    for demand, host_restore in checked:
+        if demand < effective:
+            # The native total-budget check requires a strict inequality.
+            room = min(room, effective - demand - 1)
+            if 0 < host_restore <= free:
+                room = min(room, max(0, free - growth - host_restore))
+    return room
+
+
+def queued_view_state(scheduler, batch, obj, free, growth, *, emit=None):
+    from full_tp import request
+
+    queue = tuple(req for req in scheduler.waiting_queue if not req.finished())
+    def unavailable(reason):
+        if emit is not None:
+            mark = (reason, tuple(request(r) for r in queue))
+            if mark != obj.get("_osdi_view_skip"):
+                obj["_osdi_view_skip"] = mark
+                emit("partial_native_queue_deferred", rid=obj["id"], reason=reason,
+                     queued=len(queue), free_tokens=free, growth_reserve=growth)
+        return 0, None
+
+    if not queue:
+        return unavailable("empty_queue")
+    graph = obj.get("_osdi_v3_completed_graph_view")
+    rows = sum(not req.finished() for req in batch.reqs)
+    if (graph is None or graph[0] != rows or not 1 <= rows <= graph[1] <= 8
+            or graph[2] != obj.get("strict_multi_steps", {}).get("decode")
+            or scheduler.token_to_kv_pool_allocator.free_group is not None
+            or environ.get("OSDI_STRICT_MULTI_SHARE") != "1"
+            or environ.get("OSDI_STRICT_STEP_READ_PLAN") != "1"):
+        return unavailable("no_current_graph_witness_or_allocator_busy")
+    checked = tuple(checked_demand(req) for req in queue)
+    # A newly arrived head needs its first real native check. Followers that
+    # have not reached the adder own no protected quote yet and use the same
+    # allocator recall path if a later native check needs the view.
+    if checked[0] is None:
+        return unavailable("head_has_no_current_native_quote")
+    evictable = int(scheduler.tree_cache.full_evictable_size())
+    # Promotion runs after this hook. Leave a view unbuilt if the existing
+    # native path could already fit at its minimum generation reserve.
+    imminent = scheduler.running_batch.new_tokens_required_next_decode()
+    if free + evictable >= obj["shape"].missing + imminent:
+        return unavailable("ordinary_promotion_is_feasible")
+    proof = tuple((request(req), demand) for req, demand in zip(queue, checked, strict=True))
+    room = spare_pages_budget(free, evictable, growth, (item for item in checked if item is not None))
+    return room, proof

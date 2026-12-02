@@ -107,8 +107,27 @@ def overlay():
 
     run = Path(RUN)
     manifest = json.loads((run / "mounts.json").read_text())
+    policy = {}
     modules = (sitecustomize, rev15_install, tp2_storage, scheduler)
+    if manifest["arm"] == "full":
+        import ceiling_guard
+        import missing_decode_graph
+        import multi_worker
+        require(ceiling_guard.owner_limit() == 1 and ceiling_guard.GRAPH_ROWS == 8,
+                "Full v3 requires one rolling owner and the eight-row mixed graph")
+        require(hasattr(missing_decode_graph, "select_tp8") and hasattr(multi_worker, "_osdi_prime_native_decode_splits"),
+                "Full v3 loaded an incompatible decode or ordinary-row path")
+        require((ceiling_guard.WAIT_PRICES is not None) == bool(os.getenv("OSDI_H20_WAIT_PRICES")),
+                "Full price selection disagrees with the mounted H20 table")
+        policy = dict(rolling_owners=ceiling_guard.owner_limit(), mixed_graph_rows=ceiling_guard.GRAPH_ROWS,
+                      wait_prices_loaded=ceiling_guard.WAIT_PRICES is not None)
+        modules += (ceiling_guard, missing_decode_graph, multi_worker)
     paths = {m.__name__: Path(m.__file__).relative_to("/work").as_posix() for m in modules}
+    if manifest["arm"] == "full":
+        require(paths["missing_decode_graph"] ==
+                "analysis/osdi-restore-execution-20261124/decode-graph/missing_decode_graph.py"
+                and all(paths[name] == f"worker/launch-sources/{name}.py" for name in ("multi_worker", "ceiling_guard")),
+                "Full v3 imported an inactive launch-source copy")
     require(rev15_install._INSTALLED and tp2_storage.active() and tp2_storage.SIZE == 8,
             "TP8 cache installation did not complete")
     require(all(digest(Path("/work") / path) == manifest["effective"][path] for path in paths.values()),
@@ -116,7 +135,7 @@ def overlay():
     spec = json.loads((run / "command.json").read_text())
     result = cli_parser(spec["args"], resolve=True)
     write_json(run / "overlay-preflight.json", {"arm": manifest["arm"], "resolved_cli": result,
-                                               "imported": paths})
+                                               "imported": paths, "full_policy": policy})
 
 
 def nccl():

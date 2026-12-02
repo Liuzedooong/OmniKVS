@@ -138,6 +138,46 @@ def paired_forwards(events):
     return choices
 
 
+def mixed_graph_witnesses(events, dense_layers):
+    """Join the on-device ordinary-row check to the same real CUDA graph replay."""
+    graphs = items(events, "missing_suffix_decode_graph_replay")
+    violations = [r for r in graphs if r.get("private_owner_count") != 1
+                  or not 1 <= r.get("batch_size", 0) <= r.get("graph_batch_size", 0) <= 8]
+    violations.extend(r for r in items(events, "missing_suffix_strict_multi_forward")
+                      if r.get("phase") == "decode" and
+                      (len(r.get("private_rids", [])) != 1 or r.get("batch_rows", 0) > 8))
+    violations.extend(r for r in items(events, "missing_suffix_bound")
+                      if len(set(r.get("active_private_rids", ())) | set(r.get("pending_private_rids", ()))) != 1)
+    forbidden = {"capture_bucket", "missing_or_unsupported_cpu_owners", "scheduler_or_owner_busy"}
+    violations.extend(r for r in events if r.get("event") in {
+        "missing_suffix_decode_graph_ineligible", "native_handoff_declined"} and r.get("reason") in forbidden)
+    samples = {r["forward_iter"]: r for r in items(events, "hq_cuda_interval")
+               if r.get("forward_iter") is not None and r.get("dense") == "TritonAttnBackend"
+               and r.get("operation") == "strict_triton_decode" and r.get("used_graph") is True
+               and r.get("end_ns", 0) > r.get("start_ns", 0)}
+    checked = {}
+    for row in items(events, "tp8_native_peer_numerics"):
+        forward, owner = row["forward_iter"], row["rid"]
+        sample = samples.get(forward, {})
+        rids = tuple(row["rids"])
+        ordinary = tuple(r for r in rids if r != owner)
+        if (row.get("passed") is not True or row.get("mismatched_bf16_words") != [0] * len(ordinary)
+                or not ordinary or len(rids) != len(set(rids)) or owner not in rids
+                or tuple(row["ordinary_rids"]) != ordinary):
+            violations.append(row)
+            continue
+        if tuple(sample.get("rids", ())) != rids or not any("-peer-" in r for r in ordinary):
+            continue
+        bucket = row["graph_batch_size"]
+        if any(g.get("forward_iter") == forward and g.get("private_rids") == [owner]
+               and g.get("rid") == owner and g.get("private_owner_count") == 1
+               and g.get("unchanged_gdn_graph") is True and g.get("layer_calls") == dense_layers
+               and g.get("batch_size") == len(rids) and g.get("graph_batch_size") == bucket
+               and sample.get("graph_bs") == bucket and len(rids) <= bucket <= 8 for g in graphs):
+            checked[(forward, owner, rids, bucket, row["layer"])] = row
+    return checked, violations
+
+
 def classified(evidence, *, expected=True, failed=False):
     return {"status": "失败" if failed else "已触发" if evidence else "未触发",
             "required": expected, "witness": evidence}
@@ -261,7 +301,7 @@ def audit(run, reference=None):
     arm = read_json(run / "mounts.json")["arm"]
     full = arm == "full"
     pipeline = arm in {"full", "strong-gg"}
-    shared_expected = full and not read_json(run / "mounts.json")["independent"]
+    mixed_expected = full and not read_json(run / "mounts.json")["independent"]
     ssd_used = expected_cache(contract, outcomes, "ssd-return", "storage")
     host_used = expected_cache(contract, outcomes, "host-return", "host")
     if full:
@@ -271,7 +311,7 @@ def audit(run, reference=None):
         successor_used = expected_cache(contract, outcomes, "successor", "total")
     profile = read_json(run / "profile.json")
     report = {}
-    all_ssd, all_host, all_batches, all_private, all_numerics, all_successors = [], [], [], [], [], []
+    all_ssd, all_host, all_batches, all_private, all_successors = [], [], [], [], []
     keys, cleaners = set(), []
     for rank in sorted(RANKS):
         ev = evidence[rank]
@@ -280,7 +320,7 @@ def audit(run, reference=None):
         ssd = {record for record in ssd_pairs(ev) if ssd_used and record[0] == contract["ssd-return"]["rid"]}
         restored = host_pairs(ev)
         host = {record for record in restored if host_used and record[0] == contract["host-return"]["rid"]}
-        batches = paired_forwards(ev)
+        batches, violations = mixed_graph_witnesses(ev, len(reports[rank]["dense_layers"])) if full else ({}, [])
         all_ssd.append(ssd)
         all_host.append(host)
         all_batches.append(set(batches))
@@ -298,8 +338,6 @@ def audit(run, reference=None):
                    and x.get("proved_host_pages", 0) > 0]
         all_private.append({(r["rid"], r["anchor_hash"], r["head_tokens"], r["missing_tokens"])
                             for r in adopted})
-        numerics = joined_numerics(ev, batches)
-        all_numerics.append(set(numerics))
         plans = {row["plan_id"] for row in items(ev, "history_plan_quote") if row.get("tp2_price_status") in
                  {"work_incumbent", "no_tp2_price"}}
         submits = {row["plan_id"] for row in items(ev, "history_plan_submit") if row.get("status") == "committed"}
@@ -334,12 +372,17 @@ def audit(run, reference=None):
                                                and r["rid"].startswith("smoke-mixed-reader-")}), expected=full),
             "native_affine": classified(len(items(ev, "native_affine_forward_done")), expected=False),
             "decode_page_table": classified(len(items(ev, "ordinary_decode_page_graph_replayed")), expected=False),
-            "shared_decode_batch": classified(sorted(batches), expected=shared_expected,
-                                              failed=bool(batches) and not shared_expected),
-            "view_reuse": classified([key for key, row in batches.items() if row.get("native_reuse_unique_pages", 0) > 0],
-                                    expected=False),
-            "shared_numerics": classified(list(numerics.values()), expected=shared_expected,
-                                          failed=any(not r.get("passed") for r in items(ev, "tp8_shared_row_numerics"))),
+            "mixed_graph_stock_peer_numerics": classified(list(batches.values()), expected=mixed_expected),
+            "single_rolling_graph_limits": classified(len(items(ev, "missing_suffix_decode_graph_replay")),
+                                                       expected=full, failed=bool(violations)),
+            "graph_fallback": classified([r.get("reason") for r in items(ev, "missing_suffix_decode_graph_ineligible")],
+                                         expected=False),
+            "packed_frames_read": classified([r for r in items(ev, "missing_suffix_strict_multi_forward")
+                                               if r.get("packed_cache_gpu_source_pages", 0) > 0], expected=False),
+            "native_view_direct_read": classified([r for r in items(ev, "missing_suffix_strict_multi_forward")
+                                                    if r.get("native_direct_pages", 0) > 0], expected=False),
+            "extended_wait": classified([r for r in items(ev, "missing_suffix_wait_for_native_cost")
+                                          if r.get("reason") == "measured_extended_release"], expected=False),
             "promotion": classified(len(items(ev, "missing_suffix_promoted")), expected=False),
             "joint_work_plan": classified(sorted(plans & submits & executed), expected=False),
             "successor_endpoint": classified(sorted(successor), expected=full),
@@ -353,7 +396,6 @@ def audit(run, reference=None):
     failures = items(ssd_events, "rev18_ssd_breach") + items(ssd_events, "rev18_ssd_measurement_error")
     common = dict(ssd=sorted(set.intersection(*all_ssd)), host=sorted(set.intersection(*all_host)),
                   forward=sorted(set.intersection(*all_batches)), cleaner_ranks=cleaners,
-                  shared_numerics=sorted(set.intersection(*all_numerics)),
                   successor=sorted(set.intersection(*all_successors)),
                   private=sorted(set.intersection(*all_private)), ssd_peak=max(physical, default=None))
     pair = None
@@ -361,7 +403,12 @@ def audit(run, reference=None):
     if reference is not None:
         ref_out = read_json(reference / "outputs.json")
         inputs = read_json(reference / "requests.json")
-        reference_passed = (read_json(reference / "mounts.json")["independent"] is True
+        ref_mounts = read_json(reference / "mounts.json")
+        ref_env = read_json(reference / "command.json")["env"]
+        reference_passed = (ref_mounts["independent"] is True and ref_mounts["arm"] == "full"
+                            and ref_mounts["source_worker"] == read_json(run / "mounts.json")["source_worker"]
+                            and read_json(reference / "launch.json")["preflight"] == read_json(run / "launch.json")["preflight"]
+                            and ref_env.get("OSDI_CEILING_DIRECT_VIEW") == ref_env.get("OSDI_PACKED_FRAME_RETENTION") == "0"
                             and read_json(reference / "profile.json") == profile
                             and read_json(reference / "audit.json")["pass"] is True)
         require(set(inputs) == set(ref_out) and all(verified_sse(reference / "sse" / f"{key}.sse",
@@ -374,7 +421,7 @@ def audit(run, reference=None):
                     and any(r[2] > 0 and r[0].startswith("smoke-mixed-reader-") for r in common["private"])))
     complete = (same_private and bool(common["host"]) and bool(common["ssd"])
                 and cleaners == [0] and not failures and bool(physical) and max(physical) <= cap
-                and (not shared_expected or (bool(common["shared_numerics"]) and reference_passed
+                and (not mixed_expected or (bool(common["forward"]) and reference_passed
                                              and pair is not None and all(pair.values())))
                 and all(v["status"] != "失败" and (not v["required"] or v["status"] == "已触发")
                         for group in report.values() for v in group.values()))

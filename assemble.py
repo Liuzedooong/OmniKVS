@@ -17,7 +17,7 @@ ORIGINS = {
     "raw": "d143e938eac22f3460c75063db6e7ab677ae9a156b5cdb47c4776f1676d92265",
     "naive": "dec47f82cc629699402f162b882e95e20338009578647c1e3e5bfee031720cc4",
     "strong-gg": "683529fd2de322f1d51b9109188a5b5db42c0654130de61224a0ebdfc01d1592",
-    "full": "5ef6408f893235793157440897c5c2f39c494b72e6870e18ee9d08d5c88543c5",
+    "full": "ac16ecfaad656c7f38b37fa814d42d40244e0e69bcc5a38ef4ed38dfdaadccbb",
 }
 BACKENDS = ("attention_backend", "prefill_attention_backend", "decode_attention_backend",
             "linear_attn_backend", "linear_attn_prefill_backend", "linear_attn_decode_backend", "mamba_backend")
@@ -101,7 +101,8 @@ def stage_environment(work, profile, budget, arm, cpus, independent):
         env.update(OSDI_FULL_HISTORY_TP_SIZE="8", OSDI_TP2_USE_WORK_INCUMBENT="1",
                    OSDI_TP2_REPAIR_QUALIFICATION_REQUIRED="0")
         if independent:
-            env.update(OSDI_STRICT_MULTI_SHARE="0", OSDI_STRICT_STEP_READ_PLAN="0",
+            env.update(OSDI_CEILING_DIRECT_VIEW="0", OSDI_PACKED_FRAME_RETENTION="0",
+                       OSDI_STRICT_MULTI_SHARE="0", OSDI_STRICT_STEP_READ_PLAN="0",
                        OSDI_JOIN_READY_HISTORY_VIEW="0", OSDI_STRICT_PARTIAL_SHARED_RANGE="0")
     # Update the source seals used by the active installation hooks.
     def reseal(values):
@@ -177,7 +178,17 @@ def materialize(destination, arm, profile, budget, cpus, port, independent=False
     write_json(destination / "profile.json", profile)
     write_json(destination / "command.json", {"env": env, "args": args})
     deployed = {str(p.relative_to(work)): digest(p) for p in work.rglob("*") if p.is_file()}
+    provenance = {}
+    if arm == "full":
+        source = HERE / "vendor/full-v3-mounts.json"
+        require(digest(source) == seal["full_origin_files_sha256"], "Full source inventory changed")
+        origin = json.loads(source.read_bytes())
+        require(origin["worker_sha256"] == ORIGINS[arm] and len(origin["files"]) == 108
+                and origin["files"].keys() <= deployed.keys(), "incomplete Full v3 source mounts")
+        provenance = {"source_file_count": len(origin["files"]),
+                      "source_files_sha256": seal["full_origin_files_sha256"],
+                      "adapted_files": sorted(p for p, h in origin["files"].items() if deployed[p] != h)}
     write_json(destination / "mounts.json", dict(
         source_worker=ORIGINS[arm], engine=seal["sglang_commit"], effective=deployed,
-        arm=arm, independent=independent))
+        arm=arm, independent=independent, **provenance))
     return args, env

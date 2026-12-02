@@ -320,13 +320,14 @@ def triton_extend(backend, layer, q, k, v, o, kcache, vcache, qptr, ptr, slots, 
         sm_scale=layer.scaling, page_size=PAGE, extend_seq_lens_cpu=counts, **options)
 
 
-def triton_decode(backend, layer, q, o, kcache, vcache, offsets, slots, lo, hi, lse=None):
+def triton_decode(backend, layer, q, o, kcache, vcache, offsets, slots, lo, hi, lse=None, *, native_splits=None):
     metadata = backend.forward_metadata
     split_lse = metadata.attn_lse[lo:hi]
     if lse is not None:
         split_lse.fill_(-torch.inf)
     backend.decode_attention_fwd(q, kcache, vcache, o, offsets, slots,
-        metadata.attn_logits[lo:hi], split_lse, metadata.num_kv_splits[lo:hi], backend.max_kv_splits,
+        metadata.attn_logits[lo:hi], split_lse,
+        metadata.num_kv_splits[lo:hi] if native_splits is None else native_splits, backend.max_kv_splits,
         layer.scaling, 1., 1., has_mla=False, use_pdl=backend.use_pdl, page_size=PAGE)
     if lse is not None:
         torch.logsumexp(split_lse, dim=-1, out=lse)
