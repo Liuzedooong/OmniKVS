@@ -13,10 +13,6 @@ from evidence import (host_pairs, read_json, rows, ssd_pairs, verified_sse,
 from osdi_tp8_geometry import PAGE, require
 from workload import replay, validate_replay
 
-# Development time budget, unrelated to the target's serving concurrency.
-MAX_REQUESTS = 24
-
-
 def ancestors(by_id, targets):
     pending, seen = list(targets), set()
     while pending:
@@ -29,8 +25,6 @@ def ancestors(by_id, targets):
 
 def check_focus(wire):
     require(bool(wire), "empty pressure window")
-    limit = wire[0].get("pressure_request_limit", MAX_REQUESTS)
-    require(type(limit) is int and 0 < len(wire) <= limit, f"pressure window exceeds its {limit} request budget")
     focus = wire[0].get("pressure_focus", {})
     keys = {"producer", "readers", "peer", "join", "return_seed", "revisit"}
     require(set(focus) == keys and len(focus["readers"]) == 2, "missing pilot role identities")
@@ -52,7 +46,7 @@ def check_focus(wire):
     return focus
 
 
-def slice_wire(wire, focus, include=(), limit=MAX_REQUESTS):
+def slice_wire(wire, focus, include=()):
     by_id = {r["id"]: r for r in wire}
     targets = [*focus["readers"], *(v for k, v in focus.items() if k != "readers"), *include]
     require(set(targets) <= by_id.keys(), "unknown pressure target")
@@ -60,7 +54,7 @@ def slice_wire(wire, focus, include=(), limit=MAX_REQUESTS):
     origin = min(r["arrival_s"] for r in wire if r["id"] in keep)
     selected = [dict(r, arrival_s=r["arrival_s"] - origin) for r in wire if r["id"] in keep]
     selected[0]["pressure_focus"] = focus
-    selected[0]["pressure_request_limit"] = limit
+    selected[0].pop("pressure_request_limit", None)  # Discard metadata from older pilot wires.
     check_focus(selected)
     return selected
 
@@ -132,21 +126,20 @@ def probe(run, port, wire, profile, ranks, seconds, *, alive):
     contract = validate_replay(pinned.read_bytes(), profile)
     focus = check_focus(contract)
     summary = dict(status="interrupted", focus=focus, workload_sha256=digest(pinned),
-                   request_limit=contract[0].get("pressure_request_limit", MAX_REQUESTS),
                    native_slots_per_replica=profile["native_slots"],
                    measurement_limit_s=seconds, physical_drain=False)
     try:
-        remaining = max(0, started + seconds - time.monotonic())
+        deadline = started + seconds if seconds is not None else None
         subprocess.run([sys.executable, str(Path(__file__).resolve()), "client", str(run),
-                        str(pinned), str(port)], check=True, timeout=remaining)
+                        str(pinned), str(port)], check=True, timeout=None if deadline is None else max(0, deadline - time.monotonic()))
         outputs = read_json(run / "outputs.json")
         after = max(o["ended_ns"] for o in outputs.values()) / 1e9
-        remaining = max(0, started + seconds - time.monotonic())
-        drain = wait_drain(run, ranks, after, timeout=remaining, alive=alive)
+        drain_args = {} if deadline is None else {"timeout": max(0, deadline - time.monotonic())}
+        drain = wait_drain(run, ranks, after, alive=alive, **drain_args)
         write_json(run / "physical-drain.json", {"after": after, "ranks": drain})
         summary.update(physical_drain=True, **assess(run, contract, ranks))
     except (subprocess.TimeoutExpired, TimeoutError) as exc:
-        summary.update(status="time_limit", reason=str(exc))
+        summary.update(status="time_limit" if seconds is not None else "drain_timeout", reason=str(exc))
     except Exception as exc:
         summary.update(status="failed", reason=str(exc))
         raise
@@ -166,7 +159,6 @@ if __name__ == "__main__":
         cut.add_argument("--" + key, required=True)
     cut.add_argument("--readers", nargs=2, required=True)
     cut.add_argument("--include", nargs="+", default=[], help="additional independent load or turnover IDs to retain")
-    cut.add_argument("--max-requests", type=int, default=MAX_REQUESTS, help="explicit request budget for this window")
     cut.add_argument("--out", type=Path, required=True)
     client = ops.add_parser("client", help=argparse.SUPPRESS)
     client.add_argument("run", type=Path)
@@ -175,7 +167,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.action == "slice":
         focus = {k: getattr(args, k) for k in ("producer", "peer", "join", "return_seed", "revisit", "readers")}
-        selected = slice_wire(json.loads(args.wire.read_bytes()), focus, args.include, args.max_requests)
+        selected = slice_wire(json.loads(args.wire.read_bytes()), focus, args.include)
         with args.out.open("x") as out:
             json.dump(selected, out, separators=(",", ":"))
     else:

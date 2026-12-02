@@ -68,7 +68,7 @@ def launcher_routes(root):
         (root / "strong-gg/audit.json").unlink()
         assert invoke("pressure", "--workload", str(pilot)) == 0
         pilot_args = start.call_args.args[0]
-        assert pilot_args.arm == "strong-gg" and pilot_args.seconds == 300
+        assert pilot_args.arm == "strong-gg" and pilot_args.seconds is None
         start.assert_called_once_with(pilot_args, profile, info, "strong-gg-pressure-" + digest(pilot)[:12])
         start.reset_mock()
         for action, path in [("replay", pilot), ("pressure", wire)]:
@@ -136,6 +136,23 @@ def agentx_builder(root):
     join, = (row for row in wire if row["join"])
     assert {edge["id"] for edge in join["after"]} == {a["id"], b["id"], a["after"][0]["id"]}
     assert all(edge["at"] == "end" and edge["delay_s"] == .5 for edge in join["after"])
+
+    # A larger pool can need many simultaneous independent roots in the same causal window.
+    from pressure import check_focus, slice_wire
+    extra = [trace(f"peer-{i}", rows[2]["requests"]) for i in range(32)]
+    source.write_text("".join(json.dumps(row) + "\n" for row in rows + extra))
+    plan = scan(source, 32768)
+    peer = next(item for item in plan["suggested_plan"] if item["role"] == "peer")
+    selected_sources = {item["trace"] for item in plan["suggested_plan"]}
+    plan["suggested_plan"].extend(dict(peer, trace=item["id"]) for item in [rows[2], *extra]
+                                  if item["id"] not in selected_sources)
+    expanded, _ = build(source, plan, 131072, 1., pilot=True)
+    assert len(expanded) == plan["candidates"]["fork"][0]["calls"] + 2 + 2 * (len(extra) + 1)
+    wire = [dict(w, input_ids=[9]*256) for w, *_ in expanded]
+    focus = check_focus(wire)
+    wire[0]["pressure_request_limit"] = 1  # Old recorded policy no longer applies.
+    cut = slice_wire(wire, focus, include=[r["id"] for r in wire])
+    assert len(cut) == len(wire) and "pressure_request_limit" not in cut[0]
 
 
 def snapshot_projection(root):
@@ -301,7 +318,7 @@ def pressure_probe(root):
         thread.start()
         try:
             with patch.object(pressure, "wait_drain", return_value={i: {} for i in ranks}):
-                assert pressure.probe(root, server.server_port, wire, profile, ranks, 10, alive=lambda: True)
+                assert pressure.probe(root, server.server_port, wire, profile, ranks, None, alive=lambda: True)
         finally:
             server.shutdown()
             thread.join()

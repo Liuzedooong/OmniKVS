@@ -403,7 +403,7 @@ def parse():
     parser.add_argument("--port", type=int, default=32962)
     parser.add_argument("--arm", choices=("all", *ORIGINS), default="all")
     parser.add_argument("--workload", type=Path)
-    parser.add_argument("--seconds", type=int, help="pressure window deadline after worker readiness (default 300 s)")
+    parser.add_argument("--seconds", type=int, help="optional site time budget after worker readiness")
     parser.add_argument("--prices", type=Path, help="measured H20 bounded-wait costs for Full")
     args = parser.parse_args()
     args.out = args.out.resolve()
@@ -422,7 +422,6 @@ def parse():
         if args.arm not in {"all", "strong-gg"} or (args.seconds is not None and args.seconds <= 0):
             parser.error("pressure uses strong-gg and requires a positive deadline")
         args.arm = "strong-gg"
-        args.seconds = 300 if args.seconds is None else args.seconds
     elif args.seconds is not None:
         parser.error("--seconds applies to pressure only")
     if args.workload and args.action not in {"pressure", "replay", "audit"}:
@@ -470,7 +469,7 @@ def main():
         if args.action == "pressure":
             from pressure import check_focus
             check_focus(contract)
-            require(max(r["arrival_s"] for r in contract) < args.seconds,
+            require(args.seconds is None or max(r["arrival_s"] for r in contract) < args.seconds,
                     "pilot reservations exceed the time limit; select a shorter closed window")
         else:
             require("pressure_focus" not in contract[0], "pressure-only wire supplied to formal replay")

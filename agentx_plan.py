@@ -13,8 +13,6 @@ import random
 from osdi_tp8_geometry import PAGE, profile_geometry, require
 
 BLOCK = 64
-MIN_PREFIX = 16384
-LONG_GAP_MS = 60000
 
 
 @dataclass(frozen=True)
@@ -91,19 +89,19 @@ def window(trace_id, groups, begin, end, role):
             start, finish = max(left.start, right.start), min(left.end, right.end)
             if left.group == right.group or left.agent == right.agent or start >= finish:
                 continue
-            if common(left, right) < MIN_PREFIX:
+            if not common(left, right):
                 continue
             before = min(left.start, right.start)
             prefix = max((common(donor, left, right) for donor in rows if donor.end <= before), default=0)
-            if prefix >= MIN_PREFIX and (finish - start, prefix) > (overlap, shared):
+            if prefix > 0 and (finish - start, prefix) > (overlap, shared):
                 focus, overlap, shared = start, finish - start, prefix
                 pair = (left.index, right.index)
         if pair is None:
             return None
-    elif len(rows) != 2 or rows[1].start < rows[0].end or shared < MIN_PREFIX:
+    elif len(rows) != 2 or rows[1].start < rows[0].end or (role == "return" and not shared):
         return None
     gap = rows[-1].start - rows[0].end
-    if (role == "return" and gap < LONG_GAP_MS) or (role == "peer" and gap >= LONG_GAP_MS):
+    if role == "return" and gap <= 0:
         return None
     start = min(row.start for row in rows)
     try:
@@ -139,32 +137,32 @@ def candidates(trace, context):
 
 
 def suggested(catalogue):
-    selected, used = [], set()
-    for role, take in (("fork", 2), ("return", 2), ("peer", 3)):
-        pool = sorted(catalogue[role], key=lambda row: (
-            row["span_ms"] > 600000 or row["calls"] > 48,
-            -row["reader_overlap_ms"], row["calls"], -row["shared_tokens"], row["trace"], row["begin"]))
-        for row in pool:
-            if sum(item["role"] == role for item in selected) >= take:
-                break
-            if row["trace"] not in used:
-                selected.append(row)
-                used.add(row["trace"])
-    forks = [item for item in selected if item["role"] == "fork"]
-    returns = [item for item in selected if item["role"] == "return"]
-    peers = [item for item in selected if item["role"] == "peer"]
-    if not (forks and returns and peers):
+    # Offer a starting window. Operators can add any number of independent sessions.
+    if not all(catalogue.values()):
         return []
-    for i, row in enumerate(returns):
-        row["offset_ms"] = i * 1000
-    epoch = max(0, max(row["focus_ms"] for row in peers) - min(row["focus_ms"] for row in forks))
-    epoch = max(epoch, min(row["focus_ms"] for row in returns) - forks[0]["focus_ms"])
-    for i, row in enumerate(forks):
-        row["offset_ms"] = epoch + i * 1000
-    for i, row in enumerate(peers):
-        fork = forks[i % len(forks)]
-        row["offset_ms"] = fork["offset_ms"] + fork["focus_ms"] - row["focus_ms"]
-    return [{key: row[key] for key in ("trace", "begin", "end", "role", "offset_ms")} for row in selected]
+    peer_sources = {row["trace"] for row in catalogue["peer"]}
+    return_sources = {row["trace"] for row in catalogue["return"]}
+    sources = peer_sources | return_sources
+    forks = (row for row in catalogue["fork"] if peer_sources != {row["trace"]}
+             and return_sources != {row["trace"]} and len(sources) - (row["trace"] in sources) >= 2)
+    fork = max(forks, key=lambda row: (
+        row["reader_overlap_ms"] / row["span_ms"], row["shared_tokens"], -row["span_ms"]), default=None)
+    if fork is None:
+        return []
+    return_sources.discard(fork["trace"])
+    peers = (row for row in catalogue["peer"] if row["trace"] != fork["trace"]
+             and return_sources != {row["trace"]})
+    peer = min(peers, key=lambda row: row["span_ms"], default=None)
+    if peer is None:
+        return []
+    returns = (row for row in catalogue["return"] if row["trace"] not in {fork["trace"], peer["trace"]})
+    revisit = max(returns, key=lambda row: (
+        min(row["return_gap_ms"], fork["span_ms"]) * row["shared_tokens"], -row["span_ms"]), default=None)
+    if revisit is None:
+        return []
+    focus = max(row["focus_ms"] for row in (fork, peer, revisit))
+    return [dict(trace=row["trace"], begin=row["begin"], end=row["end"], role=row["role"],
+                 offset_ms=focus - row["focus_ms"]) for row in (fork, peer, revisit)]
 
 
 def scan(source, context):
@@ -278,8 +276,8 @@ def synthetic_block(namespace, block):
     return tuple(rng.randrange(256, 20000) for _ in range(BLOCK))
 
 
-def short_window(compiled, forks, limit):
-    """Keep one closed fork, one long return and one independent peer from the selected plan."""
+def short_window(compiled, forks):
+    """Keep the focal fork and revisit, along with traffic contributing to their pressure."""
     groups = {}
     by_id = {}
     for item in compiled:
@@ -290,8 +288,6 @@ def short_window(compiled, forks, limit):
     for pair in forks:
         left, right = (by_id[key] for key in pair)
         fork = groups["fork", left[0]["segment"]]
-        if len(fork) + 4 > limit:
-            continue
         lo, hi = max(left[2], right[2]), min(left[3], right[3])
         donors = [x for x in fork if x[3] <= min(left[2], right[2])]
         donor = max(donors, key=lambda x: common(x[1], left[1], right[1]))
@@ -314,12 +310,28 @@ def short_window(compiled, forks, limit):
                                      join=fork[-1][0]["id"], return_seed=revisit[0][0]["id"],
                                      revisit=revisit[1][0]["id"])
                         best = score, rows, origin, focus
-    require(best is not None, "no bounded fork/peer/return window; select a shorter closed fork and align its peer")
-    _, rows, origin, focus = best
+    require(best is not None, "no overlapping fork/peer/return window; align the independent peer with the readers")
+    _, core, _, focus = best
+    segments = {row[0]["segment"] for row in core}
+    left, right = (by_id[key] for key in focus["readers"])
+    overlap = max(left[2], right[2]), min(left[3], right[3])
+    gap = by_id[focus["return_seed"]][3], by_id[focus["revisit"]][2]
+    keep = {row[0]["id"] for row in core}
+    for (role, segment), group in groups.items():
+        if segment in segments:
+            continue
+        active = [i for i, (_, _, start, end, _) in enumerate(group)
+                  if any(start < hi and end > lo and lo < hi for lo, hi in (overlap, gap))]
+        if active:
+            # Preserve a whole fork/join, or the ordinary chain through its last contributing call.
+            selected = group if role == "fork" else group[:active[-1] + 1]
+            keep.update(row[0]["id"] for row in selected)
+    rows = [row for row in compiled if row[0]["id"] in keep]
+    origin = min(row[2] for row in rows)
     shifted = [(dict(w, arrival_s=(start-origin)/1000), row, start-origin, end-origin, role)
                for w, row, start, end, role in rows]
     shifted[0][0]["pressure_focus"] = focus
-    return shifted, [focus["readers"]]
+    return shifted, [pair for pair in forks if set(pair) <= keep]
 
 
 def build(source, plan, slots, spacing, *, pilot=False):
@@ -354,8 +366,7 @@ def build(source, plan, slots, spacing, *, pilot=False):
         if witness["reader_pair"]:
             forks.append([f"{salt}-{key}" for key in witness["reader_pair"]])
     if pilot:
-        from pressure import MAX_REQUESTS
-        compiled, forks = short_window(compiled, forks, MAX_REQUESTS)
+        compiled, forks = short_window(compiled, forks)
     projection = project(compiled, slots, forks)
     projection["source_span_s"] = (max(x[3] for x in compiled) - min(x[2] for x in compiled)) / 1000
     if pilot:
