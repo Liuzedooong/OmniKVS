@@ -243,9 +243,11 @@ def project(compiled, slots, forks):
         producer, previous_end = short[wire["segment"]]
         intervening = set().union(*(page_sets[other["id"]] for other, _, _, done, _ in compiled
                                     if other["segment"] != wire["segment"] and previous_end < done <= start))
+        intervening_tokens = len(intervening) * PAGE
         returns.append(dict(request=wire["id"], gap_s=(start - previous_end) / 1000,
                             reusable_prefix_tokens=common(producer, row),
-                            intervening_unique_tokens_with_output_reserve=len(intervening) * PAGE))
+                            intervening_unique_tokens_with_output_reserve=intervening_tokens,
+                            intervening_to_native_pool=intervening_tokens / slots))
 
     above, joint, joint_above, peak, peak_calls = 0, 0, 0, 0, 0
     bounds = sorted({at for _, _, start, end, _ in compiled for at in (start, end)})
@@ -263,6 +265,7 @@ def project(compiled, slots, forks):
         joint += span if paired else 0
         joint_above += span if paired and used > slots else 0
     return dict(native_slots=slots, peak_unique_tokens_with_output_reserve=peak, peak_active_requests=peak_calls,
+                peak_to_native_pool=peak / slots,
                 above_pool_s=above / 1000, pair_with_ordinary_s=joint / 1000,
                 pair_with_ordinary_above_pool_s=joint_above / 1000,
                 fork_reader_pairs=forks, return_windows=returns, source_clock_projection=True)
@@ -275,7 +278,51 @@ def synthetic_block(namespace, block):
     return tuple(rng.randrange(256, 20000) for _ in range(BLOCK))
 
 
-def build(source, plan, slots, spacing):
+def short_window(compiled, forks, limit):
+    """Keep one closed fork, one long return and one independent peer from the selected plan."""
+    groups = {}
+    by_id = {}
+    for item in compiled:
+        wire = item[0]
+        groups.setdefault((item[4], wire["segment"]), []).append(item)
+        by_id[wire["id"]] = item
+    best = None
+    for pair in forks:
+        left, right = (by_id[key] for key in pair)
+        fork = groups["fork", left[0]["segment"]]
+        if len(fork) + 4 > limit:
+            continue
+        lo, hi = max(left[2], right[2]), min(left[3], right[3])
+        donors = [x for x in fork if x[3] <= min(left[2], right[2])]
+        donor = max(donors, key=lambda x: common(x[1], left[1], right[1]))
+        for (role, _), peers in groups.items():
+            if role != "peer":
+                continue
+            for peer in peers:
+                if min(hi, peer[3]) <= max(lo, peer[2]):
+                    continue
+                for (kind, _), revisit in groups.items():
+                    if kind != "return":
+                        continue
+                    rows = fork + peers + revisit
+                    origin = min(x[2] for x in rows)
+                    span = max(x[3] for x in rows) - origin
+                    churn = any(revisit[0][3] < x[3] <= revisit[1][2] for x in fork + peers)
+                    score = (not churn, span, sum(x[1].outputs for x in rows))
+                    if best is None or score < best[0]:
+                        focus = dict(producer=donor[0]["id"], readers=pair, peer=peer[0]["id"],
+                                     join=fork[-1][0]["id"], return_seed=revisit[0][0]["id"],
+                                     revisit=revisit[1][0]["id"])
+                        best = score, rows, origin, focus
+    require(best is not None, "no bounded fork/peer/return window; select a shorter closed fork and align its peer")
+    _, rows, origin, focus = best
+    shifted = [(dict(w, arrival_s=(start-origin)/1000), row, start-origin, end-origin, role)
+               for w, row, start, end, role in rows]
+    shifted[0][0]["pressure_focus"] = focus
+    return shifted, [focus["readers"]]
+
+
+def build(source, plan, slots, spacing, *, pilot=False):
     picked = plan["suggested_plan"]
     require(isinstance(picked, list) and {p["role"] for p in picked} == {"fork", "return", "peer"},
             "plan must include a closed fork, a long return, and an ordinary peer")
@@ -306,7 +353,14 @@ def build(source, plan, slots, spacing):
         compiled.extend(compile_window(rows, role, round(choice["offset_ms"] * spacing), salt))
         if witness["reader_pair"]:
             forks.append([f"{salt}-{key}" for key in witness["reader_pair"]])
-    return compiled, project(compiled, slots, forks)
+    if pilot:
+        from pressure import MAX_REQUESTS
+        compiled, forks = short_window(compiled, forks, MAX_REQUESTS)
+    projection = project(compiled, slots, forks)
+    projection["source_span_s"] = (max(x[3] for x in compiled) - min(x[2] for x in compiled)) / 1000
+    if pilot:
+        projection["pressure_focus"] = compiled[0][0]["pressure_focus"]
+    return compiled, projection
 
 
 def write_wire(path, compiled):
@@ -339,6 +393,7 @@ def main():
     make.add_argument("--native-slots", type=int, required=True)
     make.add_argument("--root-spacing-scale", type=float, default=1.)
     make.add_argument("--out", type=Path)
+    make.add_argument("--pilot", action="store_true", help="emit only one closed pressure window from this plan")
     args = parser.parse_args()
     if args.action == "scan":
         require(0 < args.context <= profile_geometry().context, "invalid model context")
@@ -351,7 +406,7 @@ def main():
                 and math.isfinite(args.root_spacing_scale) and args.root_spacing_scale > 0,
                 "native slots must be page aligned and root spacing positive")
         plan = json.loads(args.plan.read_bytes())
-        compiled, projection = build(args.trace, plan, args.native_slots, args.root_spacing_scale)
+        compiled, projection = build(args.trace, plan, args.native_slots, args.root_spacing_scale, pilot=args.pilot)
         if args.out:
             require(projection["pair_with_ordinary_s"] > 0, "schedule has no projected shared pair with ordinary traffic")
             write_wire(args.out, compiled)

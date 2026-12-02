@@ -7,7 +7,7 @@ from functools import wraps
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Event, Lock, Thread
+from threading import Barrier, Event, Lock, Thread
 import json
 import time
 from types import ModuleType, SimpleNamespace as NS
@@ -63,6 +63,22 @@ def launcher_routes(root):
         args = start.call_args.args[0]
         assert start.call_args_list == [call(args, profile, info, arm + "-replay") for arm in ORIGINS]
         start.reset_mock()
+        pilot = root / "pilot.json"
+        write_json(pilot, short_pressure_fixture())
+        (root / "strong-gg/audit.json").unlink()
+        assert invoke("pressure", "--workload", str(pilot)) == 0
+        pilot_args = start.call_args.args[0]
+        assert pilot_args.arm == "strong-gg" and pilot_args.seconds == 300
+        start.assert_called_once_with(pilot_args, profile, info, "strong-gg-pressure-" + digest(pilot)[:12])
+        start.reset_mock()
+        for action, path in [("replay", pilot), ("pressure", wire)]:
+            try:
+                invoke(action, "--workload", str(path))
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("pilot and formal replay were mixed")
+        start.assert_not_called()
         assert invoke("serve", "--arm", "full") == 0
         start.assert_called_once_with(start.call_args.args[0], profile, info, "full-serve")
         start.reset_mock()
@@ -221,6 +237,90 @@ def live_causal_replay(root):
             thread.join()
     assert result["parent"]["first_mono_ns"] <= result["child"]["start_mono_ns"] < result["parent"]["ended_mono_ns"]
     assert result["join"]["start_mono_ns"] >= max(result[key]["ended_mono_ns"] for key in ("parent", "child"))
+
+
+def short_pressure_fixture():
+    from pressure import slice_wire
+
+    def row(name, segment, *parents, gap=0):
+        return dict(id=name, input_ids=[9]*256, max_new_tokens=1, arrival_s=0,
+                    segment=segment, join=name=="join",
+                    after=[dict(id=p, at="end", delay_s=gap) for p in parents])
+    focus = dict(producer="donor", readers=["left", "right"], peer="peer", join="join",
+                 return_seed="seed", revisit="return")
+    all_rows = [row("seed","r"), row("donor","f"), row("left","f","donor"), row("right","f","donor"),
+                row("peer","p"), row("join","f","left","right"), row("return","r","seed","join",gap=.01),
+                row("unrelated","other")]
+    selected = slice_wire(all_rows, focus)
+    assert [r["id"] for r in selected] == [r["id"] for r in all_rows[:-1]]
+    return selected
+
+
+def pressure_probe(root):
+    import pressure
+    from subprocess import TimeoutExpired
+
+    root.mkdir()
+    profile = {"context": 512, "native_slots": 2048}
+    write_json(root / "profile.json", profile)
+    selected = short_pressure_fixture()
+    wire = root / "pilot.json"
+    write_json(wire, selected)
+    ranks = {i: {"pid": 850+i, "rank":i} for i in range(8)}
+    events = []
+    for rank, rank_info in ranks.items():
+        event = dict(pid=rank_info["pid"], tp_rank=rank, receipt_id=rank, node=1)
+        events += [dict(event, event="tp2_native_restore_queued", rid="smoke-return", attempt_id=1,
+                        kv_tokens=256, recurrent_source_refs=1, monotonic_ns=1),
+                   dict(event, event="tp2_native_restore_h2d_ack", monotonic_ns=2)]
+    events.append(dict(event="rev15_restore_deferred", reason="credits", rid="smoke-left", pid=850))
+    trace = root / "host-compression.jsonl"
+    def traces(rows):
+        trace.write_text("".join(json.dumps(r)+"\n" for r in rows))
+    traces(events)
+
+    simultaneous = Barrier(3)
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            rid = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["rid"]
+            self.send_response(200)
+            self.end_headers()
+            if rid in {"smoke-left","smoke-right","smoke-peer"}:
+                simultaneous.wait(3)
+                if rid != "smoke-peer":
+                    time.sleep(.08)
+            meta = dict(id=rid, completion_tokens=1)
+            if rid == "smoke-return":
+                meta.update(cached_tokens=256, cached_tokens_details={"host":256})
+            self.wfile.write(("data: "+json.dumps(dict(meta_info=meta, output_ids=[42]))+"\n\ndata: [DONE]\n\n").encode())
+        def log_message(self, *args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with patch.object(pressure, "wait_drain", return_value={i: {} for i in ranks}):
+                assert pressure.probe(root, server.server_port, wire, profile, ranks, 10, alive=lambda: True)
+        finally:
+            server.shutdown()
+            thread.join()
+    result = run.read_json(root / "pressure.json")
+    assert result["status"] == "qualified" and result["physical_drain"] and result["adopted_tiers"]["host"]
+    assert result["peer_output_updates_during_readers"] == 1 and result["join_after_readers"]
+    traces([r for r in events if r["pid"] != 857])
+    assert pressure.assess(root, selected, ranks)["status"] == "insufficient_evidence"
+    traces(events[:-1])
+    assert pressure.assess(root, selected, ranks)["status"] == "insufficient_evidence"
+    traces(events)
+    write_json(root / "peer-progress.json", [])
+    assert pressure.assess(root, selected, ranks)["status"] == "insufficient_evidence"
+    limited = root / "timeout"
+    limited.mkdir()
+    with patch("pressure.subprocess.run", side_effect=TimeoutExpired("client", 1)):
+        assert not pressure.probe(limited, 1, wire, profile, ranks, 1, alive=lambda: True)
+    result = run.read_json(limited / "pressure.json")
+    assert result["status"] == "time_limit" and not result["physical_drain"]
 
 
 def triton_census(root):
@@ -475,6 +575,7 @@ if __name__ == "__main__":
         replay_clock()
         live_causal_replay(root / "live-replay")
         agentx_builder(root / "agentx")
+        pressure_probe(root / "probe")
         triton_census(root / "census")
         ranking_and_join()
         adoption_audit(root / "audit")

@@ -52,11 +52,13 @@ def cache_tokens(meta, counts):
 
 
 class Stream:
-    def __init__(self, run, port, max_clients=12):
+    def __init__(self, run, port, max_clients=12, progress_peer=None):
         self.run, self.url = run, f"http://127.0.0.1:{port}/generate"
         self.cv = Condition()
         self.out, self.contract, self.progress = {}, {}, {}
         self.events = {}
+        self.progress_peer = progress_peer
+        self.peer_updates = []
         (run / "sse").mkdir()
         self.pool = ThreadPoolExecutor(max_workers=max_clients)
 
@@ -90,7 +92,10 @@ class Stream:
                 if value == b"[DONE]":
                     terminal = time.monotonic_ns(), time.time_ns()
                     break
+                previous = count
                 count, meta = sse_update(json.loads(value), rid, tokens, count)
+                if name == self.progress_peer and count > previous:
+                    self.peer_updates.append(time.monotonic_ns())
                 cache_tokens(meta, cache)
                 if count:
                     first = first or time.monotonic_ns()
@@ -129,6 +134,8 @@ class Stream:
         # every previous response. The raw stream already has its own journal.
         write_json(self.run / "requests.json", self.contract)
         write_json(self.run / "outputs.json", self.out)
+        if self.progress_peer is not None:
+            write_json(self.run / "peer-progress.json", self.peer_updates)
 
 
 def smoke(run, port, profile, budget, ranks, *, full, alive=None):
@@ -289,11 +296,12 @@ def dispatch_replay(contract, send, *, observe=lambda name, at: None, monotonic=
     return complete, offered, start
 
 
-def replay(run, port, profile, workload_file, *, on_complete):
+def replay(run, port, profile, workload_file, *, on_complete, pressure=False):
     raw = workload_file.read_bytes()
     contract = validate_replay(raw, profile)
     write_json(run / "workload.json", {"sha256": sha256(raw).hexdigest(), "num_requests": len(contract)})
-    requests = Stream(run, port, max_clients=len(contract))
+    peer = contract[0]["pressure_focus"]["peer"] if pressure else None
+    requests = Stream(run, port, max_clients=len(contract), progress_peer=peer)
     try:
         outputs, offered, start = dispatch_replay(contract, requests.send, observe=requests.event)
         completion = on_complete()

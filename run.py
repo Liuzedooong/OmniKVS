@@ -325,6 +325,10 @@ def start(args, profile, info, lane, independent=False, reference=None):
                 print(f"{lane} READY {run}", flush=True)
                 if args.serve_only:
                     return process.wait() == 0
+                if args.action == "pressure":
+                    from pressure import probe
+                    return probe(run, args.port, args.workload, profile, ranks, args.seconds,
+                                 alive=lambda: process.poll() is None)
                 if args.workload:
                     census = {"before_replay": triton_artifacts(run)}
                     outputs, census["after_responses"] = workload.replay(
@@ -371,6 +375,8 @@ def launch_smoke(args, profile):
     Geometry.from_bytes((args.model / "config.json").read_bytes(), 8, pinned=True)
     require(digest(args.model / "model.safetensors.index.json") == info["model"]["index_sha256"],
             "model index changed after preflight")
+    if args.action == "pressure":
+        return start(args, profile, info, "strong-gg-pressure-" + digest(args.workload)[:12])
     if args.workload:
         require(read_json(args.out / args.arm / "audit.json")["pass"], f"{args.arm} mechanism smoke has not passed")
         return start(args, profile, info, args.arm + "-replay")
@@ -386,7 +392,7 @@ def launch_smoke(args, profile):
 
 def parse():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("preflight", "smoke", "replay", "audit", "serve"))
+    parser.add_argument("action", choices=("preflight", "pressure", "smoke", "replay", "audit", "serve"))
     parser.add_argument("--model", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--ssd", type=Path, help="NVMe SSD mount directory (default: --out)")
@@ -397,6 +403,7 @@ def parse():
     parser.add_argument("--port", type=int, default=32962)
     parser.add_argument("--arm", choices=("all", *ORIGINS), default="all")
     parser.add_argument("--workload", type=Path)
+    parser.add_argument("--seconds", type=int, help="pressure window deadline after worker readiness (default 300 s)")
     parser.add_argument("--prices", type=Path, help="measured H20 bounded-wait costs for Full")
     args = parser.parse_args()
     args.out = args.out.resolve()
@@ -409,10 +416,17 @@ def parse():
     args.serve_only = args.action == "serve"
     if args.action == "serve" and args.arm == "all":
         parser.error("serve requires one --arm")
-    if args.action == "replay" and not args.workload:
-        parser.error("replay requires --workload")
-    if args.workload and args.action not in {"replay", "audit"}:
-        parser.error("--workload is only used with replay or audit")
+    if args.action in {"pressure", "replay"} and not args.workload:
+        parser.error(f"{args.action} requires --workload")
+    if args.action == "pressure":
+        if args.arm not in {"all", "strong-gg"} or (args.seconds is not None and args.seconds <= 0):
+            parser.error("pressure uses strong-gg and requires a positive deadline")
+        args.arm = "strong-gg"
+        args.seconds = 300 if args.seconds is None else args.seconds
+    elif args.seconds is not None:
+        parser.error("--seconds applies to pressure only")
+    if args.workload and args.action not in {"pressure", "replay", "audit"}:
+        parser.error("--workload applies to pressure, replay or audit")
     return args
 
 
@@ -451,8 +465,15 @@ def main():
     if args.action == "preflight":
         run_preflight(args, p)
         return 0
-    if args.action == "replay":
-        workload.validate_replay(args.workload.read_bytes(), p)
+    if args.action in {"pressure", "replay"}:
+        contract = workload.validate_replay(args.workload.read_bytes(), p)
+        if args.action == "pressure":
+            from pressure import check_focus
+            check_focus(contract)
+            require(max(r["arrival_s"] for r in contract) < args.seconds,
+                    "pilot reservations exceed the time limit; select a shorter closed window")
+        else:
+            require("pressure_focus" not in contract[0], "pressure-only wire supplied to formal replay")
     arms = tuple(ORIGINS) if args.arm == "all" else (args.arm,)
     for arm in arms:
         args.arm = arm
