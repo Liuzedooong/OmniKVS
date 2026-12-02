@@ -344,6 +344,11 @@ def start(args, profile, info, lane, independent=False, reference=None):
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=50)
                     process.wait(timeout=60)
         return True if args.workload else audit(run, reference)["pass"]
+    except FileExistsError as exc:
+        # materialize exclusively creates the lane. Preserve an earlier run's receipts.
+        if exc.filename != str(run):
+            failure(run, exc)
+        raise
     except BaseException as exc:
         failure(run, exc)
         raise
@@ -368,14 +373,15 @@ def launch_smoke(args, profile):
             "model index changed after preflight")
     if args.workload:
         require(read_json(args.out / args.arm / "audit.json")["pass"], f"{args.arm} mechanism smoke has not passed")
-        return start(args, profile, args.arm + "-replay")
+        return start(args, profile, info, args.arm + "-replay")
     if args.serve_only:
-        return start(args, profile, args.arm + "-serve")
+        return start(args, profile, info, args.arm + "-serve")
     if args.arm != "full":
         return start(args, profile, info, args.arm)
     # Two clean, sequential arms on the same topology, policy and fixture.
-    start(args, profile, "independent", independent=True)
-    return start(args, profile, "full", reference=args.out / "independent")
+    if not start(args, profile, info, "independent", independent=True):
+        return False
+    return start(args, profile, info, "full", reference=args.out / "independent")
 
 
 def parse():

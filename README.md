@@ -13,15 +13,8 @@ Scope: H20 分支。八卡 TP8 / EP1 运行包，以及八卡和十六卡的 Age
 | `strong-gg` | 强压缩基线 | 冻结的 200 请求实测来源，晚预取、严格 FCFS、分波和批量解压直写。 |
 | `full` | 完整系统 | early 上限版，驱逐安全写回、压缩混批与共读、联合选择、有界回填和转回原生。 |
 
-从[八卡现场步骤](docs/H20.md)开始。首次运行先验模型、容器与设备，再做机制短测，随后冻结 AgentX 输入和预算。[AgentX 负载构造](docs/REPLAY.md) 给出公开轨迹的选窗、八卡与十六卡的定档方法，以及如何保住生产者、并行子代理、普通同行和汇合。[系统设计与排查](docs/DESIGN.md) 解释四步优化和故障定位。
+**首次接手请从[八卡现场步骤](docs/H20.md)开始。** 同一份指南从克隆和填路径讲到出报告。先用 Strong-GG 在 122B 上确认负载确实产生了缓存压力，再复用这次结果补齐四臂。目标是测出规模扩大后，整套系统对吞吐、首字延迟和分支汇合时间的影响。
 
-```bash
-docker build -t osdi-qwen35-122b-runtime:20261202 .
-python3 run.py preflight --model "$MODEL" --out "$OUT" --ssd "$SSD"
-python3 run.py smoke --model "$MODEL" --out "$OUT" --ssd "$SSD"
-python3 run.py audit --out "$OUT"
-```
-
-`MODEL` 是本地 BF16 snapshot，`OUT` 是本次独立结果目录，`SSD` 是已挂载的 NVMe 目录。默认 `config/smoke.json` 只用于资格。正式运行时全程使用同一个现场确认的 profile。默认依次验四臂，局部复测可传一个 `--arm`。正常运行无需设置 `OSDI_*` 环境变量。
+选择公开轨迹、保留并行子代理和普通同行，或准备十六卡负载时，见[AgentX 负载构造](docs/REPLAY.md)。定位瓶颈、修复或改造实现时，见[系统设计与排查](docs/DESIGN.md)。
 
 本包已通过 CPU 源码、参数、八 rank 协议和回放收据检查。八卡 CUDA、NCCL、真实模型输出、显存峰值、机制采用和性能以现场收据为准。源码来源及第三方许可见[第三方说明](THIRD_PARTY.md)。

@@ -16,13 +16,15 @@ python3 import_agentx.py "$AGENTX_EXPORT" "$WIRE"
 
 ## 从公开 AgentX 选段并生成负载
 
-从 SemiAnalysis 的公开 Weka 256K 数据开始。下面固定一个已核对的 revision，`traces.jsonl` 约 543 MiB，放在实验数据目录。仓库的 builder 逐会话读取，目录中只需要这一份源文件。〔[AgentX Harness](https://github.com/SemiAnalysisAI/agentx-harness) · [AgentX 公开 256K 数据](https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/tree/8fecd2fc56694469f758f0afbbb6335ad3043740)〕
+从 SemiAnalysis 的公开 Weka 256K 数据开始。原始 `traces.jsonl` 约 543 MiB，同一节点下载一次即可。沿用[现场指南](H20.md#2-选-agentx-并用-strong-gg-定压力)设置的 `BASE`、`DATA`、`WIRE`、`CONTEXT` 和 `SLOTS`。在独立的数据准备机上，`BASE` 指向缓存目录，`DATA` 指向本次选段目录，`CONTEXT` 用最终 profile 的上下文长度，`SLOTS` 用单副本实测槽数。[AgentX Harness](https://github.com/SemiAnalysisAI/agentx-harness) · [固定的 Weka 256K 版本](https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/tree/8fecd2fc56694469f758f0afbbb6335ad3043740)
 
 ```bash
-export TRACE="$DATA/traces.jsonl"
-export PLAN="$DATA/agentx-plan.json"
-curl -fL 'https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl' -o "$TRACE"
-python3 agentx_plan.py scan "$TRACE" --context 262144 --out "$PLAN"
+TRACE="$BASE/weka-8fecd2f-traces.jsonl"
+PLAN="$DATA/agentx-plan.json"
+if [[ ! -f "$TRACE" ]]; then
+  curl -fL 'https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl' -o "$TRACE.part" && mv "$TRACE.part" "$TRACE"
+fi
+python3 agentx_plan.py scan "$TRACE" --context "$CONTEXT" --out "$PLAN"
 ```
 
 选段以外层请求下标 `begin` 和 `end` 标识，含两个端点。查看清单的 `suggested_plan` 和候选表，可复用建议或把候选条目替换进去。每个条目另填 `offset_ms`，表示该独立片段第一次预约相对回放起点的时间。短验先选少量短片段。正式回放保留多个完整窗口，以便在一组特别慢的源会话之外仍有有效样本。
@@ -40,11 +42,10 @@ python3 agentx_plan.py scan "$TRACE" --context 262144 --out "$PLAN"
 先从 rank readiness 查实际每个副本的逻辑 `native_slots`，并核 GDN 槽数、Host 实际 backing 和整机 SSD 饱和度。一组 TP 卡分担同一批逻辑 token，槽数不能乘卡数。下面的 `SLOTS` 用实机值。省略 `--out` 可以先看投影，确定选段和时钟后再生成最终 wire。
 
 ```bash
-python3 agentx_plan.py build "$TRACE" --plan "$PLAN" --native-slots "$SLOTS"
-python3 agentx_plan.py build "$TRACE" --plan "$PLAN" --native-slots "$SLOTS" --out "$WIRE"
+python3 agentx_plan.py build "$TRACE" --plan "$PLAN" --native-slots "$SLOTS" --out "$WIRE" > "$DATA/projection.json"
 ```
 
-1. **八卡 TP8。** 用一个副本的实测槽数试算。看 `pair_with_ordinary_above_pool_s`、峰值去重页和 `return_windows` 的回访间隔、前缀及居间页数。先选能同时覆盖两类压力的最短片段，再用 Strong-GG 验实际页/信用等待和跨层采用。压力过重时拉开独立根预约。
+1. **八卡 TP8。** 用一个副本的实测槽数试算。看 `projection.json` 的 `pair_with_ordinary_above_pool_s`、峰值去重页和 `return_windows` 的回访间隔、前缀及居间页数。先选能同时覆盖两类压力的最短片段，再回到[现场指南第 2 节](H20.md#2-选-agentx-并用-strong-gg-定压力)用 Strong-GG 验实际页/信用等待和跨层采用。压力过重时拉开独立根预约。
 2. **十六卡两套 TP8。** 每套各用本副本实测槽数和压力计划。完整会话、其生产者、并行子代理和汇合固定在同一副本。优先给两个副本分配不同源会话。每套用不同的 `--gpus`、`--port`、`--out` 和 CPU affinity，分别预算 Host 和 SSD；共享 SSD 时同时核整盘峰值。强度按每副本定，结果同时报告单副本和整机。
 3. **十六卡单个 TP16。** 先在目标 runtime 重新验分片、后端、共享执行与 all-rank 提交。本分支的服务启动器固定 TP8；负载 builder 可接受 TP16 实测槽数。如果原候选在更大的池上不再超池，先增加不同会话的完整 fork、return 和 peer 片段，或缩短独立根预约间距。各 fork 的普通同行应重新对齐。保留父子和汇合依赖，选少量具有完整证据的切片做定档。
 

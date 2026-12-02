@@ -11,13 +11,74 @@ from threading import Event, Lock, Thread
 import json
 import time
 from types import ModuleType, SimpleNamespace as NS
-from unittest.mock import patch
+from unittest.mock import call, patch
+
+import run
 
 from assemble import ORIGINS, REPLAY_ENV, digest, write_json
 from evidence import (DRAIN, audit, compare, host_pairs, joined_numerics, paired_forwards,
                       replay_gpu_trace, triton_replay_changes, verify_replay_arrivals)
 from run import model_file_identity, model_mounts, triton_artifacts
 from workload import dispatch_replay, token_hash, validate_replay
+
+
+def launcher_routes(root):
+    """Run the CLI through preflight identity checks with a signature-checked worker stand-in."""
+    root.mkdir()
+    model = root / "model"
+    model.mkdir()
+    (model / "config.json").write_bytes((run.HERE / "config/qwen35-122b.json").read_bytes())
+    index = model / "model.safetensors.index.json"
+    index.write_text("{}")
+    profile = run.read_json(run.DEFAULT_PROFILE)
+    devices = [{"uuid": f"GPU-{i}", "pci": str(i)} for i in range(8)]
+    info = {"pass": True, "profile": profile, "model": {"model_path": str(model), "index_sha256": digest(index)},
+            "bundle_source": "source", "cpu_affinity": [0], "port": 32962, "runtime_env": None,
+            "image_id": "image", "devices": devices, "ssd": {"mount": "nvme"}}
+    (root / "preflight").mkdir()
+    write_json(root / "preflight/preflight.json", info)
+    for arm in ORIGINS:
+        (root / arm).mkdir()
+        write_json(root / arm / "audit.json", {"pass": True})
+    wire = run.HERE / "examples/causal.json"
+
+    def invoke(action, *extra):
+        argv = ["run.py", action, "--model", str(model), "--out", str(root), *extra]
+        with patch("sys.argv", argv):
+            return run.main()
+
+    with (patch.object(run, "release_signature", return_value="source"),
+          patch.object(run, "host_cpu_ids", return_value=[0]),
+          patch.object(run, "gpu_inventory", return_value=devices),
+          patch.object(run, "command", side_effect=lambda exe, *args: "image" if exe == "docker" else "nvme"),
+          patch.object(run, "start", autospec=True, return_value=True) as start):
+        assert invoke("smoke") == 0
+        args = start.call_args.args[0]
+        assert start.call_args_list == [
+            *(call(args, profile, info, arm) for arm in ORIGINS if arm != "full"),
+            call(args, profile, info, "independent", independent=True),
+            call(args, profile, info, "full", reference=root / "independent")]
+        start.reset_mock()
+        assert invoke("replay", "--workload", str(wire)) == 0
+        args = start.call_args.args[0]
+        assert start.call_args_list == [call(args, profile, info, arm + "-replay") for arm in ORIGINS]
+        start.reset_mock()
+        assert invoke("serve", "--arm", "full") == 0
+        start.assert_called_once_with(start.call_args.args[0], profile, info, "full-serve")
+        start.reset_mock()
+        start.return_value = False
+        assert invoke("smoke", "--arm", "full") == 1
+        start.assert_called_once_with(start.call_args.args[0], profile, info, "independent", independent=True)
+
+    args.arm = "raw"
+    with (patch.object(run, "check_port"), patch("run.shutil.disk_usage", return_value=NS(free=2**50))):
+        try:
+            run.start(args, profile, info, "raw")
+        except FileExistsError:
+            pass
+        else:
+            raise AssertionError("launcher reused an existing result directory")
+    assert not (root / "raw/failure.json").exists()
 
 
 def agentx_builder(root):
@@ -409,6 +470,7 @@ def replay_audit(root):
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="osdi122b-review-") as temp:
         root = Path(temp).resolve()
+        launcher_routes(root / "launcher")
         snapshot_projection(root)
         replay_clock()
         live_causal_replay(root / "live-replay")
@@ -417,4 +479,4 @@ if __name__ == "__main__":
         ranking_and_join()
         adoption_audit(root / "audit")
         replay_audit(root / "replay")
-    print("PASS snapshot projection, open-loop replay clock, Triton census, GPU receipts and mechanism audit")
+    print("PASS launcher routes, snapshot projection, open-loop replay clock, Triton census, GPU receipts and mechanism audit")
