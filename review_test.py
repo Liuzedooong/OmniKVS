@@ -20,6 +20,47 @@ from run import model_file_identity, model_mounts, triton_artifacts
 from workload import dispatch_replay, token_hash, validate_replay
 
 
+def agentx_builder(root):
+    from agentx_plan import build, scan, write_wire
+
+    root.mkdir()
+    source = root / "traces.jsonl"
+    def call(t, duration, tail):
+        return {"type":"n", "t":t, "api_time":duration, "model":"source",
+                "in":260*64, "out":8, "hash_ids":[*range(259), tail]}
+
+    def trace(name, requests):
+        return dict(id=name, hash_id_scope="local", block_size=64, requests=requests)
+
+    rows = [
+        trace("fork", [call(0,1,600), call(1.5,4,601),
+                       dict(type="subagent", agent_id="a", t=2, requests=[call(.2,2,602)]),
+                       dict(type="subagent", agent_id="b", t=2.25, requests=[call(2.5,2,603)]),
+                       call(6,1,604)]),
+        trace("return", [call(0,.5,605), call(65,1,606)]),
+        trace("peer", [call(0,.5,607), call(1,3,608)]),
+    ]
+    source.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    plan = scan(source, 32768)
+    low, pressure = build(source, plan, 16384, 1.)
+    _, headroom = build(source, plan, 131072, 1.)
+    assert pressure["pair_with_ordinary_above_pool_s"] > 0
+    assert headroom["pair_with_ordinary_s"] == pressure["pair_with_ordinary_s"]
+    assert headroom["pair_with_ordinary_above_pool_s"] == 0
+    assert len(pressure["return_windows"]) == 1 and pressure["return_windows"][0]["gap_s"] == 64.5
+    path = root / "replay.json"
+    write_wire(path, low)
+    wire = validate_replay(path.read_bytes(), {"context":32768})
+    by_id = {row["id"]:row for row in wire}
+    a, b = (by_id[key] for key in pressure["fork_reader_pairs"][0])
+    assert a["after"][0]["at"] == b["after"][0]["at"] == "start"
+    assert a["input_ids"][:16384] == b["input_ids"][:16384]
+    assert a["input_ids"][-64:] != b["input_ids"][-64:]
+    join, = (row for row in wire if row["join"])
+    assert {edge["id"] for edge in join["after"]} == {a["id"], b["id"], a["after"][0]["id"]}
+    assert all(edge["at"] == "end" and edge["delay_s"] == .5 for edge in join["after"])
+
+
 def snapshot_projection(root):
     repo = root / "hf"
     blobs, snapshot = repo / "blobs", repo / "snapshots" / "rev"
@@ -371,6 +412,7 @@ if __name__ == "__main__":
         snapshot_projection(root)
         replay_clock()
         live_causal_replay(root / "live-replay")
+        agentx_builder(root / "agentx")
         triton_census(root / "census")
         ranking_and_join()
         adoption_audit(root / "audit")
