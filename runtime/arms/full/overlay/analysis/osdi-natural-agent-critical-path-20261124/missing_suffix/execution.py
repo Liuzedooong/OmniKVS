@@ -467,6 +467,8 @@ def try_admission(adder, req, total_tokens, mamba_reserve, args, verdict, *, cho
                      head_tokens=len(req.prefix_indices), host_hit_tokens=int(req.host_hit_length))
         return None
     proposal, kv, aux = chosen
+    if not ceiling_guard.allow_rolling_shape(adder, req, proposal.shape, resident.write):
+        return verdict.NO_TOKEN if native_rejected else None
     from stock_handoff import wait_for_ordinary
     if native_rejected:
         held = wait_for_ordinary(adder, req, proposal, resident.write)

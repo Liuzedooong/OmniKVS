@@ -49,6 +49,45 @@ def allow_rolling(adder, req, active, pending, emit):
     return False
 
 
+def slab_rolling_max_tokens():
+    """Max missing tokens whose Q4 K+V frames fit in the GPU GG slab (zero PCIe streaming)."""
+    import os
+    override = os.environ.get("OSDI_SLAB_ROLLING_MAX_TOKENS")
+    if override is not None:
+        return int(override)
+    from missing_suffix.geometry import FRAME_BYTES, GG_SLAB_BYTES, PAGE
+    # Reserve ~30% of the shared GG slab for ordinary codec frames and rolling scratch.
+    usable_bytes = (GG_SLAB_BYTES * 7) // 10
+    return max(1, usable_bytes // (2 * FRAME_BYTES)) * PAGE
+
+
+def allow_rolling_shape(adder, req, shape, emit):
+    """Admit rolling only when the missing suffix fits in the GPU-resident Q4 slab."""
+    import os
+    import full_tp
+
+    cap = slab_rolling_max_tokens()
+    fits = (
+        shape.missing <= cap
+        or adder.running_batch.is_empty()
+        or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
+    )
+    if full_tp.unanimous("ceiling_slab_rolling_fit", full_tp.request(req), fits):
+        return True
+    # Intentionally do NOT set adder._osdi_ceiling_retryable: this request must
+    # wait natively with zero per-tick spin and wake cleanly on peer departure
+    # or write_ack_retry, while bounded backfill remains available for followers.
+    reject_once(
+        req,
+        "exceeds_gpu_slab_rolling_cap",
+        emit,
+        head_tokens=shape.head,
+        missing_tokens=shape.missing,
+        cap_tokens=cap,
+    )
+    return False
+
+
 def follower_footprint(req):
     output = req.sampling_params.max_new_tokens - len(req.output_ids)
     prompt = len(req.full_untruncated_fill_ids)
