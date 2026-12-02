@@ -1,0 +1,265 @@
+{
+  "roots": [
+    {
+      "id": "07dd40536557a1d6440a923557c3129dc929",
+      "filename": "00_07dd40536557a1d6440a923557c3129dc929.json",
+      "sha256": "8c8e3c4b0f2803549ad862cd840a0e8cc786a9d2a0e3fca4dfb7ada3199bee09",
+      "early_prefix_tokens": [
+        50560,
+        50880,
+        51200,
+        51264,
+        51520
+      ],
+      "branches": 3,
+      "requests": 119,
+      "cohort": "A",
+      "release_offset_s": 0
+    },
+    {
+      "id": "3a066e6ad705e8792dec8c84610bbee401cb",
+      "filename": "01_3a066e6ad705e8792dec8c84610bbee401cb.json",
+      "sha256": "368c1cf8317414e48f8ab0e26918be24ba5643697fac4a5ced217655c4657c74",
+      "early_prefix_tokens": [
+        36544,
+        41600,
+        44480,
+        53120,
+        55168
+      ],
+      "branches": 1,
+      "requests": 43,
+      "cohort": "B",
+      "release_offset_s": 38
+    },
+    {
+      "id": "3e8b931fd474375ea08ae58872aea7a8e0f5",
+      "filename": "02_3e8b931fd474375ea08ae58872aea7a8e0f5.json",
+      "sha256": "14557099806852d2a0b6de8a50c5a11bc5a641456b1489fb5ee4473e8399e241",
+      "early_prefix_tokens": [
+        0,
+        47552,
+        48064,
+        48128,
+        48192
+      ],
+      "branches": 1,
+      "requests": 39,
+      "cohort": "A",
+      "release_offset_s": 3
+    },
+    {
+      "id": "6a66ece7b14e61912eb266be794a6bf62faf",
+      "filename": "03_6a66ece7b14e61912eb266be794a6bf62faf.json",
+      "sha256": "cc706710c4be7177e07cd4a4842bd4f6def2e0d7da1955870a9d35f10c389d11",
+      "early_prefix_tokens": [
+        0,
+        39808,
+        42176,
+        42368,
+        42368
+      ],
+      "branches": 3,
+      "requests": 61,
+      "cohort": "B",
+      "release_offset_s": 41
+    },
+    {
+      "id": "04dba6fe621301a1d01fd63b8d02c9645c48",
+      "filename": "04_04dba6fe621301a1d01fd63b8d02c9645c48.json",
+      "sha256": "e9a6e5078cf9477b918feb9dfdbf862232d07cfa4db50c310627a629ddf69766",
+      "early_prefix_tokens": [
+        0,
+        47168,
+        49088,
+        72704,
+        75264
+      ],
+      "branches": 1,
+      "requests": 25,
+      "cohort": "A",
+      "release_offset_s": 6
+    },
+    {
+      "id": "b699b717b623acb2b6c06db1196258fbb4a7",
+      "filename": "05_b699b717b623acb2b6c06db1196258fbb4a7.json",
+      "sha256": "5dae2a8f89b0f8627aaba013f3e33fc1df556d16179cf9e92e182abac518728d",
+      "early_prefix_tokens": [
+        0,
+        50304,
+        51904,
+        55488,
+        65408
+      ],
+      "branches": 4,
+      "requests": 76,
+      "cohort": "B",
+      "release_offset_s": 44
+    },
+    {
+      "id": "12bd4c7c82ae413b035253cb800fc5312111",
+      "filename": "06_12bd4c7c82ae413b035253cb800fc5312111.json",
+      "sha256": "6f79aad57c82bd759ee495a83f991248b6f8b734486edc8a0a46255946cde7b9",
+      "early_prefix_tokens": [
+        0,
+        20480,
+        42944,
+        42944,
+        47168
+      ],
+      "branches": 2,
+      "requests": 40,
+      "cohort": "A",
+      "release_offset_s": 9
+    },
+    {
+      "id": "d699ceca8ee223fa3521c106c46ccfaf3220",
+      "filename": "07_d699ceca8ee223fa3521c106c46ccfaf3220.json",
+      "sha256": "c8be7bf4a9ca752f158759d91ba1da0f80e86a0b355d5bcfa3f2710a4920da42",
+      "early_prefix_tokens": [
+        50368,
+        50624,
+        51840,
+        0,
+        0
+      ],
+      "branches": 1,
+      "requests": 39,
+      "cohort": "B",
+      "release_offset_s": 47
+    },
+    {
+      "id": "5c5e408b76e5e22747853915f67be3c491a4",
+      "filename": "08_5c5e408b76e5e22747853915f67be3c491a4.json",
+      "sha256": "4aaddde2e7710b8b5d4ca91a1ebc15561f0cb1b321683a0464ad5ad173e5c9bf",
+      "early_prefix_tokens": [
+        39808,
+        41344,
+        43008,
+        45248,
+        47360
+      ],
+      "branches": 0,
+      "requests": 24,
+      "cohort": "A",
+      "release_offset_s": 12
+    },
+    {
+      "id": "35de830dbe1dbe90e6eaa36bc4814c7410ec",
+      "filename": "09_35de830dbe1dbe90e6eaa36bc4814c7410ec.json",
+      "sha256": "20d18efc6f304183be3c24e7da8761b2126c103216557746f25cc30300f6e7ae",
+      "early_prefix_tokens": [
+        35008,
+        36480,
+        37760,
+        38080,
+        38208
+      ],
+      "branches": 0,
+      "requests": 60,
+      "cohort": "B",
+      "release_offset_s": 50
+    },
+    {
+      "id": "077ea9e6554f45bbad9c24a8462bae9a8512",
+      "filename": "10_077ea9e6554f45bbad9c24a8462bae9a8512.json",
+      "sha256": "a0228eef730c1c321c0e9c91716f904f752db702c48a64920fca565d6d93e4de",
+      "early_prefix_tokens": [
+        45824,
+        46208,
+        48064,
+        51968,
+        55424
+      ],
+      "branches": 0,
+      "requests": 35,
+      "cohort": "A",
+      "release_offset_s": 15
+    },
+    {
+      "id": "006c98de37d819e95b0840e25426bb7ca99d",
+      "filename": "11_006c98de37d819e95b0840e25426bb7ca99d.json",
+      "sha256": "a6212c87c61ccd936b74741bed9b76392c8270e7ede2f3eac2a1a1c64f277f77",
+      "early_prefix_tokens": [
+        0,
+        64640,
+        64960,
+        65408,
+        65664
+      ],
+      "branches": 0,
+      "requests": 33,
+      "cohort": "B",
+      "release_offset_s": 53
+    },
+    {
+      "id": "979ae6377c88be0e93531cdb9632795b6a7a",
+      "filename": "12_979ae6377c88be0e93531cdb9632795b6a7a.json",
+      "sha256": "c9c57dce9224347a3522afb549ce0074e30fa31184f89c68c097d01e891045f1",
+      "early_prefix_tokens": [
+        0,
+        36480,
+        37440,
+        37440,
+        37440
+      ],
+      "branches": 0,
+      "requests": 29,
+      "cohort": "A",
+      "release_offset_s": 18
+    },
+    {
+      "id": "77cfef0760bda37fb6f8829cebd9a7871aa5",
+      "filename": "13_77cfef0760bda37fb6f8829cebd9a7871aa5.json",
+      "sha256": "788c17a66969510a2fb1c37dc78d18c6b5b644e827cbba0f2f12af99251bd672",
+      "early_prefix_tokens": [
+        0,
+        43840,
+        44160,
+        52864,
+        55872
+      ],
+      "branches": 0,
+      "requests": 70,
+      "cohort": "B",
+      "release_offset_s": 56
+    },
+    {
+      "id": "12cfecf98c158ab54fb65980602421f00d69",
+      "filename": "14_12cfecf98c158ab54fb65980602421f00d69.json",
+      "sha256": "48e7c8f1bdba324ae6a1cc806a2c1546e2e90ab4fd6f4d75a3912c14d3098e40",
+      "early_prefix_tokens": [
+        0,
+        75264,
+        79040,
+        79680,
+        79680
+      ],
+      "branches": 0,
+      "requests": 20,
+      "cohort": "A",
+      "release_offset_s": 21
+    },
+    {
+      "id": "1b5229e3aa8893ca2f4d07d248f9cd9752fb",
+      "filename": "15_1b5229e3aa8893ca2f4d07d248f9cd9752fb.json",
+      "sha256": "cb51e8a2cbca911c8a18946f8017ce8f0791ebed5e9b45840db371daf439a292",
+      "early_prefix_tokens": [
+        0,
+        48000,
+        48768,
+        49024,
+        50048
+      ],
+      "branches": 0,
+      "requests": 27,
+      "cohort": "B",
+      "release_offset_s": 59
+    }
+  ],
+  "source_manifest_sha256": "4aac749cf0deb15f9b7b83d5d1264bd7b66ac221962ce556ea930192e3dea1cb",
+  "selection_context": 131072,
+  "interval_s": 76,
+  "cohort_b_offset_s": 38,
+  "root_stagger_s": 3
+}

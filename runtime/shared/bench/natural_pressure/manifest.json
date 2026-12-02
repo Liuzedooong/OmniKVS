@@ -1,0 +1,12 @@
+{
+  "format": "HICHQ4-v1",
+  "humming_version": "0.1.12",
+  "cpu": "existing AVX-512 FWHT / INT4 and native BF16 widening",
+  "build": "g++ 11.4.0 -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512bw",
+  "sha256": {
+    "hq_service.py": "351346cc1619257b22bde634852cea3d017405e65073803a9402f171cbd5261f",
+    "service_trace.py": "d659cf029f5fe3a7bf43653494fa2c7723d3502d76b3c0753842123d64cc435c",
+    "libservice_hq.so": "54e8c5ca1015b9698c1903d1d94378d6d9db3fb450b8acc070f1881b4b440f01",
+    "cpu_source": "587a10218fa1f4a5469e510f2d999416682f9ce325066bbcae61c97dbbf19e0f"
+  }
+}

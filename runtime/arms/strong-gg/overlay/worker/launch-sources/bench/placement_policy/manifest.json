@@ -1,0 +1,49 @@
+{
+  "schema": "osdi_placement_policy_v1",
+  "policies": [
+    "off",
+    "observe",
+    "resource_temporal",
+    "opportunistic_temporal"
+  ],
+  "common_admission_invariant": "immutable_restore_sources_v1",
+  "modules": {
+    "rev15_admission": {
+      "base_source": "rev15/backend-a3/experimental/rev15_admission.py",
+      "base_sha256": "26bc68435c272f5ad6d862760215e4f144d99fb73534c254ee56b7ca13880f15",
+      "overlay": "bench/placement_policy/rev15_admission.py",
+      "effective_sha256": "8265557182592eb8ed83d2f0a435c9bb1e14bd414fc3944b1a6c08b014471be6",
+      "patch": "bench/placement_policy/rev15_admission.patch",
+      "patch_sha256": "001e5b4a0780ed805f5230a6f410d0d1cb979ebb4ead35495a31a97d107a63a6",
+      "target": "/work/rev15/backend-a3/experimental/rev15_admission.py"
+    },
+    "rev15_pipeline": {
+      "base_source": "rev15/backend-a3/experimental/rev15_pipeline.py",
+      "base_sha256": "c3970bb5a3ced8e5dcdd1bc19b4bde61ef9825547f0527121fde34536ab5b03d",
+      "overlay": "bench/placement_policy/rev15_pipeline.py",
+      "effective_sha256": "a934cb0b1ff107fe06b4c402d33f85f6eda0e762c2caa23f8e1316b82f8a4115",
+      "patch": "bench/placement_policy/rev15_pipeline.patch",
+      "patch_sha256": "901e9f8eb3294923d9566dbbc851327fd91192a71fc3a7f1a6eaa47d485c9d4d",
+      "target": "/work/rev15/backend-a3/experimental/rev15_pipeline.py"
+    },
+    "rev15_lifecycle": {
+      "base_source": "rev15/backend-a3/experimental/rev15_lifecycle.py",
+      "base_sha256": "580ce963164bddc67919a9d1a796b8e8e9fe5e311f43e775c2fbc233d8e1507a",
+      "overlay": "bench/placement_policy/rev15_lifecycle.py",
+      "effective_sha256": "3fd20a3e544e7cd7c0922b372668f262353ed67be68e53745752437738b8b9ac",
+      "patch": "bench/placement_policy/rev15_lifecycle.patch",
+      "patch_sha256": "fa1b0e06df68d9c76978dfd80814f4297d6cdc9b9086b2144b970456b1c42ce4",
+      "target": "/work/rev15/backend-a3/experimental/rev15_lifecycle.py"
+    }
+  },
+  "helpers": {
+    "placement_policy_helper": {
+      "source": "bench/placement_policy/placement_policy_helper.py",
+      "sha256": "0d0401feffbeeaa91169f77bb623f2cbe811ba6bfb75752d2b749b593e71c70b"
+    },
+    "placement_policy_observer": {
+      "source": "bench/placement_policy/placement_policy_observer.py",
+      "sha256": "ae831b4ed755dc64b1a1de28f3ea0ebd7e9f5507ffb69995535c4af7918c2af3"
+    }
+  }
+}

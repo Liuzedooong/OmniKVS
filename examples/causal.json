@@ -1,0 +1,5 @@
+[
+  {"id":"parent","input_ids":[373,692,453,519],"max_new_tokens":8,"arrival_s":0,"segment":"example"},
+  {"id":"branch","input_ids":[373,692,453,519,602],"max_new_tokens":8,"arrival_s":0,"after":[{"id":"parent","at":"first_token","delay_s":0}],"segment":"example"},
+  {"id":"join","input_ids":[373,692,453,519,602,817],"max_new_tokens":4,"arrival_s":0,"after":[{"id":"parent","at":"end","delay_s":0},{"id":"branch","at":"end","delay_s":0.1}],"segment":"example","join":true}
+]

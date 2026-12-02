@@ -1,0 +1,1215 @@
+{
+  "schema": "osdi_bench_profiles_v1",
+  "defaults": {
+    "host_total_mb": 24576,
+    "compressed_host_gb": 15,
+    "native_host_gb": 25,
+    "raw_pool_mb": 8192,
+    "restore_mb": 1408,
+    "cpu_workers": 4,
+    "cpu_total_threads": 8,
+    "mamba_cache": null,
+    "chunked_prefill_size": 4096,
+    "startup_timeout": 150,
+    "quiescence_timeout": 30,
+    "hard_seconds": 1500,
+    "ssd_cap_gib": 48,
+    "ssd_high_gib": 40,
+    "ssd_low_gib": 32,
+    "placement": "host_and_ssd",
+    "max_parallel_arms": 2
+  },
+  "workload_defaults": {
+    "pilot": "bench/workloads/window-pilot.json",
+    "parent_map": "bench/workloads/window-parent-map.json",
+    "source_manifest": "data/rev7_weka128-manifest.json",
+    "trace_dir": "data/rev7_weka128",
+    "total_s": 1250,
+    "duration_s": 1100,
+    "grace_s": 90,
+    "client_start_timeout_s": 45,
+    "warm_timeout_s": 400,
+    "pressure_timeout_s": 150,
+    "target_window_s": 500,
+    "context": 196608,
+    "warm_turns": 2,
+    "max_target_turns": 3,
+    "idle_gap_cap_s": 10
+  },
+  "profiles": {
+    "TF-H": {
+      "extends": "S-H",
+      "description": "Teacher-forced fixed token IDs after GG Host restoration; not a performance benchmark.",
+      "hard_seconds": 600,
+      "workload": {
+        "teacher_forced": true,
+        "total_s": 400,
+        "request_timeout_s": 60,
+        "teacher_reference_timeout_s": 90,
+        "teacher_reference_wait_s": 110,
+        "teacher_score_timeout_s": 60
+      }
+    },
+    "TF-S": {
+      "extends": "S-S",
+      "description": "Teacher-forced fixed token IDs after GG SSD restoration; not a performance benchmark.",
+      "hard_seconds": 600,
+      "workload": {
+        "teacher_forced": true,
+        "total_s": 400,
+        "request_timeout_s": 60,
+        "teacher_reference_timeout_s": 90,
+        "teacher_reference_wait_s": 110,
+        "teacher_score_timeout_s": 60
+      }
+    },
+    "M-H-T2": {
+      "extends": "M-H",
+      "description": "M-H static GG staging calibration: 2 GiB capture slab and 22 GB compressed Host flag, same 24 GiB total budget; runtime qualification pending.",
+      "raw_pool_mb": 2048,
+      "compressed_host_gb": 22
+    },
+    "Q-H": {
+      "extends": "S-H",
+      "description": "Bounded greedy restored-continuation screen, Host adoption required; not a general quality benchmark.",
+      "hard_seconds": 480,
+      "workload": {
+        "quality": true,
+        "total_s": 300,
+        "request_timeout_s": 50,
+        "quality_reference_timeout_s": 80
+      }
+    },
+    "Q-S": {
+      "extends": "S-S",
+      "description": "Bounded greedy restored-continuation screen, SSD adoption required; not a general quality benchmark.",
+      "hard_seconds": 480,
+      "workload": {
+        "quality": true,
+        "total_s": 300,
+        "request_timeout_s": 50,
+        "quality_reference_timeout_s": 80
+      }
+    },
+    "S-H": {
+      "description": "Captured real wire: GPU eviction followed by Host recovery; functional qualification, not a throughput benchmark.",
+      "coverage_tier": "host",
+      "hbm_tokens": 45056,
+      "context_length": 45056,
+      "max_running": 4,
+      "hard_seconds": 300,
+      "startup_timeout": 100,
+      "quiescence_timeout": 15,
+      "ssd_cap_gib": 48,
+      "ssd_high_gib": 40,
+      "ssd_low_gib": 32,
+      "workload": {
+        "kind": "short",
+        "inputs": "bench/workloads/short-inputs.json",
+        "stages": [
+          "warm0",
+          "seed",
+          "pressure0",
+          "revisit"
+        ],
+        "total_s": 140,
+        "request_timeout_s": 36,
+        "seal_wait_s": 9,
+        "final_wait_s": 2,
+        "context": 45056
+      }
+    },
+    "S-S": {
+      "description": "Captured real wire: three distinct pressure requests then SSD revisit; old Rev17 workload, new common runner.",
+      "coverage_tier": "ssd",
+      "hbm_tokens": 45056,
+      "context_length": 45056,
+      "max_running": 4,
+      "hard_seconds": 300,
+      "startup_timeout": 100,
+      "quiescence_timeout": 15,
+      "ssd_cap_gib": 48,
+      "ssd_high_gib": 40,
+      "ssd_low_gib": 32,
+      "workload": {
+        "kind": "short",
+        "inputs": "bench/workloads/short-inputs.json",
+        "stages": [
+          "warm0",
+          "seed",
+          "pressure0",
+          "pressure1",
+          "pressure2",
+          "revisit"
+        ],
+        "total_s": 140,
+        "request_timeout_s": 36,
+        "seal_wait_s": 9,
+        "final_wait_s": 2,
+        "context": 45056
+      }
+    },
+    "M-H": {
+      "description": "Finite 8-target revisit with 4 pressure roots and smaller HBM; observed mixed Host and SSD recovery, not a Host-only attribution.",
+      "coverage_tier": "any_lower_tier",
+      "hbm_tokens": 196608,
+      "context_length": 196608,
+      "max_running": 16,
+      "workload": {
+        "kind": "revisit",
+        "target_count": 8,
+        "pressure_count": 4,
+        "inflight_cap": 12,
+        "warm_inflight_cap": 8,
+        "pressure_timeout_s": 240,
+        "target_window_s": 400,
+        "stop_after_fixed_targets": true,
+        "gate": {
+          "common_evicted_roots": 4,
+          "min_pressure_rids": 0,
+          "min_pressure_completed": 4,
+          "require_waiting": false,
+          "require_executing": false,
+          "min_gpu_util": 0
+        },
+        "pressure_max_main_turns": 1
+      }
+    },
+    "M-S": {
+      "description": "16 targets and 16 pressure roots; Rev19 reuse design, explicit per-instance SSD watermarks and global HTTP cap.",
+      "coverage_tier": "ssd",
+      "hbm_tokens": 393216,
+      "context_length": 196608,
+      "max_running": 32,
+      "workload": {
+        "kind": "revisit",
+        "target_count": 16,
+        "pressure_count": 16,
+        "inflight_cap": 32,
+        "warm_inflight_cap": 32,
+        "gate": {
+          "common_evicted_roots": 8,
+          "min_pressure_rids": 4,
+          "require_waiting": true,
+          "require_executing": true,
+          "min_gpu_util": 90
+        }
+      }
+    },
+    "M-D": {
+      "description": "Dynamic closed-loop mechanism qualification: 16 warm roots, HTTP cap 8->16->8; not a steady-state performance claim.",
+      "coverage_tier": "any_lower_tier",
+      "hbm_tokens": 196608,
+      "context_length": 196608,
+      "max_running": 16,
+      "workload": {
+        "kind": "continuous",
+        "target_count": 16,
+        "pressure_count": 0,
+        "inflight_cap": 8,
+        "warm_inflight_cap": 16,
+        "max_target_turns": null,
+        "phases": [
+          {
+            "label": "low_1",
+            "seconds": 240,
+            "inflight_cap": 8
+          },
+          {
+            "label": "high",
+            "seconds": 240,
+            "inflight_cap": 16
+          },
+          {
+            "label": "low_2",
+            "seconds": 240,
+            "inflight_cap": 8
+          }
+        ],
+        "duration_s": 1160,
+        "warm_timeout_s": 350,
+        "grace_s": 60,
+        "dynamic_qualification": {
+          "high_phase": "high",
+          "low_phases": [
+            "low_1",
+            "low_2"
+          ],
+          "above_low_cap_seconds": 30,
+          "above_low_cap_basis": "cumulative",
+          "downshift_settle_seconds": 30,
+          "min_completed_roots_per_phase": 4,
+          "min_restore_phases": 2,
+          "timestamp_tolerance_ms": 100,
+          "min_scheduler_samples_per_phase": 3,
+          "max_scheduler_gap_seconds": 6
+        }
+      }
+    },
+    "L": {
+      "description": "64 intact roots, fixed 24 GiB physical Host, HTTP cap 64 and one 96 GiB SSD namespace; one-hour hard bound, runtime qualification pending.",
+      "coverage_tier": "any_lower_tier",
+      "hbm_tokens": 393216,
+      "context_length": 196608,
+      "max_running": 32,
+      "hard_seconds": 3600,
+      "startup_timeout": 150,
+      "quiescence_timeout": 90,
+      "ssd_cap_gib": 96,
+      "ssd_high_gib": 80,
+      "ssd_low_gib": 64,
+      "max_parallel_arms": 1,
+      "workload": {
+        "kind": "continuous",
+        "pilot": "bench/workloads/window-candidate.json",
+        "target_count": 64,
+        "pressure_count": 0,
+        "inflight_cap": 64,
+        "warm_inflight_cap": 32,
+        "total_s": 3300,
+        "duration_s": 3000,
+        "grace_s": 240,
+        "warm_timeout_s": 900,
+        "max_target_turns": null,
+        "phases": [
+          {
+            "label": "steady",
+            "seconds": 1800,
+            "inflight_cap": 64
+          }
+        ]
+      }
+    },
+    "L-D": {
+      "extends": "L",
+      "description": "64 warm roots, fixed 24 GiB Host, closed-loop HTTP cap 16->64->16 with three 10-minute phases; one-hour hard bound, runtime qualification pending.",
+      "workload": {
+        "phases": [
+          {
+            "label": "low_1",
+            "seconds": 600,
+            "inflight_cap": 16
+          },
+          {
+            "label": "high",
+            "seconds": 600,
+            "inflight_cap": 64
+          },
+          {
+            "label": "low_2",
+            "seconds": 600,
+            "inflight_cap": 16
+          }
+        ],
+        "inflight_cap": 16,
+        "dynamic_qualification": {
+          "high_phase": "high",
+          "low_phases": [
+            "low_1",
+            "low_2"
+          ],
+          "above_low_cap_seconds": 120,
+          "above_low_cap_basis": "cumulative",
+          "downshift_settle_seconds": 120,
+          "min_completed_roots_per_phase": 8,
+          "min_restore_phases": 2,
+          "timestamp_tolerance_ms": 100,
+          "min_scheduler_samples_per_phase": 3,
+          "max_scheduler_gap_seconds": 6
+        }
+      }
+    },
+    "QA-H-P": {
+      "extends": "S-H",
+      "description": "LongBench official QA per-case native checkpoint recovery; diagnostic only.",
+      "hard_seconds": 2700,
+      "workload": {
+        "qa": true,
+        "qa_pilot": true,
+        "total_s": 2450,
+        "request_timeout_s": 75,
+        "qa_inputs": "analysis/osdi-auto-20261116-quality-qa-prep-a1/quality-qa-inputs.jsonl",
+        "qa_manifest": "bench/workloads/qa-manifest.json",
+        "qa_protocol": "bench/workloads/qa-protocol.json",
+        "qa_protocol_sha256": "855a7d236de1ecf448c6367a1195c1a00b88df83013a3a8738bd58f10e5e4858",
+        "qa_metrics": "bench/qa_official_metrics.py"
+      }
+    },
+    "QA-S-P": {
+      "extends": "S-S",
+      "description": "LongBench official QA per-case native checkpoint recovery; diagnostic only.",
+      "hard_seconds": 2700,
+      "workload": {
+        "qa": true,
+        "qa_pilot": true,
+        "total_s": 2450,
+        "request_timeout_s": 75,
+        "qa_inputs": "analysis/osdi-auto-20261116-quality-qa-prep-a1/quality-qa-inputs.jsonl",
+        "qa_manifest": "bench/workloads/qa-manifest.json",
+        "qa_protocol": "bench/workloads/qa-protocol.json",
+        "qa_protocol_sha256": "855a7d236de1ecf448c6367a1195c1a00b88df83013a3a8738bd58f10e5e4858",
+        "qa_metrics": "bench/qa_official_metrics.py"
+      }
+    },
+    "QA-H": {
+      "extends": "S-H",
+      "description": "LongBench official QA per-case native checkpoint recovery; diagnostic only.",
+      "hard_seconds": 2700,
+      "workload": {
+        "qa": true,
+        "qa_pilot": false,
+        "total_s": 2450,
+        "request_timeout_s": 75,
+        "qa_inputs": "analysis/osdi-auto-20261116-quality-qa-prep-a1/quality-qa-inputs.jsonl",
+        "qa_manifest": "bench/workloads/qa-manifest.json",
+        "qa_protocol": "bench/workloads/qa-protocol.json",
+        "qa_protocol_sha256": "855a7d236de1ecf448c6367a1195c1a00b88df83013a3a8738bd58f10e5e4858",
+        "qa_metrics": "bench/qa_official_metrics.py"
+      }
+    },
+    "QA-S": {
+      "extends": "S-S",
+      "description": "LongBench official QA per-case native checkpoint recovery; diagnostic only.",
+      "hard_seconds": 2700,
+      "workload": {
+        "qa": true,
+        "qa_pilot": false,
+        "total_s": 2450,
+        "request_timeout_s": 75,
+        "qa_inputs": "analysis/osdi-auto-20261116-quality-qa-prep-a1/quality-qa-inputs.jsonl",
+        "qa_manifest": "bench/workloads/qa-manifest.json",
+        "qa_protocol": "bench/workloads/qa-protocol.json",
+        "qa_protocol_sha256": "855a7d236de1ecf448c6367a1195c1a00b88df83013a3a8738bd58f10e5e4858",
+        "qa_metrics": "bench/qa_official_metrics.py"
+      }
+    },
+    "M-S-T2": {
+      "extends": "M-S",
+      "description": "Bounded high-load M-S revisit: fixed-target completion and 2 GiB capture slab, same pressure gate and 24 GiB Host cap.",
+      "raw_pool_mb": 2048,
+      "compressed_host_gb": 22,
+      "workload": {
+        "stop_after_fixed_targets": true,
+        "pressure_max_main_turns": 1,
+        "pressure_timeout_s": 240
+      }
+    },
+    "M-S-T2-NEXT": {
+      "extends": "M-S-T2",
+      "description": "Finite natural continuation diagnostic: fixed target turns 2 and 3 with two pressure main turns.",
+      "workload": {
+        "max_target_turns": 4,
+        "pressure_max_main_turns": 2,
+        "fixed_target_turns": [
+          2,
+          3
+        ]
+      }
+    },
+    "M-MIX8-T2": {
+      "extends": "M-S-T2",
+      "description": "Bounded mixed service screening: eight warm roots and four initially cold roots, deterministic first-frontier releases and native continuations; not a stationary open-loop claim.",
+      "coverage_tier": "any_lower_tier",
+      "max_parallel_arms": 1,
+      "workload": {
+        "kind": "continuous",
+        "target_count": 8,
+        "pressure_count": 4,
+        "inflight_cap": 32,
+        "warm_inflight_cap": 32,
+        "total_s": 1100,
+        "duration_s": 1000,
+        "grace_s": 90,
+        "warm_timeout_s": 400,
+        "max_target_turns": null,
+        "pressure_max_main_turns": null,
+        "stop_after_fixed_targets": false,
+        "phases": [
+          {
+            "label": "mixed",
+            "seconds": 360,
+            "inflight_cap": 32
+          }
+        ],
+        "session_release_offsets_s": {
+          "target": [
+            0,
+            8,
+            16,
+            24,
+            32,
+            40,
+            48,
+            56
+          ],
+          "pressure": [
+            4,
+            36,
+            68,
+            100
+          ]
+        },
+        "source_once": true
+      }
+    },
+    "M-MIX16-T2": {
+      "extends": "M-MIX8-T2",
+      "description": "Larger working-set mixed screening: sixteen warm roots and the same four initially cold roots, same resources and release spacing; run only after the smaller screen.",
+      "workload": {
+        "target_count": 16,
+        "session_release_offsets_s": {
+          "target": [
+            0,
+            8,
+            16,
+            24,
+            32,
+            40,
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            104,
+            112,
+            120
+          ],
+          "pressure": [
+            4,
+            36,
+            68,
+            100
+          ]
+        }
+      }
+    },
+    "M-CPU-DECODE-T2": {
+      "extends": "M-MIX8-T2",
+      "description": "Controlled mixed diagnostic: eight unchanged real warm/revisit roots, four synthetic 64k/1-token preparation requests, then 56 independent synthetic approximately 1k/512-token decode chains. Fixed 60s preparation and 180s steady window; no natural-trace or automatic 64-running claim.",
+      "max_running": 64,
+      "max_parallel_arms": 1,
+      "startup_timeout": 150,
+      "hard_seconds": 1100,
+      "workload": {
+        "pilot": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/pilot.json",
+        "parent_map": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/parent-map.json",
+        "source_manifest": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/source-manifest.json",
+        "trace_dir": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/traces",
+        "target_count": 8,
+        "pressure_count": 60,
+        "inflight_cap": 64,
+        "warm_inflight_cap": 32,
+        "total_s": 800,
+        "duration_s": 760,
+        "grace_s": 90,
+        "warm_timeout_s": 400,
+        "max_target_turns": null,
+        "pressure_max_main_turns": null,
+        "phases": [
+          {
+            "label": "prepare_eviction",
+            "seconds": 60,
+            "inflight_cap": 64
+          },
+          {
+            "label": "decode_steady",
+            "seconds": 180,
+            "inflight_cap": 64
+          }
+        ],
+        "session_release_offsets_s": {
+          "target": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "pressure": [
+            0,
+            0,
+            0,
+            0,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ]
+        },
+        "controlled_decode": {
+          "schema": "osdi_controlled_decode_v1",
+          "design_manifest": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/design.json",
+          "preparation_seconds": 60,
+          "steady_seconds": 180,
+          "background_roots": 56,
+          "nominal_prompt_tokens": 1024,
+          "fixed_output_tokens": 512,
+          "ignore_eos": true,
+          "preparation_completed_before_steady_required": true,
+          "real_target_lower_tier_adoption_required": true,
+          "ssd_adoption_required_in_this_probe": false,
+          "input_label": "real_foreground_plus_controlled_synthetic_background",
+          "audit_note": "Generic continuous metrics include preparation; report the independent steady audit and full preparation cost. HTTP64 is a cap; report observed scheduler concurrency."
+        }
+      }
+    },
+    "M-CPU-DECODE-T2-P90": {
+      "extends": "M-CPU-DECODE-T2",
+      "description": "P90 controlled decode diagnostic: original real trees and request payloads preserved; eight real targets receive warm turns0/1 and exactly one measured main revisit turn2 (max_target_turns=3). Sixty-eight distinct roots start once, with no exhausted-lane recycling. Four synthetic preparation requests have a fixed90s stage; 56 synthetic decode chains continue for fixed180s. Fixedfirst64 is the primary cohort, all-steady background work is reported separately. This is a controlled finite-revisit experiment, not natural continuation.",
+      "workload": {
+        "total_s": 830,
+        "duration_s": 790,
+        "max_target_turns": 3,
+        "source_once": true,
+        "phases": [
+          {
+            "label": "prepare_eviction",
+            "seconds": 90,
+            "inflight_cap": 64
+          },
+          {
+            "label": "decode_steady",
+            "seconds": 180,
+            "inflight_cap": 64
+          }
+        ],
+        "session_release_offsets_s": {
+          "target": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "pressure": [
+            0,
+            0,
+            0,
+            0,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ]
+        },
+        "controlled_decode": {
+          "design_manifest": "analysis/osdi-cpu-strengthen-20261117/entry/synthetic_decode/dataset/design-p90.json",
+          "preparation_seconds": 90,
+          "root_replay_once": true,
+          "finite_real_target_main_turns": [
+            0,
+            1,
+            2
+          ],
+          "primary_cohort": "fixed_first_64"
+        }
+      }
+    },
+    "M-NATURAL-PREFILL-32K-T2": {
+      "extends": "M-PLACEMENT-T2",
+      "description": "Controlled 12x64K producer roots plus four 96K cold roots, each with 64 real-content tail tokens and one successful-parent revisit; native SGLang admission/eviction with 32K chunks. Uses service H256 INT4. Dual-load qualification and revisit adoption are measured per run.",
+      "qualification_scope": "natural_h256_int4_service_dual_load",
+      "service_codec": "HICHQ4-v1",
+      "chunked_prefill_size": 32768,
+      "workload": {
+        "kind": "placement",
+        "scenario": "natural_prefill_v1",
+        "placement_dataset": "bench/workloads/natural-prefill-v1.json",
+        "placement_dataset_sha256": "151f1c9f2e2f6ef7c7c7619b8ed240c91db6d1499ab046c265ab0d939eb4341e",
+        "target_count": 16,
+        "pressure_count": 0,
+        "dependency_policy": "wait_success",
+        "revisit_think_s": 2,
+        "finish_when_terminal": true,
+        "gate": null,
+        "phases": [
+          {
+            "label": "natural_pressure",
+            "seconds": 420,
+            "inflight_cap": 64
+          }
+        ]
+      }
+    },
+    "M-NATURAL-PREFILL-16K-T2": {
+      "extends": "M-NATURAL-PREFILL-32K-T2",
+      "description": "Same immutable natural-pressure workload and budgets, with 16K prefill chunks and service H256 INT4.",
+      "chunked_prefill_size": 16384
+    },
+    "M-NATURAL-INTERLEAVED-16K-T2": {
+      "extends": "M-NATURAL-PREFILL-16K-T2",
+      "description": "12x24K backup-capable roots interleaved with four 96K cold roots; identical fixed arrival trace for GG and CG.",
+      "workload": {
+        "placement_dataset": "bench/workloads/natural-prefill-v2.json",
+        "placement_dataset_sha256": "d1bca506f213878dd6dfdb931700a4afda4e0f05ac23878563efe27fe772e647"
+      }
+    },
+    "M-NATURAL-INTERLEAVED-32K-T2": {
+      "extends": "M-NATURAL-INTERLEAVED-16K-T2",
+      "description": "Same interleaved arrivals and budgets with 32K prefill chunks.",
+      "chunked_prefill_size": 32768
+    },
+    "M-NATURAL-DELAYED-COLD-16K-T2": {
+      "extends": "M-NATURAL-INTERLEAVED-16K-T2",
+      "description": "Same v2 request input IDs, budgets and planned revisit timing; cold producer arrivals delayed to 96/104/112/120 seconds.",
+      "workload": {
+        "placement_dataset": "bench/workloads/natural-prefill-v3.json",
+        "placement_dataset_sha256": "767e0cbf01591acb31e51c7513f4a14399920b5b721f22c5197891ff6d78fcec"
+      }
+    },
+    "M-NATURAL-STREAM-16K-T2": {
+      "extends": "M-NATURAL-INTERLEAVED-16K-T2",
+      "description": "56 fresh 16K roots every 2.7s, one same-session follow-up each, with native prefill and HBM pressure.",
+      "workload": {
+        "target_count": 56,
+        "placement_dataset": "bench/workloads/natural-prefill-v4.json",
+        "placement_dataset_sha256": "ce83be10b944a49c49af8d9db72c1cc5a12219c3bfaca6e6588bf04f0720d785"
+      }
+    },
+    "M-NATURAL-STREAM-24K-T2": {
+      "extends": "M-NATURAL-INTERLEAVED-16K-T2",
+      "description": "44 fresh 24K roots every 3.1s, one same-session follow-up each, shared 16K prefill chunk.",
+      "workload": {
+        "target_count": 44,
+        "placement_dataset": "bench/workloads/natural-prefill-v5.json",
+        "placement_dataset_sha256": "f384bc0f3f2d179123c7dc52f7bc5d5a209a044e3b580c8a575337eeffcbfd2e"
+      }
+    },
+    "M-NATURAL-STREAM-24K-T4": {
+      "extends": "M-NATURAL-STREAM-24K-T2",
+      "description": "Same paced 24K requests, 4 GiB capture pool inside the 24 GiB host budget.",
+      "raw_pool_mb": 4096,
+      "compressed_host_gb": 19
+    },
+    "M-NATURAL-STREAM-24K-HOST-STATIC": {
+      "extends": "M-NATURAL-STREAM-24K-T2",
+      "description": "Same workload and physical cache caps with a tuned fixed Host KV/state partition per representation.",
+      "host_kv_percent_by_mode": {
+        "GG": 86,
+        "NATIVE_RAW": 80
+      }
+    },
+    "M-MIX8-HQ-HOST-STATIC": {
+      "extends": "M-MIX8-T2",
+      "description": "Weka-derived MIX8 with the strong HQ pipeline and the long-append static Host split, for a state-pressure diagnostic.",
+      "service_codec": "HICHQ4-v1",
+      "host_kv_percent_by_mode": {"GG": 86}
+    },
+    "M-MIX8-HQ-HOST-BALANCED": {
+      "extends": "M-MIX8-HQ-HOST-STATIC",
+      "description": "Static holdout control with a common 76% Host KV partition, chosen using the measured state occupancy envelope.",
+      "host_kv_percent_by_mode": {"GG": 76}
+    },
+    "M-NATURAL-STREAM-24K-HOST-BALANCED": {
+      "extends": "M-NATURAL-STREAM-24K-T2",
+      "description": "Same 76% Host KV partition as the frozen Weka holdout control; all other 24K parameters fixed.",
+      "host_kv_percent_by_mode": {"GG": 76}
+    },
+    "M-JOINT-ENDPOINTS-76": {
+      "extends": "M-NATURAL-STREAM-24K-HOST-BALANCED",
+      "description": "Frozen mixed 24K appends and explicit Weka sibling branches, strong static Host split.",
+      "workload": {
+        "scenario": "joint_endpoints_v1",
+        "target_count": 63,
+        "placement_dataset": "bench/workloads/joint-endpoints-discovery-v1.json",
+        "placement_dataset_sha256": "8622b0a784b75cff4543d1c56a546769dabffd4c50c07d2f6f188f1048ef5626"
+      }
+    },
+    "M-JOINT-ENDPOINTS-86": {
+      "extends": "M-JOINT-ENDPOINTS-76",
+      "description": "Same mixed workload with the 24K-tuned static Host split.",
+      "host_kv_percent_by_mode": {
+        "GG": 86
+      }
+    },
+    "M-JOINT-ENDPOINTS-86-TAIL": {
+      "extends": "M-JOINT-ENDPOINTS-86",
+      "description": "Uncensored-tail diagnostic; same frozen offered times, allowing queued dependencies to finish.",
+      "workload": {"dependency_tail_s": 180, "total_s": 730}
+    },
+    "M-JOINT-EDIT-DISCOVERY": {
+      "extends": "M-JOINT-ENDPOINTS-86-TAIL",
+      "description": "Native GG diagnosis on contiguous Weka main-agent windows ending in real input edits.",
+      "workload": {
+        "target_count": 8,
+        "placement_dataset": "bench/workloads/joint-edit-discovery-v1.json",
+        "placement_dataset_sha256": "e279965be3525e31869541ed052a649a090407766bdd8b56e87167fcfe8a7ed2"
+      }
+    },
+    "M-JOINT-EDIT-GRID4K": {
+      "extends": "M-JOINT-EDIT-DISCOVERY",
+      "description": "Simple native checkpoint production control using a 4K prefill chunk cap.",
+      "chunked_prefill_size": 4096
+    },
+    "M-JOINT-EDIT-LONG-GAP": {
+      "extends": "M-JOINT-EDIT-GRID4K",
+      "description": "One source-native delayed internal revisit under six independent background session windows.",
+      "workload": {
+        "placement_dataset": "bench/workloads/joint-edit-long-gap-v1.json",
+        "placement_dataset_sha256": "81f778594bca94f4230e45cdd94b1ea6c46596d9838449b0c58d4e840e862e08"
+      }
+    },
+    "M-JOINT-EDIT-LONG-GAP-76": {
+      "extends": "M-JOINT-EDIT-LONG-GAP",
+      "description": "Same delayed internal revisit with the existing 76% Host KV static split.",
+      "host_kv_percent_by_mode": {
+        "GG": 76
+      }
+    },
+    "M-LAYER-BRANCH-LONG-GAP-MIRROR": {
+      "extends": "M-LAYER-BRANCH-LONG-GAP-REFERENCE",
+      "description": "Reclaim one verified Device-and-SSD-backed Host state only after exact SSD-hit staging is blocked.",
+      "mamba_mirror_source": "analysis/osdi-layer-checkpoint-20261121/isolated-mamba-mirror-v1/libmem_cache-python-abi.so",
+      "mamba_mirror_sha256": "4a76006aa6f5905e75148bb54293c596f90a3808f7c6ac333ec9bd862fe3a17b"
+    },
+    "M-RESTORE-PRESSURE-MIRROR": {
+      "extends": "M-RESTORE-PRESSURE-REFERENCE",
+      "description": "Demand-driven verified mirror recovery in the frozen source-count multi-session pressure cohort.",
+      "mamba_mirror_source": "analysis/osdi-layer-checkpoint-20261121/isolated-mamba-mirror-v1/libmem_cache-python-abi.so",
+      "mamba_mirror_sha256": "4a76006aa6f5905e75148bb54293c596f90a3808f7c6ac333ec9bd862fe3a17b"
+    },
+    "M-RESTORE-HELDOUT-REFERENCE": {
+      "extends": "M-RESTORE-PRESSURE-VICTIM-TRACE",
+      "description": "Unchanged strong GG recovery policy with common causal observation on the held-out natural cohort.",
+      "observe_mamba_backup_victim": true,
+      "hard_seconds": 4300,
+      "workload": {
+        "target_count": 21,
+        "dependency_tail_s": 3480,
+        "total_s": 4060,
+        "placement_dataset": "bench/workloads/restore-admission-heldout-v1.json",
+        "placement_dataset_sha256": "6e26baac1bbed0acbd0627138ddef5f40d0d53418b5332125c7d9c7e8432ae2f"
+      }
+    },
+    "M-RESTORE-HELDOUT-FIXED-RING": {
+      "extends": "M-RESTORE-HELDOUT-REFERENCE",
+      "description": "Same physical pool with two read staging slots reused after native H2D acknowledgement.",
+      "restore_state_ring": 2
+    },
+    "M-RESTORE-HELDOUT-MIRROR": {
+      "extends": "M-RESTORE-HELDOUT-REFERENCE",
+      "description": "Reclaim one verified Host state mirror only when the selected SSD read exhausts native allocation and reclaim.",
+      "fallback_mamba_mirror": true
+    },
+    "M-RESTORE-HELDOUT-ADMISSION-COMMIT": {
+      "extends": "M-RESTORE-HELDOUT-FIXED-RING",
+      "description": "Keep a saturated Host's completed restore in staging through the consumer's native prefill budget checks.",
+      "restore_admission_commit": true
+    },
+    "M-RESTORE-HELDOUT-FIXED-WIRE": {
+      "extends": "M-RESTORE-HELDOUT-FIXED-RING",
+      "description": "Fixed two-slot GG control replaying all realized wire inputs at the source arm's wire times.",
+      "workload": {
+        "target_count": 209,
+        "placement_dataset": "analysis/osdi-restore-component-20261122/contract/fixed-wire-209-v1.json",
+        "placement_dataset_sha256": "55663a1eeb6ac986aa22a35fdeae11ec6acc8315b975557119f4356f7f4b3fbb"
+      }
+    },
+    "M-RESTORE-HELDOUT-WINDOW-WIRE": {
+      "extends": "M-RESTORE-HELDOUT-FIXED-WIRE",
+      "description": "Run exact oversize restores using bounded device staging waves and the same existing credit.",
+      "restore_oversize_waves": true
+    },
+    "M-RESTORE-PRESSURE-FIXED-RING": {
+      "extends": "M-RESTORE-PRESSURE-MIRROR",
+      "description": "Hold two Host state staging slots within the same pool and recycle them after their exact consumer's H2D acknowledgment.",
+      "restore_state_ring": 2
+    },
+    "M-RESTORE-PRESSURE-VICTIM-TRACE": {
+      "extends": "M-RESTORE-PRESSURE-REFERENCE",
+      "description": "Passively identify the exact native Host state victims of ordinary one-slot SSD prefetch eviction.",
+      "observe_mamba_victim": true,
+      "mamba_mirror_source": "analysis/osdi-layer-checkpoint-20261121/native-victim-observer-linux-v2/libmem_cache-victim-observer.so",
+      "mamba_mirror_sha256": "23b88fa58cc9e6e87c4ac5c443d845b496ae7ab2f82ce98681aefb9899bd3939"
+    },
+    "M-RESTORE-PRESSURE-MIRROR-FIRST": {
+      "extends": "M-RESTORE-PRESSURE-VICTIM-TRACE",
+      "description": "For exact foreground SSD restores, prefer verified redundant Host state before native Host-only state eviction.",
+      "prefer_mamba_mirror": true
+    },
+    "M-RESTORE-PRESSURE-REFERENCE": {
+      "extends": "M-LAYER-BRANCH-LONG-GAP-REFERENCE",
+      "description": "Frozen source-count multi-session pressure cohort on the unchanged strong late-read reference.",
+      "hard_seconds": 2650,
+      "workload": {
+        "target_count": 42,
+        "dependency_tail_s": 1800,
+        "total_s": 2400,
+        "response_cap_mib": 256,
+        "placement_dataset": "bench/workloads/state-credit-source-pressure-v1.json",
+        "placement_dataset_sha256": "109d80f5864cbcded8fdb5cd4e7313bdd14c5104926477c99844ff72baff65e5"
+      }
+    },
+    "M-LAYER-BRANCH-LONG-GAP-READ-CREDIT": {
+      "extends": "M-LAYER-BRANCH-LONG-GAP-REFERENCE",
+      "description": "Escrow two existing Host state pool slots for confirmed SSD reads as a static positive control.",
+      "restore_state_credit": 2
+    },
+    "M-LAYER-BRANCH-LONG-GAP-REFERENCE": {
+      "extends": "M-LAYER-BRANCH-REFERENCE",
+      "description": "Two real long-gap Weka branches under 12 frozen independent source windows, with the unchanged strong reference.",
+      "hard_seconds": 1800,
+      "workload": {
+        "target_count": 45,
+        "dependency_tail_s": 900,
+        "total_s": 1470,
+        "placement_dataset": "bench/workloads/layer-branch-long-gap-v2.json",
+        "placement_dataset_sha256": "6400d0632c48a1ca3c98f41b0272bf0eb3328e3a496c1479dcbea67e4c9f37bc"
+      }
+    },
+    "M-LAYER-BRANCH-REFERENCE": {
+      "extends": "M-PUBLISH-SHORT-SERIAL",
+      "description": "Weka double-branch window under independently selected concurrent source sessions, with the unchanged strong reference.",
+      "workload": {
+        "target_count": 32,
+        "dependency_tail_s": 240,
+        "total_s": 890,
+        "placement_dataset": "bench/workloads/layer-branch-pressure-v1.json",
+        "placement_dataset_sha256": "d4211b46b47cc6bfcf88dcd615fa836546cb3e85184461a2e2b119bb70668625"
+      }
+    },
+    "M-PUBLISH-SHORT": {
+      "extends": "M-PUBLISH-PRESSURE",
+      "description": "Naturally short Weka donor, cold working set after producer completion, edited deep revisit.",
+      "workload": {
+        "target_count": 1,
+        "placement_dataset": "bench/workloads/publish-short-barrier-v1.json",
+        "placement_dataset_sha256": "e2324d1980bdba9cf44e67d91b93d60d8d748b7ddc35fd58386c55c0fc6ed34b"
+      }
+    },
+    "M-PUBLISH-SHORT-SERIAL": {
+      "extends": "M-PUBLISH-SHORT",
+      "description": "Retry outstanding native backup components after copy acknowledgements.",
+      "publish_frontier": "serial"
+    },
+    "M-PUBLISH-SHORT-SERIAL-DEVICE": {
+      "extends": "M-PUBLISH-SHORT-SERIAL",
+      "description": "Use a native root miss for a complete Host hit after an empty Device match.",
+      "read_endpoint": "cold"
+    },
+    "M-READ-DEVICE-1K": {
+      "extends": "M-PUBLISH-SHORT-SERIAL",
+      "description": "Use a non-root complete Device checkpoint if Host adds at most 1024 tokens.",
+      "read_endpoint": "gap1024"
+    },
+    "M-READ-DEVICE-4K": {
+      "extends": "M-READ-DEVICE-1K",
+      "description": "Use a non-root complete Device checkpoint if Host adds at most 4096 tokens.",
+      "read_endpoint": "gap4096"
+    },
+    "M-READ-QUIET-DEEP": {
+      "extends": "M-PUBLISH-SHORT-SERIAL",
+      "description": "Original complete Host choice with passive endpoint eligibility on the quiet source-count replay.",
+      "read_endpoint": "observe4096",
+      "workload": {
+        "target_count": 2,
+        "placement_dataset": "bench/workloads/read-choice-quiet-v1.json",
+        "placement_dataset_sha256": "3866507bfe3e6fde061535574b4f719feca42bde99c169b56ad64481c7834b08"
+      }
+    },
+    "M-READ-QUIET-SHALLOW": {
+      "extends": "M-READ-QUIET-DEEP",
+      "description": "Select a complete non-root Device checkpoint on the quiet source-count replay when Host adds up to 4096 tokens.",
+      "read_endpoint": "gap4096"
+    },
+    "M-READ-BUSY-DEEP": {
+      "extends": "M-PUBLISH-SHORT-SERIAL",
+      "description": "Original complete Host choice with passive endpoint eligibility on the busy source-count replay.",
+      "read_endpoint": "observe4096",
+      "workload": {
+        "target_count": 2,
+        "placement_dataset": "bench/workloads/read-choice-busy-v1.json",
+        "placement_dataset_sha256": "890c3f9f91f5f35e0b4ae43354bd69cf990b9008d3b78823896bbf342dde8e31"
+      }
+    },
+    "M-READ-BUSY-SHALLOW": {
+      "extends": "M-READ-BUSY-DEEP",
+      "description": "Select a complete non-root Device checkpoint on the busy source-count replay when Host adds up to 4096 tokens.",
+      "read_endpoint": "gap4096"
+    },
+    "M-READ-QUIET-SSD-SHALLOW": {
+      "extends": "M-READ-QUIET-DEEP",
+      "description": "Retain a non-root device checkpoint after a confirmed small SSD suffix hit, before issuing physical I/O.",
+      "read_endpoint": "ssd_gap1024"
+    },
+    "M-READ-BUSY-SSD-SHALLOW": {
+      "extends": "M-READ-BUSY-DEEP",
+      "description": "Retain a non-root device checkpoint on the busy replay after a confirmed small SSD suffix hit.",
+      "read_endpoint": "ssd_gap1024"
+    },
+    "M-READ-BUSY-DEEP-ORDER": {
+      "extends": "M-READ-BUSY-DEEP",
+      "description": "Native deeper read on the busy replay with consecutive prefill overlap disabled.",
+      "disable_consecutive_prefill_overlap": true
+    },
+    "M-READ-BUSY-SSD-SHALLOW-ORDER": {
+      "extends": "M-READ-BUSY-SSD-SHALLOW",
+      "description": "Device read choice on the same busy replay with consecutive prefill overlap disabled.",
+      "disable_consecutive_prefill_overlap": true
+    },
+    "M-READ-HOST-QUIET-DEEP": {
+      "extends": "M-READ-QUIET-DEEP",
+      "description": "Observe a deeper Host option after eight cold source-count requests, then a shallow version query.",
+      "workload": {
+        "target_count": 2,
+        "placement_dataset": "bench/workloads/read-choice-host-quiet-v2.json",
+        "placement_dataset_sha256": "d82974a4a05bc5f266ad963c9d515167763f7319a150249ba9e48ff2939204cf"
+      }
+    },
+    "M-READ-HOST-QUIET-SHALLOW": {
+      "extends": "M-READ-HOST-QUIET-DEEP",
+      "description": "Choose a non-root complete Device checkpoint in place of a deeper resident Host endpoint on the eight-cold replay.",
+      "read_endpoint": "gap4096"
+    },
+    "M-PUBLISH-SHORT-FRONTIER": {
+      "extends": "M-PUBLISH-SHORT",
+      "description": "Reserve the KV and terminal state of the current native insertion before optional ancestor snapshots.",
+      "publish_frontier": "frontier"
+    },
+    "M-SIBLING-FIXED64": {
+      "extends": "M-SIBLING-NATIVE",
+      "description": "Fidelity-only comparison: the same 24 native GG first calls with 64 generated tokens each.",
+      "workload": {
+        "placement_dataset": "bench/workloads/sibling-first-fixed64.json",
+        "placement_dataset_sha256": "a44c8b17b719acb3f5f7f9c05ad2aa4697b67c70bf3b90a53f7381a576780414"
+      }
+    },
+    "M-SIBLING-NATIVE": {
+      "extends": "M-SIBLING-OBSERVE",
+      "description": "Uninstrumented sibling scheduling on the exact frozen strong GG setup.",
+      "endpoint_handoff": null
+    },
+    "M-SIBLING-EXTERNAL-REF": {
+      "endpoint_handoff": null,
+      "extends": "M-SIBLING-OBSERVE",
+      "description": "Hash-selected unseen source roots, first calls during the first 45 seconds.",
+      "workload": {
+        "target_count": 14,
+        "placement_dataset": "analysis/osdi-live-handoff-20261120/heldout/heldout-first-45-v1.json",
+        "placement_dataset_sha256": "3ffef66ec8c747fad36137e0411d51bc2baba4ea42468c892e22e88f1d0c9ae3"
+      }
+    },
+    "M-SIBLING-EXTERNAL-NOMINATE": {
+      "extends": "M-SIBLING-EXTERNAL-REF",
+      "description": "Demand nomination on the same hash-selected roots.",
+      "endpoint_handoff": "nominate"
+    },
+    "M-PUBLISH-LEAF": {
+      "extends": "M-PUBLISH-PRESSURE",
+      "description": "Prioritize complete shared KV and a single deep state when the native write-through action exceeds staging.",
+      "publish_order": "deepest"
+    },
+    "M-PUBLISH-DEMAND": {
+      "extends": "M-PUBLISH-PRESSURE",
+      "description": "Choose among complete prefixes using the currently queued requests and physical capture budget.",
+      "publish_order": "demand"
+    },
+    "M-PUBLISH-PRESSURE": {
+      "publish_order": "observe",
+      "extends": "M-HELDOUT-PHASE-FINISH",
+      "description": "Strong HQ with protected-finish backup, source output counts and actual parent output append under cold working-set pressure.",
+      "workload": {
+        "target_count": 10,
+        "placement_dataset": "bench/workloads/publish-pressure-v1.json",
+        "placement_dataset_sha256": "b536c7dc7018c6a7b5fac8b45f61ad61c319cdc2dc27cc0e1fe3c598f63b9ddd"
+      }
+    },
+    "M-SIBLING-OBSERVE": {
+      "extends": "M-JOINT-EDIT-GRID4K",
+      "description": "Source-output first calls of concurrent Weka siblings, strong GG with passive endpoint observation.",
+      "endpoint_handoff": "observe",
+      "workload": {
+        "target_count": 24,
+        "placement_dataset": "bench/workloads/sibling-first-v1.json",
+        "placement_dataset_sha256": "322c426cf069bb77ba79ca24bf698defbb7eb8cc071478d0d81ff33480ce562a"
+      }
+    },
+    "M-SIBLING-HANDOFF": {
+      "extends": "M-SIBLING-OBSERVE",
+      "description": "Wait for an existing producer endpoint when a native admission decision would duplicate work.",
+      "endpoint_handoff": "handoff"
+    },
+    "M-SIBLING-NOMINATE": {
+      "extends": "M-SIBLING-OBSERVE",
+      "description": "Allow an arrived sibling to nominate its legal shared endpoint on the running producer.",
+      "endpoint_handoff": "nominate"
+    },
+    "M-HELDOUT-PHASE-86": {
+      "extends": "M-JOINT-EDIT-GRID4K",
+      "description": "Unseen Weka source windows with long-history and frequent-turn cohorts in one continuing service.",
+      "hard_seconds": 1300,
+      "workload": {
+        "target_count": 39,
+        "measurement_s": 420,
+        "dependency_tail_s": 480,
+        "grace_s": 90,
+        "total_s": 1040,
+        "placement_dataset": "bench/workloads/heldout-phase-v1.json",
+        "placement_dataset_sha256": "c34f6db157ecee01422b65c1b0c7fb2914323febf68da48221499221f9d60597"
+      }
+    },
+    "M-HELDOUT-PHASE-FINISH": {
+      "extends": "M-HELDOUT-PHASE-86",
+      "description": "Reuse a protected native prompt checkpoint when finish has no newly tracked state.",
+      "finish_checkpoint_backup": true
+    },
+    "M-PLACEMENT-T2": {
+      "extends": "M-S-T2",
+      "description": "Controlled fixed-arrival 32-root producer/revisit pressure: immutable token IDs, low-to-high fresh-prefill offered load, common lifecycle observation; no CPU tuning.",
+      "coverage_tier": "any_lower_tier",
+      "max_running": 64,
+      "max_parallel_arms": 1,
+      "hard_seconds": 1000,
+      "startup_timeout": 150,
+      "quiescence_timeout": 30,
+      "workload": {
+        "kind": "placement",
+        "placement_dataset": "analysis/osdi-placement-20261118/workload/dataset.json",
+        "target_count": 32,
+        "pressure_count": 0,
+        "inflight_cap": 64,
+        "warm_inflight_cap": 32,
+        "total_s": 550,
+        "duration_s": 420,
+        "grace_s": 90,
+        "warm_timeout_s": 1,
+        "context": 196608,
+        "max_target_turns": null,
+        "pressure_max_main_turns": null,
+        "stop_after_fixed_targets": false,
+        "source_once": true,
+        "phases": [
+          {
+            "label": "low",
+            "seconds": 64,
+            "inflight_cap": 64
+          },
+          {
+            "label": "high",
+            "seconds": 168,
+            "inflight_cap": 64
+          },
+          {
+            "label": "tail",
+            "seconds": 188,
+            "inflight_cap": 64
+          }
+        ],
+        "measurement_s": 420,
+        "placement_dataset_sha256": "57f3d4e1dfa1cfdb654420711702e2c98735a49bd9a41b36eb670b093a9c0602"
+      }
+    }
+  }
+}

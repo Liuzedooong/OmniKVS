@@ -1,0 +1,12 @@
+{
+  "native_slots": 98304,
+  "recurrent_slots": 48,
+  "context": 24576,
+  "max_running_requests": 12,
+  "host_pool_arg_gb_per_rank": 2,
+  "host_cap_mib_per_rank": 4096,
+  "ssd_gib": 24,
+  "hbm_headroom_mib_per_rank": 8192,
+  "cpu_threads_per_rank": 4,
+  "shm_gib": 16
+}

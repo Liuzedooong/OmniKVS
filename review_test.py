@@ -1,0 +1,378 @@
+"""CPU regressions for snapshot projection, replay instrumentation and mechanism audit."""
+import ast
+from collections import deque
+from concurrent.futures import Future
+from contextlib import contextmanager
+from functools import wraps
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Event, Lock, Thread
+import json
+import time
+from types import ModuleType, SimpleNamespace as NS
+from unittest.mock import patch
+
+from assemble import ORIGINS, REPLAY_ENV, digest, write_json
+from evidence import (DRAIN, audit, compare, host_pairs, joined_numerics, paired_forwards,
+                      replay_gpu_trace, triton_replay_changes, verify_replay_arrivals)
+from run import model_file_identity, model_mounts, triton_artifacts
+from workload import dispatch_replay, token_hash, validate_replay
+
+
+def snapshot_projection(root):
+    repo = root / "hf"
+    blobs, snapshot = repo / "blobs", repo / "snapshots" / "rev"
+    blobs.mkdir(parents=True)
+    snapshot.mkdir(parents=True)
+    weights = blobs / "chunk"
+    weights.write_bytes(b"shard")
+    name = "model-00001-of-00001.safetensors"
+    (snapshot / name).symlink_to("../../blobs/chunk")
+    files = {name: model_file_identity(snapshot / name)}
+    mounts = model_mounts(snapshot, files, root / "projection")
+    assert mounts == [(root / "projection", "/model", "readonly"), (weights, f"/model/{name}", "readonly")]
+    assert (root / "projection" / name).stat().st_size == 0
+    weights.write_bytes(b"other")
+    try:
+        model_mounts(snapshot, files, root / "projection")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("changed snapshot passed")
+
+
+def replay_clock():
+    data = [{"id": "seed", "input_ids": [1], "max_new_tokens": 1, "arrival_s": 0},
+            {"id": "child", "input_ids": [2], "max_new_tokens": 1, "arrival_s": 1, "after": [{"id":"seed","at":"end","delay_s":0}]},
+            {"id": "third", "input_ids": [3], "max_new_tokens": 1, "arrival_s": 2}]
+    contract = validate_replay(json.dumps(data), {"context": 8})
+    clock = [0]
+    due = {}
+    def send(name, prompt, new, salt):
+        future = Future()
+        due[future] = clock[0] + (5 if name == "seed" else 1)
+        return future
+    def wait_for(jobs, timeout, return_when):
+        future = min(jobs, key=due.get)
+        next_time = min(clock[0] + timeout, due[future])
+        clock[0] = next_time
+        done = {job for job in jobs if due[job] <= next_time}
+        for job in done:
+            job.set_result({"ended_mono_ns": int(due[job] * 1e9)})
+        return done, set(jobs) - done
+    outputs, offered, start = dispatch_replay(contract, send, monotonic=lambda: clock[0], await_any=wait_for)
+    assert set(outputs) == {"seed", "child", "third"}
+    assert {k: v["offered_s"] for k, v in offered.items()} == {"seed": 0, "third": 2, "child": 5}
+    result = {name: {"start_mono_ns": int(w["offered_s"] * 1e9),
+                     "ended_mono_ns": int((5 if name == "seed" else w["offered_s"] + 1) * 1e9)}
+              for name, w in offered.items()}
+    assert verify_replay_arrivals({"start_mono_s": start, "requests": offered}, contract, result) == [0, 0, 0]
+    offered["child"]["offered_s"] = 2
+    try:
+        verify_replay_arrivals({"start_mono_s": start, "requests": offered}, contract, result)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("dependency offer before the producer finished passed")
+
+
+def live_causal_replay(root):
+    from workload import replay
+
+    child_seen = Event()
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            rid = request["rid"]
+            self.send_response(200)
+            self.end_headers()
+            row = {"meta_info": {"id": rid, "completion_tokens": 1}, "output_ids": [42]}
+            self.wfile.write(("data: " + json.dumps(row) + "\n\n").encode())
+            self.wfile.flush()
+            if rid == "smoke-parent":
+                assert child_seen.wait(2), "first-token child did not issue before parent completion"
+            elif rid == "smoke-child":
+                child_seen.set()
+            self.wfile.write(b"data: [DONE]\n\n")
+
+        def log_message(self, *args):
+            pass
+
+    root.mkdir()
+    wire = root / "wire.json"
+    write_json(wire, [
+        {"id": "parent", "arrival_s": 0, "input_ids": [1], "max_new_tokens": 1},
+        {"id": "child", "arrival_s": 0, "input_ids": [1, 2], "max_new_tokens": 1,
+         "after": [{"id": "parent", "at": "first_token", "delay_s": 0}]},
+        {"id": "join", "arrival_s": 0, "input_ids": [1, 2, 3], "max_new_tokens": 1,
+         "after": [{"id": "parent", "at": "end", "delay_s": 0},
+                   {"id": "child", "at": "end", "delay_s": 0}]},
+    ])
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            result, _ = replay(root, server.server_port, {"context": 16}, wire, on_complete=lambda: None)
+        finally:
+            server.shutdown()
+            thread.join()
+    assert result["parent"]["first_mono_ns"] <= result["child"]["start_mono_ns"] < result["parent"]["ended_mono_ns"]
+    assert result["join"]["start_mono_ns"] >= max(result[key]["ended_mono_ns"] for key in ("parent", "child"))
+
+
+def triton_census(root):
+    cache = root / "triton"
+    cache.mkdir(parents=True)
+    artifact = cache / "same.cubin"
+    artifact.write_bytes(b"original")
+    (cache / "removed.ptx").write_text("startup")
+    a = triton_artifacts(root)
+    replay_start = time.monotonic()
+    artifact.write_bytes(b"changed!")
+    (cache / "removed.ptx").unlink()
+    last_response = time.monotonic_ns()
+    b = triton_artifacts(root)
+    (cache / "drain.cubin").write_bytes(b"late")
+    c = triton_artifacts(root)
+    changes = triton_replay_changes({"before_replay": a, "after_responses": b, "after_drain": c},
+                                   replay_start, last_response)
+    through = changes["through_response_census"]
+    assert through["rewritten"] == ["same.cubin"] and through["removed"] == ["removed.ptx"]
+    assert changes["after_response_census_through_drain"]["added"] == ["drain.cubin"]
+
+
+def service_trace_hooks(path, *, full, replay):
+    """Run the actual installed wrapper with fake backend and clock on CPU."""
+    methods = ("_apply_cache_action", "evict_for_alloc", "_evict_device_next_node", "_evict_device_leaf", "_demote")
+    old = lambda *args, **kwargs: None
+    native = lambda *args, **kwargs: NS(can_run_cuda_graph=False)
+    tree = type("Cache", (), dict.fromkeys(methods, old))
+    scheduler = type("Scheduler", (), {"get_next_batch_to_run": old, "_add_request_to_queue": old})
+    worker = type("TpModelWorker", (), {"forward_batch_generation": native})
+    decode_windows, receipts = [], []
+
+    @contextmanager
+    def observe(ordinary):
+        yield ["sample"]
+
+    root = "sglang.srt."
+    modules = {
+        root + "managers.scheduler": {"Scheduler": scheduler},
+        root + "managers.tp_worker": {"TpModelWorker": worker},
+        root + "mem_cache": {"allocation": NS(alloc_paged_token_slots_extend=old),
+                             "unified_radix_cache": NS(UnifiedRadixCache=tree)},
+        "native_decode_page": {"observe_rebuilds": observe,
+                               "graph_replayed": lambda pages, **kw: decode_windows.append(pages)},
+        "resident": {"ACTIVE": {}},
+        "osdi_tp8_live": {"wants_shared_witness": lambda: True, "is_shared_witness": lambda step: step == 2},
+    }
+    stubs = {name: ModuleType(name) for name in modules}
+    for name, attrs in modules.items():
+        vars(stubs[name]).update(attrs)
+    parsed = ast.parse(path.read_text(), filename=str(path))
+    functions = {node.name: node for node in parsed.body if isinstance(node, ast.FunctionDef)}
+    parsed.body = [functions[name] for name in ("begin", "end", "install")]
+    recorded = []
+    clock = NS(cuda=NS(Event=lambda **kw: NS(record=recorded.append)))
+    scope = dict(wraps=wraps, _anchor=object(), _TP8_NUMERICS=full and not replay, _TP8_REPLAY=replay,
+                 time=time, torch=clock, _pending=deque(), _lock=Lock())
+    exec(compile(parsed, str(path), "exec"), scope)
+    codec_stream = object()
+    scope["end"](scope["begin"](codec_stream), "encode", stream=codec_stream)
+    assert recorded == ([] if replay else [codec_stream, codec_stream])
+    assert len(scope["_pending"]) == (0 if replay else 1)
+    scope["end"] = lambda event, kind, **kw: receipts.append((kind, kw))
+
+    def mode(extend):
+        return NS(is_extend=lambda: extend, is_decode=lambda: not extend)
+
+    reqs = [NS(rid=rid, output_ids=[]) for rid in ("left", "right", "ordinary")]
+    backend = NS(full_attn_backend=type("TritonAttnBackend", (), {})(),
+                 linear_attn_backend=type("GDNAttnBackend", (), {})())
+    runner = NS(attn_backend=backend, prefill_attention_backend_str="triton",
+                decode_attention_backend_str="triton", decode_cuda_graph_runner=None)
+    with patch.dict("sys.modules", stubs):
+        scope["install"]()
+        assert (tree._apply_cache_action is old) == replay and (scheduler._add_request_to_queue is old) == replay
+        w = worker()
+        w.model_runner = runner
+        for step in (1, 2):
+            w.forward_batch_generation(NS(reqs=reqs, forward_mode=mode(False), forward_iter=step))
+        w.forward_batch_generation(NS(reqs=reqs, forward_mode=mode(True), forward_iter=3,
+                                      extend_num_tokens=6, extend_lens=[1, 2, 3], decoding_reqs=[]))
+    expected = ["prefill"] if replay else ["strict_triton_decode"] * (2 if full else 1) + ["prefill"]
+    assert [kind for kind, _ in receipts] == expected
+    assert decode_windows == ([["sample"]] if full and not replay else [])
+    assert receipts[-1][1]["extend_tokens"] == 6
+
+
+def ranking_and_join():
+    base = dict(event="tp2_native_restore_queued", node=9, receipt_id=99, monotonic_ns=1,
+                rid="match", attempt_id=1, kv_tokens=256, recurrent_source_refs=1)
+    ack = dict(event="tp2_native_restore_h2d_ack", node=9, receipt_id=99, monotonic_ns=2)
+    assert host_pairs([ack, base]) == set()
+    assert host_pairs([base, dict(ack, node=10)]) == set()
+    assert host_pairs([base, ack, dict(base, rid="reused_id", monotonic_ns=3)]) == {("match", 1, 256)}
+    readers = ["left", "right"]
+    batch = dict(event="missing_suffix_strict_multi_forward", phase="decode", shared_rows=2, ordinary_rows=1,
+                 host_expanded_pages=32, private_rids=readers, step=9, forward_iter=12)
+    gpu = dict(event="hq_cuda_interval", operation="strict_triton_decode", dense="TritonAttnBackend",
+               forward_iter=12, start_ns=1, end_ns=2, rids=[*readers, "ordinary"])
+    numeric = dict(event="tp8_shared_row_numerics", passed=True, forward_iter=12, layer=3,
+                   begin=0, end=32, readers=readers)
+    both = [batch, gpu, dict(numeric, rid="left"), dict(numeric, rid="right")]
+    assert len(joined_numerics(both, paired_forwards(both))) == 1
+    stale = [*both[:-1], dict(numeric, rid="right", forward_iter=13)]
+    assert joined_numerics(stale, paired_forwards(stale)) == {}
+    unrelated = [*both[:-1], dict(numeric, rid="right", begin=32, end=64)]
+    assert joined_numerics(unrelated, paired_forwards(unrelated)) == {}
+    reports = {i: {"pid": 400 + i} for i in range(8)}
+    extend = dict(gpu, operation="prefill", rids=["left", "decode"], extend_lens=[256, 1],
+                  extend_tokens=257, decoding_rids=["decode"], linear="GDNAttnBackend")
+    gpu_rows = [dict(extend, pid=400 + i, tp_rank=i) for i in reports]
+    contract = {"a": {"rid": "left", "prompt_tokens": 256}}
+    receipt = replay_gpu_trace(gpu_rows, reports, contract)
+    assert receipt["pass"] and receipt["requests"]["left"]["prefill_input_tokens"] == 256
+    assert not replay_gpu_trace(gpu_rows[:-1], reports, contract)["pass"]
+    assert not replay_gpu_trace([dict(r, extend_lens=[9999, 1], extend_tokens=0) for r in gpu_rows],
+                                reports, contract)["pass"]
+    assert not replay_gpu_trace([*gpu_rows[:-1], dict(gpu_rows[-1], rids=["left", "other"],
+                                                     decoding_rids=["other"])], reports, contract)["pass"]
+
+
+def adoption_audit(run):
+    (run / "sse").mkdir(parents=True)
+    contracts, outputs, snapshots, trace = {}, {}, {}, []
+    for name, tier in [("host-return", "host"), ("ssd-return", "storage")]:
+        rid = f"smoke-{name}"
+        sse = run / "sse" / f"{name}.sse"
+        sse.write_text("data: " + json.dumps({"meta_info": {"id": rid, "completion_tokens": 1,
+                       "cached_tokens": 256, "cached_tokens_details": {tier: 256}},
+                       "output_ids": [12]}) + "\n\ndata: [DONE]\n\n")
+        contracts[name] = {"rid": rid, "max_new_tokens": 1, "cache_expectation": {"tier": tier, "min_tokens": 256}}
+        outputs[name] = {"tokens": [12], "sse_sha256": digest(sse), "cache_tokens": {tier: 256, "total": 256},
+                         "ended_ns": 9_000_000_000}
+    write_json(run / "requests.json", contracts)
+    write_json(run / "outputs.json", outputs)
+    write_json(run / "mounts.json", {"arm": "strong-gg", "independent": False})
+    write_json(run / "profile.json", {"hbm_headroom_mib_per_rank": 1, "ssd_gib": 48})
+    for rank in range(8):
+        pid = 200 + rank
+        write_json(run / f"rank-{rank}-ready.json", dict(rank=rank, tp_size=8, pid=pid))
+        snapshots[rank] = dict(pid=pid, tp_rank=rank, time_unix=11, components={
+            k: dict(applicable=k != "ssd_cleaner_active" or rank == 0, known=True, count=0) for k in DRAIN
+        }, hbm=dict(peak_allocated_bytes=2**20, peak_reserved_bytes=2**21, free_bytes=2**22, total_bytes=2**23))
+        def row(event, **kwargs):
+            trace.append(dict(event=event, pid=pid, tp_rank=rank, **kwargs))
+        row("osdi_tp_storage_ssd_verified", key_suffix=f"_model_{rank}_8", cleaner_owner=(rank == 0),
+            component_key_examples=[f"key-{rank}-{k}" for k in ("k", "v", "temporal", "conv")])
+        row("rev15_tp2_final_ready_registration")
+        row("osdi_frontier_step")
+        row("tp2_native_restore_queued", rid="smoke-host-return", attempt_id=2, node=5, receipt_id=pid,
+            kv_tokens=256, recurrent_source_refs=1, monotonic_ns=1)
+        row("tp2_native_restore_h2d_ack", node=5, receipt_id=pid, monotonic_ns=2)
+        row("tp2_ssd_native_host_commit", rid="smoke-ssd-return", attempt_id=2, loaded_start=0,
+            loaded_tokens=256, logical_keys_sha256="same", synchronized_aux_hits={"mamba": 1})
+        row("tp2_ssd_native_span_taken", rid="smoke-ssd-return", attempt_id=2, loaded_start=0, loaded_tokens=256)
+        row("rev18_ssd_measure", allocated_bytes=4096)
+        row("timing_issue", where="first_probe")
+    write_json(run / "physical-drain.json", {"after": 10, "ranks": snapshots})
+    def publish(events):
+        (run / "host-compression.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events))
+    publish(trace)
+    assert audit(run)["pass"]
+    publish([row for row in trace if (row["tp_rank"], row["event"]) != (7, "tp2_ssd_native_span_taken")])
+    missed = audit(run)
+    assert not missed["pass"] and missed["ranks"][7]["ssd_adoption"]["status"] == "未触发"
+    publish(trace)
+    sse = run / "sse/ssd-return.sse"
+    content = sse.read_text()
+    sse.write_text(content.replace('"storage": 256', '"storage": 0'))
+    outputs["ssd-return"].update(cache_tokens={"storage": 0, "total": 256}, sse_sha256=digest(sse))
+    write_json(run / "outputs.json", outputs)
+    assert not audit(run)["pass"], "SSD token adoption reported without serving-time storage credit"
+
+
+def replay_audit(root):
+    for arm in ORIGINS:
+        (root / arm).mkdir(parents=True)
+        write_json(root / arm / "audit.json", {"pass": True})
+    wire = root / "wire.json"
+    write_json(wire, [{"id": "only", "input_ids": [42], "max_new_tokens": 1, "arrival_s": 4}])
+    receipt = {"rid": "smoke-only", "prompt_tokens": 1, "input_sha256": token_hash([42]),
+               "max_new_tokens": 1, "salt": "osdi122b-replay"}
+    arrivals = {"start_mono_s": 100, "requests": {"only": {"planned_s": 4, "offered_s": 4}}}
+    for arm in ORIGINS:
+        lane = root / f"{arm}-replay"
+        (lane / "sse").mkdir(parents=True)
+        sse = lane / "sse/only.sse"
+        sse.write_text('data: {"meta_info":{"id":"smoke-only","completion_tokens":1},"output_ids":[12]}\n'
+                       'data: [DONE]\n')
+        write_json(lane / "workload.json", {"sha256": digest(wire)})
+        write_json(lane / "requests.json", {"only": receipt})
+        write_json(lane / "outputs.json", {"only": {
+            "tokens": [12], "cache_tokens": {"total": 0}, "sse_sha256": digest(sse),
+            "start_mono_ns": 104_000_000_000, "first_mono_ns": 105_000_000_000,
+            "ended_mono_ns": 106_000_000_000, "ended_ns": 100_000_000_000,
+        }})
+        write_json(lane / "profile.json", {"context": 16, "ssd_gib": 48, "hbm_headroom_mib_per_rank": 1})
+        write_json(lane / "launch.json", {"preflight": "same"})
+        write_json(lane / "command.json", {"env": {**REPLAY_ENV, "TRITON_CACHE_DIR": "/run/osdi/triton"}})
+        write_json(lane / "replay-arrivals.json", arrivals)
+        write_json(lane / "triton-replay.json", {
+            key: {"files": {}, "unstable": [], "started_mono_ns": ns, "ended_mono_ns": ns}
+            for key, ns in zip(("before_replay", "after_responses", "after_drain"),
+                               (99_000_000_000, 107_000_000_000, 109_000_000_000))})
+        hbm = dict(peak_allocated_bytes=2**20, peak_reserved_bytes=2**21, free_bytes=2**22, total_bytes=2**23)
+        snaps, events = {}, []
+        for rank in range(8):
+            pid = 800 + rank
+            write_json(lane / f"rank-{rank}-ready.json", {"pid": pid, "rank": rank, "tp_size": 8})
+            snaps[rank] = {"pid": pid, "tp_rank": rank, "time_unix": 110, "hbm": hbm, "components": {
+                k: dict(applicable=k != "ssd_cleaner_active" or rank == 0, known=True, count=0) for k in DRAIN}}
+            events.append(dict(event="hq_cuda_interval", operation="prefill", pid=pid, tp_rank=rank,
+                               dense="TritonAttnBackend", linear="GDNAttnBackend", forward_iter=18,
+                               start_ns=1, end_ns=1_000_001, rids=["smoke-only"], extend_lens=[1],
+                               extend_tokens=1, decoding_rids=[]))
+        write_json(lane / "physical-drain.json", {"after": 100, "ranks": snaps})
+        (lane / "host-compression.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events))
+        (lane / "rev18-ssd.jsonl").write_text('{"event":"rev18_ssd_measure","allocated_bytes":4096}\n')
+    result = compare(root, wire)
+    assert result["pass"] and result["steady_state_verified"] is False
+    weak = root / "full-replay"
+    launch_env = {"env": {**REPLAY_ENV, "TRITON_CACHE_DIR": "/run/osdi/triton"}}
+    launch_env["env"]["OSDI_TP_STORAGE_PROFILE_VOTES"] = "1"
+    write_json(weak / "command.json", launch_env)
+    try:
+        compare(root, wire)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("inconsistent replay instrumentation passed")
+    launch_env["env"].update(REPLAY_ENV)
+    write_json(weak / "command.json", launch_env)
+    trace = weak / "host-compression.jsonl"
+    trace.write_text("".join(trace.read_text().splitlines(keepends=True)[:-1]))
+    assert not compare(root, wire)["pass"]
+    write_json(weak / "replay-arrivals.json", {"start_mono_s": 100,
+                                             "requests": {"only": {"planned_s": -1, "offered_s": -1000}}})
+    try:
+        compare(root, wire)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("forged arrival passed the replay comparison")
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory(prefix="osdi122b-review-") as temp:
+        root = Path(temp).resolve()
+        snapshot_projection(root)
+        replay_clock()
+        live_causal_replay(root / "live-replay")
+        triton_census(root / "census")
+        ranking_and_join()
+        adoption_audit(root / "audit")
+        replay_audit(root / "replay")
+    print("PASS snapshot projection, open-loop replay clock, Triton census, GPU receipts and mechanism audit")
