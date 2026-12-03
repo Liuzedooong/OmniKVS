@@ -1,0 +1,998 @@
+{
+  "schema": "h20_progress_evidence_v1",
+  "as_of": "2026-12-03T11:19:00+08:00",
+  "scope": "阶段摘要；非正式性能结果。原始日志保留在实验归档，未随本文上传。",
+  "upstream_commit": "08ba7e582bcbdd2e4f2536b68a6bba345c78a84c",
+  "onsite_revision": "repo-full-v3-r8",
+  "formal_started": false,
+  "nodes": {
+    "224": {
+      "lanes": {
+        "independent": {
+          "requests_completed": 48,
+          "original_audit_pass": true,
+          "required_rank_checks": {
+            "0": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "1": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "2": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "3": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "4": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "5": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "6": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "7": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            }
+          },
+          "archive": {
+            "bytes": 479747415,
+            "sha256": "ed8b969653d20ffcba9babe5dc408ea1e1b0f25325a8d526c508f44e3a44ff2f",
+            "files": 95,
+            "payload_verified": true,
+            "name": "full-v3-r8-v01--independent-receipts-v01.tar.gz"
+          },
+          "evidence": [
+            {
+              "file": "receipts/full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/audit.json",
+              "bytes": 513271,
+              "sha256": "2ddf6fa4346e64cae7cbb4350cf97872c7aef2e12eb1def32d9ca04dabb80eac"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/requests.json",
+              "bytes": 11268,
+              "sha256": "6fc49cabd5107fd22d22aed5cb9e7666952ccc5eef677ab7bd1c8edd28c711a5"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/outputs.json",
+              "bytes": 183345,
+              "sha256": "017ca4193efb899130d13a81032136d6b538320a67b46ff79d438fae1b93ecd2"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/physical-drain.json",
+              "bytes": 59975,
+              "sha256": "a3bbeb277ce077b5ed03aaf8d506676e06d9659bf6aa988166c8a689fbf2e5e0"
+            }
+          ],
+          "successor_cache_tokens": {
+            "device": 0,
+            "host": 88064,
+            "storage": 0,
+            "total": 88064
+          },
+          "supplemental_publication": {
+            "pass": true,
+            "base_audit_pass": true,
+            "issues": [],
+            "actual_successor_cache_tokens": {
+              "device": 0,
+              "host": 88064,
+              "storage": 0,
+              "total": 88064
+            },
+            "required_endpoint_tokens": 88064,
+            "publisher_prompt_tokens": 86272,
+            "publisher_output_tokens": 2048
+          }
+        },
+        "full": {
+          "requests_completed": 48,
+          "original_audit_pass": false,
+          "required_rank_checks": {
+            "0": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "1": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "2": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "3": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "4": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "5": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "6": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "7": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            }
+          },
+          "archive": {
+            "bytes": 482351704,
+            "sha256": "ea957b733c83fc8404e6437a177eafa4774b5dc4cdd2951ef43dd5ceb289e988",
+            "files": 106,
+            "payload_verified": true,
+            "name": "full-v3-r8-v01--full-audit-failure-receipts-v01.tar.gz"
+          },
+          "evidence": [
+            {
+              "file": "receipts/full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/audit.json",
+              "bytes": 632548,
+              "sha256": "30ed5c33cc611a9261ce7647a44d3b908289943a79deff172b53dc5f731621a4"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/requests.json",
+              "bytes": 11268,
+              "sha256": "6fc49cabd5107fd22d22aed5cb9e7666952ccc5eef677ab7bd1c8edd28c711a5"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/outputs.json",
+              "bytes": 182263,
+              "sha256": "26e683676890460bbfe7a8f2047eab41612f4dc80ddc2f70f21188f965cb9aa9"
+            },
+            {
+              "file": "receipts/full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/physical-drain.json",
+              "bytes": 59974,
+              "sha256": "7ea54f02f12eb0e68585cd839c9a3e6f6e4840356521f3dd2651d3b4a4f67a8b"
+            }
+          ],
+          "successor_cache_tokens": {
+            "device": 0,
+            "host": 88064,
+            "storage": 0,
+            "total": 88064
+          },
+          "supplemental_publication": {
+            "pass": false,
+            "base_audit_pass": false,
+            "issues": [
+              "original_mechanism_audit_not_passed"
+            ],
+            "actual_successor_cache_tokens": {
+              "device": 0,
+              "host": 88064,
+              "storage": 0,
+              "total": 88064
+            },
+            "required_endpoint_tokens": 88064,
+            "publisher_prompt_tokens": 86272,
+            "publisher_output_tokens": 2048
+          }
+        }
+      },
+      "paired_comparison": {
+        "total": 48,
+        "equal": 40,
+        "different": 8,
+        "all_input_contracts_equal": true,
+        "differences": [
+          {
+            "request": "mixed-peer-1",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 7,
+            "input_sha256": "e9b05fd545e78116df96a7ce1ad8976d90010764e59fe955145adfd0b8733e4a"
+          },
+          {
+            "request": "mixed-peer-2",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 35,
+            "input_sha256": "cbc1170262951fb32c0d589ea504eac393be5d11fc1775b98d760d32eb8354fb"
+          },
+          {
+            "request": "mixed-peer-3",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 622,
+            "input_sha256": "4306b58c26ef4a331e9e524e8e5a15f60f48223989f32c1577ae628753a0ad3f"
+          },
+          {
+            "request": "pure-peer-0",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 698,
+            "input_sha256": "c69b62c0f70fec6283ec2d36d76d091caa3e7ae75b83fdce17472149927a66fe"
+          },
+          {
+            "request": "pure-peer-1",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 26,
+            "input_sha256": "650db8ad7432394bfabcfc1f0ec4cf9ee77768bdd5ed91bba952cf6a97f3a456"
+          },
+          {
+            "request": "pure-peer-2",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 30,
+            "input_sha256": "eb9b3db7e5d04958ec97dbe05dca5d4e17c5f82cda179accca864b03e3f3e1b8"
+          },
+          {
+            "request": "pure-peer-3",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 18,
+            "input_sha256": "b3195483c60834f57cb06d5de405de0457a47ceae66c5e9f85cacb1dedbf07ad"
+          },
+          {
+            "request": "successor",
+            "output_tokens": 8,
+            "first_difference_index_zero_based": 0,
+            "input_sha256": "c3f5182328ee48b1bb6d6e92d9fbf1c8d9202b90e471a1609b2beab7930f132d"
+          }
+        ]
+      }
+    },
+    "230": {
+      "lanes": {
+        "independent": {
+          "requests_completed": 48,
+          "original_audit_pass": true,
+          "required_rank_checks": {
+            "0": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "1": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "2": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "3": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "4": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "5": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "6": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "7": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            }
+          },
+          "archive": {
+            "bytes": 479592548,
+            "sha256": "c3ceeba5df28e1ca1f3cfaa54275d9a19c859eace9cada921aae4ef8e8139b04",
+            "files": 94,
+            "payload_verified": true,
+            "name": "full-v3-r8-v01--independent-receipts-v01.tar.gz"
+          },
+          "evidence": [
+            {
+              "file": "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/audit.json",
+              "bytes": 513271,
+              "sha256": "a8703779c874c8f5f898ec66a30f764faf03fbadb5f7f1ec808d11d090fafea0"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/requests.json",
+              "bytes": 11268,
+              "sha256": "6fc49cabd5107fd22d22aed5cb9e7666952ccc5eef677ab7bd1c8edd28c711a5"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/outputs.json",
+              "bytes": 183569,
+              "sha256": "eac61cdcbe6a78c0332db4043be7af06fabc76376bfde1d357d7c4799973da95"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/physical-drain.json",
+              "bytes": 59974,
+              "sha256": "a80880ab020f7daa50110c9566b61580a03811cca894b4aa7881a84155228288"
+            }
+          ],
+          "successor_cache_tokens": {
+            "device": 0,
+            "host": 88064,
+            "storage": 0,
+            "total": 88064
+          },
+          "supplemental_publication": {
+            "pass": true,
+            "base_audit_pass": true,
+            "issues": [],
+            "actual_successor_cache_tokens": {
+              "device": 0,
+              "host": 88064,
+              "storage": 0,
+              "total": 88064
+            },
+            "required_endpoint_tokens": 88064,
+            "publisher_prompt_tokens": 86272,
+            "publisher_output_tokens": 2048
+          }
+        },
+        "full": {
+          "requests_completed": 48,
+          "original_audit_pass": false,
+          "required_rank_checks": {
+            "0": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "1": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "2": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "3": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "4": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "5": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "6": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            },
+            "7": {
+              "four_component_async_ack": "已触发",
+              "hbm": "已触发",
+              "host_adoption": "已触发",
+              "incremental_publication": "已触发",
+              "mixed_graph_stock_peer_numerics": "已触发",
+              "mixed_prefix": "已触发",
+              "physical_drain": "已触发",
+              "pure_host": "已触发",
+              "single_rolling_graph_limits": "已触发",
+              "ssd_adoption": "已触发",
+              "ssd_namespace": "已触发",
+              "successor_endpoint": "已触发"
+            }
+          },
+          "archive": {
+            "bytes": 478648099,
+            "sha256": "435c034436c18462d304a67e3f120a284051de09189ca74e8ef910970d3da6e6",
+            "files": 105,
+            "payload_verified": true,
+            "name": "full-v3-r8-v01--full-audit-failure-receipts-v01.tar.gz"
+          },
+          "evidence": [
+            {
+              "file": "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/audit.json",
+              "bytes": 632544,
+              "sha256": "62fb92e5bbfc7d55de84e734674b6719ac3a9c2aade1b85ba69697d8a85b6864"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/requests.json",
+              "bytes": 11268,
+              "sha256": "6fc49cabd5107fd22d22aed5cb9e7666952ccc5eef677ab7bd1c8edd28c711a5"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/outputs.json",
+              "bytes": 182424,
+              "sha256": "828c44cf753f4850d9c891fe9c14c1d49808bbc4c98f6e1dd30978c6a4e3af8f"
+            },
+            {
+              "file": "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/physical-drain.json",
+              "bytes": 59974,
+              "sha256": "f1e6ac5d8ba340452efebd55e25090e051f279ecbc0a89bf68b736589ae18949"
+            }
+          ],
+          "successor_cache_tokens": {
+            "device": 0,
+            "host": 88064,
+            "storage": 0,
+            "total": 88064
+          },
+          "supplemental_publication": {
+            "pass": false,
+            "base_audit_pass": false,
+            "issues": [
+              "original_mechanism_audit_not_passed"
+            ],
+            "actual_successor_cache_tokens": {
+              "device": 0,
+              "host": 88064,
+              "storage": 0,
+              "total": 88064
+            },
+            "required_endpoint_tokens": 88064,
+            "publisher_prompt_tokens": 86272,
+            "publisher_output_tokens": 2048
+          }
+        }
+      },
+      "paired_comparison": {
+        "total": 48,
+        "equal": 44,
+        "different": 4,
+        "all_input_contracts_equal": true,
+        "differences": [
+          {
+            "request": "pure-peer-0",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 698,
+            "input_sha256": "c69b62c0f70fec6283ec2d36d76d091caa3e7ae75b83fdce17472149927a66fe"
+          },
+          {
+            "request": "pure-peer-1",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 26,
+            "input_sha256": "650db8ad7432394bfabcfc1f0ec4cf9ee77768bdd5ed91bba952cf6a97f3a456"
+          },
+          {
+            "request": "pure-peer-2",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 30,
+            "input_sha256": "eb9b3db7e5d04958ec97dbe05dca5d4e17c5f82cda179accca864b03e3f3e1b8"
+          },
+          {
+            "request": "pure-peer-3",
+            "output_tokens": 1024,
+            "first_difference_index_zero_based": 18,
+            "input_sha256": "b3195483c60834f57cb06d5de405de0457a47ceae66c5e9f85cacb1dedbf07ad"
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "source-r8-manifest.json",
+      "bytes": 103790,
+      "sha256": "81f91649e0a108d210146d4ae329cf56d5d013fcd9921f46bc2b414938cca515"
+    },
+    {
+      "file": "input/formal-wire-v02.json",
+      "bytes": 9548227,
+      "sha256": "757f511de57982aae10b0ce9a50f6346f4b8b8c0fad165d98713db5d02269c06"
+    },
+    {
+      "file": "onsite-r5-full-geometry.patch",
+      "bytes": 32568,
+      "sha256": "f6315d0036228cad8ba228676808b6c7aa3cfeb10344ce0c51645ae61a6aca81"
+    },
+    {
+      "file": "onsite-r7-reference-installation.patch",
+      "bytes": 5308,
+      "sha256": "b2b497a6d78a6bdd25346e877bf90150b30007eff527667716e009d9740ed14f"
+    },
+    {
+      "file": "onsite-r8-successor-fixture.patch",
+      "bytes": 4206,
+      "sha256": "68d528bdfde3dc391c46ae2228a32f8abe1d9ecef838b85967e7fc2953cbf769"
+    },
+    {
+      "file": "analysis/pressure-qualified/window-summary.json",
+      "bytes": 17907,
+      "sha256": "de71ca384d82847c0042b33325abd1d312164dd5c4860f781113a6b7386fbd23"
+    },
+    {
+      "file": "agent230/high-r8-diagnostic/batch-transition-summary.json",
+      "bytes": 3068,
+      "sha256": "09ad7cc173abdba7175d35a28a1c7c61edc49824d7aeb912eb21d95a29fefe83"
+    },
+    {
+      "file": "agent230/high-r8-diagnostic/candidate-manifest.json",
+      "bytes": 950,
+      "sha256": "1efb33a7dcbd89b6d81eeff2197aeab0120b2c1c1f3e6ffa30b595b1be47fe13"
+    },
+    {
+      "file": "agent230/high-r8-diagnostic/cpu-test-result.json",
+      "bytes": 562,
+      "sha256": "5e58c9cdaaab06d544d3612bb463997b5c18386e96d5722f0c8500e6ad185814"
+    },
+    {
+      "file": "agent230/publication_path.py",
+      "bytes": 13687,
+      "sha256": "9a63d5b93b2a8b35f856936cdf5f4c95533fb0511c4c07df46c7c52ee221f372"
+    },
+    {
+      "file": "agent230/node224-full-v3-r8-v01-full-publication-path.json",
+      "bytes": 17832,
+      "sha256": "dbf04bbff58d66e7e68864f68de19e076dd4b896f3077b853d49a61de838c0ec"
+    },
+    {
+      "file": "agent230/node224-full-v3-r8-v01-independent-publication-path.json",
+      "bytes": 17785,
+      "sha256": "4dc2c936ccb0b09c43213c4e97bd93bc285a753a18b4dee2fb609f336998b470"
+    },
+    {
+      "file": "agent230/node230-full-v3-r8-v01-full-publication-path.json",
+      "bytes": 17832,
+      "sha256": "1038e9f6b23421b327837718ded88301b1cd2fb1e2b8e4f8605f5bd6ddbc1340"
+    },
+    {
+      "file": "agent230/node230-full-v3-r8-v01-independent-publication-path.json",
+      "bytes": 17785,
+      "sha256": "334327a84580a1c565c7c8afd3e6cddc7db707ffc42f6f80e9c7ae662ec9765b"
+    }
+  ],
+  "batch_transition_evidence": {
+    "independent": {
+      "trace_sha256": {
+        "residency.jsonl": "ae2803d12597e6c8edf72b07522895f003e173d68a2ca2da6d588c69314d0922",
+        "host-compression.jsonl": "a9a0f3957124929d861b86e9e7e67e60bf0ba255366fef74cdc0f72a6005178c"
+      },
+      "batch_transitions": [
+        {
+          "forward_iter": 1087,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3"
+          ],
+          "graph_bs": 4,
+          "output_done": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1325494
+        },
+        {
+          "forward_iter": 1090,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3",
+            "smoke-pure-reader-0"
+          ],
+          "graph_bs": 8,
+          "output_done": [
+            3,
+            3,
+            3,
+            3,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1348559
+        },
+        {
+          "forward_iter": 1412,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3",
+            "smoke-pure-reader-1"
+          ],
+          "graph_bs": 8,
+          "output_done": [
+            324,
+            324,
+            324,
+            324,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1349061
+        }
+      ]
+    },
+    "full": {
+      "trace_sha256": {
+        "residency.jsonl": "242a22960ce86a96ff969127a5d6586e3a02ac795d6cfec7705ed5ddf75a0f58",
+        "host-compression.jsonl": "604ad8d41358f410e7240014c8f306ca82228e0f5b6d07cf4819c54078f6d4a5"
+      },
+      "batch_transitions": [
+        {
+          "forward_iter": 1087,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3"
+          ],
+          "graph_bs": 4,
+          "output_done": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1321944
+        },
+        {
+          "forward_iter": 1091,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3",
+            "smoke-pure-reader-0"
+          ],
+          "graph_bs": 8,
+          "output_done": [
+            4,
+            4,
+            4,
+            4,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1348263
+        },
+        {
+          "forward_iter": 1413,
+          "rids": [
+            "smoke-pure-peer-0",
+            "smoke-pure-peer-1",
+            "smoke-pure-peer-2",
+            "smoke-pure-peer-3",
+            "smoke-pure-reader-1"
+          ],
+          "graph_bs": 8,
+          "output_done": [
+            325,
+            325,
+            325,
+            325,
+            0
+          ],
+          "_trace": "host-compression.jsonl",
+          "_line": 1348796
+        }
+      ]
+    }
+  },
+  "pressure_pilot": {
+    "requests": 19,
+    "input_tokens": 1745216,
+    "output_tokens": 29600,
+    "request_specific_capacity_wait_count": 9,
+    "host_revisit_tokens": 134656,
+    "reader_peer_overlap_seconds": 89.370361402,
+    "ordinary_output_updates_during_overlap": 2514,
+    "ssd_adoption_verified": false,
+    "performance_comparison": false
+  },
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 96
+  },
+  "diagnostic": {
+    "run": "r8-attention-diagnostic-v01",
+    "started": "2026-12-03T11:16:41+08:00",
+    "status_at_cutoff": "preflight passed; model startup",
+    "gpu_result_verified": false,
+    "formal_run": false
+  }
+}
