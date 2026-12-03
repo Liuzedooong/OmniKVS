@@ -38,7 +38,12 @@
 - **`backend_study_gdn_prefill.py`**：
   - 配合 `--linear-attn-prefill-backend flashinfer` 保留 `extra_buffer` 中段状态跟踪与稀疏走核见证（动态 GDN 层数）。
 - **`patch_worker.py`**：
-  - 对本仓库 `runtime/arms/full/overlay/...` 与 `vendor/sglang-runtime.tar.gz` 全量锚点校验的 patcher，同时支持 `full` 臂与 stock `raw`/`naive`/`strong-gg` 臂。
+  - 对本仓库 `runtime/arms/full/overlay/...` 与 `vendor/sglang-runtime.tar.gz` 全部 **12 个文件**锚点校验的 patcher，覆盖：
+    - **数据面（9 文件）**：`full` 臂的 `triton_backend.py`、`multi_worker.py`、`rolling_private.py`、`decode_cuda_graph_runner.py`，stock 臂（`raw`/`naive`/`strong-gg`）的 `triton_backend.py`、`decode_cuda_graph_runner.py`，以及共享的 `prefill_cuda_graph_runner.py`、`gdn_backend.py`、`gdn_flashinfer.py`。
+    - **控制面（3 文件，`full` 臂必打）**：
+      - `patch_full_ceiling_guard`：修复 `allow_rolling_shape` 仅查 `running_batch.is_empty()` 漏查 `and not adder.can_run_list` 导致超 slab 大请求被误塞入 Host-mapped PCIe 流式 decode 的 bug；将旧 Triton 的 `BACKFILL_NS=25s / HOLD_S=30s` 缩紧至 FA3 默认 `8s / 10s`（支持 `OSDI_BACKFILL_NS` / `OSDI_HOLD_S` 覆盖）；新增 EASY-Backfilling 影子时间辅助函数 `head_shadow_steps()`。
+      - `patch_full_rolling_capacity_cost`：将 `MAX_HOLD_S` 从 `30.0s` 调整为 FA3 默认 `10.0s`（支持 `OSDI_MAX_HOLD_S` 覆盖，其余 4 个步耗参数仍从 `OSDI_H20_WAIT_PRICES` 动态读取）。
+      - `patch_full_scheduler`：在 `hard_sweep_changed` 与 `get_new_batch_prefill` 接入双卡/多卡 `tp2_unanimous` 一致性保护的 EASY-Backfilling 影子时间守卫（当运行中长请求物理阻塞队头时，允许 `req_left <= 0.8 * shadow_steps` 的短后继继续利用空闲原生 KV 槽，彻底消除 132s 级队列空转且保证零饥饿）。
 
 ---
 

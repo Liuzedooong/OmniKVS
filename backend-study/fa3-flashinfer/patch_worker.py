@@ -448,10 +448,173 @@ def update_server_args(argv: list[str], *, gdn_prefill: bool = True, gdn_decode:
     return updated
 
 
+# ---------------------------------------------------------------------------
+# 4. Control Plane (Full arm): Oversized Rolling Guard, FA3 Horizons & EASY-Backfilling
+# ---------------------------------------------------------------------------
+
+
+def patch_full_ceiling_guard(source: str) -> str:
+    """Patch Full arm's `ceiling_guard.py` for FA3+FlashInfer GDN control-plane stability.
+
+    Fixes two critical control-plane bugs observed on H200 FA3+FlashInfer 200-req runs:
+      1. `allow_rolling_shape`: require BOTH `running_batch.is_empty()` AND `not adder.can_run_list`
+         before admitting an oversized (`missing > GPU slab cap`) request into Host-mapped PCIe
+         streaming. Previously, when `running_batch` emptied while another request had already
+         entered `can_run_list` on the same tick, a 233k request slipped into PCIe streaming.
+      2. Scale Triton-era `BACKFILL_NS` (25 s) and `HOLD_S` (30 s) to FA3 defaults (8 s / 10 s,
+         overridable via `OSDI_BACKFILL_NS` / `OSDI_HOLD_S`) and add textbook EASY-Backfilling
+         `head_shadow_steps(head, running_batch, allocator)` so short followers can utilize idle
+         native KV slots while a long running peer physically blocks the queue head.
+    """
+    source = replace(
+        source,
+        """BACKFILL_NS = 25_000_000_000
+HOLD_S = 30""",
+        """import os as _os
+BACKFILL_NS = int(_os.environ.get("OSDI_BACKFILL_NS", str(8_000_000_000)))
+HOLD_S = float(_os.environ.get("OSDI_HOLD_S", "10"))""",
+    )
+    source = replace(
+        source,
+        """    fits = (
+        shape.missing <= cap
+        or adder.running_batch.is_empty()
+        or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
+    )""",
+        """    fits = (
+        shape.missing <= cap
+        or (adder.running_batch.is_empty() and not adder.can_run_list)
+        or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
+    )""",
+    )
+    helper = '''
+
+def head_shadow_steps(head, running_batch, allocator):
+    """Return EASY-Backfilling shadow steps before running peers free enough native pool for head.
+
+    Returns 0 whenever the currently running batch does NOT physically prevent `head`
+    from fitting natively in `allocator.size` (preserving strict anti-starvation).
+    """
+    if head is None or running_batch is None or running_batch.is_empty():
+        return 0
+    head_need = len(getattr(head, "origin_input_ids", ()))
+    if head_need <= 0 or head_need > allocator.size:
+        return 0
+    peers = []
+    total_pinned = 0
+    for req in running_batch.reqs:
+        if req is head or req.finished():
+            continue
+        kv = getattr(req, "kv", None)
+        committed = (getattr(kv, "kv_committed_len", 0) or 0) or len(getattr(req, "origin_input_ids", ()))
+        left = max(1, req.sampling_params.max_new_tokens - len(req.output_ids))
+        peers.append((left, committed))
+        total_pinned += committed
+    if allocator.size - total_pinned >= head_need:
+        return 0
+    peers.sort(key=lambda item: item[0])
+    freed = 0
+    for left, committed in peers:
+        freed += committed
+        if allocator.size - (total_pinned - freed) >= head_need:
+            return left
+    return peers[-1][0] if peers else 0
+'''
+    return source + helper
+
+
+def patch_full_rolling_capacity_cost(source: str) -> str:
+    """Scale `MAX_HOLD_S` from Triton-era 30 s to FA3-era 10 s (overridable via `OSDI_MAX_HOLD_S`)."""
+    return replace(
+        source,
+        "MAX_HOLD_S = 30.0",
+        'MAX_HOLD_S = float(os.environ.get("OSDI_MAX_HOLD_S", "10.0"))',
+    )
+
+
+def patch_full_scheduler(source: str) -> str:
+    """Patch Full arm's `scheduler.py` with TP-unanimous EASY-Backfilling shadow-time support."""
+    # 1. Reopen hard sweep when a new follower arrives while a running peer physically shadows head
+    source = replace(
+        source,
+        "                    before_deadline = time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS\n",
+        """                    before_deadline = (
+                        time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
+                        or ceiling_guard.head_shadow_steps(head, running_batch, self.token_to_kv_pool_allocator) > 0
+                    )
+""",
+    )
+    # 2. Evaluate EASY-Backfilling shadow time after BACKFILL_NS expires
+    old_head = """        tp2_head_before_deadline = True
+        for timing_position, req in enumerate(self.waiting_queue):
+            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
+                tp2_head_before_deadline = tp2_unanimous(
+                    self.tree_cache, "backfill_head_deadline",
+                    (tp2_head.rid, tp2_head_handle.attempt_id),
+                    now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
+                if not tp2_head_before_deadline:
+                    break"""
+    new_head = """        tp2_head_before_deadline = True
+        tp2_shadow_steps = 0
+        tp2_shadow_active = False
+        for timing_position, req in enumerate(self.waiting_queue):
+            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
+                tp2_head_before_deadline = tp2_unanimous(
+                    self.tree_cache, "backfill_head_deadline",
+                    (tp2_head.rid, tp2_head_handle.attempt_id),
+                    now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
+                if not tp2_head_before_deadline:
+                    tp2_shadow_steps = ceiling_guard.head_shadow_steps(
+                        tp2_head, running_batch, self.token_to_kv_pool_allocator)
+                    tp2_shadow_active = tp2_unanimous(
+                        self.tree_cache, "backfill_head_shadow",
+                        (tp2_head.rid, tp2_head_handle.attempt_id),
+                        tp2_shadow_steps > 0)
+                    if not tp2_shadow_active:
+                        break
+            if (enable_tp2_bypass and timing_position >= 1
+                    and not tp2_head_before_deadline and tp2_shadow_active):
+                req_left = max(1, req.sampling_params.max_new_tokens - len(req.output_ids))
+                shadow_ok = tp2_unanimous(
+                    self.tree_cache, "backfill_follower_shadow",
+                    (req.rid, req.cache_request_handle.attempt_id, timing_position),
+                    req_left <= int(tp2_shadow_steps * 0.8))
+                if not shadow_ok:
+                    continue"""
+    source = replace(source, old_head, new_head)
+
+    # 3. Propagate EASY-Backfilling allowance into prefetch candidate check
+    source = replace(
+        source,
+        "backfill=enable_tp2_bypass and tp2_head_before_deadline and not _osdi_chunked_active,",
+        "backfill=enable_tp2_bypass and (tp2_head_before_deadline or tp2_shadow_active) and not _osdi_chunked_active,",
+    )
+
+    # 4. Allow multi_blocked_backfill at timing_position==0 when EASY shadow is active
+    old_can_try = """                can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active
+                           and adder.new_chunked_req is None and req not in adder.can_run_list
+                           and tp2_head_before_deadline
+                           and (timing_position != 0 or now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
+                           and adder.budget_state() == AddReqResult.CONTINUE)"""
+    new_can_try = """                head_shadow = (
+                    ceiling_guard.head_shadow_steps(tp2_head, running_batch, self.token_to_kv_pool_allocator)
+                    if timing_position == 0 else 0
+                )
+                can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active
+                           and adder.new_chunked_req is None and req not in adder.can_run_list
+                           and (tp2_head_before_deadline or tp2_shadow_active)
+                           and (timing_position != 0
+                                or now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
+                                or head_shadow > 0)
+                           and adder.budget_state() == AddReqResult.CONTINUE)"""
+    return replace(source, old_can_try, new_can_try)
+
+
 def verify_repo(repo_root: Path) -> dict:
     """Dry-run every patcher against this repository's pinned Full overlay & SGLang tarball."""
     results = {}
     ls = repo_root / "runtime/arms/full/overlay/worker/launch-sources"
+    sched = repo_root / "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py"
     tar_path = repo_root / "vendor/sglang-runtime.tar.gz"
 
     full_files = {
@@ -470,6 +633,18 @@ def verify_repo(repo_root: Path) -> dict:
         "full/rolling_private.py": (
             (ls / "rolling_private.py").read_text(),
             patch_full_rolling_private,
+        ),
+        "full/ceiling_guard.py": (
+            (ls / "ceiling_guard.py").read_text(),
+            patch_full_ceiling_guard,
+        ),
+        "full/rolling_capacity_cost.py": (
+            (ls / "rolling_capacity_cost.py").read_text(),
+            patch_full_rolling_capacity_cost,
+        ),
+        "full/scheduler.py": (
+            sched.read_text(),
+            patch_full_scheduler,
         ),
     }
     for name, (src, fn) in full_files.items():

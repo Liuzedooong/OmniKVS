@@ -21,8 +21,10 @@ from collections import namedtuple
 from contextlib import contextmanager
 from contextvars import ContextVar
 import math
+import os
 from pathlib import Path
 import sys
+import types
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -560,10 +562,105 @@ class GDNSM90DynamicGeometryTest(unittest.TestCase):
         self._verify_gdn(2, 8, 198)
 
 
+class ControlPlaneFA3PatchTest(unittest.TestCase):
+    def _load_patched_ceiling_guard(self):
+        src = (REPO_ROOT / "runtime/arms/full/overlay/worker/launch-sources/ceiling_guard.py").read_text()
+        patched = patch_worker.patch_full_ceiling_guard(src)
+        ns = {}
+        # Provide minimal rolling_capacity_cost & full_tp stubs for isolated unit execution
+        fake_cost = types.ModuleType("rolling_capacity_cost")
+        fake_cost._prices = None
+        fake_cost.MIN_RELATIVE_SAVING = 0.15
+        fake_tp = types.ModuleType("full_tp")
+        fake_tp.request = lambda req: req.rid
+        fake_tp.unanimous = lambda _tag, _scope, val: bool(val)
+        old_cost = sys.modules.get("rolling_capacity_cost")
+        old_tp = sys.modules.get("full_tp")
+        sys.modules["rolling_capacity_cost"] = fake_cost
+        sys.modules["full_tp"] = fake_tp
+        try:
+            exec(compile(patched, "ceiling_guard_patched.py", "exec"), ns)
+        finally:
+            if old_cost is None:
+                sys.modules.pop("rolling_capacity_cost", None)
+            else:
+                sys.modules["rolling_capacity_cost"] = old_cost
+            if old_tp is None:
+                sys.modules.pop("full_tp", None)
+            else:
+                sys.modules["full_tp"] = old_tp
+        return ns
+
+    def test_allow_rolling_shape_blocks_oversized_when_can_run_list_nonempty(self):
+        ns = self._load_patched_ceiling_guard()
+        old_cap = os.environ.get("OSDI_SLAB_ROLLING_MAX_TOKENS")
+        old_tp = sys.modules.get("full_tp")
+        fake_tp = types.ModuleType("full_tp")
+        fake_tp.request = lambda req: req.rid
+        fake_tp.unanimous = lambda _tag, _scope, val: bool(val)
+        sys.modules["full_tp"] = fake_tp
+        os.environ["OSDI_SLAB_ROLLING_MAX_TOKENS"] = "32768"
+        try:
+            req = types.SimpleNamespace(rid="req-o128")
+            shape = types.SimpleNamespace(head=0, missing=233472)
+            emitted = []
+            emit = lambda name, **kw: emitted.append((name, kw))
+            # running_batch empty, but can_run_list already holds another req on the same tick -> MUST REJECT!
+            adder_busy = types.SimpleNamespace(
+                running_batch=types.SimpleNamespace(is_empty=lambda: True),
+                can_run_list=[object()],
+            )
+            self.assertFalse(ns["allow_rolling_shape"](adder_busy, req, shape, emit))
+            self.assertEqual(emitted[-1][1]["reason"], "exceeds_gpu_slab_rolling_cap")
+            # Both running_batch and can_run_list empty -> liveness fallback still allowed
+            adder_empty = types.SimpleNamespace(
+                running_batch=types.SimpleNamespace(is_empty=lambda: True),
+                can_run_list=[],
+            )
+            self.assertTrue(ns["allow_rolling_shape"](adder_empty, req, shape, emit))
+        finally:
+            if old_tp is None:
+                sys.modules.pop("full_tp", None)
+            else:
+                sys.modules["full_tp"] = old_tp
+            if old_cap is None:
+                os.environ.pop("OSDI_SLAB_ROLLING_MAX_TOKENS", None)
+            else:
+                os.environ["OSDI_SLAB_ROLLING_MAX_TOKENS"] = old_cap
+
+    def test_head_shadow_steps_easy_backfilling(self):
+        ns = self._load_patched_ceiling_guard()
+        allocator = types.SimpleNamespace(size=393216)
+        head = types.SimpleNamespace(origin_input_ids=[0] * 234880)
+        # Long peer o009-i13 (180k committed, 11000 left) physically blocks 235k head (393k - 180k = 213k < 235k)
+        long_peer = types.SimpleNamespace(
+            finished=lambda: False,
+            kv=types.SimpleNamespace(kv_committed_len=180000),
+            origin_input_ids=[0] * 166208,
+            sampling_params=types.SimpleNamespace(max_new_tokens=13753),
+            output_ids=[0] * 2753,
+        )
+        short_peer = types.SimpleNamespace(
+            finished=lambda: False,
+            kv=types.SimpleNamespace(kv_committed_len=104000),
+            origin_input_ids=[0] * 104000,
+            sampling_params=types.SimpleNamespace(max_new_tokens=500),
+            output_ids=[0] * 100,
+        )
+        rb_blocked = types.SimpleNamespace(is_empty=lambda: False, reqs=[long_peer, short_peer])
+        self.assertEqual(ns["head_shadow_steps"](head, rb_blocked, allocator), 11000)
+        # Once only short_peer (104k) remains, 393k - 104k = 289k >= 235k -> shadow is 0 (no bypass past deadline!)
+        rb_fits = types.SimpleNamespace(is_empty=lambda: False, reqs=[short_peer])
+        self.assertEqual(ns["head_shadow_steps"](head, rb_fits, allocator), 0)
+        # Default FA3 horizons
+        self.assertEqual(ns["BACKFILL_NS"], 8_000_000_000)
+        self.assertEqual(ns["HOLD_S"], 10.0)
+
+
 class RepoPatchAnchorTest(unittest.TestCase):
     def test_all_patch_anchors_match_and_compile_against_omnikvs_repo(self):
         results = patch_worker.verify_repo(REPO_ROOT)
-        self.assertEqual(len(results), 9)
+        self.assertEqual(len(results), 12)
         self.assertTrue(all(v == "ok" for v in results.values()))
 
 
