@@ -532,6 +532,12 @@ def adoption_audit(run):
         (run / "host-compression.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events))
     publish(trace)
     assert audit(run)["pass"]
+    write_json(run / "command.json", {"env": {"OSDI_PREFETCH_TIMING": "early"}})
+    assert not audit(run)["pass"], "late trace must not qualify early Strong-GG"
+    publish([dict(row, where="enqueue") if row["event"] == "timing_issue" else row for row in trace])
+    assert audit(run)["pass"]
+    write_json(run / "command.json", {"env": {"OSDI_PREFETCH_TIMING": "late"}})
+    publish(trace)
     # Missing a component, changing its generation, or accepting an early ACK
     # must fail even though a registration counter could still be positive.
     publish([row for row in trace if not (row["tp_rank"] == 7 and row["event"] == "rev15_frame_sealed" and row.get("component") == "conv")])
@@ -598,6 +604,14 @@ def replay_audit(root):
         (lane / "rev18-ssd.jsonl").write_text('{"event":"rev18_ssd_measure","allocated_bytes":4096}\n')
     result = compare(root, wire)
     assert result["pass"] and result["steady_state_verified"] is False
+    write_json(root / "raw-replay/triton-seed.json", {"policy": "compiler-only"})
+    try:
+        compare(root, wire)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("mixed cold/seeded replay accepted")
+    (root / "raw-replay/triton-seed.json").unlink()
     weak = root / "full-replay"
     launch_env = {"env": {**REPLAY_ENV, "TRITON_CACHE_DIR": "/run/osdi/triton"}}
     launch_env["env"]["OSDI_TP_STORAGE_PROFILE_VOTES"] = "1"

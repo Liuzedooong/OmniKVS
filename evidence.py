@@ -301,6 +301,11 @@ def audit(run, reference=None):
             "drain fence predates the final SSE")
     arm = read_json(run / "mounts.json")["arm"]
     full = arm == "full"
+    command_path = run / "command.json"
+    # Historical fixtures predate command receipts and used late Strong-GG.
+    timing_policy = (read_json(command_path)["env"].get("OSDI_PREFETCH_TIMING", "late")
+                     if command_path.exists() else "late")
+    require(timing_policy in {"early", "late"}, "unknown prefetch timing policy")
     # User policy (2026-12-02): keep the original raw cache policy. A miss is
     # an observed baseline outcome, not a reason to tune its cache split.
     cache_adoption_required = arm != "raw"
@@ -375,7 +380,9 @@ def audit(run, reference=None):
             "ssd_adoption": classified(sorted(ssd), expected=cache_adoption_required),
             "host_adoption": classified(sorted(host), expected=cache_adoption_required),
             "late_read": classified(len([r for r in items(ev, "timing_issue") if r.get("where") != "enqueue"]),
-                                    expected=arm == "strong-gg"),
+                                    expected=arm == "strong-gg" and timing_policy == "late"),
+            "early_enqueue": classified(len([r for r in items(ev, "timing_issue") if r.get("where") == "enqueue"]),
+                                        expected=arm == "strong-gg" and timing_policy == "early"),
             "bounded_waves": classified(len(items(ev, "osdi_restore_wave_verified")), expected=False),
             "ordinary_direct": classified(len(items(ev, "osdi_native_batch_kv_group")), expected=False),
             "pure_host": classified(sorted({r["rid"] for r in adopted if r["head_tokens"] == 0
@@ -467,6 +474,7 @@ def compare(out, workload_path):
     raw = workload_path.read_bytes()
     replay_sha = sha256(raw).hexdigest()
     stats, output_groups, inputs, run_ids = {}, {}, [], []
+    cache_policies = []
     drain_ok_all = True
     performance_evidence = True
     for arm in ORIGINS:
@@ -494,6 +502,8 @@ def compare(out, workload_path):
         require(all(env.get(key) == value for key, value in REPLAY_ENV.items())
                 and env.get("TRITON_CACHE_DIR") == "/run/osdi/triton",
                 f"{arm} replay instrumentation or Triton cache changed")
+        seeded = (run / "triton-seed.json").is_file()
+        cache_policies.append("same-arm-compiler-seeded" if seeded else "cold")
         timing = replay_gpu_trace(rows(run / "host-compression.jsonl"), receipts, contract)
         hbm = {i: drain["ranks"][str(i)].get("hbm", {}) for i in RANKS}
         hbm_ok = all(row.get("free_bytes", 0) >= profile["hbm_headroom_mib_per_rank"] * 2**20
@@ -541,6 +551,7 @@ def compare(out, workload_path):
                           segments_from_replay_start_s=segments, joins_from_replay_start_s=joins,
                           drain_after_last_response_s=drain_after_response_s,
                           dispatch_lag_ms={p: percentile(delays, p) for p in (50, 95)},
+                          compiler_cache_policy=cache_policies[-1],
                           triton_cache_changes=compilation,
                           prefill_gpu=timing, hbm_by_rank=hbm, hbm_pass=hbm_ok,
                           ssd_peak_bytes=ssd_peak, ssd_pass=ssd_ok, ssd_errors=ssd_errors,
@@ -550,6 +561,7 @@ def compare(out, workload_path):
         inputs.append(contract)
     require(all(ri == run_ids[0] for ri in run_ids) and all(c == inputs[0] for c in inputs),
             "replay budget, device or request contract drift")
+    require(len(set(cache_policies)) == 1, "mixed cold and compiler-seeded replay policies")
     differences = {}
     for arm in ORIGINS:
         if arm == "full":
@@ -564,7 +576,9 @@ def compare(out, workload_path):
                   passed_performance_evidence=bool(performance_evidence),
                   workload_sha256=replay_sha, profile=run_ids[0][0], arms=stats,
                   observation_policy=REPLAY_ENV, steady_state_verified=False,
-                  scope="One cold replay per fresh worker. Request intervals include in-window compilation and remaining observation.")
+                  compiler_cache_policy=cache_policies[0],
+                  scope=("One replay per fresh worker with empty history; compiler cache policy: "
+                         + cache_policies[0] + ". Request intervals include any in-window compilation and remaining observation."))
     result["pass"] = drain_ok_all and performance_evidence
     write_json(out / "four-arm.json", result)
     return result
