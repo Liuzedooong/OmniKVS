@@ -1,5 +1,7 @@
 # OmniKVS
 
+> **重要更新（2026-12-03 12:16）**：针对 `084ffe7e` 报告的八卡 `paired_token_equality` 失败与正式四臂前 5 项性能/公平性必查隐患，已发布完整排查与改进指南，请先阅读：**[H20 八卡问题诊断、改进指导与正式四臂前必查清单](H20_TP8_REVIEW_AND_NEXT_STEPS.md)**。
+
 Document timestamp: 2026-12-02 Asia/Shanghai  
 Status: Release candidate · On-device qualification pending  
 Scope: H20 分支。八卡 TP8 / EP1 运行包，以及八卡和十六卡的 AgentX 负载构造。
