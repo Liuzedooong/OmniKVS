@@ -1,0 +1,42 @@
+{
+  "reference": "fc8132b288ec69d19f6bf565d4bd1d5bf6311860",
+  "arm": "strong-gg",
+  "patches": [
+    {
+      "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/layers/attention/triton_backend.py",
+      "patcher": "patch_stock_triton_backend",
+      "before_sha256": "9924224f0dd4150fe1fc9ef7de6a556c49857608792479379179a973436762c1",
+      "after_sha256": "e3b2a7bd625fd4653905970141ff448fbbbe5d5c12e47cf905c0d3a1ec9d8812"
+    },
+    {
+      "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "patcher": "patch_stock_decode_runner",
+      "before_sha256": "1ec64d53550012a006d2fb7acbcabeefb6d3a3729864373d870314aed19f94cd",
+      "after_sha256": "f6c91055c1236db286dc05610bd198abf8d0b5688a217a465404a268f6156602"
+    },
+    {
+      "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py",
+      "patcher": "patch_prefill_runner",
+      "before_sha256": "3f9c35d036ed8c4469c262f6cc00084987deafc9787721d5d3475e93dcafcd6f",
+      "after_sha256": "f9a0ad17eb8697f4b19e290ed81dd9dc2818c85615d1d8c0bc802c2587fe3387"
+    },
+    {
+      "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/layers/attention/linear/gdn_backend.py",
+      "patcher": "patch_gdn_backend",
+      "before_sha256": "c12e054cbe9f85cf15b0590a8ea7e3e175f62121160c3f548e0aa7ce71d1af0d",
+      "after_sha256": "6c06f368c568857f4cf791b0e9313eed5bd98fb92207edad07598b94f794ede3"
+    },
+    {
+      "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py",
+      "patcher": "patch_gdn_flashinfer",
+      "before_sha256": "6db787654af7953b5572520b9b1b048f8939e3587e8fdb287e82bcce4d168b02",
+      "after_sha256": "5e42f1e81705caba0cf0ee82dac9d283474ac3b0f88dac8421334626c4cce8cc"
+    }
+  ],
+  "helpers": {
+    "backend_study_gdn_prefill.py": "0d4dafcdc883def832c3c9b334f6fc1417016520b07a9a8633c6a80a373c58a0",
+    "backend_study_gdn_decode.py": "e91bb8fc30975bf065120cb069e7d17e3d76f391dbe460237882c6bf8880f076",
+    "backend_study_fa3.py": "a2b2f103fad04251feb4ca3795b927624d05a42b5beac9cb5d2e19ec68d3ec46"
+  },
+  "scope": "candidate requires GPU qualification; shared backend in all four arms; Full also includes the reference control-plane patches"
+}

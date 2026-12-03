@@ -1,0 +1,15 @@
+--- r2/fit_prices.py
++++ r4/fit_prices.py
+@@ -73,8 +73,10 @@
+   duration=(x['ready_observed_ns']-x['start_ns'])/1e9;bracket=(x['ready_observed_ns']-x['last_notready_ns'])/1e9
+   assert duration>0;brackets.append(bracket)
+   if max_bracket_fraction is not None:assert bracket/duration<=max_bracket_fraction, 'restore ready polling bracket too wide'
+-  codes=[r['code'] for r in x['components']];assert codes.count(1)==2 and codes.count(2)==1 and codes.count(0)>=1, 'missing actual K/V/GDN/conv transfer groups'
+-  assert all(r['layers']>0 and r['slots']>0 for r in x['components']);samples.append(duration);tokens.append(x['tokens'])
++  actual=sorted((r['pool'],r['code'],r['slots'],r['page_size'],r['layers']) for r in x['components'])
++  expected=sorted([('OptimizedMHAHost',1,x['tokens']//256,256,12)]*2+[('OptimizedMambaHost',2,1,1,36),('OptimizedMambaHost',0,1,1,36)]*2)
++  assert actual==expected, 'actual K/V and two recurrent/conv destinations do not match the frozen Qwen runtime'
++  samples.append(duration);tokens.append(x['tokens'])
+  assert len(set(tokens))==1
+  return dict(tokens=tokens[0],seconds=max(samples),role=spec['role'],identity=cfg['identity'],hashes=hashes,ready_observed_upper_bound=True,poll_bracket_s=brackets)
+ 

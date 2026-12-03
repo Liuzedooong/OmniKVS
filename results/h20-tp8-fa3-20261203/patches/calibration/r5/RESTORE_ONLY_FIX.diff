@@ -1,0 +1,36 @@
+--- calibrate_worker.py
++++ calibrate_restore_only.py
+@@ -47,7 +47,10 @@
+ lengths=[8192,16384,32768,24576];cases=[]
+ for length in lengths:
+  name=f'price-{length}-reader';rid='smoke-'+name
+- cases.append(dict(side=opt.side,case_id=f'{opt.side}-rep{opt.replica}-{length}',pair_id=f'rep{opt.replica}-{length}',rids=[rid],focal_rid=rid,start_progress=[32],steps=32,measure_restore=opt.side=='native',output_dir=f'/run/osdi/price-cases/{length}'))
++ cases.append(dict(side='restore',case_id=f'restore-after-first-use-{length}',pair_id=f'restore-after-first-use-{length}',rids=[rid],focal_rid=rid,start_progress=[0],steps=2,measure_restore=True,output_dir=f'/run/osdi/price-cases/{length}'))
++# The observed first restore is recorded separately, never a fit sample.
++prime_rid='smoke-price-prime-reader'
++cases.insert(0,dict(side='restore',case_id='restore-first-use-excluded',pair_id='restore-first-use-excluded',rids=[prime_rid],focal_rid=prime_rid,start_progress=[0],steps=2,measure_restore=True,output_dir='/run/osdi/price-cases/prime'))
+ cfg=dict(tp_size=8,backend=['fa3','flashinfer'],carrier_backend='triton',identity=identity,prepare_device_cache=True,native_slots=profile['native_slots'],recurrent_slots=profile['recurrent_slots'],cases=cases)
+ runner.write_json(run/'price-config.json',cfg);runner.write_json(run/'CALIBRATION_OVERLAY.json',dict(patches=patches,identity=identity,side=opt.side,replica=opt.replica,scope='same input and one-reader cohort at output progress 32..63; autoregressive history recorded; not bitwise full-state equivalence',production_source_unchanged=True))
+ # The dedicated hook holds elastic views for the same bounded rolling window.
+@@ -63,15 +66,19 @@
+   stream=runner.workload.Stream(run,args.port)
+   def settle():runner.wait_drain(run,ranks,time.time(),alive=lambda:process.poll() is None)
+   try:
++   prime=runner.workload.ids('price-prime-seed',8192)
++   stream.send('price-prime-seed',prime+[4600],1).result(timeout=420);settle()
++   stream.send('price-prime-reader',prime+runner.workload.ids('price-prime-tail',256),1).result(timeout=420);settle()
++   runner.write_json(run/'FIRST_USE_EXCLUSION.json',{'excluded_case':'prime','reason':'prior actual first restoration0.467s versus later0.105..0.138s makes frozen linear fit negative; retain first-use cost separately','production_cold_policy_changed':False,'all_measured_readers_device_evicted':True,'no_decode_repetition':True})
+    for length in lengths:
+     prefix=runner.workload.ids(f'price-{length}-seed',length)
+     stream.send(f'price-{length}-seed',prefix+[4600],1).result(timeout=420);settle()
+     # The opt-in scheduler hook uses the existing Device eviction API before
+     # this reader's admission; Host remains intact in both paired sides.
+-    stream.send(f'price-{length}-reader',prefix+runner.workload.ids(f'price-{length}-tail',256),256).result(timeout=420);settle()
++    stream.send(f'price-{length}-reader',prefix+runner.workload.ids(f'price-{length}-tail',256),1).result(timeout=420);settle()
+   finally:stream.close()
+   after=max(x['ended_ns'] for x in stream.out.values())/1e9;drain=runner.wait_drain(run,ranks,after,alive=lambda:process.poll() is None);runner.write_json(run/'physical-drain.json',{'after':after,'ranks':drain})
+-  runner.write_json(run/'CALIBRATION_REQUESTS_COMPLETE.json',{'pass':True,'requests':len(stream.out),'side':opt.side,'replica':opt.replica,'prices_fitted':False})
++  runner.write_json(run/'CALIBRATION_REQUESTS_COMPLETE.json',{'pass':True,'requests':len(stream.out),'side':'restore-only','replica':opt.replica,'prices_fitted':False,'first_use_recorded_separately':True,'measured_cases':4,'decode_cohorts_reused_from_prior_workers':True})
+ except BaseException as exc:
+  runner.write_json(run/'failure.json',{'error':repr(exc),'traceback':traceback.format_exc()});raise
+ finally:

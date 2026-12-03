@@ -1,0 +1,5 @@
+arm,node,trace_pending,device_tokens,device_requests,host_tokens,host_requests,storage_tokens,storage_requests,rank0_submitted_extend_tokens,rank0_submitted_range_overlap_tokens,server_reported_retractions,ssd_in_window_sampled_peak_allocated_bytes,ssd_cleaner_delete_events_in_window,ssd_errors_all_run,peak_allocated_bytes_max_rank,peak_reserved_bytes_max_rank,final_drain_free_bytes_min_rank,triton_ptx_cubin_files_added,triton_files_rewritten,triton_files_removed,triton_after_response_through_drain_added
+raw,224,False,3778816,75,1442048,29,307200,8,10280256,0,0,90409635840,48,0,40194930688,41167093760,56679858176,18,0,0,0
+naive,224,False,2595072,50,7144448,85,170240,1,5898560,0,0,87039463424,5,0,40204604928,41280339968,56216387584,24,0,0,0
+strong-gg,230,False,3306496,70,4458496,77,0,0,8043328,0,0,92040228864,6,0,41308336128,42253418496,55241211904,26,0,0,0
+full,224,False,3015936,60,6415616,74,0,0,6376768,0,0,87673937920,6,0,41183315968,42102423552,55371235328,34,0,0,0

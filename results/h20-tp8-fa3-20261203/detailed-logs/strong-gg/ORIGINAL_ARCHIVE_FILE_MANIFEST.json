@@ -1,0 +1,1499 @@
+{
+  "files": [
+    {
+      "path": "fa3-v05-strong-230-harness-r1/ARCHIVED_SCRATCH_CLEANUP.json",
+      "bytes": 234,
+      "sha256": "b34b39a18140b829cf9ea89f41020c26ff24d4dae310cfbca17cab2f4b87ab28"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/PATCH.diff",
+      "bytes": 1232,
+      "sha256": "ff5233c1d4a0c2d74490dab34140d7ade3621996b29b996bc0cb3b44af4ba506"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/PROCESS.json",
+      "bytes": 2250,
+      "sha256": "8082560e10718753d709fbc9345f93b9824b47068935e1f55d1ccdc84ba0b465"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/RECOVERY_CONFIRMED.json",
+      "bytes": 41131,
+      "sha256": "bed25e8c261aea7d259cfd1cc7ce39f42006b2a8a6ca17a13b7f36f3afd48f9c"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/REVISION.json",
+      "bytes": 1878,
+      "sha256": "87aeb1517494e3081bdd9bac349a658b33d74307ddf6706324b914eb341b0245"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/SOURCE_MANIFEST.json",
+      "bytes": 103591,
+      "sha256": "02cbf3db13b5740323798fef886d3ec92249b6965915560582cb0344c2a45c17"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/STATUS.json",
+      "bytes": 303,
+      "sha256": "512ff5100b40071630bf1c74f91c8fd406528bc1e23c04155090e37ce4215859"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/TEMPLATE.json",
+      "bytes": 1081,
+      "sha256": "a2eb9295e1801d697dc256843d47dbd9b594450db98cad27008843c5f4b37671"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa3-v05-strong-230-harness-r1/follow_strong_recovery.py",
+      "bytes": 1490,
+      "sha256": "2f49f7af25883e8541a22ae953253071fe82488d03c107d20ef6a4f3bfd605be"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/input/profile.json",
+      "bytes": 274,
+      "sha256": "814be05252e38b4ce5cefa57bf4dcb070ac46d104fd5ce919cbec504039c823b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/a8f41c3393ff94c0/cmdline.json",
+      "bytes": 1304,
+      "sha256": "7696f94ab936bc023d0784fbb670fd6e56c324537c391095723de0ae54ac3c64"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/a8f41c3393ff94c0/signature.txt",
+      "bytes": 7138,
+      "sha256": "5df7e39f61107c0deac38a06c4aa46f5c416de94ca341e5273b42d7bfe170711"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/a8f41c3393ff94c0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/a8f41c3393ff94c0/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/c67abdc034884371/cmdline.json",
+      "bytes": 1312,
+      "sha256": "b4172bbc67fb8c30cb49d10104d6f1a418b9980e82d71435c7d8fb89e56d1bf1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/c67abdc034884371/signature.txt",
+      "bytes": 7146,
+      "sha256": "aa482197b25941f7bdcb7d0cb796521f5d424336ab90e851e905703892d84069"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/c67abdc034884371/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/.humming/cache/c67abdc034884371/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/RUNTIME_DEPENDENCIES_RESTORED.json",
+      "bytes": 822,
+      "sha256": "2a5356ed164f45f501b6136c601970c4f485696f7632dc8395d5fb5800981d54"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/STRONG_ENTRY_REPAIR.json",
+      "bytes": 787,
+      "sha256": "dedd3abbc8700fca91273e8cdccf448b952f0c3e9e7c43a9eae45ec2c201ac01"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/backend-gpu-probe.json",
+      "bytes": 1334,
+      "sha256": "17af5b1eb3d3c887ba0000b856e01f53830798aa915c1f88f0af3df3eaa2ed46"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/backend-patches.json",
+      "bytes": 4442,
+      "sha256": "0f7c6f917bb837e8bcb0672e378dd0fea03ecee083a611222121a5b9a5064868"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/command.json",
+      "bytes": 22609,
+      "sha256": "38695b6be42711a53286acf846fe125847a5d1a675f3ee21d5ff731b2e5a4482"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/container-preflight.json",
+      "bytes": 1625,
+      "sha256": "bdc8961032a65b90a9ec70128036a71cfef9bb688993796bd30a91e1b4145e13"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/host-compression.jsonl",
+      "bytes": 136695,
+      "sha256": "80058acc93d8f561b33563fe61ad63bef6a2282ef824c90f63999ba4121e1a2d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/host-preflight.json",
+      "bytes": 24233,
+      "sha256": "ecdc8f2ab6f8a7a313310576f15d9aa8ba540dda4eca46b9d90c90fc960c6527"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/isolated-launch.json",
+      "bytes": 21721,
+      "sha256": "5f322e55b63925e6749ffd2b9f18161a99b4feebb70f4f126fe85ae306d91b47"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/mode-control.json",
+      "bytes": 84,
+      "sha256": "3f4f4b29994d3e7aede75f7f31836f0ff80429cdf9e32d5d834a3bb014ac5a1e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/mounts.json",
+      "bytes": 924609,
+      "sha256": "acfd474784f2be5b1b3b32b9ecbf54877c53cd37871e2f5d6e5fbcd91958c8fc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/backend-patches.json",
+      "bytes": 2304,
+      "sha256": "87e20e855b640fcb53ef67d1bc2740bd9bc5251276d3ac93c7a48b2498b8e33e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/command.json",
+      "bytes": 16835,
+      "sha256": "4691f4abadf09dc0478aed6d1c756749b40fa77a36d7cf41ed06654575b32d84"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/host-compression.jsonl",
+      "bytes": 7912,
+      "sha256": "3940a32061be7c9646a26c7ea321bce96ec8d5540db7c9a75b46c3183858949b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/isolated-launch.json",
+      "bytes": 15975,
+      "sha256": "cf5bb01860808add7df326b9d894dbe7e570416dbd6372ee2c6221dfa141f732"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/mode-control.json",
+      "bytes": 93,
+      "sha256": "d03cdeb79bb58ed36531746fa6757f970c744198c143acc626650ec3c8be1052"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/mounts.json",
+      "bytes": 896375,
+      "sha256": "9f108c7070c16bfe8faf40797c088aed98d75f4ccf657c8db21706662b95f090"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/overlay-preflight.json",
+      "bytes": 1331,
+      "sha256": "6139bfcaa58292dc8dd0a16e59450dab76d1004c918be130c45f923e074a6a18"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/rev16-metrics.jsonl",
+      "bytes": 115,
+      "sha256": "2168729155a64e276c8b58bc707edd68cff989bbfbd3b825e484005dfb514ecc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/rev17-telemetry.jsonl",
+      "bytes": 483,
+      "sha256": "dbe4ff8ff83a3152b3e2f10b44358aa0b20beba392e5c395eef21fcc7f507a52"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/naive-overlay/rev19-scheduler.jsonl",
+      "bytes": 160,
+      "sha256": "2bbd90b6ce8e35cb26df7d3219bd9dfa83c1db5b2fac2cb8afb9a746c7b8304a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-0.json",
+      "bytes": 193,
+      "sha256": "a23c8c6952f7a438aa70a67184dbb9fa3182aab162b142a05b6e084b7b5a1b1a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-1.json",
+      "bytes": 193,
+      "sha256": "e0e9be891edbfdce6acd6a2dba96a73f512a1fa1442bdbbcb5037eaefe8cf70d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-2.json",
+      "bytes": 193,
+      "sha256": "4cc4765f90f6b2ceccef12cfa6fd6b832463bc58d1306146bd495086f78a9ddb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-3.json",
+      "bytes": 193,
+      "sha256": "9006fe8ffed78147782f146fbb1b1c6dd8ddca60c99e915244143d5333379e84"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-4.json",
+      "bytes": 193,
+      "sha256": "6c297206c7f94b5b7838147ad03e51258c98c254712bf783f7d3f123ba6a9dc8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-5.json",
+      "bytes": 193,
+      "sha256": "e304ce671aa7bb2fec374c0dc77d1ec0e9209ce618b599f7df29fd330fdc8cad"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-6.json",
+      "bytes": 193,
+      "sha256": "9f82a26754c66d750f3b3e2fd4be6a7aaa8935679ff66ff9832d7bc1eb7fde00"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/nccl-rank-7.json",
+      "bytes": 193,
+      "sha256": "e4fbbe0533d8c6c8c118d4cdcddab695a5ad3cdb6fac331bf61723f52aaf93ec"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/overlay-preflight.json",
+      "bytes": 1733,
+      "sha256": "73b740e7e3a98cbe0337e9c7db2fb3aaab2dbde9d7eec434dd1dcfd78676db4f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/placement-policy.jsonl",
+      "bytes": 10946,
+      "sha256": "31544093be61b8b1d4199a421369b47e787adcceee948576b6f4d3ffb9c0babf"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/preflight-resume.log",
+      "bytes": 1261,
+      "sha256": "da3c2035a0ec94d60868b9e2cd0a9dd860d4610fe87b62c0b9bd1d44d75c1c6a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/preflight-resume2.log",
+      "bytes": 234,
+      "sha256": "6aec356a0ae8d7da57b4bc5477f11a4824cb087b63c0a18b1fae00ad96819e2d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/preflight.json",
+      "bytes": 35443,
+      "sha256": "51961c134f9a676427e18ef775abce71b4e16aae970a4a6dcdd3cb59a0c637a3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/preflight.log",
+      "bytes": 7852,
+      "sha256": "698e755973d52db172e44420d289306758279fa42a39a1780aec4c41fc63f81e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/backend-patches.json",
+      "bytes": 2302,
+      "sha256": "eaef25b827eda59b11bed268c1063193837ef0b88b09f56ff7d090aa750e0353"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/command.json",
+      "bytes": 16763,
+      "sha256": "919f631c7206c5b7b6f02ff786a3acb5820607af31b180cc4462364f85c5d0cb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/host-compression.jsonl",
+      "bytes": 7621,
+      "sha256": "b45d3d2e087d7df331377abff449c5a816c8ef9b45efc2d8712d06a4f5e5f752"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/isolated-launch.json",
+      "bytes": 15899,
+      "sha256": "212ede74f96006a8d2fd03a3d0414231b2f5d2b157811530c5825244ccbc0bb9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/mode-control.json",
+      "bytes": 91,
+      "sha256": "fc6040c2faeb0edadd48824d20ae83ec460cf66b52365c850f327c465a4c9f3b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/mounts.json",
+      "bytes": 896119,
+      "sha256": "22fda1fdb231e5fd8a68a3a3fdab0d18a93bc0a006051dbb0745af1f7ca6b90a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/overlay-preflight.json",
+      "bytes": 1329,
+      "sha256": "ade66ed4469795d60d760ccc2734416d0dc2aeea04477319e99fc8372154da32"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/rev16-metrics.jsonl",
+      "bytes": 115,
+      "sha256": "3a66a74c32b1cc4826277a65885790f8665a70dc2c08ddbd9e7bbdfad4b38222"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/rev17-telemetry.jsonl",
+      "bytes": 483,
+      "sha256": "daa2776c9078526d9a966abd553588138be968fae359ddb3ab0397120ba329cc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/raw-overlay/rev19-scheduler.jsonl",
+      "bytes": 160,
+      "sha256": "b4962c4ceec7c597176cd8970fbfdaec98e454b3b3a2cbbb3cdee44461f3e9be"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/resident-geometry-preflight.json",
+      "bytes": 828,
+      "sha256": "0255ccd8049e9cce9970351d05d3bb73e9e3a58f3a06525731309a963719c2f8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/rev16-metrics.jsonl",
+      "bytes": 1391,
+      "sha256": "ff06fc98f6e52e6e59bb2a4afbf06465c92c8a11ee926b9566a7c53fec2e0970"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/rev17-telemetry.jsonl",
+      "bytes": 6175,
+      "sha256": "5a60b66194b72b79831c2fe48c7a2697c54be6e17b96990b597ee5f06cf3071d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/rev19-scheduler.jsonl",
+      "bytes": 2080,
+      "sha256": "6de1f6f130f18c385aa2031329ef1987809d4d896321c190c7284e6964286f76"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/backend-patches.json",
+      "bytes": 2308,
+      "sha256": "c66c8511a6fddee42bda9aa1ac8df8bd93b053d2bf1f2bb532640885f1bb9869"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/command.json",
+      "bytes": 20348,
+      "sha256": "49371b7346f90070604bdb27e795521915aa7d6fc6d7a5e3e28463c470f454c4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/host-compression.jsonl",
+      "bytes": 31349,
+      "sha256": "3773d37ba5d0bf9ac552738541611797c7f0cc88930770e614e7d1e0d3ac0d4d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/isolated-launch.json",
+      "bytes": 19496,
+      "sha256": "adcf899bb41f627cf3c23bc9f4e37c5086616372058699a6d7943daf56f9b010"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/mode-control.json",
+      "bytes": 89,
+      "sha256": "68573392d18062e28d0ea369488450d5db7ae347df8fe3c81944dc36ddbaf4c7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/mounts.json",
+      "bytes": 892205,
+      "sha256": "506ca2ccf4f3d7bffc338c2d76d8191a31c47cf8a8d235915a3d72710e6f1b60"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/overlay-preflight.json",
+      "bytes": 1334,
+      "sha256": "298c34cf2854f2a3dbfce103543706820ed115f3f1bbd5413e809ee7450ca9a1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/placement-policy.jsonl",
+      "bytes": 2253,
+      "sha256": "5c64cc66d96cffcf8d86f76ca701833f567f81621bea1d543803c53f59a8294f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/rev16-metrics.jsonl",
+      "bytes": 321,
+      "sha256": "36a89faf914bbb43393d67f268327d8f07004eb95c1ebc18358ff88de2a1ffac"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/rev17-telemetry.jsonl",
+      "bytes": 1425,
+      "sha256": "357491bfcfef212551e1b7f346ff67f010234acf636c42affde0375b7f8ea865"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/preflight/strong-gg-overlay/rev19-scheduler.jsonl",
+      "bytes": 480,
+      "sha256": "bdc00f7282e86da2ecb0802cc444f5c209ce654e54d001a23ed9bcd6afde3a5a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg/audit.json",
+      "bytes": 322488,
+      "sha256": "0e632bfcbc14421c967a0fceb520a731bcf04548776df53e75961f0ef4502cf9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/a8f41c3393ff94c0/cmdline.json",
+      "bytes": 1304,
+      "sha256": "7696f94ab936bc023d0784fbb670fd6e56c324537c391095723de0ae54ac3c64"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/a8f41c3393ff94c0/signature.txt",
+      "bytes": 7138,
+      "sha256": "5df7e39f61107c0deac38a06c4aa46f5c416de94ca341e5273b42d7bfe170711"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/a8f41c3393ff94c0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/a8f41c3393ff94c0/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/c67abdc034884371/cmdline.json",
+      "bytes": 1312,
+      "sha256": "b4172bbc67fb8c30cb49d10104d6f1a418b9980e82d71435c7d8fb89e56d1bf1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/c67abdc034884371/signature.txt",
+      "bytes": 7146,
+      "sha256": "aa482197b25941f7bdcb7d0cb796521f5d424336ab90e851e905703892d84069"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/c67abdc034884371/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/.humming/cache/c67abdc034884371/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/backend-patches.json",
+      "bytes": 2308,
+      "sha256": "c66c8511a6fddee42bda9aa1ac8df8bd93b053d2bf1f2bb532640885f1bb9869"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/command.json",
+      "bytes": 20503,
+      "sha256": "faab66433c1d0bf1f04ef6bae34798b14c4ec216d7b30fc63f73b17d88fd1d10"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/endpoint-guard.jsonl",
+      "bytes": 5805,
+      "sha256": "a8126e08678d768af081cec4c9ffc06f92ca066c40dffeef1ccea4c67453a149"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/host-compression.jsonl",
+      "bytes": 928984757,
+      "sha256": "ad823185be063aaffa47a0c7d48f5b269c392899e0a282e72f1fb5bc5e4b0bc2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/isolated-launch.json",
+      "bytes": 19669,
+      "sha256": "0978280a1445f3052424b740b88c9c76750e481dca813ab09db13506b66c518a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/launch.json",
+      "bytes": 2496,
+      "sha256": "9732584a06329f52349eea8e5258c8272ba070210cccb1747bf7262489bbbc9b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/metrics/sglang-request-metrics-20261203_10.log",
+      "bytes": 237659,
+      "sha256": "39bdfc79f778ec1a154b060a84c4ad82682e5facbef3568cd2947f0958eab34e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/mode-control.json",
+      "bytes": 86,
+      "sha256": "528bc23043a9417428d38774c06b4990c4241e7cf615df264baf0928d8d6ca2b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/mounts.json",
+      "bytes": 892205,
+      "sha256": "506ca2ccf4f3d7bffc338c2d76d8191a31c47cf8a8d235915a3d72710e6f1b60"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/outputs.json",
+      "bytes": 2722990,
+      "sha256": "00a28f8efaeaa0f9eefa3f1eb737450de5fa3ecf5469c4c6f7de436dc9e97923"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/physical-drain.json",
+      "bytes": 59948,
+      "sha256": "e16c7e8a4ed262e9bacbacb8887e3751f92414b858d02aad022c54b11680cb59"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/placement-policy.jsonl",
+      "bytes": 110914219,
+      "sha256": "8d45b3c3fa5efa42be66fe38685710106c23049e925ff8a79b46956b085226dc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/prefetch-timing.jsonl",
+      "bytes": 3686160,
+      "sha256": "e8ecb201f2e4563ae10e539dba1ad9770637488617b83e4edb7b734a6a4f2723"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/quiescence.jsonl",
+      "bytes": 114851197,
+      "sha256": "d0c879ffa0962fa3cc6e35ba9201ace49aa13a804fb0931fb502d5fab56b7ea8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-0-ready.json",
+      "bytes": 7642,
+      "sha256": "908725e324931d75a4b2aa10fbf18f1cc4edea2b48e2c5613fa4046a01650330"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-0-snapshot.json",
+      "bytes": 7645,
+      "sha256": "7fe86460de7f668e968e155347695daa130740faaf2c977a324d23868407414e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-1-ready.json",
+      "bytes": 7642,
+      "sha256": "07495d43847bc2fc5734dc96a430a261b068620b787600d597aa36a8dd3329e6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-1-snapshot.json",
+      "bytes": 7645,
+      "sha256": "30d3e70fda7f3813917cfb8ffba82e86fe33729eb591e975305e6cb65744edfb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-2-ready.json",
+      "bytes": 7644,
+      "sha256": "222a149cdc3a34e9813ddf5fa49d5500cf66f4370dc701436fbb807287158e9e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-2-snapshot.json",
+      "bytes": 7647,
+      "sha256": "58068fd3fbebbc508b60675521cf2ed08d6e768e98e738ee7710125ac79a4678"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-3-ready.json",
+      "bytes": 7646,
+      "sha256": "57fab3d0b4883fc2d2e9c46c33807b82d167f14cf1c4b9277b1b06054d23b2b9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-3-snapshot.json",
+      "bytes": 7649,
+      "sha256": "9669c027750482144d2013ff9aa5e2d6e3700b3b4ef8452d69e54676bd2b85ac"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-4-ready.json",
+      "bytes": 7646,
+      "sha256": "78220d73a97ba09b5886fc255cb9d0acc5e08550db2aa186c5a56ea39f0b6797"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-4-snapshot.json",
+      "bytes": 7649,
+      "sha256": "a76aa0aa7d93e0fc6ac2361994de641aefa890890908bab2355040e3b70099aa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-5-ready.json",
+      "bytes": 7646,
+      "sha256": "f8e4cfeada136772ff70ae3556e68e7e833599492c794a919e61cca944951252"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-5-snapshot.json",
+      "bytes": 7649,
+      "sha256": "63dd5779832a0cb4234030e6c4b84a5cb502bc6df4c340f8447257b584f5ffb2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-6-ready.json",
+      "bytes": 7646,
+      "sha256": "4cfa8ca1f5bb2265a01c840f88d75b3871bb1ec88a2200b2fd9bbe9fed626f60"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-6-snapshot.json",
+      "bytes": 7649,
+      "sha256": "4c94808fad05c8ddec3be33fb10cbe2de2c358c8034e7015c2f45d25b6c69040"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-7-ready.json",
+      "bytes": 7646,
+      "sha256": "e35f3698b9f88350751d1c01977e1d8a2150f301f05bdb5b269938dbc2985e6c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rank-7-snapshot.json",
+      "bytes": 7649,
+      "sha256": "1a7a6b473f62075231d25e43872216d89b32301267c04df4f4ec9f1a89a757b8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/ready-hold.jsonl",
+      "bytes": 7448,
+      "sha256": "c96872913e91f9bdcab0bb956abad63959c629a44e7a372c60d0042e7dbc8bb0"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/ready.json",
+      "bytes": 131016,
+      "sha256": "ec23cc0e3f5a9f931eb20c0b89b1d633871fad2f9462a275205b004b95597b51"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/replay-arrivals.json",
+      "bytes": 15164,
+      "sha256": "f2f861c08f7c0f22a88e2d75b633227b2ac8437e67403c0521a51af531355015"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/requests.json",
+      "bytes": 36069,
+      "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/residency.jsonl",
+      "bytes": 4181920,
+      "sha256": "cf70b55f738849db02d9e4a7ea948e7a23006d1e20d489795fe1eb1488a613b4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev16-metrics.jsonl",
+      "bytes": 19454001,
+      "sha256": "33739118db80d1bddedc975dbcb84413754817a8b2e9ac074b1d58b1482915b1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev17-telemetry.jsonl",
+      "bytes": 2048006449,
+      "sha256": "75f68fae0f3a751c2153e697fd43d9595f00039877c70b5e26761c7a16eaded5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev18-ssd.jsonl",
+      "bytes": 62294956,
+      "sha256": "d0ddba5b0a6dbc40b66b31bc767676baf55ebe46d5c6f980a5ff261558af2673"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev19-scheduler.jsonl",
+      "bytes": 11523472,
+      "sha256": "9875ec340cca66ba7630af16d9b7a432724ad3dda2b6f9d28bb8868fdb41e9fd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/server.log",
+      "bytes": 2098474,
+      "sha256": "d18b62ee05cc277e3c9a1930d96d2214705aa8bbe47f9349cda2a05dc6448fa8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r1.sse",
+      "bytes": 489515,
+      "sha256": "621a4a7f5e47953ec7b6cd64f778a95904fbf0947273ef2d4c8b9caf869c94e1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r2.sse",
+      "bytes": 1439562,
+      "sha256": "f7bc2d50cecb9ab8a069a4c1c8ffd0ebb376998e45f663027f83c5458554e36c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r3-0.sse",
+      "bytes": 195912,
+      "sha256": "aee0a6a7067fbb5d3c7679e93531f36dc819a9a8f7eff5a3e385147f8c8c488d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r3-1.sse",
+      "bytes": 141661,
+      "sha256": "5e0a681026c5cee8606f6e88cb1f33d10a9f6a1d73ec027757aa95ce1c3cbc44"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r3-2.sse",
+      "bytes": 161858,
+      "sha256": "11a4d7abea8fe0fb46527a35ade9ddd8845a14c56bee6df9fb9669623aadfc18"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r3-3.sse",
+      "bytes": 2562972,
+      "sha256": "144514713f80743187159e6a5b4825594d55584f91316ac839a78d8c53d1dcc4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r4-0.sse",
+      "bytes": 144594,
+      "sha256": "f82604f24315f63e04d8a0b9e719d8667c83fa733fde684df5e51c08f01dac45"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r4-1.sse",
+      "bytes": 160531,
+      "sha256": "8c092829381fa0280a518f5a63d510b7d2b6caec531ab70a542d056910be24f3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r4-2.sse",
+      "bytes": 167192,
+      "sha256": "6b9123c5dec658ff8381f0a0b642f83341292d829ac56fbe53978759ba85b43a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r4-3.sse",
+      "bytes": 149610,
+      "sha256": "5192406e10b78c9f5bd9a925df856f50ad00ebe9eebe7826fdaaf08949e82f07"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r4-4.sse",
+      "bytes": 2987672,
+      "sha256": "eee683df0a6ea3f88ac106d423ccd03434f2c60d98060ac7ae2d689016473e56"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r5-0.sse",
+      "bytes": 118769,
+      "sha256": "be4b32b72e7840670f873361355e416b9e8930df8b6d28fb761c146198a5e037"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r5-1.sse",
+      "bytes": 126967,
+      "sha256": "04ad68d95e5c6d803e4fb806539cc74e486a384c05e6627a9b35ac5c8049d664"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r5-2.sse",
+      "bytes": 155337,
+      "sha256": "deb0608242a1289913ddfdbddb9fafa6ce9d5b284e5ae834b2ec89f0544f6caa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r5-3.sse",
+      "bytes": 146738,
+      "sha256": "119958c8eb2dfa8e9da14c2f02e0d63a36e891ac79de33edf19c8cd9b28b6f7c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r5-4.sse",
+      "bytes": 2937825,
+      "sha256": "1ff669d9814205da900d5777750e10168cff38efe8661d338591c7e7a63d03ca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r6-0.sse",
+      "bytes": 250433,
+      "sha256": "6e9d31545fbaa56ec16e9f9092f3703d8424eac856879dc520ad3fa1be5665d8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r6-1.sse",
+      "bytes": 226682,
+      "sha256": "5a01220b4bcf40b10ca356766f30dbe674f7e8891a0750678a521a5684da7967"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r6-2.sse",
+      "bytes": 215840,
+      "sha256": "64cf077d2aa7945d5632b3b364ff5bce0811fee7f25801f308e96b0018ab2519"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r6-3.sse",
+      "bytes": 2891216,
+      "sha256": "099be6cdc8a09f36c5a15b0d20f0fa67c8d1bcfcbf59d1f9984fb00219e184e6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-0-r7.sse",
+      "bytes": 939008,
+      "sha256": "1163d6b07d0c468bcda7da408a5abc362f327c5095b4ff89ff78de6e9ecfadfc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-1-r71.sse",
+      "bytes": 217317,
+      "sha256": "8f8e58bd36fe1908d92f729d0341d7025f780b1c8cfa30a8ffd731f6f25fd547"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-1-r72.sse",
+      "bytes": 2095621,
+      "sha256": "2766783d7c220b90fb179c3dd26e4e1b81c341c74a370f07d962615bd08b6423"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-10-r167.sse",
+      "bytes": 35886,
+      "sha256": "cf56ef6f4bf7a9a78baac6281af43f32e124035ca2953889672cd91cdd74c995"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-10-r168.sse",
+      "bytes": 352472,
+      "sha256": "af44ffafe2693df5d6c6fbc92c5e084237e9aa82de46ff543fdf048de275273f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-11-r44.sse",
+      "bytes": 453479,
+      "sha256": "3868442e78f1809fcf64729720652068065db6d5475679c854e9ca428d03ad76"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-11-r45.sse",
+      "bytes": 2199577,
+      "sha256": "4671f49c6fe6358828f3953f4d460a3762f8ef52d21868d2cf9b1dced04b5c5b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-12-r25.sse",
+      "bytes": 65713,
+      "sha256": "b670530702fb30d95d57aaf06ef0734b18511b92aba83b0ebac69e5b69d45754"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-12-r26.sse",
+      "bytes": 1242475,
+      "sha256": "ce7381488bf66d4056c6e026959aa0f39d4933241a80a50c30a654ccc7d6feee"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-13-r42.sse",
+      "bytes": 29848,
+      "sha256": "b172898a77cd750a3b511a544eb4b634fb681e37846a0c91fe6bbb7dc5bafc0b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-13-r43.sse",
+      "bytes": 19453,
+      "sha256": "381038843f8b05b5db80ec4e6c091af6a8cc35a19b2b2602d2fa8604c77b0731"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r4.sse",
+      "bytes": 4803223,
+      "sha256": "2f8bc1449e0088ea0fa668a7cd7c521386d2cf1e559b7905e0f2d65388685d02"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r5.sse",
+      "bytes": 7567236,
+      "sha256": "fd6de2cb418a1ec4ca694686908f57bf10532169aa63eac1104006b6da0c804c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-0.sse",
+      "bytes": 129192,
+      "sha256": "8d8c5b41cbe672b3da27a92568a55e564d2f0ffef7999376e2718b353675e4fd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-1.sse",
+      "bytes": 194030,
+      "sha256": "868ca7726fe1acec04bd9caec4a9887e0e37676c2799752e503b494eda5be5bc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-2.sse",
+      "bytes": 222353,
+      "sha256": "39eb1fac5d455227d72d66aed467db87c3d75f1cfa5d3ef85730e6775b850521"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-3.sse",
+      "bytes": 99540,
+      "sha256": "ee456903176446b72ce7cd47d27ba0bf39ebc30fee4764d8e8d6750aca9e8e66"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-4.sse",
+      "bytes": 86599,
+      "sha256": "cb0b74546a53ca4971a9b2b95f5f9e9d21b44bf8ec68ec4dc8c99c3c38b0b288"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r6-5.sse",
+      "bytes": 3652094,
+      "sha256": "676a02f7720ba3e7c4947eb8c6feaaf5161b151df3895e48d8ed7ad2a6c2b26d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-0.sse",
+      "bytes": 119863,
+      "sha256": "69e250f549897f455d79eb580716b53972727adae4ce2ab1f7dec07f915e2ae6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-1.sse",
+      "bytes": 86296,
+      "sha256": "0a7c978fcc8c1a41b16286f510c12d1d092dc937d4590a97e6013b8bce705bbb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-10.sse",
+      "bytes": 263860,
+      "sha256": "7be337baa98eb261597619541d67fd302da54c3fad382b775f01df10017ff81c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-11.sse",
+      "bytes": 182068,
+      "sha256": "7a73878b02d984c37cfc345d3b4e40dde2794afd7a6a075a64d5c44814578434"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-12.sse",
+      "bytes": 3749894,
+      "sha256": "11e6c8b5055ef7208f7b53243a1d7070c459edac0b686c851a9ef7f786b04e97"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-2.sse",
+      "bytes": 220903,
+      "sha256": "bd9ede34954d236125d9488594c5ddec331af1f547501bef86729e64daec690d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-3.sse",
+      "bytes": 324432,
+      "sha256": "b75dd9ee649932d61188a2b3a7a8007db5efc5039e0ef048144eb2b84590d8f1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-4.sse",
+      "bytes": 279786,
+      "sha256": "bd7e1cc5456645a7ec5826f170b2bf8236af8e51e16488eab79e1a5fa7355d34"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-5.sse",
+      "bytes": 205125,
+      "sha256": "08e0cfd8bc27e1501dd3c22b4f5c47e87533afc6dc2ecdfc382295634e6ddd39"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-6.sse",
+      "bytes": 249175,
+      "sha256": "7a7eb6a3be37ddf12b4834720ff984d3fdc5cf4c2051fc49544792775b4d8f0c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-7.sse",
+      "bytes": 325375,
+      "sha256": "9b029c75bb3d9fffe0561bb7e70edf5d7cd62ad4ff4f1cfe9a46a43efe31fbbb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-8.sse",
+      "bytes": 369646,
+      "sha256": "1425ce150999ed7bbe95752d700ea5e4b5d8dd371bc6482bb480693182282a49"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r7-9.sse",
+      "bytes": 304281,
+      "sha256": "c931a061172c66735e437e33dd37f17c328ab3e703a1299eae53abdba6c933ef"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-0.sse",
+      "bytes": 174996,
+      "sha256": "4d79e59d5ba4ea18cfa81f9b165142db1e40338f9d9e1182e4e507862991779b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-1.sse",
+      "bytes": 286151,
+      "sha256": "5fd176ddf934a8a84e91c1e7aa243e7f3c90c9170cd539a0bca397f9162ef357"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-2.sse",
+      "bytes": 309888,
+      "sha256": "4f5d5308e6926e655dc73e45e52539b18c42d15e94fed338f409b4e6aeca281e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-3.sse",
+      "bytes": 661149,
+      "sha256": "d053bd900bf96da1d603b6475d1e3d1416e176ea62fc6081f85985c018380305"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-4.sse",
+      "bytes": 582164,
+      "sha256": "cea1b2e552219310b9cec0714e1dc78255d8d95a4fe25cea6d1ab269f54640e3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-5.sse",
+      "bytes": 263490,
+      "sha256": "0fc6b6975f5e31d18889c8f76e41be0930420ad416ec67e8e9d014e5799296ee"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r8-6.sse",
+      "bytes": 2865308,
+      "sha256": "713dbc379b8b9b4fcb51d5b278ca3fba13a5dc34a0a4618f7cb4ace80ace3c13"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-14-r9.sse",
+      "bytes": 6368240,
+      "sha256": "5665d00aaa51e29ec20da43ec61e3c3db56d4fef74bc07b97d15a0483f0ec9e6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-15-r14.sse",
+      "bytes": 101523,
+      "sha256": "710934a1506372bb4f1077cdb03d90ed56ffbeaf069efb20a6e6d7c3b795c65c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-15-r15.sse",
+      "bytes": 217872,
+      "sha256": "9988a93e1b277a0a4d96e9a203506eac7c7605fb0b328ff2b3a75e9b4a569059"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-16-r14.sse",
+      "bytes": 313904,
+      "sha256": "519ace311d6ffb00433df73fccbb766834ab02cbe8586ded4475cfd12ee215d4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-16-r15.sse",
+      "bytes": 399844,
+      "sha256": "9aa50e352b2a17b91d46bd74ca6b7f0e3d8517074cd5797f93092261a5e15ef2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-17-r60.sse",
+      "bytes": 251096,
+      "sha256": "2805d5ea4e81bc79f654d7953041ab48f17362f03a533b62712e2b838bf6bda8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-17-r61.sse",
+      "bytes": 202241,
+      "sha256": "020c611992900f0354d48509a25a021e876dea265f498b89530672fca5ed18e8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-18-r15.sse",
+      "bytes": 302144,
+      "sha256": "994ad970147de201e223e085260b1c46078391c745abf2747c896e1b157c9f6c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-18-r16.sse",
+      "bytes": 380059,
+      "sha256": "22af9f4438a3babfc875df024e339befd282d64b786fe08f64ea3245a7e58d9f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-19-r18.sse",
+      "bytes": 272941,
+      "sha256": "d7308587d9349baa1134d7c9fac29ac4153508c9842de7267298cca58433274c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-19-r19.sse",
+      "bytes": 965839,
+      "sha256": "474acbd195f1e62cc3d5493ae6d148a38f0076a06984f974391ffa762554c4d9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-2-r76.sse",
+      "bytes": 277394,
+      "sha256": "becb15f26f14012d11ac4958916ae0e601ce2bf62a01f9cfcb38b324cee504ca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-2-r77.sse",
+      "bytes": 79943,
+      "sha256": "d468ded02bc731b9c9f08262fe3cd48a33874c1f152c19911173cf2840b78d6b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-20-r50.sse",
+      "bytes": 2197364,
+      "sha256": "12bf9ed1924da5d4ecc7a4f81a453297748df3b2132523fa7502b7943756dd50"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-20-r51.sse",
+      "bytes": 548072,
+      "sha256": "b7e5cb9e438ca5cc59b63f76d604e6c01fd94bda44cd193faf788952bbb69658"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r167.sse",
+      "bytes": 152614,
+      "sha256": "cb6a7acf89cc7b5d4bf24ecee57d8299106ac3cb803be8b7ef6ef78c8ab18c38"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r168.sse",
+      "bytes": 554796,
+      "sha256": "f16cee379637b7193212e1e19be998978ffda5805f4a58294dc7fce3ea3846f2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-0.sse",
+      "bytes": 27723,
+      "sha256": "2390d90c94bd929e3d0ab21411bca419c2d4c4d5c17abe6a49f46c781651d195"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-1.sse",
+      "bytes": 381081,
+      "sha256": "707f26f89df63691188d6013df654828186934da51ef39f3781c85bb86864486"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-2.sse",
+      "bytes": 283354,
+      "sha256": "51ea388c70eb3e6f43bbbb8e749b1ac9baf197096981ebdff13a6369841749aa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-3.sse",
+      "bytes": 324990,
+      "sha256": "04dd64c9651d2fb97e5424994f0c1b194203a7e0ef106c9ba168682fd33aa847"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-4.sse",
+      "bytes": 355124,
+      "sha256": "5497c0628b8863616c6bcc315e3362e5efeb1ffc2fc6ef434724676c4e87dc1d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-5.sse",
+      "bytes": 248024,
+      "sha256": "6b024d857eb629655f120f28fea8e6ba73609acf8ac43f5f5f239952b5ed673a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-6.sse",
+      "bytes": 359781,
+      "sha256": "14a579b9ef1f1934a5ddafe25c80883d3ccb2969d82db8cdb0d33af862f69e4e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-7.sse",
+      "bytes": 427043,
+      "sha256": "008c8a4e9e96aba3ca3b0fc065231bec0d83321ac73a7def2fe07102fe5f7009"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r169-8.sse",
+      "bytes": 427511,
+      "sha256": "0566cd2cc7aae03e88307257a0e80174cf4acb3f29bcaa3646efa8e76050e0c3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-0.sse",
+      "bytes": 86690,
+      "sha256": "a88a79f1e3c6767db0cf6c092ace0a6611c9088fce89d143d70fe897b4ebb298"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-1.sse",
+      "bytes": 403750,
+      "sha256": "600fe221e8f14e45ab14657bcae05b7da32cbcfa0a4f02a42a1fbf5fdc5a6572"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-10.sse",
+      "bytes": 196282,
+      "sha256": "8760a1c669e486bcf19eda5ccbb4edc1f2f2d03a319df3d83939e797f0d7bc63"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-11.sse",
+      "bytes": 284043,
+      "sha256": "86f09cc33d19607ee31f4ce3a85337dbe2738af6f0e845d4dccbf51b27b81e67"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-12.sse",
+      "bytes": 329558,
+      "sha256": "0197f06bfc8235c53096b227828bfca629759fe321b3ce14cbe3de1c16ace8ca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-13.sse",
+      "bytes": 236471,
+      "sha256": "17d1877c05da3c8162bcb41fee2e53db7de40c00cbc8a07c8610d151cc5235d6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-14.sse",
+      "bytes": 1539672,
+      "sha256": "c3d7fb7a39701e3a698914fb576a407aeacb5808d4eef47097fa2d90979ee899"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-2.sse",
+      "bytes": 379280,
+      "sha256": "486f8115f0bad1b21de8051aabf0ce10c1f5736b7f3bacc8e15cf4b69a8fbafa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-3.sse",
+      "bytes": 342061,
+      "sha256": "6cb19547be99f30fa6afed103d025130212306745afc4d4e3f8ec3cfaebefa28"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-4.sse",
+      "bytes": 275624,
+      "sha256": "114ee6cfa7c31c9470756301d583e1449f1ec1c790c7def578bcf1c47b9f457b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-5.sse",
+      "bytes": 253261,
+      "sha256": "cd252a67d1602965ac1a759d0c70f85e271a845a41ac33858eb04167fb98cb18"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-6.sse",
+      "bytes": 244781,
+      "sha256": "e6b1ef2496462a5cdab821953040dbf355ed27631316a39c86a68e231eb6f999"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-7.sse",
+      "bytes": 378714,
+      "sha256": "830348dd665924f6541f12cff8be143452158b5ec97cb66b5e9b14e63cc387d6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-8.sse",
+      "bytes": 366358,
+      "sha256": "7579c4caa5352508b5c30737f32801be35b7ea5bddba713e41eb925fd2bacd3b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r170-9.sse",
+      "bytes": 204155,
+      "sha256": "0314540a46f8a56dc61ef3f4f8df2a06c8fefc609a0b18f58eddaf9e5a31bf1f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-21-r171.sse",
+      "bytes": 306571,
+      "sha256": "3bf245b12be1cfeec5cc05f232400fd40e0832346f8d8c76cb4b8ed7dee2fbfa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-22-r181.sse",
+      "bytes": 206546,
+      "sha256": "faffddefd1b4b1555d363d4f07d5800cc08979a8cc367b258789272a4bdca8f0"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-22-r182.sse",
+      "bytes": 278844,
+      "sha256": "c1c013ee42bca636c4dfb8b6eefe6885a8b4b6fabf7ca44ae9cdf8dbcf84ac08"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-23-r14.sse",
+      "bytes": 925333,
+      "sha256": "fcc6b5865c6d073e0145f2bfaa8b5b311e51b2bc755074c042fbd2d59a28c490"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-23-r15.sse",
+      "bytes": 61043,
+      "sha256": "0245e36b1ff173f2f1cec124ef7c3c7934a9c83736d532cbf113693df3bece5c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-24-r468.sse",
+      "bytes": 156645,
+      "sha256": "e0cb4c9870ce0fb1ace64771892ef828a6fcff3830241eb6e2517c24207c3c38"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-24-r469.sse",
+      "bytes": 321440,
+      "sha256": "d01d184a7a5fcdffd1a02358611f07dc850483e3027de33c1d07e9d808bb1ccd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-25-r47.sse",
+      "bytes": 156621,
+      "sha256": "d77bc7198a6d0523716a7afe12eb70a2a919540e062db91611c570ac46459ebc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-25-r48.sse",
+      "bytes": 146584,
+      "sha256": "f8487b5160a5e324a58ff5f1df9496bef086ed4283794d3ae44363a7d74a1c1d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-26-r45.sse",
+      "bytes": 267337,
+      "sha256": "f70d6101b4313058ddf3578f258fffd70f8c70a2075ccde82633576b9f71b224"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-26-r46.sse",
+      "bytes": 541087,
+      "sha256": "503525fdce096e24d6497977f89a76f890641379b2e62042420833e87b9b8e97"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-27-r27.sse",
+      "bytes": 365542,
+      "sha256": "79a0686aa2ea8cc8ec290c2c1a240c903e857e97c73fee57bd23693f29e38745"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-27-r28.sse",
+      "bytes": 1343866,
+      "sha256": "a91be7e7780f8dd29bf748f90f9d349a3325a020666a843d45878cfeb7e705a9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-3-r8.sse",
+      "bytes": 402007,
+      "sha256": "a66300287ed786760d5d29f821313dc5039f0d5ae4950e4d0eab04cfa722fc3d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-3-r9.sse",
+      "bytes": 848793,
+      "sha256": "8ffae9076fe63d85344578e577c07335fb6a1f9a283719bbcd354161720a3cb4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-4-r60.sse",
+      "bytes": 125650,
+      "sha256": "422027d31e61e3c3bff1c5dd0359a69db330a5fe2640135cf600575884d4373e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-4-r61.sse",
+      "bytes": 37674,
+      "sha256": "ccd40cee12538b41d2a7593fba4295c8010f6cd360e8f5c904af67d8f6a696bb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-5-r77.sse",
+      "bytes": 253889,
+      "sha256": "894584301134be9e95be8eacaba5591afb2e2cad07fd2252a2fbe8f2a186b836"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-5-r78.sse",
+      "bytes": 347573,
+      "sha256": "1fda83bd5943bfcb95ebb57f2453fbdf6547772cb6de47a0f0e3097a8712a3b0"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-6-r169.sse",
+      "bytes": 372427,
+      "sha256": "99da495c97966d816c45dfe639ddad9a4425ea28a692476cbe3601e9948cc5d2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-6-r170.sse",
+      "bytes": 253477,
+      "sha256": "2bd69e94b4ca6178e5ac5b43e9a61793af3e3613cd8d400d459a3839cd809b25"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r0.sse",
+      "bytes": 9000,
+      "sha256": "024031bfd6260660016ec722e4bda4d068ed4b894b4425d712f16ae50a30fb4f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r1.sse",
+      "bytes": 2238378,
+      "sha256": "c7780670edc86520cc898b0ec3c3fbc28848987e56a97f10a523f7f3cd3b686f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-0.sse",
+      "bytes": 124466,
+      "sha256": "5c2f6ebde640376f48fb3fdf98425925e9ef1a04ada796a1592b8c9395992135"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-1.sse",
+      "bytes": 146576,
+      "sha256": "e706ba86e06b0d4d8d7096eea8c3b3657a87bfc1fdb8da89b9c84825b733aefb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-10.sse",
+      "bytes": 32322,
+      "sha256": "79316fd271990d7a2b283b08f9f8f200911817c1115de2a5b21b7e78fde00dd8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-11.sse",
+      "bytes": 4014698,
+      "sha256": "efcfa215a5f301247d0ac7e50b6f43c69013e6dc719700cb4ce317e1b0b306ff"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-2.sse",
+      "bytes": 38638,
+      "sha256": "cae5b58e5b6d7fdb52247ae7f6a1a41d0f1976250138bc29112a893304dab6cd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-3.sse",
+      "bytes": 152516,
+      "sha256": "0c786132bdc711b4cc7cea0d4723ab1400bc98eee89b76034e535351b7c57504"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-4.sse",
+      "bytes": 45148,
+      "sha256": "2951fec969ca68a055b83942e941749410f1600ced3270a666446c9416424e38"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-5.sse",
+      "bytes": 36570,
+      "sha256": "b7ea12dec6284d7c6a89b5e288e0fa5c84bba6194ed4d7d809e3a5f5a88c0f8b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-6.sse",
+      "bytes": 36117,
+      "sha256": "73d62a500ea1011105ebc7109c955a7d216441a0f857e817a91ea7f1cd466ecf"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-7.sse",
+      "bytes": 36085,
+      "sha256": "4eaf4b72baa12630f6ec37e9d9e463188fc6d5c0296de7310ed8f3577f054bea"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-8.sse",
+      "bytes": 37547,
+      "sha256": "8d1ab15fa43c8d1a0154819c1ef30d542e404a773d5eefddbff0d008960a4c66"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r2-9.sse",
+      "bytes": 32411,
+      "sha256": "67cbd0d7319b9bf4bf1466684b0385daeed3c3a3ea9de34aea1f180bdae688ff"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r3-0.sse",
+      "bytes": 261943,
+      "sha256": "617db5aa6a996077ad2c153381e1a4038fdf87071eccbdd8331149fae84578f2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r3-1.sse",
+      "bytes": 331542,
+      "sha256": "e4e0af1b973da32a69a4fdc06aa832b764a34ace7795ba9d952624ad6bd17c1a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r3-2.sse",
+      "bytes": 189370,
+      "sha256": "ce72c33c49fc1ac00d933d0d5ecb83691cb6d1c5da722ebbefcf01b000c80c7b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r3-3.sse",
+      "bytes": 112035,
+      "sha256": "7c64402af4835df28597f8b7806993e7bbfe2b66e8ec77f0d2e1d4dc30f53c2d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r3-4.sse",
+      "bytes": 2143183,
+      "sha256": "8a5c91bb3102c7c9d318de40890f7f52a9ce216c3cfb30f447f3e84456fe7de1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-0.sse",
+      "bytes": 127684,
+      "sha256": "22332dcdada4d09d34921a80e88df5a0b8752c5b5c79e4650f7c13eef9b9ee6c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-1.sse",
+      "bytes": 89767,
+      "sha256": "d11a5435d018f811ab62d97d0ed61a063e4733f052d0aa320bd41ac6c15f75e8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-10.sse",
+      "bytes": 2660917,
+      "sha256": "3db9a9754ecf10163f72e9512039571a6fb174d081dbf7d44a36e4df0ffb3df3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-2.sse",
+      "bytes": 231084,
+      "sha256": "f75c2446f6e45fa3bc8f66f44a6135989aa38d718f6c04958fa03a19b5fe43ec"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-3.sse",
+      "bytes": 230318,
+      "sha256": "451bf3d481f9fb6b3dc0922b7c9b19ed38813cd9afe23e11beec608c8cda492b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-4.sse",
+      "bytes": 138842,
+      "sha256": "3e72e48d0150b6b54ba0ca23b5bbca41028a13b4cc3698d03e22ea5ff009b653"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-5.sse",
+      "bytes": 98300,
+      "sha256": "f07f19ce78ac611ae034a3548518470d79a25d208d4f3bef436520707ae78a26"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-6.sse",
+      "bytes": 156175,
+      "sha256": "5a5ddbde7a103c9765dc8d5b8c13872d3346e63bad72134e07446ea84d05521a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-7.sse",
+      "bytes": 60763,
+      "sha256": "0b36c3564afb0a513436e2b5b56383b6e11ce4cc19ec044bbda19f6cf6f16e7c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-8.sse",
+      "bytes": 116754,
+      "sha256": "0a952373dab5cb1017ccda5512c3e4917cab5f457ca0baeb1d5c32b0b2845984"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r4-9.sse",
+      "bytes": 146341,
+      "sha256": "9610d4fe3f66b5125e5c02c4ea362b377560b4728922437f7d38b584478f4976"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-7-r5.sse",
+      "bytes": 2313497,
+      "sha256": "716b99d094446eb8712742dd9e8bbe147fcae31e8d9df66c04f068cd392c6602"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-8-r16.sse",
+      "bytes": 6693,
+      "sha256": "fff59becd3d201a06174f49604c9af75d943d0707991172a6a81c6f78cb2fddd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-8-r17.sse",
+      "bytes": 266057,
+      "sha256": "995eb90adc1f30ee2db0482a276a1f1fda8148c8dc128f649ec9df670fbc42bc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-9-r7.sse",
+      "bytes": 359720,
+      "sha256": "1a94b1d141506d311663728025e481b0f6d3823c54e29d3d0e7cd697ba7263aa"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/sse/session-9-r8.sse",
+      "bytes": 339054,
+      "sha256": "3e5dd5baab6ba8eb331ade6255ebcc4c8e02de47c69e17c4acfe0ba1a56fbfc7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/transfers.jsonl",
+      "bytes": 18082999,
+      "sha256": "75b98d4b71cec97c5e4ca2cdce649d55fed5de32d58f608ef48043e132a52cfd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/triton-replay.json",
+      "bytes": 188104,
+      "sha256": "37c2ab1718dadfc15cefaeb9fc46fef1a715531e002be37a543fc3c3134dae25"
+    },
+    {
+      "path": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/workload.json",
+      "bytes": 106,
+      "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/FINAL_GPU_STATE.json",
+      "bytes": 1011,
+      "sha256": "f982928977e807ce5d1e69e3b4a7b7f7a96f4014e43bcd602e67b325f9dc008a"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/INITIAL_EMPTY_GPUS.json",
+      "bytes": 1080,
+      "sha256": "95b9e193910f97a5110690579259583a82534dc56f5fb7e806e52683141d5f45"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/child-process.json",
+      "bytes": 1053,
+      "sha256": "eb0e49ecbf39fa58133abb405979480d172f0d5689b2c418769cdadba6419b3b"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/job.json",
+      "bytes": 1189,
+      "sha256": "c564162a2a51257e4ea4419a3ae7d0f508483d0eaaa01e2a11871669386323eb"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/stage-status.json",
+      "bytes": 203,
+      "sha256": "fe6bf30d02c74e7e86f785b46a6c471395102d418a03805335d5d919f58720de"
+    },
+    {
+      "path": "stages/n230-fa3-fi-v05-strong-formal-harness-r1/stage.log",
+      "bytes": 110,
+      "sha256": "7ffafb6679557cb1898cc669e0e0b356057cfb49f95428cff25ea09d0ceee405"
+    }
+  ]
+}

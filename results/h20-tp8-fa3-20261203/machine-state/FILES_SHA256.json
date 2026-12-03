@@ -1,0 +1,32 @@
+{
+  "机器当前状态说明.txt": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/机器当前状态说明.txt",
+    "bytes": 3317,
+    "sha256": "d8d067b3974219f2962714b041e025e6380496e3d4cc1d1ff6dbff3f0b3d07aa"
+  },
+  "fetch_machine_state.py": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/fetch_machine_state.py",
+    "bytes": 7882,
+    "sha256": "761dcd8d98540079947e44000cf74e72b12a0fce0a81d521a363197dd5046227"
+  },
+  "node230-current-safe.json": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/node230-current-safe.json",
+    "bytes": 77171,
+    "sha256": "5c61a6b0d154f4db51ccf6243ac546c2f7cb02376108ea6c9dc00c300da44505"
+  },
+  "机器当前状态短表.csv": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/机器当前状态短表.csv",
+    "bytes": 1819,
+    "sha256": "090e818de0d3c7d61c53da7e3d50560c0b94407895a50437326e820393fe863e"
+  },
+  "node224-current-safe.json": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/node224-current-safe.json",
+    "bytes": 26640,
+    "sha256": "ee01c3719b6e799e06d1f5d3bd0adc89845774f545c17b809bb5169dd9304d0e"
+  },
+  "MACHINE_SUMMARY.json": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/machine-state-20261203/MACHINE_SUMMARY.json",
+    "bytes": 19928,
+    "sha256": "6262228f5a9bf7374eafe5056912cc5fe240fa88caac5a64e0f4159b37805878"
+  }
+}

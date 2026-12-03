@@ -1,0 +1,119 @@
+{
+  "scope": "Selected relevant launch environment differences. Complete command files and their SHA are in sources; profile budgets are identical.",
+  "differences": {
+    "OSDI_CHUNK_HOST_MODE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "adopt"
+    },
+    "OSDI_HISTORY_PLAN_MODE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "joint"
+    },
+    "OSDI_JOINT_HISTORY_MODE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "joint"
+    },
+    "OSDI_MISSING_DECODE_GRAPH_B4": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "1"
+    },
+    "OSDI_MISSING_DECODE_GRAPH_EXTRA_BYTES": {
+      "raw": "0",
+      "naive": "0",
+      "strong-gg": "0",
+      "full": "134217728"
+    },
+    "OSDI_MISSING_DECODE_GRAPH_ROUTE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "1"
+    },
+    "OSDI_NATIVE_AFFINE_MODE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "certify"
+    },
+    "OSDI_ONLINE_COHORT_INITIAL_PAGES": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "512"
+    },
+    "OSDI_ONLINE_COHORT_RULE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "execution"
+    },
+    "OSDI_PLACEMENT_POLICY": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": "observe",
+      "full": "observe"
+    },
+    "OSDI_PLACEMENT_POLICY_MANIFEST": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": "{\"active_overlay\":true,\"bind_read_only\":true,\"common_admission_invariant\":\"immutable_restore_sources_v1\",\"helper_targets\":{\"placement_policy_helper\":\"/work/worker/launch-sources/bench/placement_policy/placement_policy_helper.py\",\"placement_policy_observer\":\"/work/worker/launch-sources/bench/placement_policy/placement_policy_observer.py\"},\"helpers\":{\"placement_policy_helper\":{\"sha256\":\"0d0401feffbeeaa91169f77bb623f2cbe811ba6bfb75752d2b749b593e71c70b\",\"source\":\"bench/placement_policy/placement_policy_helper.py\"},\"placement_policy_observer\":{\"sha256\":\"ae831b4ed755dc64b1a1de28f3ea0ebd7e9f5507ffb69995535c4af7918c2af3\",\"source\":\"bench/placement_policy/placement_policy_observer.py\"}},\"manifest_sha256\":\"b0c170a99490a33bad59f18f04d8518742dd2a7ceda88e6db7c9f36af7bc7de2\",\"manifest_source\":\"bench/placement_policy/manifest.json\",\"mode\":\"GG\",\"modules\":{\"rev15_admission\":{\"base_sha256\":\"26bc68435c272f5ad6d862760215e4f144d99fb73534c254ee56b7ca13880f15\",\"base_source\":\"rev15/backend-a3/experimental/rev15_admission.py\",\"effective_sha256\":\"806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6\",\"overlay\":\"bench/placement_policy/rev15_admission.py\",\"patch\":\"bench/placement_policy/rev15_admission.patch\",\"patch_sha256\":\"001e5b4a0780ed805f5230a6f410d0d1cb979ebb4ead35495a31a97d107a63a6\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_admission.py\",\"tp2_storage_base_sha256\":\"8265557182592eb8ed83d2f0a435c9bb1e14bd414fc3944b1a6c08b014471be6\"},\"rev15_lifecycle\":{\"base_sha256\":\"580ce963164bddc67919a9d1a796b8e8e9fe5e311f43e775c2fbc233d8e1507a\",\"base_source\":\"rev15/backend-a3/experimental/rev15_lifecycle.py\",\"effective_sha256\":\"b14836b16ab7504bcfdeabccbb2234f5ee8d48ec4929424de3486c82cf7d07af\",\"overlay\":\"bench/placement_policy/rev15_lifecycle.py\",\"patch\":\"bench/placement_policy/rev15_lifecycle.patch\",\"patch_sha256\":\"fa1b0e06df68d9c76978dfd80814f4297d6cdc9b9086b2144b970456b1c42ce4\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_lifecycle.py\",\"tp2_storage_base_sha256\":\"3fd20a3e544e7cd7c0922b372668f262353ed67be68e53745752437738b8b9ac\"},\"rev15_pipeline\":{\"base_sha256\":\"c3970bb5a3ced8e5dcdd1bc19b4bde61ef9825547f0527121fde34536ab5b03d\",\"base_source\":\"rev15/backend-a3/experimental/rev15_pipeline.py\",\"effective_sha256\":\"223f4a6c85ec3bebf56347162feedb0605df1bec5eddac6bed62f1b9252b8f3e\",\"overlay\":\"bench/placement_policy/rev15_pipeline.py\",\"patch\":\"bench/placement_policy/rev15_pipeline.patch\",\"patch_sha256\":\"901e9f8eb3294923d9566dbbc851327fd91192a71fc3a7f1a6eaa47d485c9d4d\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_pipeline.py\",\"tp2_storage_base_sha256\":\"a934cb0b1ff107fe06b4c402d33f85f6eda0e762c2caa23f8e1316b82f8a4115\"}},\"policies\":[\"off\",\"observe\",\"resource_temporal\",\"opportunistic_temporal\"],\"policy\":\"observe\",\"schema\":\"osdi_placement_policy_v1\",\"static_placement\":\"default\"}",
+      "full": "{\"active_overlay\":true,\"bind_read_only\":true,\"common_admission_invariant\":\"immutable_restore_sources_v1\",\"helper_targets\":{\"placement_policy_helper\":\"/work/worker/launch-sources/bench/placement_policy/placement_policy_helper.py\",\"placement_policy_observer\":\"/work/worker/launch-sources/bench/placement_policy/placement_policy_observer.py\"},\"helpers\":{\"placement_policy_helper\":{\"sha256\":\"0d0401feffbeeaa91169f77bb623f2cbe811ba6bfb75752d2b749b593e71c70b\",\"source\":\"bench/placement_policy/placement_policy_helper.py\"},\"placement_policy_observer\":{\"sha256\":\"ae831b4ed755dc64b1a1de28f3ea0ebd7e9f5507ffb69995535c4af7918c2af3\",\"source\":\"bench/placement_policy/placement_policy_observer.py\"}},\"manifest_sha256\":\"b0c170a99490a33bad59f18f04d8518742dd2a7ceda88e6db7c9f36af7bc7de2\",\"manifest_source\":\"bench/placement_policy/manifest.json\",\"mode\":\"GG\",\"modules\":{\"rev15_admission\":{\"base_sha256\":\"26bc68435c272f5ad6d862760215e4f144d99fb73534c254ee56b7ca13880f15\",\"base_source\":\"rev15/backend-a3/experimental/rev15_admission.py\",\"effective_sha256\":\"806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6\",\"overlay\":\"bench/placement_policy/rev15_admission.py\",\"patch\":\"bench/placement_policy/rev15_admission.patch\",\"patch_sha256\":\"001e5b4a0780ed805f5230a6f410d0d1cb979ebb4ead35495a31a97d107a63a6\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_admission.py\",\"tp2_storage_base_sha256\":\"8265557182592eb8ed83d2f0a435c9bb1e14bd414fc3944b1a6c08b014471be6\"},\"rev15_lifecycle\":{\"base_sha256\":\"580ce963164bddc67919a9d1a796b8e8e9fe5e311f43e775c2fbc233d8e1507a\",\"base_source\":\"rev15/backend-a3/experimental/rev15_lifecycle.py\",\"effective_sha256\":\"87bebfe8152095d2b8f148cbae69b52b2d7411b8f5d7be0df5e7ab6df32278a3\",\"overlay\":\"bench/placement_policy/rev15_lifecycle.py\",\"patch\":\"bench/placement_policy/rev15_lifecycle.patch\",\"patch_sha256\":\"fa1b0e06df68d9c76978dfd80814f4297d6cdc9b9086b2144b970456b1c42ce4\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_lifecycle.py\",\"tp2_storage_base_sha256\":\"3fd20a3e544e7cd7c0922b372668f262353ed67be68e53745752437738b8b9ac\"},\"rev15_pipeline\":{\"base_sha256\":\"c3970bb5a3ced8e5dcdd1bc19b4bde61ef9825547f0527121fde34536ab5b03d\",\"base_source\":\"rev15/backend-a3/experimental/rev15_pipeline.py\",\"effective_sha256\":\"ae17258cb5064f5afb3e5693360b1e2d6afc6f3a17fabd52af8f89923cf13528\",\"overlay\":\"bench/placement_policy/rev15_pipeline.py\",\"patch\":\"bench/placement_policy/rev15_pipeline.patch\",\"patch_sha256\":\"901e9f8eb3294923d9566dbbc851327fd91192a71fc3a7f1a6eaa47d485c9d4d\",\"target\":\"/work/rev15/backend-a3/experimental/rev15_pipeline.py\",\"tp2_storage_base_sha256\":\"69b613721535f2974f0852300b909dc86552fcf69520999224c60fb7366f8758\"}},\"policies\":[\"off\",\"observe\",\"resource_temporal\",\"opportunistic_temporal\"],\"policy\":\"observe\",\"schema\":\"osdi_placement_policy_v1\",\"static_placement\":\"default\"}"
+    },
+    "OSDI_PLACEMENT_STATIC": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": "default",
+      "full": "default"
+    },
+    "OSDI_PLACEMENT_TRACE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": "/run/osdi/placement-policy.jsonl",
+      "full": "/run/osdi/placement-policy.jsonl"
+    },
+    "OSDI_STRICT_PARTIAL_NATIVE_PAGES": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "512"
+    },
+    "OSDI_STRICT_PARTIAL_SHARED_RANGE": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "1"
+    },
+    "OSDI_TP_STORAGE_GRAPH_MIB": {
+      "raw": "0",
+      "naive": "0",
+      "strong-gg": "0",
+      "full": "128"
+    },
+    "RESIDENT_POLICY": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": null,
+      "full": "keep"
+    },
+    "REV15_ENCODE_PLACEMENT": {
+      "raw": null,
+      "naive": null,
+      "strong-gg": "default",
+      "full": "default"
+    },
+    "REV15_MODE": {
+      "raw": "NATIVE_RAW",
+      "naive": "NATIVE_RAW",
+      "strong-gg": "GG",
+      "full": "GG"
+    }
+  }
+}

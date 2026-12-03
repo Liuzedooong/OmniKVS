@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "artificial_cpu_only": true,
+  "model_forward_calls": 8,
+  "no_cuda_sync": true,
+  "bounded_promotion_control": true,
+  "tp8_forced_legal_action_only": true,
+  "restore_chain_linkage": true,
+  "negative_cases_rejected": [
+    "negative_marginal",
+    "bad_holdout",
+    "negative_intercept"
+  ],
+  "history_noise_retained": true,
+  "gpu_tests_run": false,
+  "prices_generated": false
+}

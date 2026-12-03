@@ -1,0 +1,2542 @@
+{
+  "requested_node": "230",
+  "collected_utc": "2026-12-03T14:21:24.332067+00:00",
+  "pod_query_identity": {
+    "pod": "coccl-qwen-230-t-mx6foaib340cf9",
+    "namespace": "infer-forge-tasks"
+  },
+  "read_only": true,
+  "pod": {
+    "name": "coccl-qwen-230-t-mx6foaib340cf9",
+    "namespace": "infer-forge-tasks",
+    "uid": "722a810d-5bf3-4336-900f-81cc7cd2e27b",
+    "created": "2026-12-03T04:13:55Z",
+    "safe_selected_labels": {
+      "custom.k8s.alipay.com/gpu-type-name": "gpu_h20",
+      "infer-forge.io/sched-owner": "matou-lxc",
+      "infer-forge.io/sched-task": "t-mx6foaib340cf9",
+      "infer-forge/owner": "matou-lxc"
+    },
+    "safe_selected_annotations": {},
+    "ownerReferences": [],
+    "nodeName": "gpulingjun010013003230.et117",
+    "schedulerName": "default-scheduler",
+    "nodeSelector": null,
+    "runtimeClassName": null,
+    "containers": [
+      {
+        "name": "training",
+        "image": "acr-sh-ant-registry-vpc.cn-shanghai.cr.aliyuncs.com/sglang/fujianhao-dev@sha256:cce0d57c446445dfe27a3c7594a1125b2932c399829e86107eef9e7f19caa350",
+        "resources": {
+          "limits": {
+            "cpu": "150",
+            "ephemeral-storage": "2000Gi",
+            "memory": "1200Gi",
+            "nvidia.com/H20": "8"
+          },
+          "requests": {
+            "cpu": "150",
+            "ephemeral-storage": "2000Gi",
+            "memory": "1200Gi",
+            "nvidia.com/H20": "8"
+          }
+        }
+      }
+    ],
+    "status": {
+      "phase": "Running",
+      "hostIP": "10.13.3.230",
+      "podIP": "10.13.3.230",
+      "containerStatuses": [
+        {
+          "name": "training",
+          "image": "sha256:a4508216a146a1d2c248f59297d596650d038832ec2b8add2a7cc22b425b357c",
+          "imageID": "acr-sh-ant-registry-vpc.cn-shanghai.cr.aliyuncs.com/sglang/fujianhao-dev@sha256:cce0d57c446445dfe27a3c7594a1125b2932c399829e86107eef9e7f19caa350",
+          "containerID": "containerd://95dd790417a0980b3fa212410cd2d54bd168f1bba620805a961fb42b698f8569",
+          "ready": true,
+          "restartCount": 0,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-03T04:13:56Z"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "pod_query": {
+    "started_utc": "2026-12-03T14:21:24.332325+00:00",
+    "ended_utc": "2026-12-03T14:21:24.595184+00:00",
+    "argv": [
+      "kubectl",
+      "get",
+      "pod",
+      "coccl-qwen-230-t-mx6foaib340cf9",
+      "-o",
+      "json"
+    ],
+    "output_scope": "Whitelisted identity/resources/status only; env, secrets and full annotations were not retained."
+  },
+  "node": {
+    "name": "gpulingjun010013003230.et117",
+    "uid": "f09b0520-1564-4409-8dfd-835f9f9f582b",
+    "capacity": {
+      "cpu": "192",
+      "ephemeral-storage": "3690724200Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "2112885228Ki",
+      "nvidia.com/H20": "8",
+      "pods": "110",
+      "rdma/hca": "1k",
+      "sigma.ali/tnn": "999"
+    },
+    "allocatable": {
+      "cpu": "192",
+      "ephemeral-storage": "3690724200Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "2112885228Ki",
+      "nvidia.com/H20": "8",
+      "pods": "110",
+      "rdma/hca": "1k",
+      "sigma.ali/tnn": "999"
+    },
+    "nodeInfo": {
+      "architecture": "amd64",
+      "bootID": "0b75aea6-0ee5-44a0-946b-90286dd7ff25",
+      "containerRuntimeVersion": "containerd://1.7.0-99-g16cd516cf-20261116142218",
+      "kernelVersion": "5.10.134-16.3.al8.x86_64",
+      "kubeProxyVersion": "v1.18.7-42b89f0d-dirty",
+      "kubeletVersion": "v1.18.7-42b89f0d-dirty",
+      "machineID": "d40596050a7e41b486751a84f6820ec1",
+      "operatingSystem": "linux",
+      "osImage": "Alibaba Cloud Linux 3 (Soaring Falcon)",
+      "systemUUID": "0422c024-f0a4-11ef-b12f-00e04c4565c2"
+    }
+  },
+  "remote_snapshot": {
+    "snapshot_started": {
+      "utc": "2026-12-03T14:21:25.640328+00:00",
+      "beijing": "2026-12-03T22:21:25.640328+08:00",
+      "epoch": 1796307685.640328
+    },
+    "scope": "Current shell/pod only. Read-only commands; no GPU computation, environment dump, token, kubeconfig or full /proc/environ.",
+    "commands": [
+      {
+        "argv": [
+          "hostname"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:25.640351+00:00",
+          "beijing": "2026-12-03T22:21:25.640351+08:00",
+          "epoch": 1796307685.640351
+        },
+        "duration_s": 0.0007610619068145752,
+        "returncode": 0,
+        "stdout": "gpulingjun010013003230.et117\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "uname",
+          "-a"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:25.641120+00:00",
+          "beijing": "2026-12-03T22:21:25.641120+08:00",
+          "epoch": 1796307685.64112
+        },
+        "duration_s": 0.0019293203949928284,
+        "returncode": 0,
+        "stdout": "Linux gpulingjun010013003230.et117 5.10.134-16.3.al8.x86_64 #1 SMP Tue Mar 26 18:54:05 CST 2024 x86_64 x86_64 x86_64 GNU/Linux\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:25.643070+00:00",
+          "beijing": "2026-12-03T22:21:25.643070+08:00",
+          "epoch": 1796307685.64307
+        },
+        "duration_s": 0.9429319724440575,
+        "returncode": 0,
+        "stdout": "Thu Dec  3 22:21:25 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 550.127.08             Driver Version: 550.127.08     CUDA Version: 12.8     |\n|-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA H20                     On  |   00000000:08:00.0 Off |                    0 |\n| N/A   32C    P0             75W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA H20                     On  |   00000000:7E:00.0 Off |                    0 |\n| N/A   30C    P0             74W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA H20                     On  |   00000000:A2:00.0 Off |                    0 |\n| N/A   33C    P0             74W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA H20                     On  |   00000000:C6:00.0 Off |                    0 |\n| N/A   32C    P0             76W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   4  NVIDIA H20                     On  |   00000001:09:00.0 Off |                    0 |\n| N/A   29C    P0             73W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   5  NVIDIA H20                     On  |   00000001:7F:00.0 Off |                    0 |\n| N/A   51C    P0             78W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   6  NVIDIA H20                     On  |   00000001:A3:00.0 Off |                    0 |\n| N/A   33C    P0             74W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   7  NVIDIA H20                     On  |   00000001:C7:00.0 Off |                    0 |\n| N/A   34C    P0             74W /  500W |       1MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n                                                                                         \n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-gpu=index,uuid,name,driver_version,pci.bus_id,memory.total,memory.used,memory.free,utilization.gpu,utilization.memory,pstate,power.draw",
+          "--format=csv"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:26.586020+00:00",
+          "beijing": "2026-12-03T22:21:26.586020+08:00",
+          "epoch": 1796307686.58602
+        },
+        "duration_s": 0.3953525722026825,
+        "returncode": 0,
+        "stdout": "index, uuid, name, driver_version, pci.bus_id, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%], utilization.memory [%], pstate, power.draw [W]\n0, GPU-504f7e39-1dba-e5ea-875e-1f2db1c274be, NVIDIA H20, 550.127.08, 00000000:08:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 75.04 W\n1, GPU-4f0658b1-e5ea-5100-1db0-c6d7439d4e77, NVIDIA H20, 550.127.08, 00000000:7E:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 74.39 W\n2, GPU-2bf8ba7d-6bed-17d9-09b2-0bed873d9cec, NVIDIA H20, 550.127.08, 00000000:A2:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 74.62 W\n3, GPU-05084600-adce-dc22-2d57-be586e5461bf, NVIDIA H20, 550.127.08, 00000000:C6:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 76.19 W\n4, GPU-dd2cb3b9-2581-cf42-c649-bc93d299b83a, NVIDIA H20, 550.127.08, 00000001:09:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 73.53 W\n5, GPU-e81e059a-c3fb-4386-b5ba-7f45e55b1f2f, NVIDIA H20, 550.127.08, 00000001:7F:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 78.05 W\n6, GPU-9586aa58-a505-67f2-ac70-92ea45cc2906, NVIDIA H20, 550.127.08, 00000001:A3:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 73.96 W\n7, GPU-fd424cfd-3864-c411-dccc-b2230162bbf4, NVIDIA H20, 550.127.08, 00000001:C7:00.0, 97871 MiB, 1 MiB, 97502 MiB, 0 %, 0 %, P0, 74.49 W\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-compute-apps=gpu_uuid,pid,process_name,used_gpu_memory",
+          "--format=csv"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:26.981412+00:00",
+          "beijing": "2026-12-03T22:21:26.981412+08:00",
+          "epoch": 1796307686.981412
+        },
+        "duration_s": 0.08943622559309006,
+        "returncode": 0,
+        "stdout": "gpu_uuid, pid, process_name, used_gpu_memory [MiB]\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "topo",
+          "-m"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:27.070879+00:00",
+          "beijing": "2026-12-03T22:21:27.070879+08:00",
+          "epoch": 1796307687.070879
+        },
+        "duration_s": 2.09492639452219,
+        "returncode": 0,
+        "stdout": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tNIC0\tNIC1\tNIC2\tNIC3\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNODE\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tPIX\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNODE\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNODE\tPIX\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU4\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tSYS\tSYS\tPIX\tNODE\t48-95,144-191\t1\t\tN/A\nGPU5\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tSYS\tSYS\tNODE\tNODE\t48-95,144-191\t1\t\tN/A\nGPU6\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tSYS\tSYS\tNODE\tPIX\t48-95,144-191\t1\t\tN/A\nGPU7\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tSYS\tSYS\tNODE\tNODE\t48-95,144-191\t1\t\tN/A\nNIC0\tNODE\tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \tNODE\tSYS\tSYS\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\tPIX\tSYS\tSYS\tSYS\tSYS\tNODE\t X \tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\tPIX\tNODE\tNODE\tNODE\tSYS\tSYS\t X \tNODE\t\t\t\t\nNIC3\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tNODE\tSYS\tSYS\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_bond_0\n  NIC1: mlx5_bond_1\n  NIC2: mlx5_bond_2\n  NIC3: mlx5_bond_3\n\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "lscpu",
+          "--json"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.165831+00:00",
+          "beijing": "2026-12-03T22:21:29.165831+08:00",
+          "epoch": 1796307689.165831
+        },
+        "duration_s": 0.0339280441403389,
+        "returncode": 0,
+        "stdout": "{\n   \"lscpu\": [\n      {\"field\": \"Architecture:\", \"data\": \"x86_64\"},\n      {\"field\": \"CPU op-mode(s):\", \"data\": \"32-bit, 64-bit\"},\n      {\"field\": \"Byte Order:\", \"data\": \"Little Endian\"},\n      {\"field\": \"CPU(s):\", \"data\": \"192\"},\n      {\"field\": \"On-line CPU(s) list:\", \"data\": \"0-191\"},\n      {\"field\": \"Thread(s) per core:\", \"data\": \"2\"},\n      {\"field\": \"Core(s) per socket:\", \"data\": \"48\"},\n      {\"field\": \"Socket(s):\", \"data\": \"2\"},\n      {\"field\": \"NUMA node(s):\", \"data\": \"2\"},\n      {\"field\": \"Vendor ID:\", \"data\": \"GenuineIntel\"},\n      {\"field\": \"BIOS Vendor ID:\", \"data\": \"Intel(R) Corporation\"},\n      {\"field\": \"CPU family:\", \"data\": \"6\"},\n      {\"field\": \"Model:\", \"data\": \"143\"},\n      {\"field\": \"Model name:\", \"data\": \"Intel(R) Xeon(R) Platinum 8469C\"},\n      {\"field\": \"BIOS Model name:\", \"data\": \"Intel(R) Xeon(R) Platinum 8469C\"},\n      {\"field\": \"Stepping:\", \"data\": \"8\"},\n      {\"field\": \"CPU MHz:\", \"data\": \"3100.003\"},\n      {\"field\": \"CPU max MHz:\", \"data\": \"3800.0000\"},\n      {\"field\": \"CPU min MHz:\", \"data\": \"800.0000\"},\n      {\"field\": \"BogoMIPS:\", \"data\": \"5200.00\"},\n      {\"field\": \"Virtualization:\", \"data\": \"VT-x\"},\n      {\"field\": \"L1d cache:\", \"data\": \"48K\"},\n      {\"field\": \"L1i cache:\", \"data\": \"32K\"},\n      {\"field\": \"L2 cache:\", \"data\": \"2048K\"},\n      {\"field\": \"L3 cache:\", \"data\": \"99840K\"},\n      {\"field\": \"NUMA node0 CPU(s):\", \"data\": \"0-47,96-143\"},\n      {\"field\": \"NUMA node1 CPU(s):\", \"data\": \"48-95,144-191\"},\n      {\"field\": \"Flags:\", \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm uintr md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "free",
+          "-b"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.199793+00:00",
+          "beijing": "2026-12-03T22:21:29.199793+08:00",
+          "epoch": 1796307689.199793
+        },
+        "duration_s": 0.0026554465293884277,
+        "returncode": 0,
+        "stdout": "              total        used        free      shared  buff/cache   available\nMem:    1288490188800  7538176000 1273438629888           0 15033114624 1280952012800\nSwap:             0           0           0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "lsblk",
+          "--json",
+          "-o",
+          "NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.202463+00:00",
+          "beijing": "2026-12-03T22:21:29.202463+08:00",
+          "epoch": 1796307689.202463
+        },
+        "duration_s": 0.002148441970348358,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "lsblk: unknown column: MOUNTPOINTS,MODEL\n"
+      },
+      {
+        "argv": [
+          "findmnt",
+          "--json",
+          "-T",
+          "/home/local/coccl/omnikvs-h20-20261202",
+          "-o",
+          "SOURCE,TARGET,FSTYPE,MAJ:MIN"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.204622+00:00",
+          "beijing": "2026-12-03T22:21:29.204622+08:00",
+          "epoch": 1796307689.204622
+        },
+        "duration_s": 0.002526029944419861,
+        "returncode": 0,
+        "stdout": "{\n   \"filesystems\": [\n      {\"source\": \"/dev/nvme3n1p1[/moyun.zty]\", \"target\": \"/home/local\", \"fstype\": \"ext4\", \"maj:min\": \"259:7\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "findmnt",
+          "--json",
+          "-T",
+          "/home/local/coccl/omnikvs-h20-20261202/ssd",
+          "-o",
+          "SOURCE,TARGET,FSTYPE,MAJ:MIN"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.207157+00:00",
+          "beijing": "2026-12-03T22:21:29.207157+08:00",
+          "epoch": 1796307689.207157
+        },
+        "duration_s": 0.0024510324001312256,
+        "returncode": 0,
+        "stdout": "{\n   \"filesystems\": [\n      {\"source\": \"/dev/nvme3n1p1[/moyun.zty]\", \"target\": \"/home/local\", \"fstype\": \"ext4\", \"maj:min\": \"259:7\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "df",
+          "-B1",
+          "--output=source,fstype,size,used,avail,pcent,target",
+          "/home/local/coccl/omnikvs-h20-20261202",
+          "/home/local/coccl/omnikvs-h20-20261202/ssd"
+        ],
+        "started": {
+          "utc": "2026-12-03T14:21:29.209616+00:00",
+          "beijing": "2026-12-03T22:21:29.209616+08:00",
+          "epoch": 1796307689.209616
+        },
+        "duration_s": 0.0018577426671981812,
+        "returncode": 0,
+        "stdout": "Filesystem     Type     1B-blocks          Used         Avail Use% Mounted on\n/dev/nvme3n1p1 ext4 3779301580800 2457697030144 1321587773440  66% /home/local\n/dev/nvme3n1p1 ext4 3779301580800 2457697030144 1321587773440  66% /home/local\n",
+        "stderr": ""
+      }
+    ],
+    "current_shell": {
+      "python_executable": "/opt/conda/bin/python3",
+      "python_version": "3.10.16 (main, Dec 11 2024, 16:24:50) [GCC 11.2.0]",
+      "platform": "Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.32",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ],
+      "versions": {
+        "torch": "2.9.1",
+        "sglang": "0.5.8.post1",
+        "triton": "3.5.1",
+        "flashinfer-python": "0.6.2"
+      },
+      "torch_version_file_constants": {
+        "__version__": "2.9.1+cu128"
+      },
+      "cgroup_files": {
+        "/proc/self/cgroup": "13:name=cgp:/\n12:blkio:/\n11:pids:/\n10:devices:/\n9:freezer:/\n8:net_cls,net_prio:/\n7:memory:/\n6:hugetlb:/\n5:perf_event:/\n4:ioasids:/\n3:rdma:/\n2:cpuset,cpu,cpuacct:/\n1:name=systemd:/\n",
+        "/sys/fs/cgroup/memory/memory.limit_in_bytes": "1288490188800\n"
+      }
+    },
+    "current_safe_process_inventory": [
+      {
+        "pid": 1,
+        "name": "sleep",
+        "ppid": "0",
+        "state": "S (sleeping)",
+        "namespace_pids": "1",
+        "executable_basename": "sleep",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 28,
+        "name": "bash",
+        "ppid": "1",
+        "state": "S (sleeping)",
+        "namespace_pids": "28",
+        "executable_basename": "bash",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 30,
+        "name": "tee",
+        "ppid": "28",
+        "state": "S (sleeping)",
+        "namespace_pids": "30",
+        "executable_basename": "tee",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 1648,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "1648",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 1815,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "1815",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 1817,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "1817",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2458,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2458",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2459,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2459",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2460,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2460",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2461,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2461",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2462,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2462",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2463,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2463",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2464,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2464",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2465,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2465",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 2466,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "2466",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 3987,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "3987",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5291,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5291",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5292,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5292",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5293,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5293",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5294,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5294",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5299,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5299",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5300,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5300",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5301,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5301",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 5305,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "5305",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6413,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6413",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6414,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6414",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6415,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6415",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6416,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6416",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6417,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6417",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6418,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6418",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6419,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6419",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6420,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6420",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 6421,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "6421",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9189,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9189",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9190,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9190",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9193,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9193",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9195,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9195",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9197,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9197",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9199,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9199",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9201,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9201",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 9202,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "9202",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 10965,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "10965",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11125,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11125",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11127,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11127",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11676,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11676",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11755,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11755",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11756,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11756",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11757,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11757",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11758,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11758",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11759,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11759",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11760,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11760",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11761,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11761",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11762,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11762",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 11763,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "11763",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14494,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14494",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14495,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14495",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14496,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14496",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14500,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14500",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14501,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14501",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14502,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14502",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14503,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14503",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 14508,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "14508",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15814,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15814",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15815,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15815",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15816,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15816",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15817,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15817",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15818,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15818",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15819,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15819",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15820,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15820",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15821,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15821",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 15822,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "15822",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18671,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18671",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18672,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18672",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18673,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18673",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18674,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18674",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18675,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18675",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18676,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18676",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18688,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18688",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 18689,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "18689",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20002,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20002",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20003,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20003",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20004,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20004",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20005,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20005",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20006,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20006",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20007,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20007",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20008,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20008",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20009,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20009",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 20010,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "20010",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22104,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22104",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22105,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22105",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22108,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22108",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22109,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22109",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22110,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22110",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22111,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22111",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22112,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22112",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 22113,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "22113",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23297,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23297",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23298,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23298",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23299,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23299",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23300,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23300",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23301,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23301",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23302,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23302",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23303,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23303",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23304,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23304",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 23305,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "23305",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25374,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25374",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25375,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25375",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25376,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25376",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25377,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25377",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25382,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25382",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25383,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25383",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25384,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25384",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 25388,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "25388",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 28568,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "28568",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 28832,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "28832",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 28834,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "28834",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29589,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29589",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29728,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29728",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29950,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29950",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29951,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29951",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29952,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29952",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29953,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29953",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29954,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29954",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29955,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29955",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29956,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29956",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29957,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29957",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 29958,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "29958",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32550,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32550",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32552,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32552",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32554,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32554",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32556,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32556",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32558,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32558",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32560,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32560",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32562,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32562",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 32565,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "32565",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 33508,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "33508",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34011,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34011",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34012,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34012",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34013,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34013",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34014,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34014",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34015,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34015",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34016,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34016",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34017,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34017",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34018,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34018",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 34019,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "34019",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36691,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36691",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36692,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36692",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36693,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36693",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36697,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36697",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36699,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36699",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36701,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36701",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36703,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36703",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 36709,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "36709",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 38703,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "38703",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 38918,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "38918",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39188,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39188",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39274,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39274",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39275,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39275",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39276,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39276",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39277,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39277",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39278,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39278",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39279,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39279",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39280,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39280",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39281,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39281",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 39282,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "39282",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 40782,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "40782",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41979,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41979",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41980,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41980",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41981,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41981",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41982,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41982",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41987,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41987",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41989,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41989",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41990,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41990",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 41991,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "41991",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 42880,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "42880",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 45074,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "45074",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46162,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46162",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46163,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46163",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46164,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46164",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46165,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46165",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46471,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46471",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46563,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46563",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46564,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46564",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46565,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46565",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46566,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46566",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46567,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46567",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46568,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46568",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46569,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46569",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46570,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46570",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 46571,
+        "name": "sglang::schedul",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "46571",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49092,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49092",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49093,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49093",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49096,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49096",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49097,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49097",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49100,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49100",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49102,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49102",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49104,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49104",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 49106,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "49106",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 50309,
+        "name": "python",
+        "ppid": "1",
+        "state": "Z (zombie)",
+        "namespace_pids": "50309",
+        "executable_basename": null,
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 56968,
+        "name": "python3",
+        "ppid": "0",
+        "state": "R (running)",
+        "namespace_pids": "56968",
+        "executable_basename": "python3",
+        "script_basenames": [],
+        "contains_project_root": false
+      }
+    ],
+    "snapshot_ended": {
+      "utc": "2026-12-03T14:21:29.228244+00:00",
+      "beijing": "2026-12-03T22:21:29.228244+08:00",
+      "epoch": 1796307689.228244
+    }
+  },
+  "collection_ended_utc": "2026-12-03T14:21:29.412712+00:00"
+}

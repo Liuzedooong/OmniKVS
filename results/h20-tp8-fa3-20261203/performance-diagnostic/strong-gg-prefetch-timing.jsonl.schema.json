@@ -1,0 +1,167 @@
+{
+  "counts": {
+    "timing_startup": 8,
+    "timing_enqueue": 1256,
+    "timing_issue": 1256,
+    "timing_first_gate": 1256,
+    "timing_first_progress_clear": 1256,
+    "timing_first_pending": 288,
+    "timing_adder_break": 2784,
+    "timing_scan_suppressed": 1728,
+    "timing_fcfs_head_write_ack_retry": 272
+  },
+  "examples": {
+    "timing_startup": {
+      "line": 1,
+      "record": {
+        "event": "timing_startup",
+        "monotonic_ns": 37417843342981581,
+        "pid": 39281,
+        "policy": "early",
+        "scheduler_pid": 39281,
+        "wall_ns": 1796292174117251218,
+        "window": 2
+      }
+    },
+    "timing_enqueue": {
+      "line": 9,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_enqueue",
+        "inherited_native": false,
+        "is_retracted": false,
+        "monotonic_ns": 37417844732161244,
+        "pid": 39281,
+        "policy": "early",
+        "queue_len_before": 0,
+        "rid": "95b716fa5c894401a21ef77270cdc89c",
+        "wall_ns": 1796292175506431362
+      }
+    },
+    "timing_issue": {
+      "line": 17,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_issue",
+        "monotonic_ns": 37417844733431529,
+        "native_call_end_ns": 37417844733420577,
+        "native_call_start_ns": 37417844732394725,
+        "native_call_wall_s": 0.001025852,
+        "operation_id": null,
+        "pid": 39276,
+        "repeat_enqueue": false,
+        "rid": "95b716fa5c894401a21ef77270cdc89c",
+        "wall_ns": 1796292175507702023,
+        "where": "enqueue"
+      }
+    },
+    "timing_first_gate": {
+      "line": 25,
+      "record": {
+        "allocatable_reqs": 39,
+        "already_admitted": 0,
+        "attempt_id": 0,
+        "chunked_active": false,
+        "enqueue_epoch": 1,
+        "event": "timing_first_gate",
+        "monotonic_ns": 37417844737832154,
+        "operation_id": null,
+        "pid": 39281,
+        "policy": "early",
+        "position": 0,
+        "remaining_chunk_tokens": 4096,
+        "remaining_input_tokens": 16384,
+        "remaining_mamba_slots": null,
+        "rid": "95b716fa5c894401a21ef77270cdc89c",
+        "running_bs": 0,
+        "wall_ns": 1796292175512102318
+      }
+    },
+    "timing_first_progress_clear": {
+      "line": 28,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_progress_clear",
+        "monotonic_ns": 37417844737905344,
+        "operation_id_after": null,
+        "operation_id_before": null,
+        "pid": 39281,
+        "rid": "95b716fa5c894401a21ef77270cdc89c",
+        "wall_ns": 1796292175512175825
+      }
+    },
+    "timing_first_pending": {
+      "line": 59,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_pending",
+        "monotonic_ns": 37417856804422321,
+        "operation_id_after": 0,
+        "operation_id_before": 0,
+        "pid": 39281,
+        "rid": "smoke-session-0-r1",
+        "wall_ns": 1796292187578692801
+      }
+    },
+    "timing_adder_break": {
+      "line": 81,
+      "record": {
+        "attempt_id": 0,
+        "batch_marked_full": false,
+        "committed": true,
+        "enqueue_epoch": 1,
+        "event": "timing_adder_break",
+        "free_native": 393216,
+        "monotonic_ns": 37417861965572142,
+        "pid": 39281,
+        "position": 0,
+        "queue_head": "smoke-session-0-r1",
+        "remaining_chunk_tokens": 0,
+        "remaining_input_tokens": 12288,
+        "remaining_mamba_slots": null,
+        "remaining_total_tokens": 388864,
+        "request_host_tokens": 0,
+        "rid": "smoke-session-0-r1",
+        "running_bs": 0,
+        "verdict": "OTHER",
+        "wall_ns": 1796292192739842625
+      }
+    },
+    "timing_scan_suppressed": {
+      "line": 353,
+      "record": {
+        "allocatable_reqs": 35,
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_scan_suppressed",
+        "free_native": 512,
+        "monotonic_ns": 37417921176962831,
+        "pid": 39277,
+        "queued": 2,
+        "reason": "running_batch_marked_full",
+        "rid": "smoke-session-0-r4-0",
+        "running_bs": 4,
+        "wall_ns": 1796292251951233284
+      }
+    },
+    "timing_fcfs_head_write_ack_retry": {
+      "line": 1233,
+      "record": {
+        "attempt_id": 0,
+        "capacity": 151552,
+        "enqueue_epoch": 1,
+        "event": "timing_fcfs_head_write_ack_retry",
+        "monotonic_ns": 37418003896672060,
+        "pid": 39275,
+        "previous_capacity": 106496,
+        "rid": "smoke-session-2-r76",
+        "wall_ns": 1796292334670942489,
+        "write_epoch": 42
+      }
+    }
+  }
+}

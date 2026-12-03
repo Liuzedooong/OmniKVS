@@ -1,0 +1,45 @@
+{
+  "manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/mounts.json",
+  "files": [
+    {
+      "runtime_relative_path": "worker/launch-sources/rolling_capacity_cost.py",
+      "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/rolling_capacity_cost.py",
+      "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/rolling_capacity_cost.py",
+      "reconstruction_patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/backend-study/fa3-flashinfer/patch_worker.py#patch_full_rolling_capacity_cost",
+      "sha256": "0261df20f682148ca80b8c09f9d119828748e60aa8df276e7261041867895284",
+      "matched_formal_mounts_effective": true
+    },
+    {
+      "runtime_relative_path": "worker/launch-sources/ceiling_guard.py",
+      "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/ceiling_guard.py",
+      "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "reconstruction_patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/backend-study/fa3-flashinfer/patch_worker.py#patch_full_ceiling_guard",
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "matched_formal_mounts_effective": true
+    },
+    {
+      "runtime_relative_path": "worker/launch-sources/progress_runtime.py",
+      "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/progress_runtime.py",
+      "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+      "reconstruction_patch": null,
+      "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+      "matched_formal_mounts_effective": true
+    },
+    {
+      "runtime_relative_path": "worker/launch-sources/tp2_prices.py",
+      "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/tp2_prices.py",
+      "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "reconstruction_patch": null,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "matched_formal_mounts_effective": true
+    },
+    {
+      "runtime_relative_path": "worker/launch-sources/history_plan.py",
+      "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/history_plan.py",
+      "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/history_plan.py",
+      "reconstruction_patch": null,
+      "sha256": "b9cc3b43019acdd5a458f60fff71f7af1798a2f5d87d7048151b27e269182910",
+      "matched_formal_mounts_effective": true
+    }
+  ]
+}

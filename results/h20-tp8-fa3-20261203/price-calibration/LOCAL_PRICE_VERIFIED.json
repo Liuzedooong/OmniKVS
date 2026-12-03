@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "all_payload_sha_verified": true,
+  "fit_recomputed_from_raw": true,
+  "files": 212,
+  "compressed_bytes": 1592232,
+  "prices_sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+  "fit_evidence_sha256": "d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+  "identity": {
+    "backend_evidence_sha256": "71920cca28392d0bc6562151329df453c2c6ac31319ae57883ee37f81753d409",
+    "model_sha256": "c77116075a29fc3472512618b981645c84752348c350e34a87ca87d7bf6d2ba7",
+    "profile_sha256": "814be05252e38b4ce5cefa57bf4dcb070ac46d104fd5ce919cbec504039c823b",
+    "source_sha256": "785bfae194e8cc413afc29434a9e96ef7869c4e4d2947c6797edecb961950642"
+  },
+  "coefficients": {
+    "native_step_s": 0.004443461225806452,
+    "mapped_extra_s_per_token": 7.141204018307172e-07,
+    "restore_fixed_s": 0.077914807,
+    "restore_s_per_token": 1.6839227469308035e-06
+  },
+  "relative_errors": {
+    "native": [
+      0.04636211951105736,
+      0.019322538662404368,
+      0.05070969163992583,
+      0.01562521070232102,
+      0.05599090917732762,
+      0.018603601060886512,
+      0.029577542054936293,
+      0.024182714323273246
+    ],
+    "mapped": [
+      0.4752677921367946,
+      0.1605811010709454,
+      0.13353651674438763,
+      0.049574003585372596,
+      0.5160625000055991,
+      0.2242961811375123,
+      0.1435957118966772,
+      0.05847438162412287
+    ],
+    "restore": [
+      0.05091299628285949,
+      0.059414961142863945,
+      0.016974586448323396,
+      0.08881646357408673
+    ]
+  },
+  "local_root": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r5/verified-small",
+  "epoch": 1796298377.995218,
+  "large_archives_waited_for": false,
+  "pricebook_condition": "after first-use; every measuredreader stilldeviceevicted; formalcoldfirstcost remains included",
+  "first_use_restore_seconds": 0.515704496,
+  "floating_point_recomputation": {
+    "coefficient_and_residual_relative_tolerance": 1e-12,
+    "absolute_tolerance": 1e-15,
+    "actual_residual_differences": [
+      {
+        "field": "restore",
+        "index": 1,
+        "absolute_difference": 1.1796119636642288e-16
+      }
+    ],
+    "raw_file_sha_exact": true,
+    "fit_acceptance_criteria_changed": false
+  },
+  "source": "all decode reused from r2native0 and r4rolling0/rolling1/native1; only r5restore after separately recordedfirst-use; original AB/BA and train/holdoutroles"
+}

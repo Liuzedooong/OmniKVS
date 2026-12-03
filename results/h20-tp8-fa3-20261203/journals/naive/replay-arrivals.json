@@ -1,0 +1,629 @@
+{
+  "requests": {
+    "session-0-r1": {
+      "offered_s": 1.0117888450622559e-05,
+      "planned_s": 0.0
+    },
+    "session-0-r2": {
+      "offered_s": 18.092384381219745,
+      "planned_s": 15.825
+    },
+    "session-0-r3-0": {
+      "offered_s": 42.984315890818834,
+      "planned_s": 40.712
+    },
+    "session-0-r3-1": {
+      "offered_s": 57.25808655191213,
+      "planned_s": 48.914
+    },
+    "session-0-r3-2": {
+      "offered_s": 63.57264422578737,
+      "planned_s": 57.986
+    },
+    "session-0-r3-3": {
+      "offered_s": 71.35068696597591,
+      "planned_s": 69.651
+    },
+    "session-0-r4-0": {
+      "offered_s": 50.13132048305124,
+      "planned_s": 47.859
+    },
+    "session-0-r4-1": {
+      "offered_s": 63.205504504963756,
+      "planned_s": 54.367
+    },
+    "session-0-r4-2": {
+      "offered_s": 71.26120234606788,
+      "planned_s": 66.275
+    },
+    "session-0-r4-3": {
+      "offered_s": 81.5322384731844,
+      "planned_s": 74.409
+    },
+    "session-0-r4-4": {
+      "offered_s": 90.82825052412227,
+      "planned_s": 84.825
+    },
+    "session-0-r5-0": {
+      "offered_s": 57.62333556916565,
+      "planned_s": 55.351
+    },
+    "session-0-r5-1": {
+      "offered_s": 62.863489435985684,
+      "planned_s": 60.302
+    },
+    "session-0-r5-2": {
+      "offered_s": 71.4305512169376,
+      "planned_s": 69.045
+    },
+    "session-0-r5-3": {
+      "offered_s": 87.86912935506552,
+      "planned_s": 87.869
+    },
+    "session-0-r5-4": {
+      "offered_s": 103.969073577784,
+      "planned_s": 103.713
+    },
+    "session-0-r6-0": {
+      "offered_s": 114.737601748202,
+      "planned_s": 65.587
+    },
+    "session-0-r6-1": {
+      "offered_s": 121.02083380520344,
+      "planned_s": 73.353
+    },
+    "session-0-r6-2": {
+      "offered_s": 129.14012008113787,
+      "planned_s": 83.636
+    },
+    "session-0-r6-3": {
+      "offered_s": 139.46596377901733,
+      "planned_s": 98.355
+    },
+    "session-0-r7": {
+      "offered_s": 251.00095311598852,
+      "planned_s": 187.043
+    },
+    "session-1-r71": {
+      "offered_s": 19.792205126024783,
+      "planned_s": 19.792
+    },
+    "session-1-r72": {
+      "offered_s": 166.8871556748636,
+      "planned_s": 133.713
+    },
+    "session-10-r167": {
+      "offered_s": 280.67924039810896,
+      "planned_s": 280.679
+    },
+    "session-10-r168": {
+      "offered_s": 335.60519218305126,
+      "planned_s": 283.713
+    },
+    "session-11-r44": {
+      "offered_s": 326.45223116502166,
+      "planned_s": 326.452
+    },
+    "session-11-r45": {
+      "offered_s": 359.6592769101262,
+      "planned_s": 343.713
+    },
+    "session-12-r25": {
+      "offered_s": 397.4622173910029,
+      "planned_s": 397.462
+    },
+    "session-12-r26": {
+      "offered_s": 455.96066960692406,
+      "planned_s": 403.713
+    },
+    "session-13-r42": {
+      "offered_s": 406.6731913839467,
+      "planned_s": 406.673
+    },
+    "session-13-r43": {
+      "offered_s": 521.7722558882087,
+      "planned_s": 463.713
+    },
+    "session-14-r4": {
+      "offered_s": 379.754216989968,
+      "planned_s": 379.754
+    },
+    "session-14-r5": {
+      "offered_s": 414.4084806391038,
+      "planned_s": 414.377
+    },
+    "session-14-r6-0": {
+      "offered_s": 732.6075081150047,
+      "planned_s": 531.165
+    },
+    "session-14-r6-1": {
+      "offered_s": 792.2680878988467,
+      "planned_s": 546.722
+    },
+    "session-14-r6-2": {
+      "offered_s": 824.2745160898194,
+      "planned_s": 551.206
+    },
+    "session-14-r6-3": {
+      "offered_s": 885.6883879587986,
+      "planned_s": 560.606
+    },
+    "session-14-r6-4": {
+      "offered_s": 928.9002168281004,
+      "planned_s": 566.048
+    },
+    "session-14-r6-5": {
+      "offered_s": 938.3573464979418,
+      "planned_s": 569.102
+    },
+    "session-14-r7-0": {
+      "offered_s": 732.6534648919478,
+      "planned_s": 531.211
+    },
+    "session-14-r7-1": {
+      "offered_s": 780.4563981038518,
+      "planned_s": 534.308
+    },
+    "session-14-r7-10": {
+      "offered_s": 1078.5885867290199,
+      "planned_s": 574.572
+    },
+    "session-14-r7-11": {
+      "offered_s": 1137.6128869480453,
+      "planned_s": 578.951
+    },
+    "session-14-r7-12": {
+      "offered_s": 1149.449540356174,
+      "planned_s": 582.771
+    },
+    "session-14-r7-2": {
+      "offered_s": 811.1486547328532,
+      "planned_s": 536.967
+    },
+    "session-14-r7-3": {
+      "offered_s": 842.1809025667608,
+      "planned_s": 540.306
+    },
+    "session-14-r7-4": {
+      "offered_s": 883.1777483001351,
+      "planned_s": 544.13
+    },
+    "session-14-r7-5": {
+      "offered_s": 931.7109710639343,
+      "planned_s": 548.092
+    },
+    "session-14-r7-6": {
+      "offered_s": 940.5682759690098,
+      "planned_s": 553.362
+    },
+    "session-14-r7-7": {
+      "offered_s": 985.2715942100622,
+      "planned_s": 559.177
+    },
+    "session-14-r7-8": {
+      "offered_s": 1022.4725913968869,
+      "planned_s": 567.384
+    },
+    "session-14-r7-9": {
+      "offered_s": 1024.111643416807,
+      "planned_s": 569.017
+    },
+    "session-14-r8-0": {
+      "offered_s": 732.75049699191,
+      "planned_s": 531.308
+    },
+    "session-14-r8-1": {
+      "offered_s": 793.4403286408633,
+      "planned_s": 546.589
+    },
+    "session-14-r8-2": {
+      "offered_s": 825.4815530311316,
+      "planned_s": 550.801
+    },
+    "session-14-r8-3": {
+      "offered_s": 884.6035673990846,
+      "planned_s": 557.14
+    },
+    "session-14-r8-4": {
+      "offered_s": 944.114481346216,
+      "planned_s": 569.615
+    },
+    "session-14-r8-5": {
+      "offered_s": 997.6016810778528,
+      "planned_s": 578.729
+    },
+    "session-14-r8-6": {
+      "offered_s": 1029.6799008641392,
+      "planned_s": 583.713
+    },
+    "session-14-r9": {
+      "offered_s": 1192.3027389138006,
+      "planned_s": 621.078
+    },
+    "session-15-r14": {
+      "offered_s": 519.3422583299689,
+      "planned_s": 519.342
+    },
+    "session-15-r15": {
+      "offered_s": 659.5652608969249,
+      "planned_s": 613.713
+    },
+    "session-16-r14": {
+      "offered_s": 598.6312146158889,
+      "planned_s": 598.631
+    },
+    "session-16-r15": {
+      "offered_s": 693.4299653940834,
+      "planned_s": 673.713
+    },
+    "session-17-r60": {
+      "offered_s": 498.4563695457764,
+      "planned_s": 498.456
+    },
+    "session-17-r61": {
+      "offered_s": 565.3399385800585,
+      "planned_s": 523.713
+    },
+    "session-18-r15": {
+      "offered_s": 550.4122746791691,
+      "planned_s": 550.412
+    },
+    "session-18-r16": {
+      "offered_s": 627.2584809418768,
+      "planned_s": 583.713
+    },
+    "session-19-r18": {
+      "offered_s": 630.7152759130113,
+      "planned_s": 630.715
+    },
+    "session-19-r19": {
+      "offered_s": 702.8436915129423,
+      "planned_s": 643.713
+    },
+    "session-2-r76": {
+      "offered_s": 144.6041710791178,
+      "planned_s": 144.604
+    },
+    "session-2-r77": {
+      "offered_s": 239.95114922197536,
+      "planned_s": 193.713
+    },
+    "session-20-r50": {
+      "offered_s": 668.8042538347654,
+      "planned_s": 668.804
+    },
+    "session-20-r51": {
+      "offered_s": 807.7136775627732,
+      "planned_s": 703.713
+    },
+    "session-21-r167": {
+      "offered_s": 709.8012377149425,
+      "planned_s": 709.801
+    },
+    "session-21-r168": {
+      "offered_s": 778.6010046130978,
+      "planned_s": 726.125
+    },
+    "session-21-r169-0": {
+      "offered_s": 795.3304198058322,
+      "planned_s": 742.831
+    },
+    "session-21-r169-1": {
+      "offered_s": 809.8121225731447,
+      "planned_s": 747.843
+    },
+    "session-21-r169-2": {
+      "offered_s": 856.5258167982101,
+      "planned_s": 765.291
+    },
+    "session-21-r169-3": {
+      "offered_s": 886.4642166057602,
+      "planned_s": 779.979
+    },
+    "session-21-r169-4": {
+      "offered_s": 934.1765378988348,
+      "planned_s": 793.8
+    },
+    "session-21-r169-5": {
+      "offered_s": 955.9533991371281,
+      "planned_s": 810.967
+    },
+    "session-21-r169-6": {
+      "offered_s": 1001.2010132241994,
+      "planned_s": 823.622
+    },
+    "session-21-r169-7": {
+      "offered_s": 1057.7798818079755,
+      "planned_s": 842.739
+    },
+    "session-21-r169-8": {
+      "offered_s": 1102.7366624278948,
+      "planned_s": 863.911
+    },
+    "session-21-r170-0": {
+      "offered_s": 826.1747839711607,
+      "planned_s": 748.307
+    },
+    "session-21-r170-1": {
+      "offered_s": 857.145815461874,
+      "planned_s": 755.965
+    },
+    "session-21-r170-10": {
+      "offered_s": 1309.0630312170833,
+      "planned_s": 1037.636
+    },
+    "session-21-r170-11": {
+      "offered_s": 1317.6700863852166,
+      "planned_s": 1053.253
+    },
+    "session-21-r170-12": {
+      "offered_s": 1328.9540247861296,
+      "planned_s": 1067.817
+    },
+    "session-21-r170-13": {
+      "offered_s": 1341.3379940050654,
+      "planned_s": 1084.887
+    },
+    "session-21-r170-14": {
+      "offered_s": 1350.8791800681502,
+      "planned_s": 1099.837
+    },
+    "session-21-r170-2": {
+      "offered_s": 888.3803695868701,
+      "planned_s": 767.866
+    },
+    "session-21-r170-3": {
+      "offered_s": 935.4801410371438,
+      "planned_s": 784.962
+    },
+    "session-21-r170-4": {
+      "offered_s": 967.6206040452234,
+      "planned_s": 801.999
+    },
+    "session-21-r170-5": {
+      "offered_s": 1015.9999135751277,
+      "planned_s": 815.771
+    },
+    "session-21-r170-6": {
+      "offered_s": 1023.9673595749773,
+      "planned_s": 823.713
+    },
+    "session-21-r170-7": {
+      "offered_s": 1074.2632302469574,
+      "planned_s": 841.041
+    },
+    "session-21-r170-8": {
+      "offered_s": 1292.0477169048972,
+      "planned_s": 1008.566
+    },
+    "session-21-r170-9": {
+      "offered_s": 1301.8956873570569,
+      "planned_s": 1025.934
+    },
+    "session-21-r171": {
+      "offered_s": 1380.3829836789519,
+      "planned_s": 1145.803
+    },
+    "session-22-r181": {
+      "offered_s": 798.315267547965,
+      "planned_s": 798.315
+    },
+    "session-22-r182": {
+      "offered_s": 875.4150192560628,
+      "planned_s": 853.713
+    },
+    "session-23-r14": {
+      "offered_s": 850.8542323238216,
+      "planned_s": 850.854
+    },
+    "session-23-r15": {
+      "offered_s": 966.9511635662057,
+      "planned_s": 913.713
+    },
+    "session-24-r468": {
+      "offered_s": 753.9353667250834,
+      "planned_s": 753.935
+    },
+    "session-24-r469": {
+      "offered_s": 799.1409440878779,
+      "planned_s": 763.713
+    },
+    "session-25-r47": {
+      "offered_s": 815.327266478911,
+      "planned_s": 815.327
+    },
+    "session-25-r48": {
+      "offered_s": 857.5522283888422,
+      "planned_s": 823.713
+    },
+    "session-26-r45": {
+      "offered_s": 866.7702588969842,
+      "planned_s": 866.77
+    },
+    "session-26-r46": {
+      "offered_s": 910.1275759497657,
+      "planned_s": 883.713
+    },
+    "session-27-r27": {
+      "offered_s": 937.7171932118945,
+      "planned_s": 937.717
+    },
+    "session-27-r28": {
+      "offered_s": 990.2284778808244,
+      "planned_s": 943.713
+    },
+    "session-3-r8": {
+      "offered_s": 29.341211129911244,
+      "planned_s": 29.341
+    },
+    "session-3-r9": {
+      "offered_s": 67.30709766503423,
+      "planned_s": 43.713
+    },
+    "session-4-r60": {
+      "offered_s": 90.02116193296388,
+      "planned_s": 90.021
+    },
+    "session-4-r61": {
+      "offered_s": 112.04265092499554,
+      "planned_s": 103.713
+    },
+    "session-5-r77": {
+      "offered_s": 150.3471644720994,
+      "planned_s": 150.347
+    },
+    "session-5-r78": {
+      "offered_s": 232.79722806205973,
+      "planned_s": 163.713
+    },
+    "session-6-r169": {
+      "offered_s": 195.31817378103733,
+      "planned_s": 195.318
+    },
+    "session-6-r170": {
+      "offered_s": 307.56080023618415,
+      "planned_s": 223.713
+    },
+    "session-7-r0": {
+      "offered_s": 277.8751882240176,
+      "planned_s": 277.875
+    },
+    "session-7-r1": {
+      "offered_s": 278.4964946731925,
+      "planned_s": 278.495
+    },
+    "session-7-r2-0": {
+      "offered_s": 302.62305537378415,
+      "planned_s": 302.611
+    },
+    "session-7-r2-1": {
+      "offered_s": 346.4645971041173,
+      "planned_s": 309.528
+    },
+    "session-7-r2-10": {
+      "offered_s": 569.2326254630461,
+      "planned_s": 375.072
+    },
+    "session-7-r2-11": {
+      "offered_s": 621.793574614916,
+      "planned_s": 379.064
+    },
+    "session-7-r2-2": {
+      "offered_s": 360.10085169179365,
+      "planned_s": 315.26
+    },
+    "session-7-r2-3": {
+      "offered_s": 378.20847023883834,
+      "planned_s": 317.458
+    },
+    "session-7-r2-4": {
+      "offered_s": 384.21383475186303,
+      "planned_s": 328.605
+    },
+    "session-7-r2-5": {
+      "offered_s": 448.51954334182665,
+      "planned_s": 334.321
+    },
+    "session-7-r2-6": {
+      "offered_s": 473.75461724121124,
+      "planned_s": 337.605
+    },
+    "session-7-r2-7": {
+      "offered_s": 482.7509647947736,
+      "planned_s": 340.644
+    },
+    "session-7-r2-8": {
+      "offered_s": 488.0423029861413,
+      "planned_s": 343.713
+    },
+    "session-7-r2-9": {
+      "offered_s": 518.4982342249714,
+      "planned_s": 372.125
+    },
+    "session-7-r3-0": {
+      "offered_s": 304.13221117295325,
+      "planned_s": 304.124
+    },
+    "session-7-r3-1": {
+      "offered_s": 345.17974199494347,
+      "planned_s": 308.829
+    },
+    "session-7-r3-2": {
+      "offered_s": 382.16495852312073,
+      "planned_s": 318.487
+    },
+    "session-7-r3-3": {
+      "offered_s": 449.7520840121433,
+      "planned_s": 328.335
+    },
+    "session-7-r3-4": {
+      "offered_s": 480.29042854113504,
+      "planned_s": 336.671
+    },
+    "session-7-r4-0": {
+      "offered_s": 407.3476848131977,
+      "planned_s": 309.989
+    },
+    "session-7-r4-1": {
+      "offered_s": 476.3213245989755,
+      "planned_s": 313.513
+    },
+    "session-7-r4-10": {
+      "offered_s": 928.2958775712177,
+      "planned_s": 493.719
+    },
+    "session-7-r4-2": {
+      "offered_s": 486.1435026410036,
+      "planned_s": 317.162
+    },
+    "session-7-r4-3": {
+      "offered_s": 523.4094390161335,
+      "planned_s": 329.258
+    },
+    "session-7-r4-4": {
+      "offered_s": 586.8561290218495,
+      "planned_s": 337.102
+    },
+    "session-7-r4-5": {
+      "offered_s": 683.3916611280292,
+      "planned_s": 400.872
+    },
+    "session-7-r4-6": {
+      "offered_s": 791.994405307807,
+      "planned_s": 470.18
+    },
+    "session-7-r4-7": {
+      "offered_s": 814.5132774570957,
+      "planned_s": 476.133
+    },
+    "session-7-r4-8": {
+      "offered_s": 840.2406965671107,
+      "planned_s": 482.559
+    },
+    "session-7-r4-9": {
+      "offered_s": 875.9195866328664,
+      "planned_s": 488.285
+    },
+    "session-7-r5": {
+      "offered_s": 1029.4410978090018,
+      "planned_s": 540.144
+    },
+    "session-8-r16": {
+      "offered_s": 292.24924327619374,
+      "planned_s": 292.249
+    },
+    "session-8-r17": {
+      "offered_s": 420.97103127418086,
+      "planned_s": 373.713
+    },
+    "session-9-r7": {
+      "offered_s": 384.25517171481624,
+      "planned_s": 384.255
+    },
+    "session-9-r8": {
+      "offered_s": 512.0739040188491,
+      "planned_s": 433.713
+    }
+  },
+  "start_mono_s": 3098491.897888795
+}

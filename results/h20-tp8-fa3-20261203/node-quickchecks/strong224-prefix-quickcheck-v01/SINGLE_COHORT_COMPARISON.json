@@ -1,0 +1,451 @@
+{
+  "arm": "strong-gg",
+  "quick_node": "224",
+  "reference_node": "230",
+  "same_request": "session-0-r1",
+  "input_tokens": 11648,
+  "output_tokens": 1242,
+  "same_inflight_rids": [
+    "session-0-r1"
+  ],
+  "common_decode_interval_s": [
+    9.050523807294667,
+    14.217952728271484
+  ],
+  "selection": "server Decode samples whose complete conservative one-second timestamp bracket since the prior decode log is inside the shared decode interval; running1/queued0",
+  "quick": {
+    "ttft_s": 9.050523807294667,
+    "jct_s": 14.55788753926754,
+    "whole_single_request_decode_token_s": 225.33467136692911,
+    "common_window": {
+      "samples": 22,
+      "median_decode_token_s": 232.79500000000002,
+      "min_decode_token_s": 218.01,
+      "max_decode_token_s": 233.13,
+      "all_cuda_graph": true
+    }
+  },
+  "reference": {
+    "ttft_s": 8.752013683319092,
+    "jct_s": 14.217952772974968,
+    "whole_single_request_decode_token_s": 227.04241481544165,
+    "common_window": {
+      "samples": 22,
+      "median_decode_token_s": 233.79,
+      "min_decode_token_s": 208.0,
+      "max_decode_token_s": 234.35,
+      "all_cuda_graph": true
+    }
+  },
+  "common_window_rate_difference_percent": -0.4255956200008404,
+  "whole_single_request_rate_difference_percent": -0.7521693468159785,
+  "quick_full8_span_s": 86.48439121246338,
+  "reference_full8_with_later_load_span_s": 147.02761673927307,
+  "raw_common_samples": {
+    "quick": [
+      {
+        "window_start_s_lower": 9.516338348388672,
+        "window_end_s_upper": 10.516338348388672,
+        "decode_token_s": 233.03,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:07 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.03, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.516338348388672,
+        "window_end_s_upper": 10.516338348388672,
+        "decode_token_s": 233.06,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:07 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.06, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.516338348388672,
+        "window_end_s_upper": 10.516338348388672,
+        "decode_token_s": 230.28,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:07 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 230.28, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.516338348388672,
+        "window_end_s_upper": 10.516338348388672,
+        "decode_token_s": 233.13,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:07 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.13, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 232.56,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.56, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 232.93,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.93, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 231.79,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 231.79, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 232.09,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.09, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 233.02,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.02, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 11.516338348388672,
+        "decode_token_s": 232.96,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:08 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.96, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 218.01,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 218.01, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 231.71,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 231.71, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 232.8,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.80, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 228.61,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 228.61, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 232.76,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.76, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 12.516338348388672,
+        "decode_token_s": 232.87,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:09 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.87, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 232.84,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.84, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 232.86,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.86, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 232.79,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.79, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 232.75,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.75, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 232.91,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 232.91, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.516338348388672,
+        "window_end_s_upper": 13.516338348388672,
+        "decode_token_s": 229.87,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:54:10 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 229.87, #queue-req: 0"
+      }
+    ],
+    "reference": [
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 10.42995023727417,
+        "decode_token_s": 208.0,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:17 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 208.00, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 10.42995023727417,
+        "decode_token_s": 234.06,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:17 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 234.06, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 10.42995023727417,
+        "decode_token_s": 234.15,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:17 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 234.15, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 10.42995023727417,
+        "decode_token_s": 234.35,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:17 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 234.35, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 10.42995023727417,
+        "decode_token_s": 233.94,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:17 TP0] Decode batch, #running-req: 1, #full token: 12032, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.94, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 9.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 233.74,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.74, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 233.86,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.86, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 234.12,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 234.12, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 233.9,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.90, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 233.89,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.89, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 11.42995023727417,
+        "decode_token_s": 233.76,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:18 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.76, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 10.42995023727417,
+        "window_end_s_upper": 12.42995023727417,
+        "decode_token_s": 233.88,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:19 TP0] Decode batch, #running-req: 1, #full token: 12288, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.88, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.42995023727417,
+        "window_end_s_upper": 12.42995023727417,
+        "decode_token_s": 230.71,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:19 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 230.71, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.42995023727417,
+        "window_end_s_upper": 12.42995023727417,
+        "decode_token_s": 233.79,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:19 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.79, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.42995023727417,
+        "window_end_s_upper": 12.42995023727417,
+        "decode_token_s": 233.7,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:19 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.70, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.42995023727417,
+        "window_end_s_upper": 12.42995023727417,
+        "decode_token_s": 233.63,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:19 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.63, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 11.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 233.7,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.70, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 233.76,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12544, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.76, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 231.95,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 231.95, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 233.85,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.85, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 233.61,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.61, #queue-req: 0"
+      },
+      {
+        "window_start_s_lower": 12.42995023727417,
+        "window_end_s_upper": 13.42995023727417,
+        "decode_token_s": 233.79,
+        "running": 1,
+        "queued": 0,
+        "cuda_graph": true,
+        "source_line": "[2026-12-03 10:03:20 TP0] Decode batch, #running-req: 1, #full token: 12800, full token usage: 0.03, mamba num: 4, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 233.79, #queue-req: 0"
+      }
+    ]
+  },
+  "limits": [
+    "one shared early single-request cohort, not a whole-formal-pressure equivalence claim",
+    "TTFT includes the cold request execution/compilation actually observed",
+    "later reference arrivals alter tail load and are reported separately, not interpreted as node hardware differences"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "all_payload_sha_verified": true,
+  "payloads": 245,
+  "complete_lane_sse_checks": {
+    "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay": {
+      "submitted_requests": 156,
+      "completed_requests": 156,
+      "incomplete_requests": [],
+      "failed_run": false,
+      "tokens": 225750,
+      "completed_sse_tokens_and_sha_verified": true
+    }
+  },
+  "epoch": 1796307254.040904
+}

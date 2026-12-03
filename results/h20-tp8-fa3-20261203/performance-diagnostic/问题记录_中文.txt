@@ -1,0 +1,45 @@
+Full 与 Strong-GG 性能诊断补充记录（2026-12-03）
+
+本记录使用已完成、完整本地核验的正式原始归档及既有逐请求提取；仅补充可复查细节。未改生产代码、未开展新实验、未下载数据、未修改 Git。
+
+一、已证实：联合计划价格未接入
+正式 prices.json 含四个实测系数及 evidence 引用：
+  native_step_s = 0.004443461225806452
+  mapped_extra_s_per_token = 7.141204018307172e-07
+  restore_fixed_s = 0.077914807
+  restore_s_per_token = 1.6839227469308035e-06
+该文件 SHA256：ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f
+正式 command.json:125 设置 OSDI_H20_WAIT_PRICES=/run/osdi/prices.json。rolling_capacity_cost.py:8–14 读入，ceiling_guard.py:4–10 导入，:334–369 用于等待 native 容量与 rolling 的共同完成窗口成本估算。
+真实使用证据：residency.jsonl:1369，smoke-session-0-r4-3，2026-12-03T11:53:29.699599+00:00；native_step_s 与价格一致，restore_pause_s=0.102486607723 = restore_fixed_s + 14592 × restore_s_per_token，rolling_focal_completion_s 也与 mapped 系数相符。这些是预测值，不是请求 GPU 实测耗时。
+另一套联合规划器：progress_runtime.py:19–24 将 TP=8 纳入名为 TP2 的路径。tp2_prices.py:16 指定 admission 使用 OSDI_ORDINARY_PRIVATE_PRICE、cohort 使用 OSDI_HISTORY_PLAN_PRICE，并各自要求 _SHA256（:167–179）；正式 env 四个变量均未设置。它要求 paired_ms schema、site/horizon、硬件/内核/预算身份及 shape/alternatives/source_receipts 等 rows（:127–163），四系数文件不是这一 schema，二者没有自动转换接线。
+唯一联合计划请求 session-7-r2-1，8 rank 各一套 quote→submit→executed，共 24 条；均 no_tp2_price / native。rank0 原始日志行 6494/6514/6594；quote 为 evidence=null、native/rolling bounds=null、default=native、selector.reason=incomparable_or_tied_work。tp2_prices.py:198–199 和 history_plan.py:75–123 对应此实际退回。
+结论：这是已证实的配置/接入缺口；本轮可以说“实测四系数参与等待成本”，不能说“实测配对价格驱动联合计划优化”。也不能说四系数完全没有被使用。补上此缺口是否改善整体性能，本轮未测。
+上述五份源码位于 verified-effective-source/；全部逐 SHA 与正式 mounts.json.effective 匹配。ceiling/rolling 的 FA3 适配仅在本地还原为证据副本，原运行与原源码均未改变。
+
+二、已证实：首字前排队与首字后生成分别变慢
+Full session-17-r61：接收 2026-12-03T12:02:54.327022+00:00；queue=629.854s，forward→prefill_finished=0.462s，提交 prefill=896 tokens，TTFT=630.610s，首字后窗口=31.489s，JCT=662.099s。慢主要位于首次 forward 之前，不能归为该请求长 prefill。
+Full session-13-r43：接收 2026-12-03T12:01:36.501972+00:00；queue=518.736s，forward→prefill_finished=0.207s，提交 prefill=192 tokens，TTFT=518.981s，首字后窗口=3.629s，JCT=522.610s。慢主要位于首次 forward 之前，不能归为该请求长 prefill。
+Full session-14-r5：2026-12-03T12:00:36.079188+00:00 至 2026-12-03T12:10:51.802499+00:00，输出 16076 tokens；首字后窗口 Full=615.724s、Strong=278.206s、Naive=214.819s。与任一 rolling owner 重叠 341.282s，窗口外仍有 274.441s；自身 rolling 交集 0.000s。
+Full session-7-r2-11：2026-12-03T12:03:07.046057+00:00 至 2026-12-03T12:09:48.820804+00:00，输出 8559 tokens；首字后窗口 Full=401.775s、Strong=162.325s、Naive=101.471s。与任一 rolling owner 重叠 339.794s，窗口外仍有 61.981s；自身 rolling 交集 52.244s。
+session-14-r5 自身不是 rolling owner。session-7-r2-11 在 Full residency.jsonl:17335 admitted，:24487 的 owner 窗口记有 803 次 native_pages_even_with_victims_insufficient，:24492 于生成 805 tokens 后 promoted；:24463 handoff 时 outstanding_upload_credit_bytes=0。mixed-page 步观察 806 条（首行 17496，末行 24450），不能把观察条数或 owner 生命周期等同每个 GPU kernel 的累计耗时。
+重叠只能证明同一时段机制共存，不能将 341s/340s 当作 rolling 的额外代价；跨组实际并发和缓存轨迹不同。
+
+三、已证实：Strong 在部分相同输入上多做 prefill
+session-20-r51（input=215680, output=1380）：Strong/Naive 提交 prefill=215680/4736，差 210944；采用 host cache=0/210944；接收时在途请求=20/9；queue=274.519/20.417s；forward→prefill_finished=36.447/1.195s。
+session-23-r15（input=194048, output=154）：Strong/Naive 提交 prefill=194048/3072，差 190976；采用 host cache=0/190976；接收时在途请求=19/7；queue=252.779/31.643s；forward→prefill_finished=28.769/0.994s。
+session-18-r16（input=179584, output=965）：Strong/Naive 提交 prefill=179584/3456，差 176128；采用 host cache=0/176128；接收时在途请求=18/5；queue=288.259/59.321s；forward→prefill_finished=25.703/1.028s。
+这说明计算量确实不同，不能把两组同 prompt 长度视作同实际 prefill 工作量。冻结输入与依赖规则相同，但依赖完成时间不同导致到达及缓存轨迹不同；尚未定位具体的缓存失效/淘汰/发布/匹配原因，不宣称已找到缓存代码 bug。
+
+四、资源与计时边界
+Full 全部 8 rank 的计时窗最低采样 free=52806.125 MiB；累计 allocated 峰值最大=39275.471 MiB。逻辑 native 页池/GG slab/credit/准入限制与整卡物理 HBM 不同，不能写成 HBM 已满；两数也不是同时刻的一对测量。
+服务端 receive/forward/prefill_finished/response/finished 是墙钟阶段标记；client TTFT/JCT/生成窗口用 monotonic 时间。服务侧阶段不一定精确拼成客户端 JCT，各阶段分位数更不能相加。server_outstanding 是服务在途区间计数，不是实际 GPU batch 大小。
+server_batch_windows.csv 的 throughput 是原 server 日志的批次采样值，时间戳仅秒级；server_batch_log_gaps.csv 是限频 batch 日志间隔，不是已证明的 GPU idle。jit_artifact_associations.csv 是新 JIT 产物 mtime 与请求交集，不能据此推算编译耗时或 GPU stall。
+未有同一 forward 的完整 GPU 分段计时，无法把 Full 长生成尾精确归到 mapped attention、恢复、调度、JIT、其他请求或 CPU。8 rank 的 native 回退一致，但不能由此排除 rank/backend 的所有性能问题。
+
+五、复查入口与字段
+joint_price_path_diagnosis.json：两套价格路径、缺失环境变量、四系数真实使用、24 条联合事件与精确源码锚点。
+request_timeline.csv/json：三组各 156 请求；排队、TTFT、服务阶段、生成、JCT、依赖到达和在途数。focus_request_evidence.csv 提取本记录 7 个请求的三组对应行，附 UTC/北京时间及原文件位置。
+same_input_prefill_comparison.csv：156 个同输入请求的实际提交 prefill、采用 cache 与阶段时间；submitted_first_source_line 对应各组 rev16-metrics.jsonl，原 prefill 提取来自 SYSTEM_EVIDENCE.json 的 rank0 by_request_rank（各 rank 原始证据仍在完整归档）。
+dependency_gates.csv：依赖父请求、start/first/end 门及延迟；用于解释完成驱动的实际到达差异。
+generation_tail_findings.json / generation_rolling_overlap.csv / rolling_owner_intervals.csv：慢生成窗口与 owner 生命周期交集；原行见 rolling_owner_evidence.json 和 priority_generation_requests_residency.json。
+provenance.json：已完整核验的原始归档路径。DIAGNOSTIC_COMPLETE.json：已证实/关联/未定位、源码锚点、交付文件 SHA256。完整原日志目录及无损快入口由主报告维护，本目录不重复压缩。

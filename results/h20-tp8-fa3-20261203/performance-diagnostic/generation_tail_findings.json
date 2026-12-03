@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "request": "session-14-r5",
+      "rid": "smoke-session-14-r5",
+      "output_tokens": 16076,
+      "first_response_utc": "2026-12-03T12:00:36.079188+00:00",
+      "finished_utc": "2026-12-03T12:10:51.802499+00:00",
+      "first_response_beijing": "2026-12-03T20:00:36.079188+08:00",
+      "finished_beijing": "2026-12-03T20:10:51.802499+08:00",
+      "full_client_generation_window_s": 615.7237690459006,
+      "strong_client_generation_window_s": 278.2062655836344,
+      "naive_client_generation_window_s": 214.8187843710184,
+      "own_rolling_owner": false,
+      "own_rolling_intersection_s": 0.0,
+      "any_rolling_owner_intersection_s": 341.2820374965668,
+      "generation_outside_observed_rolling_s": 274.44127368927,
+      "overlapping_rolling_owners": [
+        "session-7-r2-11",
+        "session-7-r3-4",
+        "session-15-r15",
+        "session-16-r15",
+        "session-7-r4-3",
+        "session-7-r4-4"
+      ],
+      "interpretation": "Concurrent owner lifetime overlap, not the marginal cost of rolling or pure GPU execution time."
+    },
+    {
+      "request": "session-7-r2-11",
+      "rid": "smoke-session-7-r2-11",
+      "output_tokens": 8559,
+      "first_response_utc": "2026-12-03T12:03:07.046057+00:00",
+      "finished_utc": "2026-12-03T12:09:48.820804+00:00",
+      "first_response_beijing": "2026-12-03T20:03:07.046057+08:00",
+      "finished_beijing": "2026-12-03T20:09:48.820804+08:00",
+      "full_client_generation_window_s": 401.7752774809487,
+      "strong_client_generation_window_s": 162.32518818229437,
+      "naive_client_generation_window_s": 101.47083626594394,
+      "own_rolling_owner": true,
+      "own_rolling_intersection_s": 52.24430012702942,
+      "any_rolling_owner_intersection_s": 339.7941439151764,
+      "generation_outside_observed_rolling_s": 61.98060393333435,
+      "overlapping_rolling_owners": [
+        "session-7-r2-11",
+        "session-7-r3-4",
+        "session-15-r15",
+        "session-16-r15",
+        "session-7-r4-3",
+        "session-7-r4-4"
+      ],
+      "interpretation": "Concurrent owner lifetime overlap, not the marginal cost of rolling or pure GPU execution time."
+    }
+  ],
+  "rolling_owner_count": 12,
+  "owner_intervals": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/rolling_owner_intervals.csv",
+  "raw_selected_events": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/priority_generation_requests_residency.json",
+  "limitation_zh": "同一请求跨组实际到达、在途集合与缓存轨迹不同；没有同一 forward 的精确 GPU 分段计时，不能用窗口重叠计算 rolling 额外耗时。"
+}

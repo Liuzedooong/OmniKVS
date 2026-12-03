@@ -1,0 +1,28 @@
+两台机器当前状态与实验环境分列（一次只读快照；2026-12-03）
+
+项目	224当前快照	230当前快照
+快照时间（北京时间）	2026-12-03 22:21:27	2026-12-03 22:21:25
+快照时间（UTC）	2026-12-03 14:21:27	2026-12-03 14:21:25
+Pod / 节点	megatron-coccl-v9-worker-3224 / gpulingjun010013003224.et117	coccl-qwen-230-t-mx6foaib340cf9 / gpulingjun010013003230.et117
+Pod requests=limits	CPU150 / RAM1200Gi / H20×8 / 临时盘2000Gi	CPU150 / RAM1200Gi / H20×8 / 临时盘2000Gi
+GPU / 每卡显存	8×NVIDIA H20 / 97871MiB	8×NVIDIA H20 / 97871MiB
+当前显存 / GPU利用率	每卡96990MiB / 0%	每卡1MiB / 0%
+当前GPU占用	NVML PID105032；与已恢复holder收据及GPU UUID匹配	无NVML compute-app记录
+驱动 / nvidia-smi CUDA字段	550.127.08 / 12.8（驱动报告）	550.127.08 / 12.8（驱动报告）
+CPU / NUMA	双路Xeon Platinum8469C；96物理核/192逻辑CPU；2NUMA	双路Xeon Platinum8469C；96物理核/192逻辑CPU；2NUMA
+NVLink拓扑	8卡任意不同GPU对均NV18；G0–3 NUMA0，G4–7 NUMA1	8卡任意不同GPU对均NV18；G0–3 NUMA0，G4–7 NUMA1
+当前任务盘挂载	/dev/mapper/vgdata-data，ext4，/home/shared	/dev/nvme3n1p1，ext4，/home/local
+当前任务盘可用字节	2351855288320（df采样）	1321587773440（df采样）
+当前shell Python / Torch / SGLang	3.10.16 / 2.9.1+cu128 / 0.5.8.post1	3.10.16 / 2.9.1+cu128 / 0.5.8.post1
+实验隔离服务原收据	Torch2.13.0 / torch.version.cuda13.0 / SGLang0.5.21	Torch2.13.0 / torch.version.cuda13.0 / SGLang0.5.21
+实验隔离rootfs身份	bc0d715ab5f7…（原完整SHA见JSON）	dbd15e3bf4ad…（原完整SHA见JSON）
+当前owner / expiry	Pod未暴露owner与expiry：未知	owner=matou-lxc；task=t-mx6foaib340cf9；expiry未知
+当前块设备型号明细	lsblk列不支持，未获取；findmnt/df已成功	lsblk列不支持，未获取；findmnt/df已成功
+
+nvidia-smi的CUDA12.8是本次驱动报告字段；Torch的13.0来自当时隔离服务已归档的torch_cuda收据，表示该Torch构建所用CUDA版本。两者不混写为同一含义。当前shell的Torch/SGLang版本也不替代实际隔离实验版本。原command/isolated-launch没有可直接引用的LD_LIBRARY_PATH/cuda-compat字段，本次不再查询或更改驱动。
+
+当前状态不等同于实验计时窗内资源曲线。224当前高显存占用对应已恢复的原holder，其NVML PID105032与原恢复收据匹配；230当前无GPU计算应用。当前Pod安全进程清单只含可见命名空间的进程名、脚本basename和PID映射，不保存完整参数或环境。GPU PID在224当前shell显示Not Found，未据此伪造进程名。
+
+两份原始安全输出保留UTC/北京时间、命令、返回码、耗时，以及Pod UID/绑定/requests/limits、节点capacity/allocatable、GPU/driver/进程、CPU/内存/NUMA、NVLink、挂载和剩余空间。未读取kubeconfig、token、环境凭证或/proc/environ；未修改holder、lease或训练环境。当前Pod API未给expiry，表中保留未知，不把旧交接的到期时间当作本次状态。
+
+当前df反映整个位于挂载点的物理文件系统剩余空间，不等同于单次实验的SSD预算。实验时两侧冻结profile均为SSD96GiB；CPU节点192逻辑CPU/当前affinity也不等同于Pod声明的150CPU专属资源。

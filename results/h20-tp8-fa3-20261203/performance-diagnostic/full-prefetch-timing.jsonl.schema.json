@@ -1,0 +1,289 @@
+{
+  "counts": {
+    "timing_startup": 8,
+    "timing_enqueue": 1256,
+    "timing_issue": 1256,
+    "timing_first_gate": 1256,
+    "timing_first_progress_clear": 1256,
+    "timing_first_pending": 576,
+    "timing_adder_break": 375936,
+    "timing_scan_suppressed": 1344,
+    "timing_head_bypass_opportunity": 341240,
+    "timing_hard_sweep_reopened": 240,
+    "timing_backfill_admitted": 552,
+    "timing_fcfs_head_write_ack_retry": 152,
+    "timing_ceiling_backfill_growth_deferred": 240,
+    "timing_ceiling_backfill_growth_approved": 24
+  },
+  "examples": {
+    "timing_startup": {
+      "line": 1,
+      "record": {
+        "event": "timing_startup",
+        "monotonic_ns": 3106261036558668,
+        "pid": 471720,
+        "policy": "early",
+        "scheduler_pid": 471720,
+        "wall_ns": 1796298696656075319,
+        "window": 2
+      }
+    },
+    "timing_enqueue": {
+      "line": 9,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_enqueue",
+        "inherited_native": false,
+        "is_retracted": false,
+        "monotonic_ns": 3106263146892120,
+        "pid": 471718,
+        "policy": "early",
+        "queue_len_before": 0,
+        "rid": "7523bad89fc3458caca3fc848ac26028",
+        "wall_ns": 1796298698766409298
+      }
+    },
+    "timing_issue": {
+      "line": 17,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_issue",
+        "monotonic_ns": 3106263148481859,
+        "native_call_end_ns": 3106263148471260,
+        "native_call_start_ns": 3106263147027718,
+        "native_call_wall_s": 0.001443542,
+        "operation_id": null,
+        "pid": 471714,
+        "repeat_enqueue": false,
+        "rid": "7523bad89fc3458caca3fc848ac26028",
+        "wall_ns": 1796298698767999478,
+        "where": "enqueue"
+      }
+    },
+    "timing_first_gate": {
+      "line": 25,
+      "record": {
+        "allocatable_reqs": 39,
+        "already_admitted": 0,
+        "attempt_id": 0,
+        "chunked_active": false,
+        "enqueue_epoch": 1,
+        "event": "timing_first_gate",
+        "monotonic_ns": 3106263153258242,
+        "operation_id": null,
+        "pid": 471714,
+        "policy": "early",
+        "position": 0,
+        "remaining_chunk_tokens": 4096,
+        "remaining_input_tokens": 16384,
+        "remaining_mamba_slots": null,
+        "rid": "7523bad89fc3458caca3fc848ac26028",
+        "running_bs": 0,
+        "wall_ns": 1796298698772775739
+      }
+    },
+    "timing_first_progress_clear": {
+      "line": 26,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_progress_clear",
+        "monotonic_ns": 3106263153324679,
+        "operation_id_after": null,
+        "operation_id_before": null,
+        "pid": 471714,
+        "rid": "7523bad89fc3458caca3fc848ac26028",
+        "wall_ns": 1796298698772842273
+      }
+    },
+    "timing_first_pending": {
+      "line": 61,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_pending",
+        "monotonic_ns": 3106275464176615,
+        "operation_id_after": 0,
+        "operation_id_before": 0,
+        "pid": 471716,
+        "rid": "smoke-session-0-r1",
+        "wall_ns": 1796298711083694269
+      }
+    },
+    "timing_adder_break": {
+      "line": 81,
+      "record": {
+        "attempt_id": 0,
+        "batch_marked_full": false,
+        "committed": true,
+        "enqueue_epoch": 1,
+        "event": "timing_adder_break",
+        "free_native": 393216,
+        "monotonic_ns": 3106280708250878,
+        "pid": 471716,
+        "position": 0,
+        "queue_head": "smoke-session-0-r1",
+        "remaining_chunk_tokens": 0,
+        "remaining_input_tokens": 12288,
+        "remaining_mamba_slots": null,
+        "remaining_total_tokens": 388864,
+        "request_host_tokens": 0,
+        "rid": "smoke-session-0-r1",
+        "running_bs": 0,
+        "verdict": "OTHER",
+        "wall_ns": 1796298716327768472
+      }
+    },
+    "timing_scan_suppressed": {
+      "line": 361,
+      "record": {
+        "allocatable_reqs": 35,
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_scan_suppressed",
+        "free_native": 512,
+        "monotonic_ns": 3106332400756451,
+        "pid": 471721,
+        "queued": 2,
+        "reason": "running_batch_marked_full",
+        "rid": "smoke-session-0-r4-0",
+        "running_bs": 4,
+        "wall_ns": 1796298768020273974
+      }
+    },
+    "timing_head_bypass_opportunity": {
+      "line": 897,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_head_bypass_opportunity",
+        "follower": "smoke-session-0-r5-3",
+        "monotonic_ns": 3106374081011891,
+        "pid": 471716,
+        "position": 0,
+        "queue_head": "smoke-session-0-r4-3",
+        "rid": "smoke-session-0-r4-3",
+        "scan": 4536,
+        "verdict": "OTHER",
+        "wall_ns": 1796298809700529259
+      }
+    },
+    "timing_hard_sweep_reopened": {
+      "line": 2353,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_hard_sweep_reopened",
+        "monotonic_ns": 3106427794438360,
+        "peer_departed": false,
+        "pid": 471715,
+        "prior_rows": 3,
+        "rid": "smoke-session-2-r76",
+        "rows": 3,
+        "tail": "smoke-session-0-r6-2",
+        "wall_ns": 1796298863413955993
+      }
+    },
+    "timing_backfill_admitted": {
+      "line": 2449,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_backfill_admitted",
+        "monotonic_ns": 3106427825589585,
+        "pid": 471714,
+        "position": 2,
+        "queue_head": "smoke-session-2-r76",
+        "rid": "smoke-session-0-r6-2",
+        "scan": 4974,
+        "wall_ns": 1796298863445107181
+      }
+    },
+    "timing_fcfs_head_write_ack_retry": {
+      "line": 2601,
+      "record": {
+        "attempt_id": 0,
+        "capacity": 220672,
+        "enqueue_epoch": 1,
+        "event": "timing_fcfs_head_write_ack_retry",
+        "monotonic_ns": 3106448884188160,
+        "pid": 471715,
+        "previous_capacity": 141312,
+        "rid": "smoke-session-2-r76",
+        "wall_ns": 1796298884503705765,
+        "write_epoch": 47
+      }
+    },
+    "timing_ceiling_backfill_growth_deferred": {
+      "line": 4489,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_ceiling_backfill_growth_deferred",
+        "growth_bill": {
+          "combined_growth_slots": 248832,
+          "device_hit_tokens": 0,
+          "evictable_after_lock_tokens": 32768,
+          "evictable_before_lock_tokens": 32768,
+          "free_tokens": 1792,
+          "handoff_floor_tokens": 39321,
+          "handoff_was_feasible": false,
+          "hard_supply_after_debit": -214528,
+          "host_hit_tokens": 247040,
+          "input_tokens": 248128,
+          "lock_evictable_charge_tokens": 0,
+          "locked_adder_remaining_tokens": 33664.084,
+          "native_adder_demand_tokens": 248928,
+          "new_input_slots": 248320,
+          "new_output_slots": 768,
+          "output_tokens_remaining": 544,
+          "physical_slack_tokens": -253849,
+          "reason": "bounded_follower_work",
+          "revocable_handoff_tokens": 0,
+          "total_growth_debit_tokens": 249088
+        },
+        "monotonic_ns": 3106638565271791,
+        "pid": 471715,
+        "rid": "smoke-session-6-r170",
+        "rows": 6,
+        "wall_ns": 1796299074184789124
+      }
+    },
+    "timing_ceiling_backfill_growth_approved": {
+      "line": 115217,
+      "record": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_ceiling_backfill_growth_approved",
+        "growth_bill": {
+          "combined_growth_slots": 25088,
+          "device_hit_tokens": 0,
+          "evictable_after_lock_tokens": 105984,
+          "evictable_before_lock_tokens": 105984,
+          "free_tokens": 1792,
+          "handoff_floor_tokens": 62464,
+          "handoff_was_feasible": true,
+          "hard_supply_after_debit": 82432,
+          "host_hit_tokens": 23552,
+          "input_tokens": 24576,
+          "lock_evictable_charge_tokens": 0,
+          "locked_adder_remaining_tokens": 106734.946,
+          "native_adder_demand_tokens": 25108,
+          "new_input_slots": 24576,
+          "new_output_slots": 512,
+          "output_tokens_remaining": 276,
+          "physical_slack_tokens": 19968,
+          "reason": "eligible",
+          "revocable_handoff_tokens": 0,
+          "total_growth_debit_tokens": 25344
+        },
+        "monotonic_ns": 3107003574959586,
+        "pid": 471715,
+        "rid": "smoke-session-7-r4-0",
+        "wall_ns": 1796299439194477070
+      }
+    }
+  }
+}

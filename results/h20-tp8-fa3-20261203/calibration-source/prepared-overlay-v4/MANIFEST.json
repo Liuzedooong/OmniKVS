@@ -1,0 +1,21 @@
+{
+  "bench/natural_pressure/service_trace.py": {
+    "input_sha256": "034b11b0c7acd40289119d5725b1a03bc961ff19522773b1f02e6774a2bed77a",
+    "output_sha256": "e12f4fbe2f5760fb3829bb5808ff61e246d3c2c63a1b7d8a3777121f7ed02be0"
+  },
+  "tp2-storage/rev9_async_host.py": {
+    "input_sha256": "1d0ac701b9c73c6bca253da3ee5df86db0bdea0e20fb4fb3227977647c502455",
+    "output_sha256": "608824c71a66375dac7b7d87a85d29a3e033c0354b64dca3ebde1583b7055032"
+  },
+  "resident/missing_suffix/execution.py": {
+    "input_sha256": "798746d8a6ede4bfea9d5f355de9195aa628d7a06cf7590e82a4a235aacd1ffc",
+    "output_sha256": "a1a00e02ba0a4c26cfa38e1af054ece3f141b3b57867b46c9e3f1bec34959777"
+  },
+  "tp2_prices.py": {
+    "input_sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+    "output_sha256": "15a1c89bfd5b13650930bcf679748df563b643f6c28e7260120e223528ae19f2"
+  },
+  "tp8_price_probe.py": {
+    "output_sha256": "8d8d682921b869f9bcd95d4d731774b193075b3f10ef029c0cd28f9171f0deea"
+  }
+}

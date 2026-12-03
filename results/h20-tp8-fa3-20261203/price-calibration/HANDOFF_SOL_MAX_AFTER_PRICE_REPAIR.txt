@@ -1,0 +1,30 @@
+北京时间2026-12-03 19:47，实际故障已修复并确认；从现在起交回既有 /root/manage_230_sol_max（GPT-6.1 Sol Max）常规运行/备份跟进。/root/fix_230_astra_max 结束重复监控，不停止任何远端实验或备份。无需新agent、smoke、模型或数据下载。
+
+Full224 已真正启动：后继467427已创建正式stage471618，child471624，stage路径 /home/shared/moccl/omnikvs-h20-20261202/stages/n224-fa3-fi-v05-full-formal-priced-harness-r1。2026-12-03 19:46:30 phase=running，最近确认ready=false、requests_started=0、无failure，即正常热身，不能说已有正式请求完成。
+Full run=/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay。
+Full source=repo-fa3-fi-v05-harness-r1-full224，只改客户端300/420秒固定等待的既有harness，GPU runtime622不变；冻结156 wire SHA f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a。已明确复用既有机制/v05实际27 FA3资格，无新smoke。父保留Raw/Naive224156和Strong230156，不重复。
+Full启动状态与完整argv小收据：../full224-fa3-v05-harness-r1/FULL_ACTUAL_START_AFTER_REPAIR.json；实际接续脚本 resume_full224_after_restore_repair.py。旧各失败后继保留，禁止重启旧脚本或copytree。
+Full最终归档仍 /home/shared/moccl/omnikvs-h20-20261202/price224-fa3-v01-r2/archives/full156-harness-r1；Sol已经设Full本地备份后继71080等r2 collector66730结束，继续现有链，不重复下载。
+
+有效价格在 R/runs/fa3-price224-v01-r5/fit/prices.json：
+SHA ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f
+FIT_EVIDENCE SHA d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe
+native_step_s=0.004443461225806452
+mapped_extra_s_per_token=7.141204018307172e-7
+restore_fixed_s=0.077914807
+restore_s_per_token=1.6839227469308035e-6
+
+LOCAL_PRICE_VERIFIED.json 已远端上传并被Full读取。212文件/压缩1592232字节原始测价、控制日志、rankready、首次恢复、拟合都已本地逐SHA核验且同fitter从raw复算。只有1项恢复残差在Linux/Python3.12与macOS/Python3.9相差1.1796119636642288e-16，完成程序按既有系数相同1e-12相对/1e-15绝对数值容差核验；不是模型误差阈值改动，raw SHA仍逐字节相等。原失败verifier记录保留，实际完成程序complete_local_price_verification.py已成功。完整确认RECOVERY_CONFIRMED.json。
+留出24576相对残差：native AB1.56%、BA2.42%；mapped AB4.96%、BA5.85%；restore8.88%。原本未设残差硬门槛；没有新增/放宽性能门槛、没有clamp或交换训练/留出。
+
+测价诚实边界须保留：
+- AB使用r2有效native0+ r4rolling0；BA使用r4rolling1→r4native1，所有decode未再次重跑。r4两个rolling均四长度×8rank×32样本，graph全真、paid-view为0。
+- r2两rolling有实际elastic partial-native，排除；r2 native恢复探针挂在被覆盖Rev9.get，缺起点，排除恢复但native0 decode复用。
+- r3 cap=0触发online_cohort安装器，在ready前0请求失败。r4保持512cap，只在专用rolling窗口hold真实elastic调用。生产Full仍正常512partial-native、原预算/MoE/后端不改。
+- 实际Rev15.get新ticket→admit→finish事件ready同票据计时已完整。首次query可已ready，无falsepoll；用get入口作保守下界，记录全时段宽界，不伪造false事件或窄区间。时间是get→ready观察上界，不宣称精确GPU-only完成时刻。
+- Mamba真实LOAD_BACK会恢复缓存节点+请求CoW两份，每份GDN+conv，另K/V。已按实际六组完整pool/code/slots/page/layers严格断言。
+- r4首次8K恢复0.467172s，后续0.105..0.138s，导致原线性斜率负，旧值保留不clamp。r5只补一个restore-only worker，总10个1token请求：首用恢复单独留档0.515704496s，之后四长度各Device冷缓存恢复，8K0.087266503/16K0.112168696/32K0.130872088/留出24K0.109567495s。价格描述首用之后，正式Full第一次恢复成本仍计入正式结果；没有改变正式冷启动策略。
+
+本地r5 observer88801已在prices_complete自然结束；collector88802按原224锁继续完整日志归档下载；旧verifier88803在末位精度断言时已结束，完成helper已随后核验成功并上传marker，不要再重复跑旧verifier。r3/r4旧失败collector和r2恢复collector仍按其既有锁续传；不要因这次交接停备份。每个实际启动PID/log以各*.PROCESS.json为准；本次不重启或停止备份进程。
+
+两个用户请求prefix8都已8/8、9382tokens完成，Sol已有全部SSE/对照和230Naive完整14MB归档；不重复。230只剩常规备份，Strong正式156完整、首300s失败与r1正式日志必须分别保存。四正式组结束后统一Git和中文PDF由父统筹。

@@ -1,0 +1,408 @@
+{
+  "status": "complete_original_logs_verified",
+  "source_index": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/four-arm-valid-fa3-v05-index/INDEX.json",
+  "source_index_sha256": "84b9ed50f3a4b3a7398e1d367520e179bcb1bf15521eb82b335745517d87605e",
+  "frozen_wire_sha256": "f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a",
+  "percentiles": "nearest rank; ceil(n*p/100)",
+  "throughput_definition": "225750 output tokens / first client request to last completion; causal and tool waits included",
+  "arms": {
+    "raw": {
+      "node": "224",
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1732.4891581139527,
+      "replay_window_s": 1732.4908253080212,
+      "output_tokens_per_s": 130.30384573705456,
+      "ttft_s": {
+        "n": 156,
+        "mean": 73.18481375064744,
+        "p50": 63.980123535,
+        "p95": 172.161912934,
+        "max": 182.172186367
+      },
+      "jct_s": {
+        "n": 156,
+        "mean": 95.89958220152565,
+        "p50": 96.808889758,
+        "p95": 201.072844593,
+        "max": 365.455476712
+      },
+      "queue_s": {
+        "n": 156,
+        "mean": 67.49363207726631,
+        "p50": 48.255369576625526,
+        "p95": 164.98375629168004,
+        "max": 172.53094003070146
+      },
+      "branch_span_s": {
+        "n": 4,
+        "mean": 976.2202324044999,
+        "p50": 845.879921831,
+        "p95": 1295.332214485,
+        "max": 1295.332214485
+      },
+      "by_class": {
+        "fork_session": {
+          "requests": 108,
+          "ttft_s": {
+            "n": 108,
+            "mean": 50.61593025701853,
+            "p50": 18.504184988,
+            "p95": 162.591717765,
+            "max": 178.249303754
+          },
+          "jct_s": {
+            "n": 108,
+            "mean": 75.50264749852782,
+            "p50": 40.745455308,
+            "p95": 199.537122954,
+            "max": 365.455476712
+          }
+        },
+        "nonfork_session": {
+          "requests": 48,
+          "ttft_s": {
+            "n": 48,
+            "mean": 123.96480161131251,
+            "p50": 141.001819169,
+            "p95": 178.98625611,
+            "max": 182.172186367
+          },
+          "jct_s": {
+            "n": 48,
+            "mean": 141.7926852832708,
+            "p50": 154.797868881,
+            "p95": 204.86382022,
+            "max": 214.223898801
+          }
+        }
+      },
+      "cache_tokens_final_server_attribution": {
+        "device": 3778816,
+        "host": 1442048,
+        "storage": 307200
+      },
+      "cache_requests_final_server_attribution": {
+        "device": 75,
+        "host": 29,
+        "storage": 8
+      },
+      "dispatch_lag_s": {
+        "n": 156,
+        "mean": 0.00021743018113046386,
+        "p50": 0.00020868089791292732,
+        "p95": 0.0003267728387754687,
+        "max": 0.0005486291088345752
+      },
+      "num_retractions": 0,
+      "complete_original_logs_local_verified": true
+    },
+    "naive": {
+      "node": "224",
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1386.7013516989537,
+      "replay_window_s": 1386.7139776968397,
+      "output_tokens_per_s": 162.7964087028663,
+      "ttft_s": {
+        "n": 156,
+        "mean": 27.753025124320512,
+        "p50": 27.387268516,
+        "p95": 60.832628969,
+        "max": 94.997957645
+      },
+      "jct_s": {
+        "n": 156,
+        "mean": 47.4438386326795,
+        "p50": 42.56778173,
+        "p95": 106.073056749,
+        "max": 271.789280531
+      },
+      "queue_s": {
+        "n": 156,
+        "mean": 24.360103251057296,
+        "p50": 25.407685671001673,
+        "p95": 56.33087162580341,
+        "max": 73.11018055304885
+      },
+      "branch_span_s": {
+        "n": 4,
+        "mean": 685.0953839992501,
+        "p50": 608.089800713,
+        "p95": 922.201364627,
+        "max": 922.201364627
+      },
+      "by_class": {
+        "fork_session": {
+          "requests": 108,
+          "ttft_s": {
+            "n": 108,
+            "mean": 22.786860183953696,
+            "p50": 22.817886594,
+            "p95": 56.97049616,
+            "max": 63.674030321
+          },
+          "jct_s": {
+            "n": 108,
+            "mean": 44.64207962494443,
+            "p50": 37.036671293,
+            "p95": 128.189498065,
+            "max": 271.789280531
+          }
+        },
+        "nonfork_session": {
+          "requests": 48,
+          "ttft_s": {
+            "n": 48,
+            "mean": 38.92689624014583,
+            "p50": 37.51011356,
+            "p95": 69.992867228,
+            "max": 94.997957645
+          },
+          "jct_s": {
+            "n": 48,
+            "mean": 53.74779640008333,
+            "p50": 50.915267149,
+            "p95": 101.445268391,
+            "max": 136.296993744
+          }
+        }
+      },
+      "cache_tokens_final_server_attribution": {
+        "device": 2595072,
+        "host": 7144448,
+        "storage": 170240
+      },
+      "cache_requests_final_server_attribution": {
+        "device": 50,
+        "host": 85,
+        "storage": 1
+      },
+      "dispatch_lag_s": {
+        "n": 156,
+        "mean": 0.00022106827255844252,
+        "p50": 0.00018980779873345455,
+        "p95": 0.00027467916902423894,
+        "max": 0.004044371578856953
+      },
+      "num_retractions": 0,
+      "complete_original_logs_local_verified": true
+    },
+    "strong-gg": {
+      "node": "230",
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 2214.4888366386294,
+      "replay_window_s": 2214.490353614092,
+      "output_tokens_per_s": 101.94226146683391,
+      "ttft_s": {
+        "n": 156,
+        "mean": 126.56230679434607,
+        "p50": 76.160357257,
+        "p95": 318.985479132,
+        "max": 369.256471149
+      },
+      "jct_s": {
+        "n": 156,
+        "mean": 153.9847963887051,
+        "p50": 106.736594052,
+        "p95": 373.184247015,
+        "max": 505.831211973
+      },
+      "queue_s": {
+        "n": 156,
+        "mean": 119.68885502773217,
+        "p50": 68.83216588944197,
+        "p95": 312.8540048599243,
+        "max": 368.29028671234846
+      },
+      "branch_span_s": {
+        "n": 4,
+        "mean": 1472.2549224304998,
+        "p50": 1264.497020765,
+        "p95": 1745.012190258,
+        "max": 1745.012190258
+      },
+      "by_class": {
+        "fork_session": {
+          "requests": 108,
+          "ttft_s": {
+            "n": 108,
+            "mean": 83.78445386365742,
+            "p50": 21.330712332,
+            "p95": 313.026524809,
+            "max": 346.690694922
+          },
+          "jct_s": {
+            "n": 108,
+            "mean": 111.44445336679631,
+            "p50": 45.849066724,
+            "p95": 357.538796195,
+            "max": 505.831211973
+          }
+        },
+        "nonfork_session": {
+          "requests": 48,
+          "ttft_s": {
+            "n": 48,
+            "mean": 222.81247588839588,
+            "p50": 276.16987803,
+            "p95": 345.675414164,
+            "max": 369.256471149
+          },
+          "jct_s": {
+            "n": 48,
+            "mean": 249.70056818799995,
+            "p50": 287.85510752,
+            "p95": 382.976279551,
+            "max": 402.130805441
+          }
+        }
+      },
+      "cache_tokens_final_server_attribution": {
+        "device": 3306496,
+        "host": 4458496,
+        "storage": 0
+      },
+      "cache_requests_final_server_attribution": {
+        "device": 70,
+        "host": 77,
+        "storage": 0
+      },
+      "dispatch_lag_s": {
+        "n": 156,
+        "mean": 0.00033422662164700896,
+        "p50": 0.00019798481457655726,
+        "p95": 0.00034003722669240233,
+        "max": 0.019352180361750015
+      },
+      "num_retractions": 0,
+      "complete_original_logs_local_verified": true
+    },
+    "full": {
+      "node": "224",
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1988.9383924761787,
+      "replay_window_s": 1988.939909609966,
+      "output_tokens_per_s": 113.50276150029306,
+      "ttft_s": {
+        "n": 156,
+        "mean": 78.92133127437823,
+        "p50": 26.375406908,
+        "p95": 409.853692084,
+        "max": 630.610210359
+      },
+      "jct_s": {
+        "n": 156,
+        "mean": 112.51093538617316,
+        "p50": 58.116492789,
+        "p95": 497.866289977,
+        "max": 726.323665112
+      },
+      "queue_s": {
+        "n": 156,
+        "mean": 74.8494776085419,
+        "p50": 24.788461013697088,
+        "p95": 403.08178989076987,
+        "max": 629.8540850551799
+      },
+      "branch_span_s": {
+        "n": 4,
+        "mean": 1036.16592444975,
+        "p50": 824.289234551,
+        "p95": 1442.18018171,
+        "max": 1442.18018171
+      },
+      "by_class": {
+        "fork_session": {
+          "requests": 108,
+          "ttft_s": {
+            "n": 108,
+            "mean": 38.108070728259264,
+            "p50": 12.731002455,
+            "p95": 175.457279049,
+            "max": 445.151539449
+          },
+          "jct_s": {
+            "n": 108,
+            "mean": 74.01122508255555,
+            "p50": 33.826566634,
+            "p95": 231.783477451,
+            "max": 726.323665112
+          }
+        },
+        "nonfork_session": {
+          "requests": 48,
+          "ttft_s": {
+            "n": 48,
+            "mean": 170.75116750314587,
+            "p50": 118.319537243,
+            "p95": 518.981390832,
+            "max": 630.610210359
+          },
+          "jct_s": {
+            "n": 48,
+            "mean": 199.1352835693125,
+            "p50": 133.811984911,
+            "p95": 553.067500017,
+            "max": 662.099342425
+          }
+        }
+      },
+      "cache_tokens_final_server_attribution": {
+        "device": 3015936,
+        "host": 6415616,
+        "storage": 0
+      },
+      "cache_requests_final_server_attribution": {
+        "device": 60,
+        "host": 74,
+        "storage": 0
+      },
+      "dispatch_lag_s": {
+        "n": 156,
+        "mean": 0.00019434258585146398,
+        "p50": 0.0001898150333090598,
+        "p95": 0.00029276778923303937,
+        "max": 0.0004250252134170296
+      },
+      "num_retractions": 0,
+      "complete_original_logs_local_verified": true
+    }
+  },
+  "full_relative": {
+    "raw": {
+      "throughput_full_over_baseline": 0.8710622534451893,
+      "elapsed_change_pct": 14.802357241958465,
+      "ttft_p50_change_pct": -58.77562366135247,
+      "ttft_p95_change_pct": 138.062928727518,
+      "branch_span_mean_change_pct": 6.140591032168996
+    },
+    "naive": {
+      "throughput_full_over_baseline": 0.6972067897852506,
+      "elapsed_change_pct": 43.42946951334392,
+      "ttft_p50_change_pct": -3.6946423021662733,
+      "ttft_p95_change_pct": 573.7398975356783,
+      "branch_span_mean_change_pct": 51.244038224447344
+    },
+    "strong-gg": {
+      "throughput_full_over_baseline": 1.1134024286602693,
+      "elapsed_change_pct": -10.185214774205564,
+      "ttft_p50_change_pct": -65.36858825517682,
+      "ttft_p95_change_pct": 28.486629924115636,
+      "branch_span_mean_change_pct": -29.620481571277345
+    }
+  },
+  "full_interpretation": {
+    "status": "measured_as_run_with_confirmed_joint_price_integration_gap",
+    "four_wait_rolling_price_coefficients_used": true,
+    "paired_admission_and_cohort_price_environment_configured": false,
+    "only_observed_joint_plan_request": "session-7-r2-1",
+    "only_observed_joint_plan_price_status": "no_tp2_price",
+    "only_observed_joint_plan_executed_action": "native",
+    "paired_price_driven_joint_optimization_benefit_demonstrated": false,
+    "raw_original_results_retained_unchanged": true,
+    "this_gap_not_proven_sole_cause_of_regression": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "epoch": 1796308286.277334,
+  "scope": "Complete canonical valid four-arm logs including SSE, rev17 telemetry and other raw traces; no Git publication implied",
+  "arms": [
+    {
+      "arm": "raw",
+      "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay",
+      "log_files": 169,
+      "all_original_log_bytes": 2321406152,
+      "rev17": [
+        {
+          "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/rev17-telemetry.jsonl",
+          "bytes": 1854178737,
+          "sha256": "768015e5e300392334e5ddf53e83e3538a7abdd5db1a1350b9e441ddac30f0ca"
+        }
+      ]
+    },
+    {
+      "arm": "naive",
+      "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay",
+      "log_files": 170,
+      "all_original_log_bytes": 2330442154,
+      "rev17": [
+        {
+          "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/rev17-telemetry.jsonl",
+          "bytes": 1992360609,
+          "sha256": "ac4a8f273a46f5021ffa2f487da41321e149c4db81fb0b01ccee7a03f3f8d3ca"
+        }
+      ]
+    },
+    {
+      "arm": "strong-gg",
+      "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/archive/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay",
+      "log_files": 174,
+      "all_original_log_bytes": 3423250045,
+      "rev17": [
+        {
+          "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/archive/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev17-telemetry.jsonl",
+          "bytes": 2048006449,
+          "sha256": "75f68fae0f3a751c2153e697fd43d9595f00039877c70b5e26761c7a16eaded5"
+        }
+      ]
+    },
+    {
+      "arm": "full",
+      "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay",
+      "log_files": 176,
+      "all_original_log_bytes": 3444536573,
+      "rev17": [
+        {
+          "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev17-telemetry.jsonl",
+          "bytes": 1856855665,
+          "sha256": "3fad69181f138afe6a5666dd13d03fa6bec8b2f2e8f72594d7ac5654597483a1"
+        }
+      ]
+    }
+  ]
+}

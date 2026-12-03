@@ -1,0 +1,2133 @@
+{
+  "after": 1796300700.0094788,
+  "ranks": {
+    "0": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 64,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 2,
+            "requested_affinity": [
+              160,
+              161,
+              162,
+              163
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  160,
+                  161,
+                  162,
+                  163
+                ],
+                "native_id": 474100
+              },
+              "1": {
+                "effective_affinity": [
+                  160,
+                  161,
+                  162,
+                  163
+                ],
+                "native_id": 474110
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "ffab830e7b5b4bd1885bb6376d8ab191",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "24db85de68a84447bde419e7d334b44d",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              160,
+              161,
+              162,
+              163
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55371235328,
+        "peak_allocated_bytes": 41182933504,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471714,
+      "server_running": true,
+      "time_unix": 1796300700.7777202,
+      "tp_rank": 0,
+      "tp_size": 8
+    },
+    "1": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 38,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              164,
+              165,
+              166,
+              167
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  164,
+                  165,
+                  166,
+                  167
+                ],
+                "native_id": 474089
+              },
+              "1": {
+                "effective_affinity": [
+                  164,
+                  165,
+                  166,
+                  167
+                ],
+                "native_id": 474091
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 307097600,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "34ee8d5fbbe7421e8cc70a52a7cac2ed",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "4cb8ef2d15fe458b9acb185858f29075",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              164,
+              165,
+              166,
+              167
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471715,
+      "server_running": true,
+      "time_unix": 1796300700.7946858,
+      "tp_rank": 1,
+      "tp_size": 8
+    },
+    "2": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 46,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              168,
+              169,
+              170,
+              171
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  168,
+                  169,
+                  170,
+                  171
+                ],
+                "native_id": 474093
+              },
+              "1": {
+                "effective_affinity": [
+                  168,
+                  169,
+                  170,
+                  171
+                ],
+                "native_id": 474096
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "490ac4ad030d48c796c2785b6966962b",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "80f66058ed334882b9c33591de1accb3",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              168,
+              169,
+              170,
+              171
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471716,
+      "server_running": true,
+      "time_unix": 1796300700.7947133,
+      "tp_rank": 2,
+      "tp_size": 8
+    },
+    "3": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 40,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              172,
+              173,
+              174,
+              175
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  172,
+                  173,
+                  174,
+                  175
+                ],
+                "native_id": 474101
+              },
+              "1": {
+                "effective_affinity": [
+                  172,
+                  173,
+                  174,
+                  175
+                ],
+                "native_id": 474107
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "a9d02a8be81d45b6adb3e9568af58142",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "0bd1aebfc4644cafa06f51022838a953",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              172,
+              173,
+              174,
+              175
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183180288,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471717,
+      "server_running": true,
+      "time_unix": 1796300700.7947106,
+      "tp_rank": 3,
+      "tp_size": 8
+    },
+    "4": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 36,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              176,
+              177,
+              178,
+              179
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  176,
+                  177,
+                  178,
+                  179
+                ],
+                "native_id": 474108
+              },
+              "1": {
+                "effective_affinity": [
+                  176,
+                  177,
+                  178,
+                  179
+                ],
+                "native_id": 474111
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "f6dc2ef9e6724c11b7438b0d099ecd7b",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "fe9f118005e74657879372ba526d8096",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              176,
+              177,
+              178,
+              179
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471718,
+      "server_running": true,
+      "time_unix": 1796300700.7947235,
+      "tp_rank": 4,
+      "tp_size": 8
+    },
+    "5": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 49,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              180,
+              181,
+              182,
+              183
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  180,
+                  181,
+                  182,
+                  183
+                ],
+                "native_id": 474088
+              },
+              "1": {
+                "effective_affinity": [
+                  180,
+                  181,
+                  182,
+                  183
+                ],
+                "native_id": 474090
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 307097600,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "4c5f9f1d42394b8dbfa2c4bcfdaf058e",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "59d2257977764afe9201071c2710ec9b",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              180,
+              181,
+              182,
+              183
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471719,
+      "server_running": true,
+      "time_unix": 1796300700.794785,
+      "tp_rank": 5,
+      "tp_size": 8
+    },
+    "6": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 64,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 75,
+            "requested_affinity": [
+              184,
+              185,
+              186,
+              187
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  184,
+                  185,
+                  186,
+                  187
+                ],
+                "native_id": 474097
+              },
+              "1": {
+                "effective_affinity": [
+                  184,
+                  185,
+                  186,
+                  187
+                ],
+                "native_id": 474103
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "41afff4b45994620802e4c3b4cd882b2",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "d228f18450ed4da8ba340b8cab38467d",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              184,
+              185,
+              186,
+              187
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 55622565888,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471720,
+      "server_running": true,
+      "time_unix": 1796300700.7947223,
+      "tp_rank": 6,
+      "tp_size": 8
+    },
+    "7": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "pipeline_snapshot": {
+          "admission": {
+            "declined_actions": 0,
+            "declined_bytes": 0,
+            "pending_frames": 0,
+            "pending_nodes": 0
+          },
+          "capture_pending": 0,
+          "capture_pending_semantics": "conservative sum; may double-count a ticket during enqueue",
+          "cpu": {
+            "accepting": true,
+            "active": {},
+            "backup_reserved_bytes": 134217728,
+            "backup_reserved_jobs": 1,
+            "cancelled": 0,
+            "class_bytes": {
+              "backup": 0,
+              "restore": 0
+            },
+            "class_jobs": {
+              "backup": 0,
+              "restore": 0
+            },
+            "completed": 51628,
+            "failed": 0,
+            "max_urgent_streak": 2,
+            "outstanding_bytes": 0,
+            "outstanding_jobs": 0,
+            "peak_bytes": 792965120,
+            "peak_jobs": 24,
+            "poisoned": false,
+            "queued": {
+              "kv": 0,
+              "recurrent": 0,
+              "restore": 0
+            },
+            "rejected": 0,
+            "requested_affinity": [
+              188,
+              189,
+              190,
+              191
+            ],
+            "restore_reserved_bytes": 134217728,
+            "restore_reserved_jobs": 1,
+            "submitted": 51628,
+            "threads_per_worker": 2,
+            "worker_info": {
+              "0": {
+                "effective_affinity": [
+                  188,
+                  189,
+                  190,
+                  191
+                ],
+                "native_id": 474102
+              },
+              "1": {
+                "effective_affinity": [
+                  188,
+                  189,
+                  190,
+                  191
+                ],
+                "native_id": 474106
+              }
+            },
+            "workers": 2
+          },
+          "gpu_slab_allocated_bytes": 402653184,
+          "gpu_temp": {
+            "active_leases": 0,
+            "active_references": 0,
+            "alignment": 4096,
+            "capacity_bytes": 402653184,
+            "free_blocks": 1,
+            "free_bytes": 402653184,
+            "largest_free_block": 402653184,
+            "peak_used_bytes": 296128512,
+            "persistent_bytes": 0,
+            "persistent_lease_ids": [],
+            "poisoned": false,
+            "pool_id": "8035ed748c704ac6a9835519ddab303b",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 0
+          },
+          "host_allocation_bytes": 1073741824,
+          "raw": {
+            "active_leases": 1,
+            "active_references": 1,
+            "alignment": 4096,
+            "capacity_bytes": 1073741824,
+            "free_blocks": 1,
+            "free_bytes": 1065353216,
+            "largest_free_block": 1065353216,
+            "peak_used_bytes": 967819264,
+            "persistent_bytes": 8388608,
+            "persistent_lease_ids": [
+              1
+            ],
+            "poisoned": false,
+            "pool_id": "b1e9c5dcb42e4c19aea9de7efc8c4b2b",
+            "quarantined_bytes": 0,
+            "quarantined_leases": 0,
+            "reservation_rejections": 0,
+            "transient_active_leases": 0,
+            "transient_reserved_bytes": 0,
+            "used_bytes": 8388608
+          },
+          "raw_pipeline_active_leases": 0,
+          "raw_pipeline_reserved_bytes": 0,
+          "raw_waiters": 0,
+          "ready_waiting": 0,
+          "seal_pending": 0,
+          "tickets": 0,
+          "transport": {
+            "closed": false,
+            "completed": 11420,
+            "effective_affinity": [
+              188,
+              189,
+              190,
+              191
+            ],
+            "failed": 0,
+            "pending": 0
+          }
+        },
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "restore_memory": {
+          "outstanding_restore_plans": 0,
+          "source_pool_view_bytes": 0,
+          "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+          "temporary_host_active_bytes": 0,
+          "temporary_host_cap_bytes": 738197504,
+          "temporary_host_peak_bytes": 0
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56377540608,
+        "peak_allocated_bytes": 41183315968,
+        "peak_reserved_bytes": 42102423552,
+        "total_bytes": 102237995008
+      },
+      "mode": "GG",
+      "pid": 471721,
+      "server_running": true,
+      "time_unix": 1796300700.7946656,
+      "tp_rank": 7,
+      "tp_size": 8
+    }
+  }
+}

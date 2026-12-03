@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "wire_sha256": "f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a",
+  "requests": 156,
+  "source_windows": 28,
+  "source_trace_ids_unique": true,
+  "excludes_both_prior_pilot_plans": true,
+  "all_source_input_output_lengths_preserved": true,
+  "all_causal_edges_and_tool_waits_preserved": true,
+  "edges": 140,
+  "joins": 4,
+  "production_validate_replay_pass": true,
+  "production_validator_source_sha256": "bc10bae515d26f35bc7aeb8132f1f50b12cc4f71046365e0091f46cc59796aa3",
+  "not_gpu_executed": true,
+  "epoch": 1796284564.964812
+}

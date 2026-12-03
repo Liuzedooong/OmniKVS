@@ -1,0 +1,90 @@
+{
+  "RAW_PERFORMANCE_LOG_INVENTORY.json": {
+    "bytes": 1693865,
+    "sha256": "a2ffe9cefcdc53737252eb971b0369c5b1aca2b612db25df1598d25d40dd1988"
+  },
+  "\u7cfb\u7edf\u8bc1\u636e\u8bf4\u660e.txt": {
+    "bytes": 4943,
+    "sha256": "ee1804f975435bfd6daa5cf1388885ef5843b1f62622ee2569835395ec3b2c37"
+  },
+  "FULL_MECHANISM_OBSERVATIONS.json": {
+    "bytes": 191540,
+    "sha256": "91405e4f7d5953f69f203c47bda917fc2a53addd1d82fbd880ed8b39295ccf68"
+  },
+  "mechanism-event-counts.csv": {
+    "bytes": 19542,
+    "sha256": "e2d6eb37cae8df66a84cda16d37454fca74b9a0d0f08e07c0963e804dbddb429"
+  },
+  "SYSTEM_EVIDENCE.json": {
+    "bytes": 4856988,
+    "sha256": "c547ed6639aa8944556172fd61211628e6407ddd2436e2834dfbc910167eca14"
+  },
+  "selected-parameter-differences.json": {
+    "bytes": 8664,
+    "sha256": "a1a01129baf076a0bfdcdd7c4613ed17da59ae6891ebe9894ab3d22ab0206cf4"
+  },
+  "FULL_SMALL_TO_ORIGINAL_METADATA_IDENTITY.json": {
+    "bytes": 3452,
+    "sha256": "d7a3b7a141dfaae4d939e0d8fbe4b01294d8fdfb2617d3b203463391d73ab6c1"
+  },
+  "prepare_raw_log_manifest.py": {
+    "bytes": 5509,
+    "sha256": "f72791e7edb01554212ec6ae4f1d6eeeac80875d1ae6af6aec7f6be6cdcc80ec"
+  },
+  "STRONG_SMALL_TO_ORIGINAL_METADATA_IDENTITY.json": {
+    "bytes": 3140,
+    "sha256": "6e3caf9265c202bc7f538d03854fe6128c1d68854b8692315d093cc5f9ae0f9e"
+  },
+  "strong-gg-system-evidence.json": {
+    "bytes": 971109,
+    "sha256": "1914bbcf6899588008db4fe0efccbb1a56fce60debeb02ff68d4fb6451b74725"
+  },
+  "triton-artifact-changes.csv": {
+    "bytes": 21582,
+    "sha256": "2d4cdc3ad42ddea3f506b137d96f481a51d1328ce7587d368ead374970f4fb2f"
+  },
+  "FOUR_VALID_FORMAL_LOG_SIZES.json": {
+    "bytes": 2719,
+    "sha256": "9433701288524ca5b039cf4cc208cd648a31abb94d6ab31b8f362e755a925902"
+  },
+  "raw-system-evidence.json": {
+    "bytes": 844793,
+    "sha256": "cd3f25d4d67262e21138a83a65a2672a23041b1cc60e53573142c6cf94c55615"
+  },
+  "naive-system-evidence.json": {
+    "bytes": 902629,
+    "sha256": "8a358ac9a9df485c8ea28fc373b800d2125464473ea92d6c0a5ed65405f87ecb"
+  },
+  "system-summary.csv": {
+    "bytes": 988,
+    "sha256": "8d8151d34f1097d13938d3d73c0631032936fd0bd479fd2e308581f4227f2522"
+  },
+  "full-system-evidence.json": {
+    "bytes": 1548081,
+    "sha256": "00f635e840849e12ac9773ee26e3e1e5cd7637c5bd0569e6c9e60ff6bc2fefd2"
+  },
+  "cache-adopted-by-request.csv": {
+    "bytes": 57326,
+    "sha256": "30de60f02e761dae3df048483bf397d09ba90b486c9cb5677a68f98f3282cd8c"
+  },
+  "hbm-by-rank.csv": {
+    "bytes": 2787,
+    "sha256": "0bc968514d970f5a3f75e244232a59fc0687cadab20463d7a1b208b6546353ca"
+  },
+  "collect_system_evidence.py": {
+    "bytes": 32351,
+    "sha256": "b04df40b2a7c3f21ed938222c2e4ada16621af468df315723d599d49fd77abd6"
+  },
+  "INDEX.json": {
+    "bytes": 24502,
+    "sha256": "8d2a7f1434fe9abb9be33069382f34c1042fd8a5341fb4c42996c98d2e417b38"
+  },
+  "RAW_PERFORMANCE_LOG_INVENTORY.csv": {
+    "bytes": 666498,
+    "sha256": "ecd18272ed5d99885d7bb2fe99e005cbe8ae3378ebebce743fa734aac98e8aa2"
+  },
+  "finalize_full_local_index.py": {
+    "bytes": 4800,
+    "sha256": "08af64f538316a5d7424a17924caba7b57df96ccc5c67be8bc78fd564b1c9065"
+  }
+}

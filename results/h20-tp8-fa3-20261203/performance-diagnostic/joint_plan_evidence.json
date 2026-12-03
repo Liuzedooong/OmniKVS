@@ -1,0 +1,3381 @@
+{
+  "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/residency.jsonl",
+  "events": [
+    {
+      "source_line": 6491,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852210762,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471715,
+      "plan_id": "471715:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "668ab0119cca1f7e2974d446765ac3cdcd80cce2b0f2215fd7fa1d6c02d2a208",
+      "actor_decision_id": "0:3106636231843810",
+      "source_plan_id": 140449397394704,
+      "source_pin_id": 140449397402912,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "464d4b67b4bf12b69e09dc9b67084e865585d19cfebfd7817812805ad643da64",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 1
+    },
+    {
+      "source_line": 6492,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852230718,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471720,
+      "plan_id": "471720:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "78c914f755b956c4e7814d3ce80681eab5da30a5729563f3f0d2dfaedaa7cb2e",
+      "actor_decision_id": "0:3106636231856118",
+      "source_plan_id": 139899782668864,
+      "source_pin_id": 139899780080048,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "f2816ad0c58046a1cbdf3f0766e4f022b23fbbad59c8ba864be185710bca99b5",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 6
+    },
+    {
+      "source_line": 6493,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852229587,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471721,
+      "plan_id": "471721:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "7a3c80aa2d17a8074f49b2c5ec6e149b0b9100dff2dbb02e377a02ea58d89c70",
+      "actor_decision_id": "0:3106636231836731",
+      "source_plan_id": 139958826320336,
+      "source_pin_id": 139958826326000,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "a456bfaf00e05dd976944841ff691baa6fc6d32bed4172afbf39d99815cc5c5f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 7
+    },
+    {
+      "source_line": 6494,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852230914,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471714,
+      "plan_id": "471714:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+      "actor_decision_id": "0:3106636231879666",
+      "source_plan_id": 140648052654880,
+      "source_pin_id": 140648043045056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 0
+    },
+    {
+      "source_line": 6495,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852242291,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471716,
+      "plan_id": "471716:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "25aec316288e8fd5ef9e3510a6c0a34b6f59d360cf47810d7f0ba87da76e0247",
+      "actor_decision_id": "0:3106636231862632",
+      "source_plan_id": 139930713511440,
+      "source_pin_id": 139930711865104,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "3f25b2f0f7341a38dd54b00baf692bceeb42141c320f39c6bee72655983f2522",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 2
+    },
+    {
+      "source_line": 6496,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852272872,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471719,
+      "plan_id": "471719:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "befca88013be3a3ff5cd3a181a938c8d880ea0cdaea94417378d6423d394f845",
+      "actor_decision_id": "0:3106636231914163",
+      "source_plan_id": 140202636122576,
+      "source_pin_id": 140202468823056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "acf381e54a1c35c26ec5063e06bfbbe79abf73f8357ab33b3806d74be03e5cda",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 5
+    },
+    {
+      "source_line": 6497,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852269562,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471718,
+      "plan_id": "471718:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "dbe22c6c5b94d7c8ef7d04b2323e3dbdf1f2aa55a979c926f4f64b8469b6f82c",
+      "actor_decision_id": "0:3106636231909326",
+      "source_plan_id": 140582404839312,
+      "source_pin_id": 140579897467408,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "2f2bbbb9d31d99eb6ddddca8391d8cbb78b52bf6533ca76d3675e532a733364f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 4
+    },
+    {
+      "source_line": 6498,
+      "event": "history_plan_quote",
+      "wall_ns": 1796299071852282382,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471717,
+      "plan_id": "471717:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "b767024542be463eca6dff389dec05fd1026c8ecd69af900060ce606094ed88a",
+      "actor_decision_id": "0:3106636231990900",
+      "source_plan_id": 139655231824640,
+      "source_pin_id": 139655235178176,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "e5460733582a2c26a7bd15687588287cef75d11469a89617d8748358db79969d",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "selector": {
+        "action": "native",
+        "reason": "incomparable_or_tied_work",
+        "bounds": {
+          "rolling": null,
+          "native": null
+        },
+        "differences_ms": {},
+        "inconsistent_prices": [],
+        "frontier": [
+          "rolling",
+          "native"
+        ],
+        "rejected": {}
+      },
+      "default": "native",
+      "progress": {
+        "smoke-session-7-r2-1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 317
+        },
+        "smoke-session-7-r1": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 5500
+        },
+        "smoke-session-11-r44": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 1055
+        },
+        "smoke-session-5-r78": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 743
+        },
+        "smoke-session-7-r3-0": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 562
+        },
+        "smoke-session-10-r167": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 90
+        },
+        "smoke-session-6-r170": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 544
+        },
+        "smoke-session-0-r7": {
+          "milestone": "finish_current_request",
+          "maximum_remaining_outputs": 2397
+        }
+      },
+      "candidates": {
+        "rolling": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 0
+          },
+          "work_scope": null
+        },
+        "native": {
+          "progress": {
+            "smoke-session-7-r2-1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 317
+            },
+            "smoke-session-7-r1": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 5500
+            },
+            "smoke-session-11-r44": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 1055
+            },
+            "smoke-session-5-r78": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 743
+            },
+            "smoke-session-7-r3-0": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 562
+            },
+            "smoke-session-10-r167": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 90
+            },
+            "smoke-session-6-r170": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 544
+            },
+            "smoke-session-0-r7": {
+              "milestone": "finish_current_request",
+              "maximum_remaining_outputs": 2397
+            }
+          },
+          "peak": {
+            "native_slots": 768
+          },
+          "work_scope": null
+        }
+      },
+      "evidence": null,
+      "available": {
+        "native_slots": 1280
+      },
+      "tp_rank": 3
+    },
+    {
+      "source_line": 6512,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883286356,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471715,
+      "plan_id": "471715:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "668ab0119cca1f7e2974d446765ac3cdcd80cce2b0f2215fd7fa1d6c02d2a208",
+      "actor_decision_id": "0:3106636231843810",
+      "source_plan_id": 140449397394704,
+      "source_pin_id": 140449397402912,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "464d4b67b4bf12b69e09dc9b67084e865585d19cfebfd7817812805ad643da64",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 1
+    },
+    {
+      "source_line": 6514,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883295414,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471714,
+      "plan_id": "471714:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+      "actor_decision_id": "0:3106636231879666",
+      "source_plan_id": 140648052654880,
+      "source_pin_id": 140648043045056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 0
+    },
+    {
+      "source_line": 6516,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883304071,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471721,
+      "plan_id": "471721:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "7a3c80aa2d17a8074f49b2c5ec6e149b0b9100dff2dbb02e377a02ea58d89c70",
+      "actor_decision_id": "0:3106636231836731",
+      "source_plan_id": 139958826320336,
+      "source_pin_id": 139958826326000,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "a456bfaf00e05dd976944841ff691baa6fc6d32bed4172afbf39d99815cc5c5f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 7
+    },
+    {
+      "source_line": 6518,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883314637,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471720,
+      "plan_id": "471720:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "78c914f755b956c4e7814d3ce80681eab5da30a5729563f3f0d2dfaedaa7cb2e",
+      "actor_decision_id": "0:3106636231856118",
+      "source_plan_id": 139899782668864,
+      "source_pin_id": 139899780080048,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "f2816ad0c58046a1cbdf3f0766e4f022b23fbbad59c8ba864be185710bca99b5",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 6
+    },
+    {
+      "source_line": 6519,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883341488,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471716,
+      "plan_id": "471716:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "25aec316288e8fd5ef9e3510a6c0a34b6f59d360cf47810d7f0ba87da76e0247",
+      "actor_decision_id": "0:3106636231862632",
+      "source_plan_id": 139930713511440,
+      "source_pin_id": 139930711865104,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "3f25b2f0f7341a38dd54b00baf692bceeb42141c320f39c6bee72655983f2522",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 2
+    },
+    {
+      "source_line": 6520,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883394136,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471719,
+      "plan_id": "471719:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "befca88013be3a3ff5cd3a181a938c8d880ea0cdaea94417378d6423d394f845",
+      "actor_decision_id": "0:3106636231914163",
+      "source_plan_id": 140202636122576,
+      "source_pin_id": 140202468823056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "acf381e54a1c35c26ec5063e06bfbbe79abf73f8357ab33b3806d74be03e5cda",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 5
+    },
+    {
+      "source_line": 6521,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883396826,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471717,
+      "plan_id": "471717:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "b767024542be463eca6dff389dec05fd1026c8ecd69af900060ce606094ed88a",
+      "actor_decision_id": "0:3106636231990900",
+      "source_plan_id": 139655231824640,
+      "source_pin_id": 139655235178176,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "e5460733582a2c26a7bd15687588287cef75d11469a89617d8748358db79969d",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 3
+    },
+    {
+      "source_line": 6522,
+      "event": "history_plan_submit",
+      "wall_ns": 1796299071883401666,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471718,
+      "plan_id": "471718:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "dbe22c6c5b94d7c8ef7d04b2323e3dbdf1f2aa55a979c926f4f64b8469b6f82c",
+      "actor_decision_id": "0:3106636231909326",
+      "source_plan_id": 140582404839312,
+      "source_pin_id": 140579897467408,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "2f2bbbb9d31d99eb6ddddca8391d8cbb78b52bf6533ca76d3675e532a733364f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "status": "committed",
+      "actual_native_tokens": 768,
+      "tp_rank": 4
+    },
+    {
+      "source_line": 6587,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055840108,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471715,
+      "plan_id": "471715:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "668ab0119cca1f7e2974d446765ac3cdcd80cce2b0f2215fd7fa1d6c02d2a208",
+      "actor_decision_id": "0:3106636231843810",
+      "source_plan_id": 140449397394704,
+      "source_pin_id": 140449397402912,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "464d4b67b4bf12b69e09dc9b67084e865585d19cfebfd7817812805ad643da64",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 1
+    },
+    {
+      "source_line": 6588,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055842415,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471721,
+      "plan_id": "471721:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "7a3c80aa2d17a8074f49b2c5ec6e149b0b9100dff2dbb02e377a02ea58d89c70",
+      "actor_decision_id": "0:3106636231836731",
+      "source_plan_id": 139958826320336,
+      "source_pin_id": 139958826326000,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "a456bfaf00e05dd976944841ff691baa6fc6d32bed4172afbf39d99815cc5c5f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 7
+    },
+    {
+      "source_line": 6589,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055858452,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471716,
+      "plan_id": "471716:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "25aec316288e8fd5ef9e3510a6c0a34b6f59d360cf47810d7f0ba87da76e0247",
+      "actor_decision_id": "0:3106636231862632",
+      "source_plan_id": 139930713511440,
+      "source_pin_id": 139930711865104,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "3f25b2f0f7341a38dd54b00baf692bceeb42141c320f39c6bee72655983f2522",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 2
+    },
+    {
+      "source_line": 6590,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055871932,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471720,
+      "plan_id": "471720:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "78c914f755b956c4e7814d3ce80681eab5da30a5729563f3f0d2dfaedaa7cb2e",
+      "actor_decision_id": "0:3106636231856118",
+      "source_plan_id": 139899782668864,
+      "source_pin_id": 139899780080048,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "f2816ad0c58046a1cbdf3f0766e4f022b23fbbad59c8ba864be185710bca99b5",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 6
+    },
+    {
+      "source_line": 6591,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055892637,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471719,
+      "plan_id": "471719:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "befca88013be3a3ff5cd3a181a938c8d880ea0cdaea94417378d6423d394f845",
+      "actor_decision_id": "0:3106636231914163",
+      "source_plan_id": 140202636122576,
+      "source_pin_id": 140202468823056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "acf381e54a1c35c26ec5063e06bfbbe79abf73f8357ab33b3806d74be03e5cda",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 5
+    },
+    {
+      "source_line": 6592,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055894251,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471717,
+      "plan_id": "471717:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "b767024542be463eca6dff389dec05fd1026c8ecd69af900060ce606094ed88a",
+      "actor_decision_id": "0:3106636231990900",
+      "source_plan_id": 139655231824640,
+      "source_pin_id": 139655235178176,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "e5460733582a2c26a7bd15687588287cef75d11469a89617d8748358db79969d",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 3
+    },
+    {
+      "source_line": 6593,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072055901498,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471718,
+      "plan_id": "471718:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "dbe22c6c5b94d7c8ef7d04b2323e3dbdf1f2aa55a979c926f4f64b8469b6f82c",
+      "actor_decision_id": "0:3106636231909326",
+      "source_plan_id": 140582404839312,
+      "source_pin_id": 140579897467408,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "2f2bbbb9d31d99eb6ddddca8391d8cbb78b52bf6533ca76d3675e532a733364f",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 4
+    },
+    {
+      "source_line": 6594,
+      "event": "history_plan_executed",
+      "wall_ns": 1796299072056520883,
+      "site": "admission",
+      "mode": "joint",
+      "pid": 471714,
+      "plan_id": "471714:1",
+      "generation": 1,
+      "action": "native",
+      "rid": "smoke-session-7-r2-1",
+      "attempt_id": 0,
+      "anchor": 431,
+      "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+      "actor_decision_id": "0:3106636231879666",
+      "source_plan_id": 140648052654880,
+      "source_pin_id": 140648043045056,
+      "preparation_frames": 8,
+      "prepared_source": {
+        "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+        "generation_tagged_frames": 0
+      },
+      "price_status": "no_tp2_price",
+      "shape": {
+        "device": "NVIDIA H20",
+        "layers": 12,
+        "format": "HICHQ4-v1",
+        "head_pages": 92,
+        "host_pages": 3,
+        "tail": 1216,
+        "requested_max_new_tokens": 317,
+        "ordinary_rows": 4,
+        "ordinary_current_tokens": [
+          2944,
+          24448,
+          55808,
+          241984
+        ],
+        "private_rows": 0,
+        "prefill_rows": 0,
+        "other_ordinary_uploads": 0
+      },
+      "already_native_head_tokens": 23552,
+      "native_destination_tokens": 768,
+      "rolling_destination_tokens": 0,
+      "native_demand_tokens": 2557,
+      "packed_demand_tokens": 1789,
+      "known_waiting_count": 4,
+      "actor_hard_guards": true,
+      "private_owner_workspace_bytes": 29417472,
+      "state_stage_bytes": 2437120,
+      "waiting_consumer": {
+        "rid": "smoke-session-6-r170",
+        "attempt_id": 0,
+        "blocked_prepare": "unknown"
+      },
+      "observed_consumers": [
+        {
+          "rid": "smoke-session-7-r2-1",
+          "remaining": 317
+        },
+        {
+          "rid": "smoke-session-7-r1",
+          "remaining": 5500
+        },
+        {
+          "rid": "smoke-session-11-r44",
+          "remaining": 1055
+        },
+        {
+          "rid": "smoke-session-5-r78",
+          "remaining": 743
+        },
+        {
+          "rid": "smoke-session-7-r3-0",
+          "remaining": 562
+        },
+        {
+          "rid": "smoke-session-10-r167",
+          "remaining": 90
+        },
+        {
+          "rid": "smoke-session-6-r170",
+          "remaining": 544
+        },
+        {
+          "rid": "smoke-session-0-r7",
+          "remaining": 2397
+        }
+      ],
+      "actual": "native",
+      "actor": "scheduler_prefill_result",
+      "forward_iter": 18185,
+      "batch_rids": [
+        "smoke-session-7-r2-1"
+      ],
+      "actual_host_source": null,
+      "tp_rank": 0
+    }
+  ]
+}

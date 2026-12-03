@@ -1,0 +1,76 @@
+{
+  "epoch": 1796307321.495914,
+  "complete_local_verification": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/full156-harness-r1-LOCAL_VERIFICATION.json",
+    "bytes": 395,
+    "sha256": "ec8ce4880acbe85e6841b989b982485adab09f471b8271bcc33caa6db1a5c1cd"
+  },
+  "all_captured_metadata_equal_to_complete_original": true,
+  "files": {
+    "requests.json": {
+      "small_sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791",
+      "original_sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791",
+      "equal": true
+    },
+    "outputs.json": {
+      "small_sha256": "2e826fe539d8f3118050a918c479796576e51b20da2ed776c62c543efb0d08b2",
+      "original_sha256": "2e826fe539d8f3118050a918c479796576e51b20da2ed776c62c543efb0d08b2",
+      "equal": true
+    },
+    "profile.json": {
+      "small_sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20",
+      "original_sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20",
+      "equal": true
+    },
+    "launch.json": {
+      "small_sha256": "e9912be1e6e5f70dd9a40b19f5af598820c264c8f9c240c0bfea20c621a619e6",
+      "original_sha256": "e9912be1e6e5f70dd9a40b19f5af598820c264c8f9c240c0bfea20c621a619e6",
+      "equal": true
+    },
+    "command.json": {
+      "small_sha256": "b2f9995780906af0935a2f825d0f1e3b6c76ce9d706dc3168b1f96298d6d58cb",
+      "original_sha256": "b2f9995780906af0935a2f825d0f1e3b6c76ce9d706dc3168b1f96298d6d58cb",
+      "equal": true
+    },
+    "isolated-launch.json": {
+      "small_sha256": "a2b4a9b123fc2782e19815b9ee68f25eab86f55a3747bd839d7353d75f969eee",
+      "original_sha256": "a2b4a9b123fc2782e19815b9ee68f25eab86f55a3747bd839d7353d75f969eee",
+      "equal": true
+    },
+    "ready.json": {
+      "small_sha256": "5c6ec4a64ebb365bf9f0c28a69a4f7adab43435f170132022671d4e820696ea1",
+      "original_sha256": "5c6ec4a64ebb365bf9f0c28a69a4f7adab43435f170132022671d4e820696ea1",
+      "equal": true
+    },
+    "physical-drain.json": {
+      "small_sha256": "e278bec85248bc746ef0322dd9e8f9690e98921947bb15a6c730278a04e0d587",
+      "original_sha256": "e278bec85248bc746ef0322dd9e8f9690e98921947bb15a6c730278a04e0d587",
+      "equal": true
+    },
+    "replay-arrivals.json": {
+      "small_sha256": "cb34983d5fdc9abe2fb57b66f180b8cffeaac026e2aebc4f6460056c6035198c",
+      "original_sha256": "cb34983d5fdc9abe2fb57b66f180b8cffeaac026e2aebc4f6460056c6035198c",
+      "equal": true
+    },
+    "workload.json": {
+      "small_sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612",
+      "original_sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612",
+      "equal": true
+    },
+    "backend-patches.json": {
+      "small_sha256": "3252cb46c94457791c51724707351595fd88f5ebddcb862456e8a39fc022ebf0",
+      "original_sha256": "3252cb46c94457791c51724707351595fd88f5ebddcb862456e8a39fc022ebf0",
+      "equal": true
+    },
+    "mounts.json": {
+      "small_sha256": "acfd474784f2be5b1b3b32b9ecbf54877c53cd37871e2f5d6e5fbcd91958c8fc",
+      "original_sha256": "acfd474784f2be5b1b3b32b9ecbf54877c53cd37871e2f5d6e5fbcd91958c8fc",
+      "equal": true
+    },
+    "prices.json": {
+      "small_sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "original_sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "equal": true
+    }
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "status": "proven_configuration_and_integration_gap",
+  "conclusion_zh": "四系数价格已接入容量等待成本；联合 admission 配对价格未接入，唯一联合计划按 native 默认执行。",
+  "formal_prices": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/prices.json",
+    "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+    "values": {
+      "native_step_s": 0.004443461225806452,
+      "mapped_extra_s_per_token": 7.141204018307172e-07,
+      "restore_fixed_s": 0.077914807,
+      "restore_s_per_token": 1.6839227469308035e-06,
+      "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe"
+    }
+  },
+  "formal_command": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/command.json",
+    "sha256": "b2f9995780906af0935a2f825d0f1e3b6c76ce9d706dc3168b1f96298d6d58cb",
+    "relevant_env": {
+      "OSDI_FULL_HISTORY_TP_SIZE": "8",
+      "OSDI_H20_WAIT_PRICES": "/run/osdi/prices.json",
+      "OSDI_HISTORY_PLAN_MODE": "joint",
+      "OSDI_JOINT_HISTORY_MODE": "joint"
+    },
+    "unset_paired_price_variables": [
+      "OSDI_ORDINARY_PRIVATE_PRICE",
+      "OSDI_ORDINARY_PRIVATE_PRICE_SHA256",
+      "OSDI_HISTORY_PLAN_PRICE",
+      "OSDI_HISTORY_PLAN_PRICE_SHA256"
+    ]
+  },
+  "scalar_price_path": {
+    "entry": "OSDI_H20_WAIT_PRICES -> rolling_capacity_cost._prices -> ceiling_guard.WAIT_PRICES",
+    "purpose": "Estimate a bounded wait for native capacity versus rolling cost at a common completion horizon",
+    "observed_use": {
+      "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/residency.jsonl",
+      "source_line": 1369,
+      "event": {
+        "event": "missing_suffix_wait_for_native_cost",
+        "wall_ns": 1796298809699599465,
+        "rid": "smoke-session-0-r4-3",
+        "missing_tokens": 14592,
+        "peers": [
+          "smoke-session-0-r2",
+          "smoke-session-3-r9",
+          "smoke-session-0-r3-3",
+          "smoke-session-4-r60"
+        ],
+        "longest_peer_steps": 4892,
+        "native_deficit_tokens": 40699,
+        "reason": "earliest_release",
+        "blocked_incumbent": null,
+        "peer_remaining_steps": 318,
+        "releasing_peers": 1,
+        "release_floor_tokens": 143360,
+        "release_monotonic_ns": 3106375492002160,
+        "wait_deadline_monotonic_ns": 3106384078981491,
+        "native_step_s": 0.004443461225806452,
+        "native_step_source": "proxy",
+        "peer_count": 4,
+        "candidate_remaining_steps": 320,
+        "ready_paid_view_tokens": 0,
+        "active_mapped_tokens": 0,
+        "wait_s": 1.4130206698064516,
+        "restore_pause_s": 0.10248660772321429,
+        "rolling_focal_completion_s": 4.756449961382489,
+        "native_focal_completion_s": 2.9374148697877307,
+        "rolling_peers_sum_completion_s": 45.6435090044326,
+        "native_peers_sum_completion_s": 32.63364024091158,
+        "rolling_sum_jct_s": 50.39995896581509,
+        "native_sum_jct_s": 35.57105511069931,
+        "rolling_added_jct_s": 16.65187095581509,
+        "native_added_jct_s": 1.822967100699309,
+        "rolling_group_completion_s": 4.756449961382489,
+        "native_group_completion_s": 2.9374148697877307,
+        "rolling_all_group_completion_s": 25.071954685769587,
+        "native_all_group_completion_s": 21.839898924368377,
+        "prefer_native": true,
+        "pid": 471714,
+        "tp_rank": 0
+      },
+      "recalculated_from_formal_prices": {
+        "native_step_s": 0.004443461225806452,
+        "wait_s": 1.4130206698064516,
+        "restore_pause_s": 0.10248660772321429,
+        "rolling_focal_completion_s": 4.756449961382488
+      },
+      "matches_logged_estimates": true,
+      "boundary": "These values are planner estimates, not measured request GPU durations."
+    }
+  },
+  "joint_price_path": {
+    "entry": {
+      "admission": "OSDI_ORDINARY_PRIVATE_PRICE + OSDI_ORDINARY_PRIVATE_PRICE_SHA256",
+      "cohort": "OSDI_HISTORY_PLAN_PRICE + OSDI_HISTORY_PLAN_PRICE_SHA256"
+    },
+    "required_schema": [
+      "osdi_tp2_paired_ms_v1",
+      "osdi_tp2_paired_ms_v2"
+    ],
+    "required_metadata": [
+      "site",
+      "horizon",
+      "worker_geometry_sha256",
+      "kernel_seed_sha256",
+      "shard",
+      "orders",
+      "devices",
+      "caps",
+      "rows"
+    ],
+    "required_row_fields": [
+      "shape",
+      "alternatives",
+      "default",
+      "source_receipts"
+    ],
+    "four_coefficients_are_not_accepted_as_a_paired_price_book": true,
+    "observed_request": "session-7-r2-1",
+    "ranks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "quote_submit_execute_event_counts": [
+      8,
+      8,
+      8
+    ],
+    "price_status": "no_tp2_price",
+    "action": "native",
+    "selector_reason": "incomparable_or_tied_work",
+    "evidence": null,
+    "rank0_events": [
+      {
+        "source_line": 6494,
+        "event": "history_plan_quote",
+        "wall_ns": 1796299071852230914,
+        "site": "admission",
+        "mode": "joint",
+        "pid": 471714,
+        "plan_id": "471714:1",
+        "generation": 1,
+        "action": "native",
+        "rid": "smoke-session-7-r2-1",
+        "attempt_id": 0,
+        "anchor": 431,
+        "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+        "actor_decision_id": "0:3106636231879666",
+        "source_plan_id": 140648052654880,
+        "source_pin_id": 140648043045056,
+        "preparation_frames": 8,
+        "prepared_source": {
+          "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+          "generation_tagged_frames": 0
+        },
+        "price_status": "no_tp2_price",
+        "shape": {
+          "device": "NVIDIA H20",
+          "layers": 12,
+          "format": "HICHQ4-v1",
+          "head_pages": 92,
+          "host_pages": 3,
+          "tail": 1216,
+          "requested_max_new_tokens": 317,
+          "ordinary_rows": 4,
+          "ordinary_current_tokens": [
+            2944,
+            24448,
+            55808,
+            241984
+          ],
+          "private_rows": 0,
+          "prefill_rows": 0,
+          "other_ordinary_uploads": 0
+        },
+        "already_native_head_tokens": 23552,
+        "native_destination_tokens": 768,
+        "rolling_destination_tokens": 0,
+        "native_demand_tokens": 2557,
+        "packed_demand_tokens": 1789,
+        "known_waiting_count": 4,
+        "actor_hard_guards": true,
+        "private_owner_workspace_bytes": 29417472,
+        "state_stage_bytes": 2437120,
+        "waiting_consumer": {
+          "rid": "smoke-session-6-r170",
+          "attempt_id": 0,
+          "blocked_prepare": "unknown"
+        },
+        "observed_consumers": [
+          {
+            "rid": "smoke-session-7-r2-1",
+            "remaining": 317
+          },
+          {
+            "rid": "smoke-session-7-r1",
+            "remaining": 5500
+          },
+          {
+            "rid": "smoke-session-11-r44",
+            "remaining": 1055
+          },
+          {
+            "rid": "smoke-session-5-r78",
+            "remaining": 743
+          },
+          {
+            "rid": "smoke-session-7-r3-0",
+            "remaining": 562
+          },
+          {
+            "rid": "smoke-session-10-r167",
+            "remaining": 90
+          },
+          {
+            "rid": "smoke-session-6-r170",
+            "remaining": 544
+          },
+          {
+            "rid": "smoke-session-0-r7",
+            "remaining": 2397
+          }
+        ],
+        "selector": {
+          "action": "native",
+          "reason": "incomparable_or_tied_work",
+          "bounds": {
+            "rolling": null,
+            "native": null
+          },
+          "differences_ms": {},
+          "inconsistent_prices": [],
+          "frontier": [
+            "rolling",
+            "native"
+          ],
+          "rejected": {}
+        },
+        "default": "native",
+        "progress": {
+          "smoke-session-7-r2-1": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 317
+          },
+          "smoke-session-7-r1": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 5500
+          },
+          "smoke-session-11-r44": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 1055
+          },
+          "smoke-session-5-r78": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 743
+          },
+          "smoke-session-7-r3-0": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 562
+          },
+          "smoke-session-10-r167": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 90
+          },
+          "smoke-session-6-r170": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 544
+          },
+          "smoke-session-0-r7": {
+            "milestone": "finish_current_request",
+            "maximum_remaining_outputs": 2397
+          }
+        },
+        "candidates": {
+          "rolling": {
+            "progress": {
+              "smoke-session-7-r2-1": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 317
+              },
+              "smoke-session-7-r1": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 5500
+              },
+              "smoke-session-11-r44": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 1055
+              },
+              "smoke-session-5-r78": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 743
+              },
+              "smoke-session-7-r3-0": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 562
+              },
+              "smoke-session-10-r167": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 90
+              },
+              "smoke-session-6-r170": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 544
+              },
+              "smoke-session-0-r7": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 2397
+              }
+            },
+            "peak": {
+              "native_slots": 0
+            },
+            "work_scope": null
+          },
+          "native": {
+            "progress": {
+              "smoke-session-7-r2-1": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 317
+              },
+              "smoke-session-7-r1": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 5500
+              },
+              "smoke-session-11-r44": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 1055
+              },
+              "smoke-session-5-r78": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 743
+              },
+              "smoke-session-7-r3-0": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 562
+              },
+              "smoke-session-10-r167": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 90
+              },
+              "smoke-session-6-r170": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 544
+              },
+              "smoke-session-0-r7": {
+                "milestone": "finish_current_request",
+                "maximum_remaining_outputs": 2397
+              }
+            },
+            "peak": {
+              "native_slots": 768
+            },
+            "work_scope": null
+          }
+        },
+        "evidence": null,
+        "available": {
+          "native_slots": 1280
+        },
+        "tp_rank": 0
+      },
+      {
+        "source_line": 6514,
+        "event": "history_plan_submit",
+        "wall_ns": 1796299071883295414,
+        "site": "admission",
+        "mode": "joint",
+        "pid": 471714,
+        "plan_id": "471714:1",
+        "generation": 1,
+        "action": "native",
+        "rid": "smoke-session-7-r2-1",
+        "attempt_id": 0,
+        "anchor": 431,
+        "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+        "actor_decision_id": "0:3106636231879666",
+        "source_plan_id": 140648052654880,
+        "source_pin_id": 140648043045056,
+        "preparation_frames": 8,
+        "prepared_source": {
+          "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+          "generation_tagged_frames": 0
+        },
+        "price_status": "no_tp2_price",
+        "shape": {
+          "device": "NVIDIA H20",
+          "layers": 12,
+          "format": "HICHQ4-v1",
+          "head_pages": 92,
+          "host_pages": 3,
+          "tail": 1216,
+          "requested_max_new_tokens": 317,
+          "ordinary_rows": 4,
+          "ordinary_current_tokens": [
+            2944,
+            24448,
+            55808,
+            241984
+          ],
+          "private_rows": 0,
+          "prefill_rows": 0,
+          "other_ordinary_uploads": 0
+        },
+        "already_native_head_tokens": 23552,
+        "native_destination_tokens": 768,
+        "rolling_destination_tokens": 0,
+        "native_demand_tokens": 2557,
+        "packed_demand_tokens": 1789,
+        "known_waiting_count": 4,
+        "actor_hard_guards": true,
+        "private_owner_workspace_bytes": 29417472,
+        "state_stage_bytes": 2437120,
+        "waiting_consumer": {
+          "rid": "smoke-session-6-r170",
+          "attempt_id": 0,
+          "blocked_prepare": "unknown"
+        },
+        "observed_consumers": [
+          {
+            "rid": "smoke-session-7-r2-1",
+            "remaining": 317
+          },
+          {
+            "rid": "smoke-session-7-r1",
+            "remaining": 5500
+          },
+          {
+            "rid": "smoke-session-11-r44",
+            "remaining": 1055
+          },
+          {
+            "rid": "smoke-session-5-r78",
+            "remaining": 743
+          },
+          {
+            "rid": "smoke-session-7-r3-0",
+            "remaining": 562
+          },
+          {
+            "rid": "smoke-session-10-r167",
+            "remaining": 90
+          },
+          {
+            "rid": "smoke-session-6-r170",
+            "remaining": 544
+          },
+          {
+            "rid": "smoke-session-0-r7",
+            "remaining": 2397
+          }
+        ],
+        "actual": "native",
+        "status": "committed",
+        "actual_native_tokens": 768,
+        "tp_rank": 0
+      },
+      {
+        "source_line": 6594,
+        "event": "history_plan_executed",
+        "wall_ns": 1796299072056520883,
+        "site": "admission",
+        "mode": "joint",
+        "pid": 471714,
+        "plan_id": "471714:1",
+        "generation": 1,
+        "action": "native",
+        "rid": "smoke-session-7-r2-1",
+        "attempt_id": 0,
+        "anchor": 431,
+        "source": "a9517e0b0ea56335a9b05354cbc213495c917e07d91b384a727f5f4ce716752e",
+        "actor_decision_id": "0:3106636231879666",
+        "source_plan_id": 140648052654880,
+        "source_pin_id": 140648043045056,
+        "preparation_frames": 8,
+        "prepared_source": {
+          "frame_digest": "8ae7558467f203076556bb951c9dfacf2ba9fc1c34f687e302a3532289ead224",
+          "generation_tagged_frames": 0
+        },
+        "price_status": "no_tp2_price",
+        "shape": {
+          "device": "NVIDIA H20",
+          "layers": 12,
+          "format": "HICHQ4-v1",
+          "head_pages": 92,
+          "host_pages": 3,
+          "tail": 1216,
+          "requested_max_new_tokens": 317,
+          "ordinary_rows": 4,
+          "ordinary_current_tokens": [
+            2944,
+            24448,
+            55808,
+            241984
+          ],
+          "private_rows": 0,
+          "prefill_rows": 0,
+          "other_ordinary_uploads": 0
+        },
+        "already_native_head_tokens": 23552,
+        "native_destination_tokens": 768,
+        "rolling_destination_tokens": 0,
+        "native_demand_tokens": 2557,
+        "packed_demand_tokens": 1789,
+        "known_waiting_count": 4,
+        "actor_hard_guards": true,
+        "private_owner_workspace_bytes": 29417472,
+        "state_stage_bytes": 2437120,
+        "waiting_consumer": {
+          "rid": "smoke-session-6-r170",
+          "attempt_id": 0,
+          "blocked_prepare": "unknown"
+        },
+        "observed_consumers": [
+          {
+            "rid": "smoke-session-7-r2-1",
+            "remaining": 317
+          },
+          {
+            "rid": "smoke-session-7-r1",
+            "remaining": 5500
+          },
+          {
+            "rid": "smoke-session-11-r44",
+            "remaining": 1055
+          },
+          {
+            "rid": "smoke-session-5-r78",
+            "remaining": 743
+          },
+          {
+            "rid": "smoke-session-7-r3-0",
+            "remaining": 562
+          },
+          {
+            "rid": "smoke-session-10-r167",
+            "remaining": 90
+          },
+          {
+            "rid": "smoke-session-6-r170",
+            "remaining": 544
+          },
+          {
+            "rid": "smoke-session-0-r7",
+            "remaining": 2397
+          }
+        ],
+        "actual": "native",
+        "actor": "scheduler_prefill_result",
+        "forward_iter": 18185,
+        "batch_rids": [
+          "smoke-session-7-r2-1"
+        ],
+        "actual_host_source": null,
+        "tp_rank": 0
+      }
+    ]
+  },
+  "scientific_scope_zh": "本轮可描述为实测四系数参与等待成本估算；不能宣称实测配对价格驱动了联合计划优化。此接入缺口已证实，但其对全程慢速的因果贡献和改好后的性能未测得。",
+  "source_anchors": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/rolling_capacity_cost.py",
+      "line_start": 5,
+      "line_end": 14,
+      "sha256": "0261df20f682148ca80b8c09f9d119828748e60aa8df276e7261041867895284",
+      "meaning": "OSDI_H20_WAIT_PRICES loads the four scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 4,
+      "line_end": 10,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Imports those coefficients from rolling_capacity_cost"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 282,
+      "line_end": 307,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Native-capacity wait decision and its actual trace events"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 334,
+      "line_end": 369,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Common-endpoint wait/rolling cost estimates use scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 372,
+      "line_end": 378,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Native step coefficient is the initial proxy; later live cadence may replace it"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+      "line_start": 14,
+      "line_end": 24,
+      "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+      "meaning": "TP size 8 uses the legacy-named TP2 paired-price sources"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 14,
+      "line_end": 19,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Separate admission/cohort paired-price environment variables and horizons"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 127,
+      "line_end": 163,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Paired-price metadata and rows schema differs from four scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 167,
+      "line_end": 199,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Absent paired-price path/seal disables the source and returns no_tp2_price"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+      "line_start": 139,
+      "line_end": 174,
+      "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+      "meaning": "No paired bounds/evidence; uses the native incumbent in the observed quote"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/history_plan.py",
+      "line_start": 75,
+      "line_end": 123,
+      "sha256": "b9cc3b43019acdd5a458f60fff71f7af1798a2f5d87d7048151b27e269182910",
+      "meaning": "No evidence yields null bounds and incomparable_or_tied_work fallback"
+    }
+  ],
+  "effective_source_identity": {
+    "manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/mounts.json",
+    "files": [
+      {
+        "runtime_relative_path": "worker/launch-sources/rolling_capacity_cost.py",
+        "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/rolling_capacity_cost.py",
+        "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/rolling_capacity_cost.py",
+        "reconstruction_patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/backend-study/fa3-flashinfer/patch_worker.py#patch_full_rolling_capacity_cost",
+        "sha256": "0261df20f682148ca80b8c09f9d119828748e60aa8df276e7261041867895284",
+        "matched_formal_mounts_effective": true
+      },
+      {
+        "runtime_relative_path": "worker/launch-sources/ceiling_guard.py",
+        "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/ceiling_guard.py",
+        "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+        "reconstruction_patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/backend-study/fa3-flashinfer/patch_worker.py#patch_full_ceiling_guard",
+        "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+        "matched_formal_mounts_effective": true
+      },
+      {
+        "runtime_relative_path": "worker/launch-sources/progress_runtime.py",
+        "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/progress_runtime.py",
+        "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+        "reconstruction_patch": null,
+        "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+        "matched_formal_mounts_effective": true
+      },
+      {
+        "runtime_relative_path": "worker/launch-sources/tp2_prices.py",
+        "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/tp2_prices.py",
+        "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+        "reconstruction_patch": null,
+        "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+        "matched_formal_mounts_effective": true
+      },
+      {
+        "runtime_relative_path": "worker/launch-sources/history_plan.py",
+        "local_original_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/repo-fa3-fi-v05/runtime/arms/full/overlay/worker/launch-sources/history_plan.py",
+        "effective_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/history_plan.py",
+        "reconstruction_patch": null,
+        "sha256": "b9cc3b43019acdd5a458f60fff71f7af1798a2f5d87d7048151b27e269182910",
+        "matched_formal_mounts_effective": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,1229 @@
+{
+  "files": [
+    {
+      "path": "full224-fa3-v05-harness-r1/DEPLOYMENT_MANIFEST.json",
+      "bytes": 619,
+      "sha256": "1275e4b275f75a912326118e94c699b780a7918ee7d43526a7450033f5f80213"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/FULL_QUALIFICATION_REUSE_INPUT.json",
+      "bytes": 1246699,
+      "sha256": "685b78b7fb96687ae86b7fa736d72bc9f5a6bac492fdfa33b0cf8105ad8b4967"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/HARNESS_BINDING.json",
+      "bytes": 1620,
+      "sha256": "3a3735eafdd2f654fef7c201a823b38934529d26d6362b93ca7eab271f250cd0"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/PATCH.diff",
+      "bytes": 1232,
+      "sha256": "ff5233c1d4a0c2d74490dab34140d7ade3621996b29b996bc0cb3b44af4ba506"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/PROCESS.json",
+      "bytes": 213,
+      "sha256": "8e5750eea6773df15fd56dee0b294c3326ec490a1d61f9f7679603071cd8e031"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/RESUMED_AFTER_PRICE_REPAIR.json",
+      "bytes": 333,
+      "sha256": "7738d706bfcea4b506dc5ef0d9827099987b7b5f14ac840f8a82ea9b1cc10d65"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/RESUMED_AFTER_RESTORE_REPAIR.json",
+      "bytes": 295,
+      "sha256": "2c9e1dd7a3e9652ebcfbb3e0c9f524896851df14c413d9d87ef88423ba1a8df7"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/REVISION.json",
+      "bytes": 852,
+      "sha256": "8aa5cd4b3acaf916dc1ab0ad6cc18f9f8840d7755441999d3d6ebee084aada6a"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/STATUS.before-price-repair.json",
+      "bytes": 4129,
+      "sha256": "1cfc1d004c025590c1f736694525f4bc499a8d29789c881f4c5a9a1192c2f3cc"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/STATUS.before-restore-repair.json",
+      "bytes": 2572,
+      "sha256": "062b3d0a3e5941fcc814cebcb0b5444e00aacb4c4c275ae5c5eb2c8f6dbfe572"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/STATUS.json",
+      "bytes": 360,
+      "sha256": "4e63a8eb8008604a749211742092eacb5feb65b699b4db36e7d2b5ef9e04fb6e"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/STRONG224_QUICK_CHECK_COMPLETE.json",
+      "bytes": 1093,
+      "sha256": "9711bc66057381af27abc61d41d98adb5ce58d1d106cb7b316317a742d609ebc"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/archive-full.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/controller.log",
+      "bytes": 2072,
+      "sha256": "bcf53fb6f5539b5ad1c0e27d77d489a098da6ca456bd3c365c16e52104d857a5"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/resume-price-repair.log",
+      "bytes": 1311,
+      "sha256": "622ed1664962299d71994658a3dd2eb1eee36de12ef822e05b37739624bb4649"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/resume-restore-repair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/resume_full224_after_price_repair.py",
+      "bytes": 7083,
+      "sha256": "0903a602d6c9b392c3277ed0f23059b288cce42495b356e2fa2a69a67f1089cc"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/resume_full224_after_restore_repair.py",
+      "bytes": 7083,
+      "sha256": "3804c0d5134c1def653e8556aa19e23083f9796c1d6aeb52f16211585cc8c5d3"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/start_full224_after_prices.py",
+      "bytes": 6497,
+      "sha256": "0959c12bf0ddbf3fb8594fa64b67ae18adab65489a52a48721adfb5e94c7715c"
+    },
+    {
+      "path": "full224-fa3-v05-harness-r1/workload.py",
+      "bytes": 20063,
+      "sha256": "0cf4ec9ef423e6132b1ac7fc803434bcd329f861e680ff749d1a7ba3ceb1f24a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full/audit.json",
+      "bytes": 1286020,
+      "sha256": "e791762ca8077053c9f746903435606d5a04cf5cc50fd8a5c64dc1b823222e8e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/a8f41c3393ff94c0/cmdline.json",
+      "bytes": 1304,
+      "sha256": "7696f94ab936bc023d0784fbb670fd6e56c324537c391095723de0ae54ac3c64"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/a8f41c3393ff94c0/signature.txt",
+      "bytes": 7138,
+      "sha256": "5df7e39f61107c0deac38a06c4aa46f5c416de94ca341e5273b42d7bfe170711"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/a8f41c3393ff94c0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/a8f41c3393ff94c0/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/c67abdc034884371/cmdline.json",
+      "bytes": 1312,
+      "sha256": "b4172bbc67fb8c30cb49d10104d6f1a418b9980e82d71435c7d8fb89e56d1bf1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/c67abdc034884371/signature.txt",
+      "bytes": 7146,
+      "sha256": "aa482197b25941f7bdcb7d0cb796521f5d424336ab90e851e905703892d84069"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/c67abdc034884371/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/.humming/cache/c67abdc034884371/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/backend-patches.json",
+      "bytes": 4442,
+      "sha256": "3252cb46c94457791c51724707351595fd88f5ebddcb862456e8a39fc022ebf0"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/chunk-publication-consumers.jsonl",
+      "bytes": 7494032,
+      "sha256": "492dd2a0c83c218ae4058b801a9b0416975a007faae8e22e6cea1749cce52c42"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/command.json",
+      "bytes": 22817,
+      "sha256": "b2f9995780906af0935a2f825d0f1e3b6c76ce9d706dc3168b1f96298d6d58cb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/endpoint-guard.jsonl",
+      "bytes": 2922,
+      "sha256": "206fd67c8be4a7e73bd262a6d2a4ca40213cdd7a04083e80650c9a1ee805122e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/host-compression.jsonl",
+      "bytes": 845190204,
+      "sha256": "1e48e4e82a6a4045093feba7e2c254ea0a5718aac2ffd6a58b6d7f5af81c43cf"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/isolated-launch.json",
+      "bytes": 21998,
+      "sha256": "a2b4a9b123fc2782e19815b9ee68f25eab86f55a3747bd839d7353d75f969eee"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/launch.json",
+      "bytes": 2488,
+      "sha256": "e9912be1e6e5f70dd9a40b19f5af598820c264c8f9c240c0bfea20c621a619e6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/metrics/sglang-request-metrics-20261203_11.log",
+      "bytes": 81637,
+      "sha256": "060e20a2da7465920ed97be7095cca1949e538affebb86d75d6f917d45f3e4d1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/metrics/sglang-request-metrics-20261203_12.log",
+      "bytes": 156901,
+      "sha256": "11f6198423c583ab178838febedbb2740ab002415b889d33e9dda7ec67aec457"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/mode-control.json",
+      "bytes": 81,
+      "sha256": "626e6934dee4c86a6a70a6c7d1c771f399bc9c0ed92507f2a6927905ec182d4c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/mounts.json",
+      "bytes": 924609,
+      "sha256": "acfd474784f2be5b1b3b32b9ecbf54877c53cd37871e2f5d6e5fbcd91958c8fc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/outputs.json",
+      "bytes": 2674250,
+      "sha256": "2e826fe539d8f3118050a918c479796576e51b20da2ed776c62c543efb0d08b2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/physical-drain.json",
+      "bytes": 59975,
+      "sha256": "e278bec85248bc746ef0322dd9e8f9690e98921947bb15a6c730278a04e0d587"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/placement-policy.jsonl",
+      "bytes": 90186905,
+      "sha256": "5eaedaf165286c390e6044cdce2baea537c31b004e0ee2a031f2a17f31ed4e82"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/prefetch-timing.jsonl",
+      "bytes": 299404151,
+      "sha256": "cb4b81dbb4ecee9632441816e0163a9cb63e9fd6f962e4a0ad0b294f04ae1b47"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/prices.json",
+      "bytes": 355,
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/profile.json",
+      "bytes": 274,
+      "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/quiescence.jsonl",
+      "bytes": 109175910,
+      "sha256": "1748104fc3c760d11dfeb5bdc36217127244f0ea13d613b643be4e13df0076eb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-0-ready.json",
+      "bytes": 7643,
+      "sha256": "7136e58337200a21ec698ff1d00feb4efa8ef7836c0d7c3de123a298fa77ab65"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-0-snapshot.json",
+      "bytes": 7646,
+      "sha256": "0a8bab795e110fe13416b2faa607341a19ce1432bb5a8e079f96965388a5ddc5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-1-ready.json",
+      "bytes": 7643,
+      "sha256": "49561104003a75c52c9ed00d1f896dd8328e59ff9c72f4e1a3b4acbd1cd45ecf"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-1-snapshot.json",
+      "bytes": 7646,
+      "sha256": "c7cbd35ef5e52e215dfd1b5804250d6f796a0db5e2ace3c186c581020c63b296"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-2-ready.json",
+      "bytes": 7645,
+      "sha256": "e9610e09d3d480b78e14ab4b8b9a839cbd1384e8c3bd93c40d3d465f98292787"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-2-snapshot.json",
+      "bytes": 7648,
+      "sha256": "588cc633a754417a17e7e8b9ab4aea6a91f9bbfda21ade032959cd11388415e5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-3-ready.json",
+      "bytes": 7647,
+      "sha256": "9f5da929cc0b43d47acdf2bbc6b14bd585f21b0c97a1f54de6f5ecd7038c67b7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-3-snapshot.json",
+      "bytes": 7650,
+      "sha256": "d435cc6860a2cf88ddce97c9e7a04aaad5bfb4ccb1e1c5c268b58e13254286de"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-4-ready.json",
+      "bytes": 7647,
+      "sha256": "efe783e645c2922a7a5a149c90e9de972b0a54928c070a91087da829ee14ef87"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-4-snapshot.json",
+      "bytes": 7650,
+      "sha256": "36ebb113410491570175ee478d3d5df8460e960229a6e942667ac38c517577c4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-5-ready.json",
+      "bytes": 7647,
+      "sha256": "68a1c79c0d6d1e09a5e82b3b80d0c8ccf5faac39bdae05c4fc4008450e6f5b0b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-5-snapshot.json",
+      "bytes": 7650,
+      "sha256": "82e405716f68b502427707ef5151e96f0195cbb53922ebfdae9e7867b8e54015"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-6-ready.json",
+      "bytes": 7647,
+      "sha256": "2fedc9969e50653a74d1d276754482d4f774a02ba4285a28b93228a893979751"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-6-snapshot.json",
+      "bytes": 7650,
+      "sha256": "bfc69b3630b35b1cd9bd2a991e9323ad1578f80404a419c4f15095a6a87f0105"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-7-ready.json",
+      "bytes": 7647,
+      "sha256": "e9dc1159b6312bb4a1c417a85bacb1ba3187b61879985e42168ef856750fbcf5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rank-7-snapshot.json",
+      "bytes": 7650,
+      "sha256": "e74b8253eccd754c9dd1809db8817fd49c802bb08ed29d1bf81ee170926aab79"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/ready-hold.jsonl",
+      "bytes": 3712,
+      "sha256": "299349a3db9baaeccf9bd21c69245bde044ceee8ad55b2f3dda7da230c10bcb1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/ready.json",
+      "bytes": 131041,
+      "sha256": "5c6ec4a64ebb365bf9f0c28a69a4f7adab43435f170132022671d4e820696ea1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/replay-arrivals.json",
+      "bytes": 15170,
+      "sha256": "cb34983d5fdc9abe2fb57b66f180b8cffeaac026e2aebc4f6460056c6035198c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/requests.json",
+      "bytes": 36069,
+      "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/residency.jsonl",
+      "bytes": 34999884,
+      "sha256": "8dab76d85b3a8647be6ba4b66b9433c725250878c623cbb9c5fd70037efdcd2d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev16-metrics.jsonl",
+      "bytes": 15491140,
+      "sha256": "3f9e62aa762dc923ebb7b2c784799eb15a411f7c13a3e20c85e23cc5c160b605"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev17-telemetry.jsonl",
+      "bytes": 1856855665,
+      "sha256": "3fad69181f138afe6a5666dd13d03fa6bec8b2f2e8f72594d7ac5654597483a1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev18-ssd.jsonl",
+      "bytes": 58863175,
+      "sha256": "6bcca053ea1801763dabeb8bbb938ef52439cca810952a4aa89e38fabcf5f0ca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev19-scheduler.jsonl",
+      "bytes": 10453523,
+      "sha256": "b2cbce123de26d49616bdf959933654c783b3aeb2358c6fc274a44b001816845"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/server.log",
+      "bytes": 1923541,
+      "sha256": "3c37f6f202c416427f60dc04f56940c1bd7438a8a55c3aebb3c3251ae9282a42"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r1.sse",
+      "bytes": 488272,
+      "sha256": "f4cff2623ef7bc800d3ea2a2aa8921d3d09deff573ba31965524fce8de0fdfdb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r2.sse",
+      "bytes": 1447008,
+      "sha256": "883981e17843c1452fd2f0802b4d4634ca94e9f22d16515d7ce07546d2cfa489"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r3-0.sse",
+      "bytes": 195414,
+      "sha256": "520ada6582ed638514262509e2849c632db22b35c449d789125fb65bef36b8ce"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r3-1.sse",
+      "bytes": 141356,
+      "sha256": "704b768b5aebfb14855964a1edcef6575e6a7968cd0153332153d337966f65d9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r3-2.sse",
+      "bytes": 162797,
+      "sha256": "d11de8fe52ec4afee54468a08e2fb0ee16c0f14e97830309c2395d9d7891b0e1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r3-3.sse",
+      "bytes": 2563624,
+      "sha256": "5f916b0d0fee4090d35340c4f3056d33a429f77f1361929dd3f0b3727d5617f5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r4-0.sse",
+      "bytes": 144329,
+      "sha256": "1077db06635e9cb017aa37f0c1656fa0c0bee51a8d548a2a5b96a0f23416419b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r4-1.sse",
+      "bytes": 159969,
+      "sha256": "ac6431ad24dcd50014b616985447e68f3d5c0a75098c10771ed19fc05dcf4a9e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r4-2.sse",
+      "bytes": 166833,
+      "sha256": "de1f2b8bd23d1b23934a26783ce5a7b5bb703fdc2c5c021536c63fd97f6e5ad3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r4-3.sse",
+      "bytes": 149612,
+      "sha256": "cbb51a0329d124ee79a034c01a4953da7bfe90c30d7f3bdeb1a4672ddba9eaa2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r4-4.sse",
+      "bytes": 2996201,
+      "sha256": "16a0002647f54eccf56645705267d22e3fb01fa2b71d5b1a4917f2c662fffc9d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r5-0.sse",
+      "bytes": 118979,
+      "sha256": "e7e3ac7d2898c100c7f1de237bf38266db6a30a14c5c1537cf19e4657de26568"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r5-1.sse",
+      "bytes": 125952,
+      "sha256": "f58cef52ff9e70e4812504434603c02374f662ee37c3c5f13328e47f3885e74d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r5-2.sse",
+      "bytes": 155673,
+      "sha256": "b7bd90b2701f46b43974a4cd1fab476f496de564a0612a1567ac485da989e3fd"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r5-3.sse",
+      "bytes": 146425,
+      "sha256": "8a6a4fbae82bb9f03c45d79773a4f8c2c46e7d150387053492a94bee4d8f4842"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r5-4.sse",
+      "bytes": 2934676,
+      "sha256": "07ccebe7b84a966c32deafc4c8f4d5a1eae8dc93a132c832b869e4a52c0d2e33"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r6-0.sse",
+      "bytes": 252068,
+      "sha256": "c5b631e5e545357c99734373fddccfa110c657da96176fd9205f11d98abc3f18"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r6-1.sse",
+      "bytes": 228734,
+      "sha256": "2abbb1fd3feb7330f60422ade007f93282429fa8398f1d05cd92c223f0d3e2dc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r6-2.sse",
+      "bytes": 217481,
+      "sha256": "1386266dbea64a5eaa7af4181f99823053b417054bf58de7f7c3d6d7350a5649"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r6-3.sse",
+      "bytes": 2887427,
+      "sha256": "8911d6fbc72092213f11d7f06be03cc8b83618294a6bfe86aa9cc0569fcbfec7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-0-r7.sse",
+      "bytes": 1106066,
+      "sha256": "5dfe96a998a3b24fdf83752a5ca611cc26fbd5b29418a82b8e31b07013c763f2"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-1-r71.sse",
+      "bytes": 215688,
+      "sha256": "b53401a8bc17b29e6e42f4f106fe1e47acf240d255178c3793c2ab038a37fe9e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-1-r72.sse",
+      "bytes": 2080809,
+      "sha256": "f6d6bd33d1d18047cdd8e65172753acfa425da0a4ce5b06cb5a4b10a51b4431e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-10-r167.sse",
+      "bytes": 35887,
+      "sha256": "c855eb7f052e154fa3310ea6cddb38fb7f5c2af362a8db117d8465234b0f13b6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-10-r168.sse",
+      "bytes": 356547,
+      "sha256": "68781eefa292c89abc6c252fcb1a8b4c7eb8d7448463d5aed39fbe7e4f56d3d6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-11-r44.sse",
+      "bytes": 456602,
+      "sha256": "72ff889bd7dd56f6d4c0312e2f467d4ba7d9e8a362cffabee0df53c5bee87141"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-11-r45.sse",
+      "bytes": 2203252,
+      "sha256": "264fcdfed3ec83098f6df1eeec55b6622e1e5a987cf4d0eca8e4752b37979dd7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-12-r25.sse",
+      "bytes": 65463,
+      "sha256": "a4871d4df30a30ecb45967bfaa9e59144f4f5754c9012d0b02cf661696be453b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-12-r26.sse",
+      "bytes": 1243033,
+      "sha256": "1cd6817d02602ba7739f468970fae196460f7adc8e69500064eaf632d3ec7397"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-13-r42.sse",
+      "bytes": 29846,
+      "sha256": "d09864bb3e2bffba738123bca66bfe3527468f61b9afa7ac1c81793390e61da5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-13-r43.sse",
+      "bytes": 19452,
+      "sha256": "33930917f3339816f2ee01c16fa66cb6ebf066cde4506a1579436d4dd2784cee"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r4.sse",
+      "bytes": 4836545,
+      "sha256": "7c9873229631da9110976b667e95bafa7b48e2bfe1b5cda992de8804d1f0e8f7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r5.sse",
+      "bytes": 7468648,
+      "sha256": "4959aceab4cedcbfc9787ca05f99d68710b94a0c9f5e4d0ad660131dfc51ac92"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-0.sse",
+      "bytes": 128218,
+      "sha256": "1b313601c43be818b70274ca062d5281cedd4cdaaf8158d93cc690c9fb95b272"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-1.sse",
+      "bytes": 195718,
+      "sha256": "c2cf5c620764d18454ac64cd8e36ab1c7717222f6c265461f0c8b7d31170d630"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-2.sse",
+      "bytes": 221162,
+      "sha256": "4b34d05b0b8d321ff5f5d821cc5603f9b915edc1d2fdbfd304ac942e85d3890a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-3.sse",
+      "bytes": 99784,
+      "sha256": "40a832d3e3b761df3029079ada22b50df6e6a22470a37af6badb8ebc7e9cf745"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-4.sse",
+      "bytes": 86189,
+      "sha256": "0eca3db8db0283e3ad7d9ac8d59b532e63641a392c18a00c95d4109b8e790c2d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r6-5.sse",
+      "bytes": 3612607,
+      "sha256": "2ba3fd7eada7aaef3015b20af5066195355b3dba3fc20813e74acd26ef9bd497"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-0.sse",
+      "bytes": 120228,
+      "sha256": "3ce8987983608bf31709a5edd4489c0bf443a1703951769250a453a9c75f610a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-1.sse",
+      "bytes": 101795,
+      "sha256": "c1c85f06052c7d5afe1ac6b848414619ba6f845f0647109a437d9a4134e135ab"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-10.sse",
+      "bytes": 259050,
+      "sha256": "6fde9672a69efebbbd6a757737195f60dccf3937c38b695c14c35e7e11f043e1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-11.sse",
+      "bytes": 183156,
+      "sha256": "25a9b1457123bc6faa9c80748bf868504138ba9869bebbbfb72194b1eb1ddf44"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-12.sse",
+      "bytes": 3741058,
+      "sha256": "32f1968dfcef57decc1bb025614fd72e8382f7b275ace83daa891d6555de8a99"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-2.sse",
+      "bytes": 220774,
+      "sha256": "3d517cda0bc02d8f3dc0081f8d608f75b0c2e50e0f5e18d7989f3cc927b9feec"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-3.sse",
+      "bytes": 324949,
+      "sha256": "fd54d3e8c5ef0aea1e0603b4af3d9994938111a32bc583a31cd074a45222700e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-4.sse",
+      "bytes": 280101,
+      "sha256": "c4e1f488d0b8b3a96f2f8155063c07e8aa8a5744ba0ef76cbaa199803d101d7a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-5.sse",
+      "bytes": 205116,
+      "sha256": "3346d3f5f4fb61359361d8f9f4cfb7c2fb374132dac16410b4a86070af45f27c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-6.sse",
+      "bytes": 248608,
+      "sha256": "da1364b3c22ad80625689c9706d57666f74007a8bbbcc7d0e1d92e269a60812a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-7.sse",
+      "bytes": 323884,
+      "sha256": "0d3bca0da4e1c35f3058e3713803313f5eef63b2f0a883a8bfe6a2275bb82459"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-8.sse",
+      "bytes": 367281,
+      "sha256": "d2b73727a632a7053e066883a2311072f70891e1ec51bc5db767e2b0f03b89af"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r7-9.sse",
+      "bytes": 303326,
+      "sha256": "ecd5c1a996868ae1b9cefc0554e328009242a0cfb2f3c3a3b13a23a91d286541"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-0.sse",
+      "bytes": 174580,
+      "sha256": "d45c392c4260b2d827107750f8c5467e99268a2b7a2a4a33eb4ffb3473cd426d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-1.sse",
+      "bytes": 286855,
+      "sha256": "f43ca4bdfda53711c5c5978e767e2799e8dbff5c82a47a505c678e971cbda176"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-2.sse",
+      "bytes": 308558,
+      "sha256": "5241c2307ef5dfa037f22e4d6dfaf484e7f606a7fa3c09f4bca5edba8362c0d9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-3.sse",
+      "bytes": 656193,
+      "sha256": "9c3d6bc05ed6ce5228e837e8e73f7e2b343978912cfa6e49f9cbf8759930ca14"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-4.sse",
+      "bytes": 582580,
+      "sha256": "fd1494eef773ae51032fc1dd395eac4f43185a9a77c0a20b2f987733c4a55834"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-5.sse",
+      "bytes": 262672,
+      "sha256": "6ef969aaf7fd8a17ccbb1542131a2fef1052f47a3e3c65fd1379697e02287a39"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r8-6.sse",
+      "bytes": 2817005,
+      "sha256": "e157ec5c780c98f2f48117d0a829f97e880238d59151f647a4001550e0d3172b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-14-r9.sse",
+      "bytes": 6358724,
+      "sha256": "6a22ebe266972895f17eb65fd09745fab78e6af2419c40147a1c46541d24e8fe"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-15-r14.sse",
+      "bytes": 101612,
+      "sha256": "d849463c405c6c82887a006711ef1030ee4f5b905ba0ba6c4d2c4dab7e50b1bb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-15-r15.sse",
+      "bytes": 257315,
+      "sha256": "a7429a4449c0cd0bfecb13cae5086ff3e28c09849c16ae1fbf10666dfdf876c5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-16-r14.sse",
+      "bytes": 317090,
+      "sha256": "6827ac3574b45e1c65ed596343eb8e7a9e170b02972d6664f0550754226b813e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-16-r15.sse",
+      "bytes": 468643,
+      "sha256": "b9276cd20c576d7f3e52894e95b98970ebbbe93e7e7e5479765f56acbeeb6c08"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-17-r60.sse",
+      "bytes": 251142,
+      "sha256": "469b926c4011921789ef080a3ecb0cc7b1cff53ef0251f2e89254434bc7f3eca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-17-r61.sse",
+      "bytes": 201854,
+      "sha256": "f0f7c2378f4424c59b689acc0999bac8c4986c5d91b00787ee1e52a6f432ca01"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-18-r15.sse",
+      "bytes": 301376,
+      "sha256": "2734be5324b177e73a090305d7c4dbbc7f787b3343d6c2f22fea17e4b6e523e9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-18-r16.sse",
+      "bytes": 381025,
+      "sha256": "819e3d5ca2d862507da3b1d534334545fbbbb0ad6e442415b2f785a33ae04854"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-19-r18.sse",
+      "bytes": 274927,
+      "sha256": "56f13e5a3d12628afd3efd2e938a180baedb8c2431f8b6d9e20a7a73f73fab36"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-19-r19.sse",
+      "bytes": 962508,
+      "sha256": "90dfbc4ce38e5b9b47b8189f5ab96400609682e32ca86091a701c73b31226a5c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-2-r76.sse",
+      "bytes": 276690,
+      "sha256": "134af249743659bf7973ebf28a282b3f88be4ebf132729c1d94518179481936e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-2-r77.sse",
+      "bytes": 79918,
+      "sha256": "a1ca42ae71e63bd41717cbcf66e1cd5a401dc22ce311aeb7897ffe5c59f2ec68"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-20-r50.sse",
+      "bytes": 2188864,
+      "sha256": "d95b872386fe5e7989a38740f17b3fe13c7ac610433ac9c1a197b0e52ff4848d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-20-r51.sse",
+      "bytes": 646304,
+      "sha256": "20aa4645b375c42017bab45a7e085be4e4a30451dd403ee768d9b6094cb4e85e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r167.sse",
+      "bytes": 152995,
+      "sha256": "56c7b0449316f23b54f44339da4a6b5a80f74662d12cf678d0ceb06d128e2885"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r168.sse",
+      "bytes": 651258,
+      "sha256": "a6b35306624ac59889232cd742814d36f0f137236efb1ab84b56d86057504e67"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-0.sse",
+      "bytes": 27648,
+      "sha256": "16bff0d360ecb23904b7aa2a7c1578cc584ec6a6e2933eb34f8d43af44e02614"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-1.sse",
+      "bytes": 381909,
+      "sha256": "4bdef7588176674efb2c6e8518a4918a2b2b510a374c9c5c2fd9e97de1461bf1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-2.sse",
+      "bytes": 283496,
+      "sha256": "a61fdb27e411e92986ec4c7321565443e2c6c604c9623eef10d02982c00d9f2e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-3.sse",
+      "bytes": 325331,
+      "sha256": "a3e6aa1f13867a810795568243e119e7729fd8d3b65e9528c76aef65b3f1af72"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-4.sse",
+      "bytes": 350297,
+      "sha256": "023502b0cd8bad25c911231d0b70fef80b0d7d4717906f6eb0dde67996dff34d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-5.sse",
+      "bytes": 245914,
+      "sha256": "c6251f9dd6db9595e2b842467a834765664aadaf7a7b5733270df92618d8e7ac"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-6.sse",
+      "bytes": 354450,
+      "sha256": "6a3adb46db073675b9b951bd3e18ec8d2d2d19db6e99c3cf5508fcb01946b787"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-7.sse",
+      "bytes": 424329,
+      "sha256": "04885f1dfabec0f17ed100cabe742912c680021eedac1d72d916e8902d436532"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r169-8.sse",
+      "bytes": 424792,
+      "sha256": "909c681fa089c187ddbd12a873bb2d80603d023e2528582923b4a69b9bf3262f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-0.sse",
+      "bytes": 86880,
+      "sha256": "2ea2d63640dcc29c189d1748f23a3ccd7a593f0a458e7968882a09c248cb8b65"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-1.sse",
+      "bytes": 403356,
+      "sha256": "277970f8ffe3e4e9f6512fee7a7dd31ae68cfcd464956bb9bdfeba75d165aa4f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-10.sse",
+      "bytes": 198392,
+      "sha256": "4f528a14cb63ad856493221a4ffd3995a0ec51eefbf87025f888b2b899509a5f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-11.sse",
+      "bytes": 284546,
+      "sha256": "b7f9577ae2737e380a5b04525918bcd94d503ead18814c11294891b29074ed74"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-12.sse",
+      "bytes": 329091,
+      "sha256": "1c0146145a2d281e362a11ec527f8fe424bf54cd2c5b3e2be1231a93d39c1e49"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-13.sse",
+      "bytes": 235468,
+      "sha256": "e72a26c664f44219a8a57953003ffad9f1370b0b65b7b079c7b3435acc7048fc"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-14.sse",
+      "bytes": 1521854,
+      "sha256": "245e8c87775c740d228ba26121eafe6b044862fcb22673ab5758fdfe081ff4d1"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-2.sse",
+      "bytes": 377219,
+      "sha256": "576d2ff218b702c2f62c36152eb3cd22bab333153297b1ccb7d604b4d3fba8b8"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-3.sse",
+      "bytes": 342079,
+      "sha256": "b934dbcb555cd9d195497c249aef10e8e73bf763837d42f0324291d449ac73d9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-4.sse",
+      "bytes": 272203,
+      "sha256": "e3dc76314232d745e07b527112b643a911fc2ffe52302daa2700844ecc57458e"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-5.sse",
+      "bytes": 251648,
+      "sha256": "f69cc1dbb91debff1ff83b7bc06ec0926b31ad4b968caaf50021d8b254f04d5d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-6.sse",
+      "bytes": 242879,
+      "sha256": "604a03ff53208c884ae762ef09f7fc90803273b63ce17dd1edc2a8131982a400"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-7.sse",
+      "bytes": 375601,
+      "sha256": "2a61ef38b56e908b66139712e34fe723cbe6111c242d8fd2786f559d508a9c13"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-8.sse",
+      "bytes": 370013,
+      "sha256": "626e7330a5b9395596c615d7fc0f272f6a2b4244bef10150447d1485589ed9f0"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r170-9.sse",
+      "bytes": 204192,
+      "sha256": "10cefc578c9c26a2e5f5632b62563f04c298949bf2eacf86cd4848b4d4bb9bca"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-21-r171.sse",
+      "bytes": 309047,
+      "sha256": "e3e0329ec0b27f45268a72ee08631043feadc034924fba1e121465b8a8ecfaec"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-22-r181.sse",
+      "bytes": 206771,
+      "sha256": "b59c3ddf089eaf6653ae65435d197de38e42434cfd8f277ee912f9f55b51e475"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-22-r182.sse",
+      "bytes": 327121,
+      "sha256": "b5b7fd9ca4ff19c652a53812af0d33e5e36b982b54f2cc01f2c070b9bbee64ce"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-23-r14.sse",
+      "bytes": 923725,
+      "sha256": "023b9deb6ab18b9e20baae65e54195c8939aaa294163758a3bfd3786eea5bb50"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-23-r15.sse",
+      "bytes": 71839,
+      "sha256": "a093441c5b59d0782aa59bd985c7be8fcae6e70fd78d830f967538ca34201f2b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-24-r468.sse",
+      "bytes": 156551,
+      "sha256": "297fc6f69d2c78e17764a6f64947a6ab34fab2dac8785ffcba8a46a8fccc3e9b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-24-r469.sse",
+      "bytes": 380533,
+      "sha256": "3e4778f3d6bc781b4114a8eb94b39917c74539d2041828af07accdb50123fb5d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-25-r47.sse",
+      "bytes": 157121,
+      "sha256": "e89221d5a523de0c874c0b7ebbaf2db9eac983a66e2038bf75d8c5d237c28ed5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-25-r48.sse",
+      "bytes": 172142,
+      "sha256": "d46f3ebab1c274bbd59cc53d6b5d9729d942a824471bb66e96a51ec0abe97fe3"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-26-r45.sse",
+      "bytes": 268699,
+      "sha256": "191230b579f9c4767e679757863ea01b2781072d6769e6f2e7962543431506e4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-26-r46.sse",
+      "bytes": 638676,
+      "sha256": "d616c538a773eea26a0f039ebb30f11f4667cbf6aab973cba150f5a141593ee5"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-27-r27.sse",
+      "bytes": 367395,
+      "sha256": "1b3d73137b72895bac3f1268c48fb9761ed41c7f63acafbd77b6b92162c36fc9"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-27-r28.sse",
+      "bytes": 1582351,
+      "sha256": "f985583af51d2eb3a8dca3ff4f003dece263444ca4da471e8dce0598d442ab8c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-3-r8.sse",
+      "bytes": 400045,
+      "sha256": "69597ea347d34ce12e87a9effffdbefa16e1169c3241011fdd98400d991d6428"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-3-r9.sse",
+      "bytes": 847446,
+      "sha256": "7324ee3d29d8c472bc0abfcb3cc2c46d9985ac2efb9ed264f248dc83a05191e4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-4-r60.sse",
+      "bytes": 125787,
+      "sha256": "12a52541977a0dd7282bf1d87b04741de67fbc428936bfa088a2813bdf1ca0e4"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-4-r61.sse",
+      "bytes": 37793,
+      "sha256": "e8b38b8f6355621cb830c011dde0bdda60fed6a573b358bb2a38faae50edf35c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-5-r77.sse",
+      "bytes": 253244,
+      "sha256": "330c27b2f94c66b0365339c1196c836a5b45b650693abd3a8aa917d070ba6903"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-5-r78.sse",
+      "bytes": 347672,
+      "sha256": "097c9fdce8b1a17501707da29b51b69947ba36b12951f75791bc2e779b5f7607"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-6-r169.sse",
+      "bytes": 372624,
+      "sha256": "e992214c16c76adeb184df71e5be70e0541202a468d5deff68d94ac1fb6b9913"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-6-r170.sse",
+      "bytes": 252709,
+      "sha256": "6a238d7a48ef2469b1b76c171dcaee8cc7cc15a5fe9e3bf7441e58079513571a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r0.sse",
+      "bytes": 8999,
+      "sha256": "2113664c07dd79233458694bfda897dff1d54f6c885dc7ecc4294827b049479b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r1.sse",
+      "bytes": 2239189,
+      "sha256": "493bf0a10047f60b8543b631184132fedeab8afd67cb67ae5ae487caa5fdc4ae"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-0.sse",
+      "bytes": 123590,
+      "sha256": "dd38fb802f2fbae7fc3df6a85933fe8ee00354684495f3aef72b3680f66717c7"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-1.sse",
+      "bytes": 147264,
+      "sha256": "b972167968d9f6fd5cbb3a1f9c9093d5f8e57b26e0936dd4c0a0d0471a835add"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-10.sse",
+      "bytes": 32123,
+      "sha256": "ec7b6402e8c0587904bddd93430f6d6ee492f107c0fd22fc34f8a88a0ad58252"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-11.sse",
+      "bytes": 3969524,
+      "sha256": "abbf75e858311e82e8411148879ee6f596ac0bb4812484638343866909c48fff"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-2.sse",
+      "bytes": 38567,
+      "sha256": "b58147d2c6e11ee25b500e20a9dce7cd6eead35363ae1277e4b07a4d770cf55b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-3.sse",
+      "bytes": 152465,
+      "sha256": "eeb958d327042f3c6e58ecedeb753cef1336f001602b07377d11975b39d3243b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-4.sse",
+      "bytes": 45148,
+      "sha256": "cf93b245769ef6b90483db402134b14b4284b049ae6147c683bd96564b963d53"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-5.sse",
+      "bytes": 36775,
+      "sha256": "d745190b3fe03ebb01fac5cc43c1d718e1b9d036a6faa9e7fa721d8dc5b23433"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-6.sse",
+      "bytes": 36008,
+      "sha256": "bfe111298d342feb801b9878da5b90dfffefafdb6b0b0cee05dc17652fe98305"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-7.sse",
+      "bytes": 35931,
+      "sha256": "d878327126a8ba7888a693d75386e92b064b3d3119042e13a0bee48eff1e800b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-8.sse",
+      "bytes": 37226,
+      "sha256": "059f0d0dbe28f8439fe7ef22b4fa40d5ea9d018d32b34b995b900cccb1a5c654"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r2-9.sse",
+      "bytes": 32624,
+      "sha256": "f18abf5e0b4be74f16c48affb67fd49f9c3583febe3d7f484c3b1ab574c8eb58"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r3-0.sse",
+      "bytes": 260652,
+      "sha256": "862232309a967bdb1fd80e6530de0e57c744254acfc2a23738a89d7b94467db6"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r3-1.sse",
+      "bytes": 333150,
+      "sha256": "4703c973fce38ffba323d6200b85e5d07a92c88aa7ce114a87082ae31337164c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r3-2.sse",
+      "bytes": 189439,
+      "sha256": "6f56507023bb6c589d9d900773c903d1e7fdd90408afedfbdbca1c179e9f4dbe"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r3-3.sse",
+      "bytes": 112680,
+      "sha256": "b8a6d39921da8b201265aee1a2f1297aa93f805c5c106211e5ef82c09abc3591"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r3-4.sse",
+      "bytes": 2169400,
+      "sha256": "d83de815d85c39e0fa02403dff61b94057fd56a449bf34a337df48c2eba8df5f"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-0.sse",
+      "bytes": 128761,
+      "sha256": "a384601e0864564b40551da416b7630f16a47caa19876fae878995dc4fc012fb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-1.sse",
+      "bytes": 90188,
+      "sha256": "05b5d4df454349d473fbdfeb3a7aa025cce0225af51110dbba7588e2aad2af6b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-10.sse",
+      "bytes": 2654101,
+      "sha256": "2a146160f71f9260a4e5d3f05a9b788880a60bca2eaf48d1f9a4b6668e33c190"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-2.sse",
+      "bytes": 232020,
+      "sha256": "3c39074eb79320dcf7b0b0a8eb88c646703b13e153f36c1d926e84b6e381f026"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-3.sse",
+      "bytes": 229378,
+      "sha256": "d17dbb6fadadfa568e98e16cf6889789829e2df2ade1336607f72ece7961384b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-4.sse",
+      "bytes": 138565,
+      "sha256": "66723f5033a43a686825cb8ec03aac3070299c298996a27f502be178c702ca60"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-5.sse",
+      "bytes": 96937,
+      "sha256": "8b88284ef29928c0e8b24f8d81a830f560e329306dd8269af24bdc1a32ff0a13"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-6.sse",
+      "bytes": 157957,
+      "sha256": "0c3a4747eab26c6ec6674c81e22ac35c7b76dcff1040e09488710036c9070f67"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-7.sse",
+      "bytes": 61092,
+      "sha256": "da15bb2d3f13c9735786039caaa64b96b7a1b0ed2001e3b3a5821f4bd63eddbf"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-8.sse",
+      "bytes": 116396,
+      "sha256": "96cfeb4024b7af1664a13bf659f78bcc66bbae00b0d3cc0c4ded91a37ed9131a"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r4-9.sse",
+      "bytes": 145111,
+      "sha256": "1b68799613ea11cb11e84969fd8f12c974961ff2b905ffba19d5c568fa850d67"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-7-r5.sse",
+      "bytes": 2293941,
+      "sha256": "4fcdf603f367cdd12270f7c4b427678adeeb9e8fa73339b5a28cef78f437626c"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-8-r16.sse",
+      "bytes": 6693,
+      "sha256": "3cf6ae023dd5c98cf76923f70f4f34613bf71bb346949b21f28c6159599188ea"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-8-r17.sse",
+      "bytes": 264635,
+      "sha256": "c5328cec118c5735aaaa098f7dc8fc9304009f4413464d0bd504605ea4496fcb"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-9-r7.sse",
+      "bytes": 358954,
+      "sha256": "5b69a3d1104d745ad15ef698bdc662496be1e72b8bb2694fbe2677fc3f5f587d"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/sse/session-9-r8.sse",
+      "bytes": 337592,
+      "sha256": "830628e8a15789c8909cae8df7bb2a393f74be7340628cec2924d2196aa8ab88"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/transfers.jsonl",
+      "bytes": 14642958,
+      "sha256": "f4805f88308141522e0a859c80c53e76332c772e5dca3c889f67441c212c68ce"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/triton-replay.json",
+      "bytes": 198925,
+      "sha256": "3a63dc05e04d15697bb83447d4f532130bddcd516c7d825761947df0faf72dff"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/workload.json",
+      "bytes": 106,
+      "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/input/profile.json",
+      "bytes": 274,
+      "sha256": "814be05252e38b4ce5cefa57bf4dcb070ac46d104fd5ce919cbec504039c823b"
+    },
+    {
+      "path": "runs/fa3-fi-v05-full-priced224-harness-r1/preflight/preflight.json",
+      "bytes": 36087,
+      "sha256": "f655af7af88809892b995584a3cf8bedc7f3b7a8d408a8f54af1482a0af8e3f0"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/HOLDER_BEFORE.json",
+      "bytes": 5879,
+      "sha256": "06ba6b8825b96d5227a5307000a4e8defc4de9a8d6ffff116a83a87d11e8f3a4"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/HOLDER_RELEASED.json",
+      "bytes": 4708,
+      "sha256": "0efb043924a8613dee18d1a089fdf4d2a4a9b091c8d2f0f772794750e3350c22"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/HOLDER_RESTORED.json",
+      "bytes": 5908,
+      "sha256": "de81fe7064d563b19eaeb9fb2dd1d7cf887fde58e5fb2c8d4b84cf6adde9257c"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/HOLDER_RESTORE_IDLE_STABILITY.json",
+      "bytes": 4713,
+      "sha256": "92db2b36e4e5a8551cd7df93c0ca6d3368acc5a6629c9d3141aa1b3d94978b5d"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/HOLDER_RESTORE_SPAWN.json",
+      "bytes": 282,
+      "sha256": "c774ecdd7aec3d0bd31b57ca48a9615bb488e2c1a3f76b6d793656b625a7268b"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/STATUS.json",
+      "bytes": 1007,
+      "sha256": "a6e8a1e684cde222ee5660d99d24395c959ae05f438aa36d7f3f6bc440df92cb"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/child-process.json",
+      "bytes": 1188,
+      "sha256": "3fbf762e2e7033e206308f9791d453fd2b69b9b0b414d0b72cc0afce93cbbe2d"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/job.json",
+      "bytes": 1216,
+      "sha256": "bb633cb653cccfa44024f26c9537f4369becbdd6b932d9c5fbb48958fec20674"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/stage-status.json",
+      "bytes": 152,
+      "sha256": "90226cf4e98cc7a3c83cfc57f6bc968e336518d39a64389f1328dd338778879f"
+    },
+    {
+      "path": "stages/n224-fa3-fi-v05-full-formal-priced-harness-r1/stage.log",
+      "bytes": 112,
+      "sha256": "43e2710752508e7e6457b77e70f13246fddabef2102f170d99e7509a4e45f6f3"
+    }
+  ]
+}

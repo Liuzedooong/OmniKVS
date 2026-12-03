@@ -1,0 +1,3128 @@
+diff --git a/H20_FA3_FLASHINFER_ONSITE_STATUS.md b/H20_FA3_FLASHINFER_ONSITE_STATUS.md
+new file mode 100644
+index 0000000..6300ca2
+--- /dev/null
++++ b/H20_FA3_FLASHINFER_ONSITE_STATUS.md
+@@ -0,0 +1,20 @@
++# H20 TP8 FA3 + FlashInfer 现场接入（尚未放行正式实验）
++
++2026-12-03，Qwen3.5-122B-A10B，224 八卡。此分支是实验候选，不替代 H20 已有稳定收据。
++
++以 H20 7faca01 的现场包为基础，接入 fa3-flashinfer-reference 的 fc8132b288ec69d19f6bf565d4bd1d5bf6311860。四臂均保留 Dense Triton 外壳并启用 FA3、GDN prefill/decode 使用 FlashInfer；Full 同时应用私有路径及三个控制面补丁。保留原物理预算与原 raw 策略，Strong-GG 为 early。
++
++已修复两项现场问题：
++- CUTLASS 已安装，但容器通过 PYTHONPATH 接入包目录，未执行其 .pth；显式加入已有 dsl_packages 路径即可，不修改训练环境、不重复安装。
++- rank-ready 检查遗留全部后端必须 Triton 的断言。改为明确检查冻结配置，GDN 实际 selector 必须 FlashInfer；Dense 外壳仍必须 TritonAttnBackend，几何和内存核验不变。
++
++实际验收：8 项参考 CPU 单测、八卡 NCCL/HBM、四臂物化检查通过；FA3 真 GPU 小测试及 GDN padding、CUDA Graph 状态保护通过。FA3 对 FP32 SDPA 再舍入 BF16 的最大绝对差 0.0078125，未声称逐位相等。完整模型 v03 已成功进入私有混批请求，但旧验证器仍将普通行 FA3 与 stock Triton 逐位比较并触发失败；v04 改为相同 FA3 内核、独立重建 stock CSR/stock padding 的逐位参考，FP32 共享行标准未变。v04 private/mixed 诊断仍在进行，尚无正式新后端四臂结果。
++
++失败版本 v01/v02 日志已本地归档并逐文件 SHA 校验。230 的旧 Triton 先导四窗口已全部本地备份，449 个 payload、76 条 SSE、四次八 rank 排空记录完整；这些先导数据不能混作新后端正式对照。
++
++待解决：完整模型私有混批走核与数值；同后端普通行参考（旧 verifier 仍用 Triton，正在审查）；新后端 H20 时间成本实测及留出检查；多闭合 AgentX 会话持续压力定档，然后同输入、同物理预算完成四臂。禁止沿用旧 Triton prices 冒充标定。无需再次请求用户许可。
++
++
++## 16:09 后续修正
++
++v04 的 27 条 private/mixed 请求与八 rank 诊断通过，同 FA3 普通行逐位一致；但走核检查揭示 Full 普通路径仍是 Triton：现场接入只改了 launch-source 副本，漏改实际 import 的 env/sglang 包副本。这是接入遗漏，不能宣称完整 FA3 验证成功。v05 同时修改实际 Dense/graph 包文件和保留副本，overlay 预检新增实际导入源码含 FA3 挂钩的断言。GPU 重新验证进行中；所有旧结果与失败保留。
+diff --git a/assemble.py b/assemble.py
+index adfabc2..3f93292 100644
+--- a/assemble.py
++++ b/assemble.py
+@@ -21,6 +21,7 @@ ORIGINS = {
+ }
+ BACKENDS = ("attention_backend", "prefill_attention_backend", "decode_attention_backend",
+             "linear_attn_backend", "linear_attn_prefill_backend", "linear_attn_decode_backend", "mamba_backend")
++BACKEND_EXPECTATIONS = {k: ("flashinfer" if k in {"linear_attn_prefill_backend", "linear_attn_decode_backend"} else "triton") for k in BACKENDS}
+ REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
+               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
+               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
+@@ -33,7 +34,7 @@ def digest(path):
+ 
+ def release_signature():
+     files = [*HERE.glob("*.py"), HERE / "Dockerfile", HERE / "vendor/seal.json",
+-             *HERE.glob("config/*"), *HERE.joinpath("runtime").rglob("*")]
++             *HERE.glob("config/*"), *HERE.joinpath("backend-study/fa3-flashinfer").glob("*.py"), *HERE.joinpath("runtime").rglob("*")]
+     return hashlib.sha256(json.dumps(
+         [(str(path.relative_to(HERE)), digest(path)) for path in sorted(files) if path.is_file()],
+         separators=(",", ":")).encode()).hexdigest()
+@@ -156,7 +157,8 @@ def server_args(profile, port):
+     storage.update(l3_cleaner_high_watermark=profile["ssd_gib"] * 5 // 6,
+                    l3_cleaner_low_watermark=profile["ssd_gib"] * 2 // 3)
+     command[i] = json.dumps(storage)
+-    return command
++    from backend_integration import update_server_args
++    return update_server_args(command)
+ 
+ 
+ def materialize(destination, arm, profile, budget, cpus, port, independent=False, *, replay=False):
+@@ -173,7 +175,12 @@ def materialize(destination, arm, profile, budget, cpus, port, independent=False
+     (destination / "engine").rename(engine)
+     shutil.copytree(HERE / "runtime/shared", work, dirs_exist_ok=True)
+     shutil.copytree(HERE / "runtime/arms" / arm / "overlay", work, dirs_exist_ok=True)
++    from backend_integration import patch_materialized
++    patch_materialized(work, arm, destination)
+     env = stage_environment(work, profile, budget, arm, cpus, independent)
++    env.update(SGLANG_USE_SGL_FA3_KERNEL="1", OSDI_BACKEND_STUDY_PRIVATE_FA3="1",
++               OSDI_BACKEND_STUDY_EVENTS=f"{RUN}/residency.jsonl",
++               PYTHONPATH="/work/worker/backend-study:/opt/sglang-0521/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages:" + env["PYTHONPATH"])
+     if replay:
+         env.update(REPLAY_ENV)
+     args = server_args(profile, port)
+diff --git a/backend-study/fa3-flashinfer/README.md b/backend-study/fa3-flashinfer/README.md
+new file mode 100644
+index 0000000..a806e48
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/README.md
+@@ -0,0 +1,73 @@
++# FA3 + FlashInfer GDN 完整参考实现（含 Full 私有混批旧 Triton 核修复）
++
++本目录提供我们在 H200 上跑通并验证的 **FlashAttention-3 (FA3) + FlashInfer GDN (Prefill + SM90 Indexed Decode)** 参考实现，并且**已补齐 Full-v4 里遗漏的旧 Triton 核（`mixed_page_decode` / `multi_worker` / `rolling_private`）**，同时将所有几何与层映射参数化，直接兼容 **H200 TP2 (`Qwen3.8-27B`)** 与 **H20 TP8 (`Qwen3.5-122B-A10B`, SM90)**。
++
++---
++
++## 1. 为什么原版 H200 `Full-v4 (FA3+FI)` 在混批里被拖慢？（以及本提交修掉了什么）
++
++我们在 H200 (`agentx-mixed200-12g-v2`, 相同 `393,216` GPU KV + `197` Mamba + `64G` Host + `144G` SSD) 上对比了旧 Triton 与新 `FA3 + FlashInfer GDN`：
++
++| 系统 / 后端 | `final_sse_s` | Post-1050 吞吐 | All TTFT P50 / P95 | All JCT P50 / P95 | 7-Long-Ret TTFT P50 | 最长 SSE 停顿 | 状态 |
++| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
++| `True-Naive` (旧 Triton) | `6,327.25 s` | `27.46 tok/s` | `90.52 / 307.10 s` | `128.85 / 375.45 s` | `205.60 s` | — | 已实测 |
++| `Full-v4` (旧 Triton) | `4,739.76 s` | `39.27 tok/s` | `58.12 / 248.01 s` | `88.93 / 308.12 s` | `207.01 s` | — | 已实测 |
++| `True-Naive` (FA3+FI) | `2,402.16 s` | `107.10 tok/s` | `14.32 / 55.67 s` | `23.24 / 116.75 s` | `17.03 s` | `36.09 s` | 已实测 |
++| `Full-v4` (仅普通路换 FA3+FI) | `2,448.24 s` | `103.58 tok/s` | `9.79 / 88.60 s` | `18.12 / 120.38 s` | `88.60 s` | `21.71 s` | 已实测 |
++
++原版 H200 试验只换了原生路径，在 `Full-v4` 里遗漏了 **3 处旧 Triton 回退**：
++1. **`multi_worker.py::decode()`（`mixed_page_decode` 路径，实测触发 1,708 步）仍在跑旧 Triton 核**：一旦有私有读者活跃，混批里的普通同行和私有读者全部跌到 **`5.6–6.0 tok/s`**（比 FA3 慢 **15×**），导致 `Full-v4` 虽在 Prefill 赢了 `True-Naive` `191 s`（`335 s` vs `526 s`）、TTFT P50 赢了 `32%`，却在 Decode 多花 `+459 s`。
++2. **`multi_worker.py::extend()` 与 `rolling_private.py` 仍在跑旧 Triton 核**。
++3. **`triton_backend.py` 原先用全局 `bool(resident.ACTIVE)` 一刀切拦掉了普通批次**：即使当前批次里**没有任何私有行**，只要服务器上还有别的请求挂在 `resident.ACTIVE` 里，普通 decode / prefill 也会误退回 Triton。
++
++### 本目录的完整修复（100% 消除上述旧 Triton 核）
++- **`backend_study_fa3.py`**：
++  - `decode()`：支持 CUDA Graph 普通 decode **+ Eager 普通 decode**，不再因全局 `resident.ACTIVE` 误杀普通批次（仅精确检查当前 batch 是否含私有行）。
++  - `prefill()`：支持普通 prefill（含 BCG replay），同样不再被全局 `resident.ACTIVE` 误杀。
++  - **`mixed_decode()`**：完整接管 `multi_worker.py::decode()`——
++    1. 一次 batched `flash_attn_with_kvcache(..., return_softmax_lse=True, ver=3)` 跑完全部 `n` 行的原生段（所有普通同行 + 所有私有读者的原生 prefix/tail + sponsor borrowed pages）；
++    2. 对多读者共享的 Host 展开 Q4 块（`attend_partial_rows`）用**单次 batched FA3** 并行服务所有共享读者，读一次 HBM 块；
++    3. 对独立私有读者的 direct native view 块和 rolling Host 展开块（原生就是 `[count, 256, kv_heads, 256]` 4D BF16 布局！）逐块走 FA3（`causal=False, return_softmax_lse=True`），在 FP32 中用自然对数 `merge_state_triton` 精确归约；
++    4. 每批次首层用零同步 `torch._assert_async` 校验所有原生槽位 256-page 连续对齐后缓存 2D `page_table` 复用到全部 dense 层。
++  - **`mixed_extend()`**：完整接管 `multi_worker.py::extend()`（普通同行 `causal=True`；私有读者原生段 `causal=True` + 历史展开块 `causal=False` + FP32 LSE 归约）。
++  - **`rolling_private_forward_fa3()`**：补齐单读者回退路径 `rolling_private.py`。
++  - **动态几何**：从 `backend.num_head / num_kv_head / v_head_dim` 与 `full_attention_layer_id_mapping` 动态发现，**同时适配 H200 TP2 (`12Q/2KV/D256`, 16 层) 与 H20 TP8 (`4Q/1KV/D256`, 12 层)**。
++- **`backend_study_gdn_decode.py`**：
++  - 修复上游 SGLang 在 SM90（H200 与 **H20 同属 SM90 Hopper**）上 `use_state_pool = sm_major >= 10` 导致走 `ssm_states[cache_indices]` gather/scatter 时，CUDA Graph padding `-1` 误改写最后一个有效 Mamba 状态槽的问题；直接调用 FlashInfer FP32 `T=1` indexed pool API，并把 capture dummy slot `0` 映射为 `-1` 跳过。
++  - **动态几何**：自动校验 `(q/k: [B,1,HK,128], v: [B,1,HV,128], pool: [S,HV,128,128])`，无硬编码（TP2 `8K/24V/48层` 与 H20 TP8 `2K/8V/36层` 均可直接用）。
++- **`backend_study_gdn_prefill.py`**：
++  - 配合 `--linear-attn-prefill-backend flashinfer` 保留 `extra_buffer` 中段状态跟踪与稀疏走核见证（动态 GDN 层数）。
++- **`patch_worker.py`**：
++  - 对本仓库 `runtime/arms/full/overlay/...` 与 `vendor/sglang-runtime.tar.gz` 全部 **12 个文件**锚点校验的 patcher，覆盖：
++    - **数据面（9 文件）**：`full` 臂的 `triton_backend.py`、`multi_worker.py`、`rolling_private.py`、`decode_cuda_graph_runner.py`，stock 臂（`raw`/`naive`/`strong-gg`）的 `triton_backend.py`、`decode_cuda_graph_runner.py`，以及共享的 `prefill_cuda_graph_runner.py`、`gdn_backend.py`、`gdn_flashinfer.py`。
++    - **控制面（3 文件，`full` 臂必打）**：
++      - `patch_full_ceiling_guard`：修复 `allow_rolling_shape` 仅查 `running_batch.is_empty()` 漏查 `and not adder.can_run_list` 导致超 slab 大请求被误塞入 Host-mapped PCIe 流式 decode 的 bug；将旧 Triton 的 `BACKFILL_NS=25s / HOLD_S=30s` 缩紧至 FA3 默认 `8s / 10s`（支持 `OSDI_BACKFILL_NS` / `OSDI_HOLD_S` 覆盖）；新增 EASY-Backfilling 影子时间辅助函数 `head_shadow_steps()`。
++      - `patch_full_rolling_capacity_cost`：将 `MAX_HOLD_S` 从 `30.0s` 调整为 FA3 默认 `10.0s`（支持 `OSDI_MAX_HOLD_S` 覆盖，其余 4 个步耗参数仍从 `OSDI_H20_WAIT_PRICES` 动态读取）。
++      - `patch_full_scheduler`：在 `hard_sweep_changed` 与 `get_new_batch_prefill` 接入双卡/多卡 `tp2_unanimous` 一致性保护的 EASY-Backfilling 影子时间守卫（当运行中长请求物理阻塞队头时，允许 `req_left <= 0.8 * shadow_steps` 的短后继继续利用空闲原生 KV 槽，彻底消除 132s 级队列空转且保证零饥饿）。
++
++---
++
++## 2. H20 TP8 (`Qwen3.5-122B-A10B`) 接入要点
++
++1. **环境变量与启动参数**：
++   - **保留** `--attention-backend triton --prefill-attention-backend triton --decode-attention-backend triton`（切全局 `fa3` 会丢掉 Full 的私有分流与 missing-suffix 图入口！FA3 是在 `triton_backend.py` + `multi_worker.py` 内部接管的）。
++   - **设置** `SGLANG_USE_SGL_FA3_KERNEL=1`（强制使用镜像内 `sgl-kernel` FA3，避免外网拉 HuggingFace `kernels-community`）。
++   - **修改** `--linear-attn-prefill-backend flashinfer` 与 `--linear-attn-decode-backend flashinfer`。
++   - 将本目录（`backend_study_fa3.py`、`backend_study_gdn_decode.py`、`backend_study_gdn_prefill.py`）放入 worker 可导入路径（`PYTHONPATH`）。
++2. **必须重标定 `prices.json`（非常关键！）**：
++   - 换成 FA3+FI 后原生 decode 步耗时从 Triton 时代大幅缩短，旧 Triton 标定的 `OSDI_HISTORY_PLAN_PRICE` / `OSDI_ORDINARY_PRIVATE_PRICE` 会过度延迟长回归（H200 上表现为 7 条长回归 TTFT P50 偏高）。换完后端后先在 H20 上用小样本标定一次新代价表。
++3. **上线前 GPU 验证门槛（注意区分已验证与待验证）**：
++   - **H200 GPU 已实测通过**：普通路径 FA3 prefill/decode + FlashInfer GDN prefill + SM90 indexed GDN decode（`True-Naive` 200-req、`Full-v4` 普通路 200-req、100% CUDA Graph、`debt_lost=0`、`Raw` 正在跑）。
++   - **本提交新增的 `mixed_decode` / `mixed_extend` / `rolling_private` FA3 路径**：目前已完成 **CPU 精确 SDPA 数值等价测试 + H20 TP8/H200 TP2 几何测试 + 本仓库 9 个文件锚点编译校验**；**尚未在 GPU 上做实机端到端回归**。H20 上接入后请先跑短窗（如 19-req / paired smoke）确认：
++     1. `residency.jsonl` 出现 `backend_study_fa3_private_decode_enqueued` / `backend_study_fa3_decode_enqueued` / `backend_study_gdn_decode_enqueued` / `backend_study_gdn_prefill_enqueued` 且层数全齐（12 dense + 36 GDN）；
++     2. 混批私有读者输出与 Triton 对照数值合理、零 NaN / 零崩溃、显存峰值可控；
++     3. 确认 `Full vs Naive` 与 `Naive vs Raw` 优势仍在后，再全量切换 4 臂。
++
++---
++
++## 3. 本地自检命令
++
++```bash
++python3 -B backend-study/fa3-flashinfer/patch_worker.py --verify-repo
++python3 -B -m unittest -v backend-study/fa3-flashinfer/test_fa3_flashinfer_reference.py
++```
+diff --git a/backend-study/fa3-flashinfer/backend_study_fa3.py b/backend-study/fa3-flashinfer/backend_study_fa3.py
+new file mode 100644
+index 0000000..d4b491e
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/backend_study_fa3.py
+@@ -0,0 +1,1068 @@
++"""Complete FA3 dense attention for ordinary AND Full private/mixed paths.
++
++Replaces the old Triton dense kernels on EVERY path of the hybrid SGLang worker:
++  1. Ordinary native decode (CUDA graph capture/replay + eager fallback)
++  2. Ordinary native prefill/extend (including Breakable CUDA Graph replay)
++  3. Full mixed/private decode (multi_worker.py::decode):
++       - ordinary native peers in a mixed batch
++       - private owners' native prefix/tail segments
++       - private owners' direct native view blocks
++       - private owners' rolling Host-expanded Q4 BF16 blocks
++       - multi-owner shared Host-expanded Q4 BF16 blocks (batched in one FA3 call)
++  4. Full mixed/private extend (multi_worker.py::extend):
++       - ordinary peers in a mixed extend batch (causal=True)
++       - private owners' native prefix+tail+new tokens (causal=True, return_softmax_lse=True)
++       - private owners' rolling Host-expanded Q4 history blocks (causal=False, return_softmax_lse=True)
++  5. Single-owner rolling_private.py fallback
++
++Geometry (q_heads, kv_heads, head_dim) and dense layer IDs are discovered dynamically
++from the live backend/pool so the same code works on both:
++  - H200 TP2 Qwen3.8-27B      : (12, 2, 256), 16 dense layers
++  - H20  TP8 Qwen3.5-122B-A10B: ( 4, 1, 256), 12 dense layers
++"""
++
++from __future__ import annotations
++
++from contextlib import ExitStack, contextmanager
++from dataclasses import dataclass, field
++import json
++import os
++from pathlib import Path
++import time
++
++
++PAGE = 256
++SUPPORTED_HEAD_DIM = 256
++PHASES = {"prefill", "decode", "both"}
++PRIVATE_FA3_ENABLED = os.environ.get("OSDI_BACKEND_STUDY_PRIVATE_FA3", "1") == "1"
++
++
++@dataclass
++class DecodeBuffers:
++    pages: object
++    lengths: object
++    kv_offsets: object
++    query_offsets: object
++    captures: dict
++    geometry: tuple
++    dense_layers: tuple | None = None
++    capture_layers: set | None = None
++    capture_count: int = 0
++
++
++@dataclass
++class MixedDecodePlan:
++    page_table: object
++    cache_seqlens: object
++    cu_seqlens_q: object
++    single_q_offsets: object
++    identity_pages: object
++    block_seqlens: dict
++    layers_seen: set = field(default_factory=set)
++    fa3_block_calls: int = 0
++    fa3_shared_calls: int = 0
++
++
++@dataclass
++class MixedExtendRowPlan:
++    page_table: object
++    cache_seqlens: object
++    cu_seqlens_q: object
++    query_len: int
++
++
++@dataclass
++class MixedExtendPlan:
++    rows: tuple
++    identity_pages: object
++    block_seqlens: dict
++    layers_seen: set = field(default_factory=set)
++    fa3_block_calls: int = 0
++
++
++def _torch():
++    import torch
++
++    return torch
++
++
++def _fill_metadata():
++    from sglang.kernels.ops.attention.metadata import normal_decode_set_metadata
++
++    return normal_decode_set_metadata
++
++
++def _kernel():
++    from sglang.kernels.ops.attention.flash_attention import flash_attn_with_kvcache
++
++    return flash_attn_with_kvcache
++
++
++def _merge_state():
++    from sglang.kernels.ops.attention.merge_state import merge_state_triton
++
++    return merge_state_triton
++
++
++def _event(name, **fields):
++    try:
++        import resident
++
++        resident.write(name, pid=os.getpid(), monotonic_ns=time.monotonic_ns(), **fields)
++        return
++    except ModuleNotFoundError:
++        pass
++    target = os.environ.get("OSDI_BACKEND_STUDY_EVENTS")
++    if not target:
++        return
++    with Path(target).open("a") as log:
++        log.write(json.dumps({
++            "event": name,
++            "wall_ns": time.time_ns(),
++            "pid": os.getpid(),
++            "monotonic_ns": time.monotonic_ns(),
++            **fields,
++        }) + "\n")
++
++
++def _missing_context():
++    try:
++        from missing_decode_graph import CAPTURE_MISSING, REPLAY_MISSING
++
++        return CAPTURE_MISSING.get(), REPLAY_MISSING.get() is not None
++    except ModuleNotFoundError:
++        return False, False
++
++
++def _batch_has_active_private(batch):
++    """True iff *this specific batch* contains a live private owner slot."""
++    try:
++        import resident
++    except ModuleNotFoundError:
++        return False
++    if not resident.ACTIVE:
++        return False
++    slots = getattr(batch, "req_pool_indices_cpu", None)
++    if slots is None:
++        # Defense in depth: if CPU slot mirror is absent while resident.ACTIVE is
++        # non-empty, avoid guessing and let the caller's fallback handle it.
++        return True
++    return any(int(slot) in resident.ACTIVE for slot in slots.tolist())
++
++
++def _geometry(backend):
++    return (int(backend.num_head), int(backend.num_kv_head), int(backend.v_head_dim))
++
++
++def _dense_layers(backend):
++    pool = getattr(backend, "token_to_kv_pool", None)
++    mapping = getattr(pool, "full_attention_layer_id_mapping", None)
++    if mapping:
++        return tuple(sorted(int(layer_id) for layer_id in mapping))
++    layers = getattr(backend, "full_attn_layers", None)
++    if layers:
++        return tuple(sorted(int(layer_id) for layer_id in layers))
++    return None
++
++
++def _supported_backend(backend):
++    q_heads, kv_heads, head_dim = _geometry(backend)
++    return (
++        backend.page_size == PAGE
++        and q_heads > 0
++        and kv_heads > 0
++        and q_heads % kv_heads == 0
++        and head_dim == SUPPORTED_HEAD_DIM
++        and backend.dcp_size == 1
++        and not backend.use_mla
++        and not backend.enable_deterministic
++        and not backend.use_sliding_window_kv_pool
++        and not backend.kv_index_translator.is_translating
++    )
++
++
++def _supported_layer(backend, layer, attn_type, query, key, value):
++    geom = _geometry(backend)
++    return (
++        (layer.tp_q_head_num, layer.tp_k_head_num, layer.qk_head_dim) == geom
++        and layer.tp_v_head_num == geom[1]
++        and layer.v_head_dim == geom[2]
++        and layer.attn_type == attn_type
++        and not layer.is_cross_attention
++        and layer.k_scale is None
++        and layer.v_scale is None
++        and layer.sliding_window_size in (None, -1)
++        and layer.logit_cap == 0
++        and layer.xai_temperature_len <= 0
++        and query.dtype == key.dtype == value.dtype == _torch().bfloat16
++    )
++
++
++def _fill(backend, batch, lengths, kv_offsets, pages):
++    bs, width = pages.shape
++    _fill_metadata()(
++        lengths, kv_offsets, pages, backend.req_to_token,
++        batch.req_pool_indices[:bs], width, batch.seq_lens[:bs], 0, PAGE,
++    )
++
++
++def _assert_page_aligned_slots(indices, first_tokens):
++    """Verify every token slot lives inside a contiguous 256-token physical page.
++
++    Uses torch._assert_async on CUDA so there is zero host-device sync on the hot path.
++    """
++    torch = _torch()
++    n = indices.numel()
++    token_pos = torch.arange(n, device=indices.device, dtype=indices.dtype)
++    expected = first_tokens[token_pos // PAGE] + (token_pos % PAGE)
++    ok = (
++        ((first_tokens >= PAGE) & ((first_tokens % PAGE) == 0)).all()
++        & (indices == expected).all()
++    )
++    if indices.is_cuda:
++        torch._assert_async(
++            ok,
++            "FA3 private/mixed page table requires page-aligned contiguous physical slots",
++        )
++    elif not bool(ok.item()):
++        raise RuntimeError(
++            "FA3 private/mixed page table requires page-aligned contiguous physical slots"
++        )
++
++
++def _normalize_lse(softmax_lse, total_q, q_heads):
++    """Normalize FA3 natural-log LSE from [q_heads, total_q] to [total_q, q_heads] fp32."""
++    torch = _torch()
++    if softmax_lse.shape != (q_heads, total_q):
++        raise RuntimeError(
++            f"Unexpected FA3 softmax_lse shape {tuple(softmax_lse.shape)} "
++            f"for (q_heads={q_heads}, total_q={total_q})"
++        )
++    if softmax_lse.dtype != torch.float32:
++        softmax_lse = softmax_lse.float()
++    return softmax_lse.T.contiguous()
++
++
++def _call_fa3_raw(query, k_4d, v_4d, pages, lengths, query_offsets, max_query,
++                  scaling, *, causal, return_lse=False, out=None):
++    result = _kernel()(
++        q=query,
++        k_cache=k_4d,
++        v_cache=v_4d,
++        page_table=pages,
++        cache_seqlens=lengths,
++        cu_seqlens_q=query_offsets,
++        max_seqlen_q=max_query,
++        softmax_scale=scaling,
++        causal=causal,
++        return_softmax_lse=return_lse,
++        ver=3,
++        out=out,
++    )
++    if return_lse:
++        if not isinstance(result, tuple) or len(result) < 2:
++            raise RuntimeError("FA3 kernel did not return (out, softmax_lse)")
++        attn_out, softmax_lse, *_ = result
++        return attn_out, _normalize_lse(softmax_lse, query.shape[0], query.shape[1])
++    if out is not None and result is not out:
++        out.copy_(result)
++        return out
++    return result
++
++
++def _validate_kv_pool(key, value, kv_heads, head_dim, dtype):
++    for cache in (key, value):
++        if (cache.ndim != 3 or cache.shape[1:] != (kv_heads, head_dim)
++                or cache.shape[0] % PAGE or cache.dtype != dtype
++                or not cache.is_contiguous()):
++            raise RuntimeError("FA3 requires the verified native per-rank K/V pool geometry")
++
++
++def _call(backend, layer, query, out, pages, lengths, query_offsets, max_query):
++    q_heads, kv_heads, head_dim = _geometry(backend)
++    key, value = backend.token_to_kv_pool.get_kv_buffer(layer.layer_id)
++    _validate_kv_pool(key, value, kv_heads, head_dim, query.dtype)
++    q_3d = query.reshape(-1, q_heads, head_dim).contiguous()
++    o_3d = out.reshape_as(q_3d)
++    _call_fa3_raw(
++        q_3d,
++        key.view(-1, PAGE, kv_heads, head_dim),
++        value.view(-1, PAGE, kv_heads, head_dim),
++        pages,
++        lengths,
++        query_offsets,
++        max_query,
++        layer.scaling,
++        causal=True,
++        return_lse=False,
++        out=o_3d,
++    )
++    return out
++
++
++# ---------------------------------------------------------------------------
++# Ordinary Native Decode (CUDA Graph + Eager) & Ordinary Native Prefill
++# ---------------------------------------------------------------------------
++
++
++def init_decode(backend, max_bs, phase):
++    if phase not in PHASES:
++        raise ValueError(f"Invalid backend study phase {phase!r}")
++    if phase == "prefill" or not _supported_backend(backend):
++        return
++    torch = _torch()
++    width = (backend.max_context_len + PAGE - 1) // PAGE
++    if width <= 0 or (width - 1) * PAGE >= backend.req_to_token.shape[1]:
++        raise ValueError("FA3 graph page table exceeds the native request map")
++
++    options = dict(device=backend.device, dtype=torch.int32)
++    backend._backend_study_fa3_decode = DecodeBuffers(
++        pages=torch.zeros((max_bs, width), **options),
++        lengths=torch.zeros(max_bs, **options),
++        kv_offsets=torch.zeros(max_bs + 1, **options),
++        query_offsets=torch.arange(max_bs + 1, **options),
++        captures={},
++        geometry=_geometry(backend),
++        dense_layers=_dense_layers(backend),
++    )
++
++
++def update_decode(backend, batch):
++    buffers = getattr(backend, "_backend_study_fa3_decode", None)
++    if buffers is None or not batch.forward_mode.is_decode() or batch.spec_info is not None:
++        return
++    bs = batch.batch_size
++    _fill(backend, batch, buffers.lengths[:bs], buffers.kv_offsets[:bs + 1], buffers.pages[:bs])
++
++
++def decode(backend, batch, layer, query, key, value, out, attn_type):
++    if (not batch.forward_mode.is_decode() or batch.spec_info is not None
++            or not _supported_backend(backend)
++            or not _supported_layer(backend, layer, attn_type, query, key, value)):
++        return None
++    capturing_missing, replaying_missing = _missing_context()
++    if capturing_missing or replaying_missing:
++        return None
++    if _batch_has_active_private(batch):
++        return None
++
++    bs = batch.batch_size
++    if query.shape[0] != bs:
++        raise RuntimeError("FA3 decode requires one decode token per request row")
++
++    buffers = getattr(backend, "_backend_study_fa3_decode", None)
++    is_graph = (
++        buffers is not None
++        and backend.forward_metadata.kv_indices is getattr(backend, "cuda_graph_kv_indices", None)
++    )
++    if is_graph:
++        result = _call(backend, layer, query, out, buffers.pages[:bs], buffers.lengths[:bs],
++                       buffers.query_offsets[:bs + 1], 1)
++        if buffers.capture_layers is not None and _torch().cuda.is_current_stream_capturing():
++            buffers.capture_layers.add(layer.layer_id)
++        return result
++
++    # Eager native decode (non-graph): still accelerate with FA3 instead of falling back to Triton.
++    if _torch().cuda.is_current_stream_capturing() or not getattr(batch, "rids", None):
++        return None
++    seq_lens_cpu = getattr(batch, "seq_lens_cpu", None)
++    if seq_lens_cpu is None or seq_lens_cpu.numel() < bs:
++        return None
++    plan = getattr(batch, "_backend_study_fa3_eager_decode", None)
++    if plan is None or plan[0] is not backend.forward_metadata:
++        torch = _torch()
++        max_seq = max(seq_lens_cpu[:bs].tolist())
++        if max_seq <= 0 or max_seq > backend.max_context_len:
++            return None
++        width = (max_seq + PAGE - 1) // PAGE
++        options = dict(device=backend.device, dtype=torch.int32)
++        pages = torch.zeros((bs, width), **options)
++        lengths = torch.empty(bs, **options)
++        kv_offsets = torch.empty(bs + 1, **options)
++        query_offsets = torch.arange(bs + 1, **options)
++        _fill(backend, batch, lengths, kv_offsets, pages)
++        plan = (backend.forward_metadata, pages, lengths, query_offsets)
++        batch._backend_study_fa3_eager_decode = plan
++    return _call(backend, layer, query, out, plan[1], plan[2], plan[3], 1)
++
++
++def _decode_buffers(attn_backend):
++    from sglang.srt.layers.attention.hybrid_attn_backend import HybridAttnBackend
++
++    dense = attn_backend.full_attn_backend
++    if isinstance(dense, HybridAttnBackend):
++        dense = dense.decode_backend
++    return getattr(dense, "_backend_study_fa3_decode", None)
++
++
++def _graph_identity(key):
++    return dict(size=key.size, stream_idx=key.stream_idx, variant_label=key.variant_label,
++                attention_variant=key.attention_variant)
++
++
++@contextmanager
++def ordinary_capture(attn_backend, key, engine):
++    buffers = _decode_buffers(attn_backend)
++    if buffers is None:
++        yield
++        return
++    if buffers.capture_layers is not None:
++        raise RuntimeError("nested ordinary FA3 graph capture")
++    buffers.captures.pop(key, None)
++    layers = buffers.capture_layers = set()
++    try:
++        yield
++    finally:
++        buffers.capture_layers = None
++    buffers.capture_count += 1
++    layer_ids = tuple(sorted(layers))
++    capture_id = buffers.capture_count
++    buffers.captures[key] = (capture_id, layer_ids, set())
++    _event("backend_study_fa3_decode_enqueued", graph=_graph_identity(key), engine=engine,
++           capture_id=capture_id, layer_ids=layer_ids, geometry=buffers.geometry)
++
++
++def ordinary_replayed(attn_backend, key, batch, engine):
++    buffers = _decode_buffers(attn_backend)
++    if buffers is None or key not in buffers.captures or not getattr(batch, "rids", None):
++        return
++    capture_id, layer_ids, reported = buffers.captures[key]
++    rids = tuple(batch.rids)
++    if any(rid not in reported for rid in rids):
++        reported.update(rids)
++        _event("backend_study_fa3_native_graph_replay", graph=_graph_identity(key),
++               engine=engine, capture_id=capture_id, raw_batch_size=batch.batch_size,
++               rids=rids, layer_ids=layer_ids)
++
++
++def prefill(backend, batch, layer, query, key, value, out, attn_type, private_active=False):
++    # Note: do NOT reject ordinary-only batches merely because another unrelated
++    # request happens to be parked in resident.ACTIVE. Only skip if this batch
++    # itself contains a private owner (which forward_if_private already intercepts).
++    if (batch.forward_mode.name != "EXTEND" or batch.spec_info is not None
++            or not _supported_backend(backend)
++            or not _supported_layer(backend, layer, attn_type, query, key, value)):
++        return None
++    if private_active and _batch_has_active_private(batch):
++        return None
++    if not getattr(batch, "rids", None) or _torch().cuda.is_current_stream_capturing():
++        return None
++    try:
++        from sglang.srt.model_executor.runner_backend_utils.breakable_cuda_graph.context import (
++            is_in_breakable_cuda_graph,
++        )
++        in_bcg = is_in_breakable_cuda_graph()
++    except ModuleNotFoundError:
++        in_bcg = False
++
++    q_lens, prefixes = batch.extend_seq_lens_cpu, batch.extend_prefix_lens_cpu
++    if (q_lens is None or prefixes is None or not q_lens
++            or len(q_lens) != batch.batch_size or len(prefixes) != batch.batch_size
++            or min(q_lens) <= 0 or min(prefixes) < 0):
++        return None
++    total_q = sum(q_lens)
++    if total_q > query.shape[0] or total_q > out.shape[0]:
++        return None
++
++    plan = getattr(batch, "_backend_study_fa3_prefill", None)
++    if plan is None or plan[0] is not backend.forward_metadata:
++        torch = _torch()
++        max_seq = max(prefix + q for prefix, q in zip(prefixes, q_lens))
++        if max_seq > backend.max_context_len:
++            return None
++        width = (max_seq + PAGE - 1) // PAGE
++        options = dict(device=backend.device, dtype=torch.int32)
++        pages = torch.zeros((batch.batch_size, width), **options)
++        lengths = torch.empty(batch.batch_size, **options)
++        kv_offsets = torch.empty(batch.batch_size + 1, **options)
++        _fill(backend, batch, lengths, kv_offsets, pages)
++        qo_indptr = backend.forward_metadata.qo_indptr.to(torch.int32)
++        plan = (backend.forward_metadata, pages, lengths, qo_indptr, set())
++        batch._backend_study_fa3_prefill = plan
++    _call(backend, layer, query[:total_q], out[:total_q], plan[1], plan[2],
++          plan[3], max(q_lens))
++    layers = plan[4]
++    layers.add(layer.layer_id)
++    expected_layers = _dense_layers(backend)
++    if expected_layers is not None and tuple(sorted(layers)) == expected_layers:
++        reported = getattr(backend, "_backend_study_fa3_prefill_rids", None)
++        if reported is None:
++            reported = backend._backend_study_fa3_prefill_rids = set()
++        if any(rid not in reported for rid in batch.rids):
++            reported.update(batch.rids)
++            _event("backend_study_fa3_prefill_enqueued", batch_size=batch.batch_size,
++                   rids=list(batch.rids), prefix_tokens=prefixes, new_tokens=q_lens,
++                   layer_ids=expected_layers, breakable_graph=in_bcg,
++                   geometry=_geometry(backend))
++    return out
++
++
++# ---------------------------------------------------------------------------
++# Full Mixed / Private Decode & Extend (multi_worker.py + rolling_private.py)
++# Fixes the old 5.6 tok/s Triton fallback on mixed_page_decode / private paths!
++# ---------------------------------------------------------------------------
++
++
++def _build_mixed_decode_plan(plan, device):
++    """Build certified 2D FA3 page table ONCE per ForwardBatch (reused across all dense layers)."""
++    torch = _torch()
++    n = len(plan.rows)
++    row_lens = [int(r.indices.numel()) for r in plan.rows]
++    if not row_lens or min(row_lens) <= 0:
++        raise RuntimeError("mixed FA3 decode requires non-empty native KV indices per row")
++    max_pages = max((length + PAGE - 1) // PAGE for length in row_lens)
++    options = dict(device=device, dtype=torch.int32)
++    page_table = torch.zeros((n, max_pages), **options)
++    for row_idx, r in enumerate(plan.rows):
++        first_tokens = r.indices[::PAGE]
++        _assert_page_aligned_slots(r.indices, first_tokens)
++        page_table[row_idx, :first_tokens.numel()] = (first_tokens // PAGE).to(torch.int32)
++    cache_seqlens = torch.tensor(row_lens, **options)
++    cu_seqlens_q = torch.arange(n + 1, **options)
++    max_block_pages = max(plan.block_offsets.keys(), default=1)
++    identity_pages = torch.arange(max_block_pages, **options).unsqueeze(0)
++    block_seqlens = {
++        cnt: torch.tensor([cnt * PAGE], **options) for cnt in plan.block_offsets
++    }
++    return MixedDecodePlan(
++        page_table=page_table,
++        cache_seqlens=cache_seqlens,
++        cu_seqlens_q=cu_seqlens_q,
++        single_q_offsets=cu_seqlens_q[:2],
++        identity_pages=identity_pages,
++        block_seqlens=block_seqlens,
++    )
++
++
++def _get_mixed_decode_plan(plan, device):
++    fa3_plan = getattr(plan, "_backend_study_fa3_mixed_decode", None)
++    if fa3_plan is None:
++        fa3_plan = _build_mixed_decode_plan(plan, device)
++        object.__setattr__(plan, "_backend_study_fa3_mixed_decode", fa3_plan)
++    return fa3_plan
++
++
++def _block_seqlen(fa3_plan, count, device):
++    tensor = fa3_plan.block_seqlens.get(count)
++    if tensor is None:
++        torch = _torch()
++        tensor = torch.tensor([count * PAGE], device=device, dtype=torch.int32)
++        fa3_plan.block_seqlens[count] = tensor
++    return tensor
++
++
++def _identity_pages(fa3_plan, count, device):
++    if count <= fa3_plan.identity_pages.shape[1]:
++        return fa3_plan.identity_pages[:, :count]
++    torch = _torch()
++    fa3_plan.identity_pages = torch.arange(count, device=device, dtype=torch.int32).unsqueeze(0)
++    return fa3_plan.identity_pages
++
++
++def mixed_decode(backend, layer, plan, q, out, kcache, vcache, workspace, compute, reads,
++                 forward_iter, *, arena_pipe_cls, query_scratch_fn, consume_shared_fn,
++                 shared_blocks_fn, history_range_usable_fn, record_fn,
++                 step_read_cls, dispatch_profile=None, tp8_numerics=False):
++    """FA3 replacement for multi_worker.py::decode().
++
++    Runs EVERY attention call in a mixed/private decode batch on FA3:
++      - Step 1: One batched FA3 call for ALL rows' native KV spans (both ordinary peers
++                and private owners' native prefix/tail + sponsor-borrowed pages).
++      - Step 2: Batched FA3 call per shared Host-expanded Q4 chunk across multi-owner groups.
++      - Step 3: FA3 call per independent private owner's direct native view or rolling
++                Host-expanded Q4 chunk (already 4D [count, PAGE, kv_heads, D] BF16!).
++      - Exact FP32 log-sum-exp reduction via merge_state_triton (natural log, matching FA3).
++    """
++    if not PRIVATE_FA3_ENABLED or not _supported_backend(backend):
++        return None
++    torch = _torch()
++    q_heads, kv_heads, head_dim = _geometry(backend)
++    if (q.ndim != 3 or q.shape[1:] != (q_heads, head_dim) or q.dtype != torch.bfloat16
++            or kcache.ndim != 3 or vcache.ndim != 3
++            or kcache.shape != vcache.shape or kcache.shape[1:] != (kv_heads, head_dim)
++            or kcache.shape[0] % PAGE or not kcache.is_contiguous() or not vcache.is_contiguous()):
++        return None
++
++    merge_state_triton = _merge_state()
++    fa3_plan = _get_mixed_decode_plan(plan, q.device)
++    k_4d = kcache.view(-1, PAGE, kv_heads, head_dim)
++    v_4d = vcache.view(-1, PAGE, kv_heads, head_dim)
++    n = q.size(0)
++    private = {r.obj["id"]: (row, r) for row, r in enumerate(plan.rows) if r.obj is not None}
++
++    # Step 1: Batched FA3 across ALL n rows' native spans (ordinary peers + private native spans).
++    native_out, native_lse = _call_fa3_raw(
++        q, k_4d, v_4d, fa3_plan.page_table, fa3_plan.cache_seqlens,
++        fa3_plan.cu_seqlens_q, 1, layer.scaling, causal=True, return_lse=True,
++    )
++
++    def _attend_native_block(row, native_ids, count):
++        first_tokens = native_ids[::PAGE]
++        _assert_page_aligned_slots(native_ids, first_tokens)
++        direct_table = (first_tokens // PAGE).to(torch.int32).unsqueeze(0)
++        return _call_fa3_raw(
++            q[row:row + 1], k_4d, v_4d, direct_table,
++            _block_seqlen(fa3_plan, count, q.device), fa3_plan.single_q_offsets,
++            1, layer.scaling, causal=False, return_lse=True,
++        )
++
++    def _attend_expanded_block(row, chunk, count):
++        k_chunk, v_chunk = chunk
++        return _call_fa3_raw(
++            q[row:row + 1], k_chunk, v_chunk, _identity_pages(fa3_plan, count, q.device),
++            _block_seqlen(fa3_plan, count, q.device), fa3_plan.single_q_offsets,
++            1, layer.scaling, causal=False, return_lse=True,
++        )
++
++    def independent(row, entry, accumulator, lse_row, part, part_lse, skip=None, count=None):
++        start = entry.native_prefix_pages if skip is None else skip
++        pipe = arena_pipe_cls(
++            entry.obj, compute, reads, skip=start, use_packed=True, count=count,
++            borrowed=entry.borrowed, banks=(kcache, vcache),
++        )
++        direct = (
++            len(private) == 1 and skip is None and count is None
++            and entry.borrowed is not None and entry.borrowed.preserve_order
++            and os.environ.get("OSDI_CEILING_DIRECT_VIEW", "1") == "1"
++            and kcache.ndim == vcache.ndim == 3
++            and kcache.is_contiguous() and vcache.is_contiguous()
++        )
++        if entry.borrowed is not None and layer.layer_id == entry.obj["layers"][0]:
++            view_key = (entry.borrowed.lease_id, direct, str(plan.local_slots.dtype), True)
++            if entry.obj.get("_direct_view_witness") != view_key:
++                _event(
++                    "native_view_decode_binding",
++                    rid=entry.obj["id"],
++                    lease_id=entry.borrowed.lease_id,
++                    eligible=direct,
++                    index_dtype=str(plan.local_slots.dtype),
++                    physical_slots_dtype=str(entry.borrowed.slots.dtype),
++                    bases_required=False,
++                    metadata=entry.borrowed.decode_metadata is not None,
++                    contiguous_banks=kcache.is_contiguous() and vcache.is_contiguous(),
++                    retained_pages=entry.borrowed.pages,
++                    kernel="flash_attn_with_kvcache_v3",
++                )
++                entry.obj["_direct_view_witness"] = view_key
++        with pipe.attention_blocks(
++            entry.obj["layers"].index(layer.layer_id), plan.local_slots.dtype,
++            direct=direct, page_plan=False,
++        ) as blocks:
++            for blk_pages, chunk, native_ids, _native_bases in blocks:
++                if native_ids is not None:
++                    blk_out, blk_lse = _attend_native_block(row, native_ids, blk_pages)
++                else:
++                    blk_out, blk_lse = _attend_expanded_block(row, chunk, blk_pages)
++                fa3_plan.fa3_block_calls += 1
++                part.copy_(blk_out)
++                part_lse.copy_(blk_lse)
++                merge_state_triton(
++                    accumulator, lse_row, part, part_lse,
++                    output=accumulator, output_lse=lse_row,
++                )
++
++    if workspace is None:
++        for row, entry in enumerate(plan.rows):
++            sl = slice(row, row + 1)
++            if entry.obj is None:
++                out[sl].copy_(native_out[sl])
++            else:
++                owner = entry.obj["arena_owner"]
++                with owner.scratch(compute):
++                    part, norm = query_scratch_fn(owner, 1)
++                    part[0].copy_(native_out[sl])
++                    norm[0].copy_(native_lse[sl])
++                    independent(row, entry, part[0], norm[0], part[1], norm[1])
++                    out[sl].copy_(part[0])
++        _record_private_fa3_step(fa3_plan, plan, private, layer, phase="decode")
++        record_fn(plan, private, layer, fa3_plan.page_table, fa3_plan.identity_pages)
++        return (0, len(private))
++
++    accum, lse, address = workspace
++    accum, lse = accum[:n], lse[:n]
++    accum.copy_(native_out)
++    lse.copy_(native_lse)
++
++    def accumulate_private(entries, tails, segment):
++        for (row, entry), intervals in zip(entries, tails, strict=True):
++            skip, cnt = intervals[segment]
++            if cnt:
++                temp, norm = query_scratch_fn(entry.obj["arena_owner"], 1)
++                independent(row, entry, accum[row:row + 1], lse[row:row + 1],
++                            temp[1], norm[1], skip, cnt)
++
++    handled = set()
++    sharing = os.environ.get("OSDI_STRICT_MULTI_SHARE") == "1"
++    groups = plan.step_reads if plan.step_reads is not None else (
++        shared_blocks_fn(tuple(entry.obj.get("host_read_proof") for _, entry in private.values()))
++        if sharing else ()
++    )
++    for group in groups:
++        mark = None
++        step_read = group if isinstance(group, step_read_cls) else None
++        if step_read is not None:
++            group = step_read.plan
++        ids = tuple(p.rid for p in group.owners)
++        if any(rid in handled for rid in ids):
++            continue
++        range_choice = plan.history_range
++        partial_range = range_choice is not None and step_read is range_choice.step
++        if partial_range and any(rid not in private for rid in ids):
++            continue
++        selected = [private[rid] for rid in ids]
++        entries = [entry for _, entry in selected]
++        if partial_range:
++            if not history_range_usable_fn(range_choice, layer.layer_id, entries, private):
++                continue
++        elif step_read is not None:
++            if not all(e.obj.get("host_read_proof") is proof
++                       for e, proof in zip(entries, group.owners, strict=True)):
++                raise RuntimeError("live owner replaced its cached Host proof")
++        elif not all(
++                group.begin == e.obj["shape"].head // PAGE
++                and group.end == e.obj["shape"].endpoint // PAGE
++                and e.obj["layers"] == entries[0].obj["layers"] for e in entries):
++            continue
++        pages = group.end - group.begin
++        if 2 * pages > address.numel():
++            continue
++        lead_row, lead = selected[0]
++        start = group.begin - lead.obj["shape"].head // PAGE
++        if not partial_range:
++            if not (start == lead.native_prefix_pages and all(
++                    entry.native_prefix_pages == lead.native_prefix_pages for entry in entries)):
++                raise RuntimeError("shared Host plan disagrees with readers' native coverage")
++        if step_read is not None:
++            from joint_runtime import host_range, host_result
++            import resident
++
++            action, mark = host_range(plan, group, step_read, resident.write)
++            if action == "rolling":
++                host_result(plan, resident.write, mark, "rolling", "independent_expansion", group)
++                continue
++        with ExitStack() as scope:
++            for entry in entries:
++                scope.enter_context(entry.obj["arena_owner"].scratch(compute))
++            pipeline = arena_pipe_cls(
++                lead.obj, compute, reads, skip=start,
++                count=pages if partial_range else None,
++            )
++            table = address.flatten()[:2 * pages].view(2, pages)
++            live = {rid: row for rid, (row, _) in private.items()}
++
++            def attend_partial_rows(blk_pages, work):
++                k_chunk, v_chunk = work
++                m = len(selected)
++                q_sel = (
++                    q[selected[0][0]:selected[0][0] + 1]
++                    if m == 1
++                    else torch.stack([q[row] for row, _ in selected], dim=0).contiguous()
++                )
++                id_pages = _identity_pages(fa3_plan, blk_pages, q.device)
++                shared_pages = id_pages if m == 1 else id_pages.expand(m, blk_pages).contiguous()
++                shared_lens = (
++                    _block_seqlen(fa3_plan, blk_pages, q.device)
++                    if m == 1
++                    else _block_seqlen(fa3_plan, blk_pages, q.device).expand(m).contiguous()
++                )
++                shared_q_offs = fa3_plan.cu_seqlens_q[:m + 1]
++                blk_out, blk_lse = _call_fa3_raw(
++                    q_sel, k_chunk, v_chunk, shared_pages, shared_lens, shared_q_offs,
++                    1, layer.scaling, causal=False, return_lse=True,
++                )
++                fa3_plan.fa3_shared_calls += 1
++                for idx, (row, entry) in enumerate(selected):
++                    temp, norm = query_scratch_fn(entry.obj["arena_owner"], 1)
++                    part, part_lse = temp[1], norm[1]
++                    part.copy_(blk_out[idx:idx + 1])
++                    part_lse.copy_(blk_lse[idx:idx + 1])
++                    if tp8_numerics:
++                        from osdi_tp8_live import verify_shared
++
++                        verify_shared(
++                            layer, group, selected, row, q[row:row + 1],
++                            k_chunk.view(-1, kv_heads, head_dim),
++                            v_chunk.view(-1, kv_heads, head_dim),
++                            part, part_lse, backend.forward_metadata.num_kv_splits,
++                            forward_iter, len(plan.rows) - len(private),
++                        )
++                    acc, log_norm = accum[row:row + 1], lse[row:row + 1]
++                    merge_state_triton(
++                        acc, log_norm, part, part_lse,
++                        output=acc, output_lse=log_norm,
++                    )
++
++            with consume_shared_fn(
++                group, live, enabled=True, pipeline=pipeline, address_table=table,
++                packed_scratch=None, attend=None, grouped_head_tile=None,
++                local_slots=None, offsets=None, splits=None,
++                step_read=step_read, layer_id=layer.layer_id,
++                attend_rows=attend_partial_rows,
++            ) as consumer:
++                if consumer is not None:
++                    if partial_range:
++                        accumulate_private(selected, range_choice.tails, 0)
++                    consumer(lead.obj["layers"].index(layer.layer_id), q, accum, lse)
++                    if partial_range:
++                        accumulate_private(selected, range_choice.tails, 1)
++                    handled.update(ids)
++                    if partial_range and layer.layer_id == group.layers[0]:
++                        steps = lead.obj.get("strict_multi_steps", {}).get("decode", 0)
++                        if steps in (0, 1, 6, 15, 30, 63, 127, 255):
++                            _event(
++                                "partial_shared_host_range",
++                                owners=ids,
++                                begin=group.begin,
++                                end=group.end,
++                                saved_pages=range_choice.saved_pages,
++                                saved_expansions=range_choice.saved_expansions,
++                                query_blocks=range_choice.query_blocks,
++                                step=steps,
++                                kernel="flash_attn_with_kvcache_v3",
++                            )
++        if mark is not None:
++            from joint_runtime import host_result
++            import resident
++
++            if consumer is None:
++                host_result(plan, resident.write, mark, "rolling", "shared_consumer_declined", group)
++            else:
++                host_result(plan, resident.write, mark, "shared_range", "committed", group)
++
++    for rid, (row, entry) in private.items():
++        if rid not in handled:
++            owner = entry.obj["arena_owner"]
++            with owner.scratch(compute):
++                temp, temp_lse = query_scratch_fn(owner, 1)
++                independent(row, entry, accum[row:row + 1], lse[row:row + 1], temp[1], temp_lse[1])
++
++    out.copy_(accum)
++    _record_private_fa3_step(fa3_plan, plan, private, layer, phase="decode")
++    record_fn(plan, private, layer, fa3_plan.page_table, fa3_plan.identity_pages)
++    return (len(handled), len(private) - len(handled))
++
++
++def _build_mixed_extend_plan(plan, out_cache_loc, device):
++    """Build certified per-row FA3 page tables ONCE per mixed extend ForwardBatch."""
++    torch = _torch()
++    options = dict(device=device, dtype=torch.int32)
++    row_plans = []
++    for entry in plan.rows:
++        sl = slice(entry.low, entry.high)
++        q_len = entry.high - entry.low
++        full_slots = (
++            torch.cat((entry.indices, out_cache_loc[sl]))
++            if entry.indices.numel() > 0
++            else out_cache_loc[sl]
++        )
++        total_kv = full_slots.numel()
++        if total_kv <= 0:
++            raise RuntimeError("mixed FA3 extend row has zero KV tokens")
++        first_tokens = full_slots[::PAGE]
++        _assert_page_aligned_slots(full_slots, first_tokens)
++        row_table = (first_tokens // PAGE).to(torch.int32).unsqueeze(0)
++        row_plans.append(MixedExtendRowPlan(
++            page_table=row_table,
++            cache_seqlens=torch.tensor([total_kv], **options),
++            cu_seqlens_q=torch.tensor([0, q_len], **options),
++            query_len=q_len,
++        ))
++    max_block_pages = max(plan.block_offsets.keys(), default=1)
++    identity_pages = torch.arange(max_block_pages, **options).unsqueeze(0)
++    block_seqlens = {
++        cnt: torch.tensor([cnt * PAGE], **options) for cnt in plan.block_offsets
++    }
++    return MixedExtendPlan(
++        rows=tuple(row_plans),
++        identity_pages=identity_pages,
++        block_seqlens=block_seqlens,
++    )
++
++
++def mixed_extend(backend, layer, plan, batch, q, out, kcache, vcache, compute, reads,
++                 *, arena_pipe_cls, query_scratch_fn):
++    """FA3 replacement for multi_worker.py::extend().
++
++    Assumes backend._set_kv_buffer has already written this step's new K/V tokens
++    at batch.out_cache_loc (multi_worker.py line 654).
++    - Ordinary peer row: FA3 with causal=True over native prefix + new tokens.
++    - Private owner row:
++        * Native prefix + native tail + new tokens: FA3 with causal=True, return_softmax_lse=True.
++        * Each rolling Host-expanded historical Q4 chunk: FA3 with causal=False (all historical
++          keys strictly precede all suffix queries), return_softmax_lse=True.
++        * Reduced via merge_state_triton in FP32.
++    """
++    if not PRIVATE_FA3_ENABLED or not _supported_backend(backend):
++        return False
++    torch = _torch()
++    q_heads, kv_heads, head_dim = _geometry(backend)
++    if (q.ndim != 3 or q.shape[1:] != (q_heads, head_dim) or q.dtype != torch.bfloat16
++            or kcache.ndim != 3 or vcache.ndim != 3
++            or kcache.shape != vcache.shape or kcache.shape[1:] != (kv_heads, head_dim)
++            or kcache.shape[0] % PAGE or not kcache.is_contiguous() or not vcache.is_contiguous()):
++        return False
++
++    merge_state_triton = _merge_state()
++    fa3_plan = getattr(plan, "_backend_study_fa3_mixed_extend", None)
++    if fa3_plan is None:
++        fa3_plan = _build_mixed_extend_plan(plan, batch.out_cache_loc, q.device)
++        object.__setattr__(plan, "_backend_study_fa3_mixed_extend", fa3_plan)
++
++    k_4d = kcache.view(-1, PAGE, kv_heads, head_dim)
++    v_4d = vcache.view(-1, PAGE, kv_heads, head_dim)
++    private = {r.obj["id"]: (row, r) for row, r in enumerate(plan.rows) if r.obj is not None}
++
++    for entry, row_plan in zip(plan.rows, fa3_plan.rows, strict=True):
++        sl = slice(entry.low, entry.high)
++        q_row = q[sl].contiguous()
++        if entry.obj is None:
++            _call_fa3_raw(
++                q_row, k_4d, v_4d, row_plan.page_table, row_plan.cache_seqlens,
++                row_plan.cu_seqlens_q, row_plan.query_len, layer.scaling,
++                causal=True, return_lse=False, out=out[sl],
++            )
++        else:
++            owner = entry.obj["arena_owner"]
++            with owner.scratch(compute):
++                partial, lse = query_scratch_fn(owner, row_plan.query_len)
++                nat_out, nat_lse = _call_fa3_raw(
++                    q_row, k_4d, v_4d, row_plan.page_table, row_plan.cache_seqlens,
++                    row_plan.cu_seqlens_q, row_plan.query_len, layer.scaling,
++                    causal=True, return_lse=True,
++                )
++                partial[0].copy_(nat_out)
++                lse[0].copy_(nat_lse)
++                pipe = arena_pipe_cls(entry.obj, compute, reads)
++                with pipe.blocks(entry.obj["layers"].index(layer.layer_id)) as blocks:
++                    for pages, work in blocks:
++                        k_chunk, v_chunk = work
++                        blk_out, blk_lse = _call_fa3_raw(
++                            q_row, k_chunk, v_chunk,
++                            _identity_pages(fa3_plan, pages, q.device),
++                            _block_seqlen(fa3_plan, pages, q.device),
++                            row_plan.cu_seqlens_q, row_plan.query_len,
++                            layer.scaling, causal=False, return_lse=True,
++                        )
++                        fa3_plan.fa3_block_calls += 1
++                        partial[1].copy_(blk_out)
++                        lse[1].copy_(blk_lse)
++                        merge_state_triton(
++                            partial[0], lse[0], partial[1], lse[1],
++                            output=partial[0], output_lse=lse[0],
++                        )
++                out[sl].copy_(partial[0])
++
++    _record_private_fa3_step(fa3_plan, plan, private, layer, phase="extend")
++    return True
++
++
++def _record_private_fa3_step(fa3_plan, plan, private, layer, *, phase):
++    fa3_plan.layers_seen.add(layer.layer_id)
++    if not private:
++        return
++    _, lead_row = next(iter(private.values()))
++    lead = lead_row.obj
++    if layer.layer_id != lead["layers"][-1]:
++        return
++    steps = lead.setdefault("_backend_study_fa3_private_steps", {})
++    step = steps[phase] = steps.get(phase, 0) + 1
++    if step in (1, 2, 8, 32) or step % 128 == 0:
++        _event(
++            f"backend_study_fa3_private_{phase}_enqueued",
++            owner=lead["id"],
++            step=step,
++            rows=len(plan.rows),
++            private_owners=len(private),
++            ordinary_peers=len(plan.rows) - len(private),
++            layers=sorted(fa3_plan.layers_seen),
++            expected_layers=list(lead["layers"]),
++            fa3_block_calls=fa3_plan.fa3_block_calls,
++            fa3_shared_calls=getattr(fa3_plan, "fa3_shared_calls", 0),
++            kernel="flash_attn_with_kvcache_v3",
++        )
++
++
++def rolling_private_forward_fa3(backend, layer, plan, batch, phase, q, output, kcache, vcache):
++    """FA3 replacement for single-owner rolling_private.py (when OSDI_STRICT_MULTI_OWNER=0)."""
++    if not PRIVATE_FA3_ENABLED or not _supported_backend(backend):
++        return False
++    torch = _torch()
++    q_heads, kv_heads, head_dim = _geometry(backend)
++    if (q.ndim != 3 or q.shape[1:] != (q_heads, head_dim) or q.dtype != torch.bfloat16
++            or kcache.ndim != 3 or vcache.ndim != 3
++            or kcache.shape != vcache.shape or kcache.shape[1:] != (kv_heads, head_dim)
++            or kcache.shape[0] % PAGE or not kcache.is_contiguous() or not vcache.is_contiguous()):
++        return False
++
++    merge_state_triton = _merge_state()
++    k_4d = kcache.view(-1, PAGE, kv_heads, head_dim)
++    v_4d = vcache.view(-1, PAGE, kv_heads, head_dim)
++    options = dict(device=q.device, dtype=torch.int32)
++
++    def _row_table(slots):
++        first_tokens = slots[::PAGE]
++        _assert_page_aligned_slots(slots, first_tokens)
++        return (first_tokens // PAGE).to(torch.int32).unsqueeze(0)
++
++    # 1. Private owner
++    pipe = plan.obj["block_pipeline"]
++    row_start, row_stop = plan.first, plan.last
++    q_len = row_stop - row_start
++    queries = q[row_start:row_stop].contiguous()
++    partial, lse = pipe.output_scratch(q_len, phase == "decode")
++    native_slots = (
++        plan.real_prefix
++        if phase == "decode"
++        else torch.cat((plan.real_prefix, batch.out_cache_loc[row_start:row_stop]))
++    )
++    nat_table = _row_table(native_slots)
++    nat_seqlens = torch.tensor([native_slots.numel()], **options)
++    q_offs = torch.tensor([0, q_len], **options)
++    layer_index = plan.obj["layers"].index(layer.layer_id)
++    with pipe.blocks(layer_index) as blocks:
++        nat_out, nat_lse = _call_fa3_raw(
++            queries, k_4d, v_4d, nat_table, nat_seqlens, q_offs, q_len,
++            layer.scaling, causal=True, return_lse=True,
++        )
++        partial[0].copy_(nat_out)
++        lse[0].copy_(nat_lse)
++        for pages, work in blocks:
++            k_chunk, v_chunk = work
++            id_table = torch.arange(pages, **options).unsqueeze(0)
++            blk_lens = torch.tensor([pages * PAGE], **options)
++            blk_out, blk_lse = _call_fa3_raw(
++                queries, k_chunk, v_chunk, id_table, blk_lens, q_offs, q_len,
++                layer.scaling, causal=False, return_lse=True,
++            )
++            partial[1].copy_(blk_out)
++            lse[1].copy_(blk_lse)
++            merge_state_triton(
++                partial[0], lse[0], partial[1], lse[1],
++                output=partial[0], output_lse=lse[0],
++            )
++        output[row_start:row_stop].copy_(partial[0])
++
++    # 2. Ordinary peer spans
++    for span in plan.peers:
++        num_peer_rows = span.high - span.low
++        offsets_cpu = span.offsets.tolist()
++        q_pos = span.first
++        for i in range(num_peer_rows):
++            cnt = 1 if phase == "decode" else span.query_counts[i]
++            sl = slice(q_pos, q_pos + cnt)
++            q_pos += cnt
++            prefix_slots = span.indices[offsets_cpu[i]:offsets_cpu[i + 1]]
++            full_slots = (
++                prefix_slots
++                if phase == "decode"
++                else (torch.cat((prefix_slots, batch.out_cache_loc[sl]))
++                      if prefix_slots.numel() > 0 else batch.out_cache_loc[sl])
++            )
++            peer_table = _row_table(full_slots)
++            peer_lens = torch.tensor([full_slots.numel()], **options)
++            peer_q_offs = torch.tensor([0, cnt], **options)
++            _call_fa3_raw(
++                q[sl].contiguous(), k_4d, v_4d, peer_table, peer_lens, peer_q_offs, cnt,
++                layer.scaling, causal=True, return_lse=False, out=output[sl],
++            )
++    return True
+diff --git a/backend-study/fa3-flashinfer/backend_study_gdn_decode.py b/backend-study/fa3-flashinfer/backend_study_gdn_decode.py
+new file mode 100644
+index 0000000..f28306d
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/backend_study_gdn_decode.py
+@@ -0,0 +1,176 @@
++"""SM90 FP32 indexed FlashInfer GDN decode (dynamic geometry for TP2 27B & TP8 122B).
++
++Upstream SGLang enables FlashInfer's in-place indexed state pool only for sm_major >= 10,
++falling back on SM90 (H200 / H20) to `ssm_states[cache_indices]` gather + scatter. Under
++CUDA graph padding (`cache_indices == -1`), PyTorch negative indexing silently aliases `-1`
++to the last live Mamba state slot and causes repeated padding rows to race-overwrite it.
++
++This helper invokes FlashInfer's FP32 T=1 indexed kernel directly on SM90 (`sm_major == 9`),
++remapping dummy capture slot `0` to `-1` so all negative/dummy rows are skipped cleanly by
++the kernel without touching any live slot.
++"""
++
++from contextlib import contextmanager
++from dataclasses import dataclass
++import json
++import os
++from pathlib import Path
++import time
++
++import torch
++
++
++TRACE = os.environ.get("OSDI_BACKEND_STUDY_GDN_DECODE_TRACE", "1") == "1"
++
++
++@dataclass
++class Capture:
++    calls: int = 0
++
++
++_capture = None
++
++
++def indexed_decode(fn, *, q, k, v, a, b, A_log, dt_bias, pool, slots):
++    """Call FlashInfer's FP32 T=1 indexed pool API without gather/scatter.
++
++    Validates dynamic per-rank geometry:
++      - H200 TP2 Qwen3.8-27B      : q/k=(B,1,8,128), v=(B,1,24,128), pool=(S,24,128,128)
++      - H20  TP8 Qwen3.5-122B-A10B: q/k=(B,1,2,128), v=(B,1, 8,128), pool=(S, 8,128,128)
++    """
++    rows = slots.numel()
++    if (pool.ndim != 4 or pool.dtype != torch.float32 or not pool.is_contiguous()
++            or slots.ndim != 1 or slots.dtype != torch.int32
++            or q.ndim != 4 or k.ndim != 4 or v.ndim != 4):
++        raise RuntimeError("Unexpected SM90 GDN decode tensor rank, dtype, or contiguity")
++    num_k_heads, head_k_dim = int(q.shape[2]), int(q.shape[3])
++    num_v_heads, head_v_dim = int(v.shape[2]), int(v.shape[3])
++    if (num_k_heads <= 0 or num_v_heads <= 0 or num_v_heads % num_k_heads != 0
++            or tuple(q.shape) != (rows, 1, num_k_heads, head_k_dim)
++            or tuple(k.shape) != (rows, 1, num_k_heads, head_k_dim)
++            or tuple(v.shape) != (rows, 1, num_v_heads, head_v_dim)
++            or tuple(pool.shape[1:]) != (num_v_heads, head_v_dim, head_k_dim)
++            or q.dtype != torch.bfloat16 or k.dtype != q.dtype or v.dtype != q.dtype):
++        raise RuntimeError(
++            f"Unexpected SM90 GDN decode geometry: q={tuple(q.shape)} v={tuple(v.shape)} "
++            f"pool={tuple(pool.shape)}"
++        )
++
++    # Static Mamba allocators only issue live slots 1..N. Capture uses dummy slot 0,
++    # while real graph padding arrives as -1. Remap 0 -> -1 so negative rows fully skip.
++    indices = slots.masked_fill(slots == 0, -1)
++    output, updated = fn(
++        q=q, k=k, v=v, state=None, A_log=A_log, a=a, dt_bias=dt_bias, b=b,
++        use_qk_l2norm=True, initial_state=pool, initial_state_indices=indices,
++    )
++    if (updated is not pool or tuple(output.shape) != (rows, 1, num_v_heads, head_v_dim)
++            or output.dtype != torch.bfloat16):
++        raise RuntimeError("Unexpected FlashInfer indexed GDN decode return contract")
++    if _capture is not None and torch.cuda.is_current_stream_capturing():
++        _capture.calls += 1
++    return output
++
++
++def _tp_rank():
++    if torch.distributed.is_available() and torch.distributed.is_initialized():
++        return torch.distributed.get_rank()
++    return 0
++
++
++def _event(name, **fields):
++    try:
++        import resident
++
++        resident.write(name, pid=os.getpid(), tp_rank=_tp_rank(),
++                       monotonic_ns=time.monotonic_ns(), **fields)
++        return
++    except ModuleNotFoundError:
++        pass
++    target = os.environ.get("OSDI_BACKEND_STUDY_EVENTS")
++    if not target:
++        return
++    with Path(target).open("a") as log:
++        log.write(json.dumps({
++            "event": name,
++            "wall_ns": time.time_ns(),
++            "pid": os.getpid(),
++            "tp_rank": _tp_rank(),
++            "monotonic_ns": time.monotonic_ns(),
++            **fields,
++        }) + "\n")
++
++
++def _expected_gdn_layers(runner):
++    model_runner = getattr(runner, "model_runner", None)
++    pool = getattr(model_runner, "token_to_kv_pool", None)
++    mapping = getattr(pool, "linear_attention_layer_id_mapping", None)
++    if mapping:
++        return len(mapping)
++    model_config = getattr(model_runner, "model_config", None)
++    hf_cfg = getattr(model_config, "hf_text_config", None) or getattr(model_config, "hf_config", None)
++    layer_types = getattr(hf_cfg, "layer_types", None)
++    if layer_types:
++        return sum(1 for kind in layer_types if kind == "linear_attention")
++    return None
++
++
++@contextmanager
++def graph_capture(runner, key):
++    """Count kernel enqueues for one actual model graph capture, not its warmups."""
++    if not TRACE:
++        yield
++        return
++    try:
++        from missing_decode_graph import CAPTURE_MISSING
++        missing = CAPTURE_MISSING.get()
++    except ModuleNotFoundError:
++        missing = False
++
++    global _capture
++    previous = _capture
++    sample = Capture()
++    _capture = sample
++    engine = type(runner._missing_decode_graph if missing else runner.backend).__name__
++    try:
++        yield
++    finally:
++        _capture = previous
++
++    if sample.calls:
++        captured = getattr(runner, "_backend_study_gdn_decode_captured", None)
++        if captured is None:
++            captured = runner._backend_study_gdn_decode_captured = {}
++        captured[missing, key] = sample.calls
++        expected = _expected_gdn_layers(runner)
++        _event("backend_study_gdn_decode_enqueued", graph_key=repr(key),
++               graph_bucket=key.size, engine=engine, missing_suffix=missing,
++               layers=sample.calls,
++               expected_layers=sample.calls if expected is None else expected,
++               kernel="flashinfer.fp32_indexed_pretranspose")
++
++
++def graph_replayed(runner, key, batch, backend, missing):
++    captured = getattr(runner, "_backend_study_gdn_decode_captured", {})
++    layers = captured.get((missing, key))
++    if layers is None or not batch.forward_mode.is_decode() or not getattr(batch, "rids", None):
++        return
++    counts = getattr(runner, "_backend_study_gdn_decode_replays", None)
++    if counts is None:
++        counts = runner._backend_study_gdn_decode_replays = {}
++    identity = (missing, key)
++    count = counts.get(identity, 0) + 1
++    counts[identity] = count
++    seen = getattr(runner, "_backend_study_gdn_decode_rids", None)
++    if seen is None:
++        seen = runner._backend_study_gdn_decode_rids = {}
++    known_rids = seen.setdefault(identity, set())
++    new_rids = set(batch.rids) - known_rids
++    if new_rids or count in (1, 2, 8, 32) or count % 256 == 0:
++        known_rids.update(new_rids)
++        expected = _expected_gdn_layers(runner)
++        _event("backend_study_gdn_decode_graph_replay", graph_key=repr(key),
++               graph_bucket=key.size, engine=type(backend).__name__,
++               missing_suffix=missing, layers=layers,
++               expected_layers=layers if expected is None else expected,
++               raw_batch_size=batch.batch_size, rids=list(batch.rids), count=count,
++               kernel="flashinfer.fp32_indexed_pretranspose")
+diff --git a/backend-study/fa3-flashinfer/backend_study_gdn_prefill.py b/backend-study/fa3-flashinfer/backend_study_gdn_prefill.py
+new file mode 100644
+index 0000000..6043d09
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/backend_study_gdn_prefill.py
+@@ -0,0 +1,111 @@
++"""Sparse witness for the FlashInfer GDN prefill kernel and state-checkpoint path.
++
++Supports dynamic GDN layer layouts (48 layers on Qwen3.8-27B, 36 layers on Qwen3.5-122B-A10B).
++"""
++
++import json
++import os
++from pathlib import Path
++import time
++
++
++def prefill_patch(source):
++    # The GDNAttnBackend dispatcher directly invokes the selected extend_kernel,
++    # whose FlashInfer prefill implementation has no fallback.
++    anchor = """            if forward_metadata.has_mamba_track_mask:
++                self._track_mamba_state_extend(
++                    forward_batch, h, ssm_states, forward_metadata
++                )
++
++        return core_attn_out
++"""
++    if source.count(anchor) != 1:
++        raise ValueError("unexpected GDN prefill state tracking source")
++    witness = """
++            from backend_study_gdn_prefill import observed_prefill as _study_gdn_prefill
++
++            _study_gdn_prefill(self, self.kernel_dispatcher.extend_kernel, forward_batch, layer,
++                               forward_metadata, h)
++"""
++    return source.replace(
++        anchor,
++        anchor.replace("\n        return core_attn_out", witness + "\n        return core_attn_out"),
++    )
++
++
++def _expected_gdn_layers(gdn_backend):
++    mapping = getattr(gdn_backend, "linear_attention_layer_id_mapping", None)
++    if mapping:
++        return tuple(sorted(int(i) for i in mapping))
++    pool = getattr(gdn_backend, "token_to_kv_pool", None)
++    mapping = getattr(pool, "linear_attention_layer_id_mapping", None)
++    if mapping:
++        return tuple(sorted(int(i) for i in mapping))
++    # Fallback: read from layer_id_to_index / hybrid pool if exposed
++    for attr in ("mamba_layer_ids", "linear_attn_layers"):
++        val = getattr(gdn_backend, attr, None)
++        if val:
++            return tuple(sorted(int(i) for i in val))
++    return None
++
++
++def _event(name, **fields):
++    try:
++        import resident
++
++        resident.write(name, pid=os.getpid(), monotonic_ns=time.monotonic_ns(), **fields)
++        return
++    except ModuleNotFoundError:
++        pass
++    target = os.environ.get("OSDI_BACKEND_STUDY_EVENTS")
++    if not target:
++        return
++    with Path(target).open("a") as log:
++        log.write(json.dumps({
++            "event": name,
++            "wall_ns": time.time_ns(),
++            "pid": os.getpid(),
++            "monotonic_ns": time.monotonic_ns(),
++            **fields,
++        }) + "\n")
++
++
++def observed_prefill(gdn_backend, kernel, batch, layer, metadata, checkpoints):
++    if not getattr(batch, "rids", None) or batch.forward_mode.name != "EXTEND":
++        return
++    name = type(kernel).__name__
++    if name != "FlashInferGDNKernel":
++        return
++    sample = getattr(batch, "_backend_study_gdn_prefill", None)
++    if sample is None or sample[0] is not metadata:
++        sample = (metadata, set(), set())
++        batch._backend_study_gdn_prefill = sample
++    layers, checkpoint_counts = sample[1:]
++    layers.add(int(layer.layer_id))
++    checkpoint_counts.add(metadata.num_state_checkpoints if checkpoints is not None else 0)
++    expected = _expected_gdn_layers(gdn_backend)
++    if expected is not None:
++        if len(layers) != len(expected) or tuple(sorted(layers)) != expected:
++            return
++    else:
++        # Without an explicit layer map, emit on the first layer once per (rid, has_ckpt)
++        if len(layers) != 1:
++            return
++    reported = getattr(kernel, "_backend_study_gdn_prefill_rids", None)
++    if reported is None:
++        reported = kernel._backend_study_gdn_prefill_rids = set()
++    checkpoint_count = min(checkpoint_counts)
++    keys = {(rid, checkpoint_count > 0) for rid in batch.rids}
++    if keys <= reported:
++        return
++    reported.update(keys)
++    _event(
++        "backend_study_gdn_prefill_enqueued",
++        kernel=name,
++        batch_size=batch.batch_size,
++        rids=list(batch.rids),
++        layer_ids=tuple(sorted(layers)),
++        prefix_tokens=batch.extend_prefix_lens_cpu,
++        new_tokens=batch.extend_seq_lens_cpu,
++        state_checkpoints=checkpoint_count,
++    )
+diff --git a/backend-study/fa3-flashinfer/patch_worker.py b/backend-study/fa3-flashinfer/patch_worker.py
+new file mode 100644
+index 0000000..b5a33b1
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/patch_worker.py
+@@ -0,0 +1,694 @@
++"""Anchor-checked patchers for enabling FA3 + FlashInfer GDN on OmniKVS workers.
++
++Supports both:
++  1. `full` arm (Triton shell + Full mixed/private decode & extend + Breakable CUDA Graph)
++  2. Stock arms (`raw`, `naive`, `strong-gg`)
++
++Every patch function verifies exact unique source anchors and `compile()`-checks the
++resulting Python module. Run `python3 patch_worker.py --verify-repo` to verify every
++anchor against this repository's pinned `runtime/` and `vendor/sglang-runtime.tar.gz`.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++import tarfile
++
++from backend_study_gdn_prefill import prefill_patch as gdn_prefill_patch
++
++
++def replace(source: str, old: str, new: str, count: int = 1) -> str:
++    found = source.count(old)
++    if found != count:
++        raise ValueError(f"Expected {count} copies of anchor (found {found}): {old!r}")
++    return source.replace(old, new)
++
++
++# ---------------------------------------------------------------------------
++# 1. Dense Attention: Triton wrapper -> FA3 (ordinary + Full private/mixed)
++# ---------------------------------------------------------------------------
++
++
++def patch_full_triton_backend(source: str, phases: str = "both") -> str:
++    """Patch Full arm's `triton_backend.py`.
++
++    Important fix vs earlier H200 prototype:
++      - Do NOT block ordinary-only prefill or decode batches on `bool(resident.ACTIVE)`.
++        `forward_if_private(...)` has already run immediately above and intercepted every
++        batch that contains a live private owner; ordinary-only batches still run on FA3
++        even while unrelated requests are parked in `resident.ACTIVE`.
++    """
++    if phases not in {"prefill", "decode", "both"}:
++        raise ValueError(f"Unknown phase {phases!r}")
++    if phases != "decode":
++        source = replace(
++            source,
++            "        _extend = self.extend_attention_fwd\n",
++            """        if (save_kv_cache and causal and k is not None and v is not None
++                and sinks is None and score_mod is None and aux_tensors is None):
++            from backend_study_fa3 import prefill as _study_prefill
++
++            accelerated = _study_prefill(self, forward_batch, layer, q, k, v, o,
++                                         AttentionType.DECODER, bool(resident.ACTIVE))
++            if accelerated is not None:
++                return accelerated
++
++        _extend = self.extend_attention_fwd
++""",
++        )
++    if phases == "prefill":
++        return source
++    source = replace(
++        source,
++        "        self.cuda_graph_attn_logits = torch.zeros(\n",
++        f"""        from backend_study_fa3 import init_decode as _study_init_decode
++
++        _study_init_decode(self, max_bs, {phases!r})
++        self.cuda_graph_attn_logits = torch.zeros(
++""",
++    )
++    anchor = "            _prepare_b2_decode_pages(self, bs, forward_mode, spec_info, in_capture)\n"
++    source = replace(
++        source,
++        anchor,
++        anchor
++        + """            from backend_study_fa3 import update_decode as _study_update_decode
++
++            _study_update_decode(self, forward_batch)
++""",
++        count=2,
++    )
++    anchor = "        from native_decode_page import graph_bases\n"
++    return replace(
++        source,
++        anchor,
++        """        if (save_kv_cache and k is not None and v is not None
++                and sinks is None and score_mod is None and aux_tensors is None):
++            from backend_study_fa3 import decode as _study_decode
++
++            accelerated = _study_decode(self, forward_batch, layer, q, k, v, o,
++                                        AttentionType.DECODER)
++            if accelerated is not None:
++                return accelerated
++
++"""
++        + anchor,
++    )
++
++
++def patch_stock_triton_backend(source: str, phases: str = "both") -> str:
++    """Patch stock SGLang `triton_backend.py` (for `raw`, `naive`, `strong-gg`)."""
++    if phases not in {"prefill", "decode", "both"}:
++        raise ValueError(f"Unknown phase {phases!r}")
++    if phases != "prefill":
++        source = replace(
++            source,
++            "        self.cuda_graph_attn_logits = torch.zeros(\n",
++            f"""        from backend_study_fa3 import init_decode as _study_init_decode
++
++        _study_init_decode(self, max_bs, {phases!r})
++        self.cuda_graph_attn_logits = torch.zeros(
++""",
++        )
++        cap_anchor = """            self.forward_metadata = self._build_cuda_graph_forward_metadata(
++                bs,
++                forward_mode,
++                spec_info,
++                swa_out_cache_loc,
++                out_cache_loc_full_physical,
++            )
++"""
++        source = replace(
++            source,
++            cap_anchor,
++            cap_anchor
++            + """            from backend_study_fa3 import update_decode as _study_update_decode
++
++            _study_update_decode(self, forward_batch)
++""",
++        )
++        rep_anchor = "            self._fill_cuda_graph_swa_out_cache_loc(forward_batch)\n"
++        source = replace(
++            source,
++            rep_anchor,
++            rep_anchor
++            + """            from backend_study_fa3 import update_decode as _study_update_decode
++
++            _study_update_decode(self, forward_batch)
++""",
++        )
++        dec_anchor = """        self.decode_attention_fwd(
++            q.view(-1, layer.tp_q_head_num, layer.qk_head_dim),
++"""
++        source = replace(
++            source,
++            dec_anchor,
++            """        if (save_kv_cache and k is not None and v is not None
++                and sinks is None and score_mod is None and aux_tensors is None):
++            from backend_study_fa3 import decode as _study_decode
++
++            accelerated = _study_decode(self, forward_batch, layer, q, k, v, o,
++                                        AttentionType.DECODER)
++            if accelerated is not None:
++                return accelerated
++
++"""
++            + dec_anchor,
++        )
++    if phases != "decode":
++        ext_anchor = """        self.extend_attention_fwd(
++            q.view(-1, layer.tp_q_head_num, layer.qk_head_dim),
++"""
++        source = replace(
++            source,
++            ext_anchor,
++            """        if (save_kv_cache and causal and k is not None and v is not None
++                and sinks is None and score_mod is None and aux_tensors is None):
++            from backend_study_fa3 import prefill as _study_prefill
++
++            accelerated = _study_prefill(self, forward_batch, layer, q, k, v, o,
++                                         AttentionType.DECODER, False)
++            if accelerated is not None:
++                return accelerated
++
++"""
++            + ext_anchor,
++        )
++    return source
++
++
++def patch_full_multi_worker(source: str) -> str:
++    """Patch Full arm's `multi_worker.py` to route mixed/private decode & extend to FA3.
++
++    Fixes the 5.6 tok/s Triton fallback bottleneck in Full's mixed_page_decode path!
++    """
++    decode_anchor = """            with layer_workspace(arena,q,backend.max_kv_splits) as work:
++                shared,separate = decode(
++                    backend,layer,plan,q,output,kcache,vcache,stock,reducers.reduce_with_lse,work,compute,reads,batch.forward_iter)
++"""
++    source = replace(
++        source,
++        decode_anchor,
++        """            with layer_workspace(arena,q,backend.max_kv_splits) as work:
++                from backend_study_fa3 import mixed_decode as _study_mixed_decode
++                from mixed_page_runtime import record as _mixed_page_record
++
++                fa3_result = _study_mixed_decode(
++                    backend, layer, plan, q, output, kcache, vcache, work, compute, reads,
++                    batch.forward_iter,
++                    arena_pipe_cls=ArenaPipe,
++                    query_scratch_fn=query_scratch,
++                    consume_shared_fn=consume_shared_decode,
++                    shared_blocks_fn=shared_blocks,
++                    history_range_usable_fn=history_range_usable,
++                    record_fn=_mixed_page_record,
++                    step_read_cls=StepRead,
++                    dispatch_profile=_HISTORY_DISPATCH_PROFILE,
++                    tp8_numerics=_TP8_NUMERICS,
++                )
++                if fa3_result is not None:
++                    shared, separate = fa3_result
++                else:
++                    shared, separate = decode(
++                        backend, layer, plan, q, output, kcache, vcache, stock,
++                        reducers.reduce_with_lse, work, compute, reads, batch.forward_iter,
++                    )
++""",
++    )
++    extend_anchor = """    else:
++        extend(backend,layer,plan,q,k,v,output,kcache,vcache,compute,reads)
++"""
++    source = replace(
++        source,
++        extend_anchor,
++        """    else:
++        from backend_study_fa3 import mixed_extend as _study_mixed_extend
++
++        if not _study_mixed_extend(
++            backend, layer, plan, batch, q, output, kcache, vcache, compute, reads,
++            arena_pipe_cls=ArenaPipe,
++            query_scratch_fn=query_scratch,
++        ):
++            extend(backend,layer,plan,q,k,v,output,kcache,vcache,compute,reads)
++""",
++    )
++    return source
++
++
++def patch_full_rolling_private(source: str) -> str:
++    """Patch single-owner `rolling_private.py` fallback so it also uses FA3."""
++    anchor = """    private_attention(backend, layer, plan, phase, q, k, v, output, kcache, vcache)
++    for span in plan.peers:
++        sl = slice(span.first, span.last)
++        if phase == "decode":
++            triton_decode(backend, layer, q[sl], output[sl], kcache, vcache,
++                          span.offsets, span.indices, span.low, span.high)
++        else:
++            triton_extend(backend, layer, q[sl], k[sl], v[sl], output[sl], kcache, vcache,
++                          span.query_offsets, span.offsets, span.indices, span.query_counts)
++"""
++    return replace(
++        source,
++        anchor,
++        """    from backend_study_fa3 import rolling_private_forward_fa3 as _study_rolling_fa3
++
++    if not _study_rolling_fa3(backend, layer, plan, batch, phase, q, output, kcache, vcache):
++        private_attention(backend, layer, plan, phase, q, k, v, output, kcache, vcache)
++        for span in plan.peers:
++            sl = slice(span.first, span.last)
++            if phase == "decode":
++                triton_decode(backend, layer, q[sl], output[sl], kcache, vcache,
++                              span.offsets, span.indices, span.low, span.high)
++            else:
++                triton_extend(backend, layer, q[sl], k[sl], v[sl], output[sl], kcache, vcache,
++                              span.query_offsets, span.offsets, span.indices, span.query_counts)
++""",
++    )
++
++
++# ---------------------------------------------------------------------------
++# 2. CUDA Graph Runners (FA3 & GDN Decode Witness + Prefill RIDs)
++# ---------------------------------------------------------------------------
++
++
++def patch_full_decode_runner(source: str, phases: str = "both", gdn_decode: bool = True) -> str:
++    if phases in {"decode", "both"}:
++        anchor = """                self.backend.capture_one(
++                    shape_key,
++                    run_once,
++                    capture_inputs=None,
++                    post_warmup_hook=post_warmup_hook,
++                )
++"""
++        source = replace(
++            source,
++            anchor,
++            """                from backend_study_fa3 import ordinary_capture as _study_capture
++
++                with _study_capture(attn_backend, shape_key, type(self.backend).__name__):
++                    self.backend.capture_one(
++                        shape_key,
++                        run_once,
++                        capture_inputs=None,
++                        post_warmup_hook=post_warmup_hook,
++                    )
++""",
++        )
++        anchor = "                output = backend.replay(self._replay_graph_key, forward_batch)\n            else:\n"
++        source = replace(
++            source,
++            anchor,
++            """                output = backend.replay(self._replay_graph_key, forward_batch)
++                from backend_study_fa3 import ordinary_replayed as _study_replayed
++
++                _study_replayed(self._replay_attn_backend(), self._replay_graph_key,
++                                forward_batch, type(backend).__name__)
++            else:
++""",
++        )
++    if gdn_decode:
++        source = _patch_gdn_decode_runner_hooks(source, missing_expr="missing_selection is not None",
++                                                backend_expr="backend")
++    return source
++
++
++def patch_stock_decode_runner(source: str, phases: str = "both", gdn_decode: bool = True) -> str:
++    if phases in {"decode", "both"}:
++        cap_anchor = """                self.backend.capture_one(
++                    shape_key,
++                    run_once,
++                    capture_inputs=None,
++                    post_warmup_hook=post_warmup_hook,
++                )
++"""
++        source = replace(
++            source,
++            cap_anchor,
++            """                from backend_study_fa3 import ordinary_capture as _study_capture
++
++                with _study_capture(attn_backend, shape_key, type(self.backend).__name__):
++                    self.backend.capture_one(
++                        shape_key,
++                        run_once,
++                        capture_inputs=None,
++                        post_warmup_hook=post_warmup_hook,
++                    )
++""",
++        )
++        rep_anchor = "            output = self.backend.replay(self._replay_graph_key, forward_batch)\n"
++        source = replace(
++            source,
++            rep_anchor,
++            rep_anchor
++            + """            from backend_study_fa3 import ordinary_replayed as _study_replayed
++
++            _study_replayed(self._replay_attn_backend(), self._replay_graph_key,
++                            forward_batch, type(self.backend).__name__)
++""",
++        )
++    if gdn_decode:
++        source = _patch_gdn_decode_runner_hooks(source, missing_expr="False",
++                                                backend_expr="self.backend")
++    return source
++
++
++def _patch_gdn_decode_runner_hooks(source: str, *, missing_expr: str, backend_expr: str) -> str:
++    fwd_anchor = """                out = forward(
++                    forward_batch.input_ids,
++                    forward_batch.positions,
++                    forward_batch,
++                    **kwargs,
++                )
++"""
++    source = replace(
++        source,
++        fwd_anchor,
++        """                from backend_study_gdn_decode import graph_capture as _study_gdn_capture
++
++                with _study_gdn_capture(self, shape_key):
++                    out = forward(
++                        forward_batch.input_ids,
++                        forward_batch.positions,
++                        forward_batch,
++                        **kwargs,
++                    )
++""",
++    )
++    post_anchor = "            output = self._process_output_after_replay(output, forward_batch)\n"
++    return replace(
++        source,
++        post_anchor,
++        post_anchor
++        + f"""            from backend_study_gdn_decode import graph_replayed as _study_gdn_replayed
++
++            _study_gdn_replayed(self, self._replay_graph_key, forward_batch,
++                                {backend_expr}, {missing_expr})
++""",
++    )
++
++
++def patch_prefill_runner(source: str) -> str:
++    anchor = "            extend_seq_lens_cpu=forward_batch.extend_seq_lens_cpu,\n"
++    return replace(source, anchor, anchor + "            rids=forward_batch.rids,\n")
++
++
++# ---------------------------------------------------------------------------
++# 3. Linear Attention (GDN): FlashInfer SM90 Indexed Decode + Prefill Witness
++# ---------------------------------------------------------------------------
++
++
++def patch_gdn_flashinfer(source: str) -> str:
++    """Enable SM90 (H200 / H20) FP32 indexed FlashInfer GDN decode without -1 aliasing."""
++    anchor = "        self.use_state_pool = sm_major >= 10\n"
++    source = replace(
++        source,
++        anchor,
++        anchor + "        self._study_sm90_indexed_decode = sm_major == 9\n",
++    )
++    return replace(
++        source,
++        """            A_log_dtype=torch.float32 if self.use_state_pool else None,
++        )
++
++        if self.use_state_pool:
++            cache_indices_fi = self._prepare_dynamic_input(
++""",
++        """            A_log_dtype=torch.float32 if self.use_state_pool or self._study_sm90_indexed_decode else None,
++        )
++
++        if self._study_sm90_indexed_decode:
++            from backend_study_gdn_decode import indexed_decode
++
++            return indexed_decode(self._decode_fn, q=query_fi, k=key_fi, v=value_fi,
++                                  a=a_fi, b=b_fi, A_log=A_log_fi, dt_bias=dt_bias_fi,
++                                  pool=ssm_states, slots=cache_indices).view(
++                1, batch_size, num_v_heads, head_v_dim
++            )
++        if self.use_state_pool:
++            cache_indices_fi = self._prepare_dynamic_input(
++""",
++    )
++
++
++def patch_gdn_backend(source: str) -> str:
++    return gdn_prefill_patch(source)
++
++
++def update_server_args(argv: list[str], *, gdn_prefill: bool = True, gdn_decode: bool = True) -> list[str]:
++    """Keep dense attention flags on `triton` (FA3 runs inside the wrapper) and switch GDN flags."""
++    updated = list(argv)
++    if gdn_prefill:
++        idx = updated.index("--linear-attn-prefill-backend")
++        updated[idx + 1] = "flashinfer"
++    if gdn_decode:
++        idx = updated.index("--linear-attn-decode-backend")
++        updated[idx + 1] = "flashinfer"
++    return updated
++
++
++# ---------------------------------------------------------------------------
++# 4. Control Plane (Full arm): Oversized Rolling Guard, FA3 Horizons & EASY-Backfilling
++# ---------------------------------------------------------------------------
++
++
++def patch_full_ceiling_guard(source: str) -> str:
++    """Patch Full arm's `ceiling_guard.py` for FA3+FlashInfer GDN control-plane stability.
++
++    Fixes two critical control-plane bugs observed on H200 FA3+FlashInfer 200-req runs:
++      1. `allow_rolling_shape`: require BOTH `running_batch.is_empty()` AND `not adder.can_run_list`
++         before admitting an oversized (`missing > GPU slab cap`) request into Host-mapped PCIe
++         streaming. Previously, when `running_batch` emptied while another request had already
++         entered `can_run_list` on the same tick, a 233k request slipped into PCIe streaming.
++      2. Scale Triton-era `BACKFILL_NS` (25 s) and `HOLD_S` (30 s) to FA3 defaults (8 s / 10 s,
++         overridable via `OSDI_BACKFILL_NS` / `OSDI_HOLD_S`) and add textbook EASY-Backfilling
++         `head_shadow_steps(head, running_batch, allocator)` so short followers can utilize idle
++         native KV slots while a long running peer physically blocks the queue head.
++    """
++    source = replace(
++        source,
++        """BACKFILL_NS = 25_000_000_000
++HOLD_S = 30""",
++        """import os as _os
++BACKFILL_NS = int(_os.environ.get("OSDI_BACKFILL_NS", str(8_000_000_000)))
++HOLD_S = float(_os.environ.get("OSDI_HOLD_S", "10"))""",
++    )
++    source = replace(
++        source,
++        """    fits = (
++        shape.missing <= cap
++        or adder.running_batch.is_empty()
++        or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
++    )""",
++        """    fits = (
++        shape.missing <= cap
++        or (adder.running_batch.is_empty() and not adder.can_run_list)
++        or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
++    )""",
++    )
++    helper = '''
++
++def head_shadow_steps(head, running_batch, allocator):
++    """Return EASY-Backfilling shadow steps before running peers free enough native pool for head.
++
++    Returns 0 whenever the currently running batch does NOT physically prevent `head`
++    from fitting natively in `allocator.size` (preserving strict anti-starvation).
++    """
++    if head is None or running_batch is None or running_batch.is_empty():
++        return 0
++    head_need = len(getattr(head, "origin_input_ids", ()))
++    if head_need <= 0 or head_need > allocator.size:
++        return 0
++    peers = []
++    total_pinned = 0
++    for req in running_batch.reqs:
++        if req is head or req.finished():
++            continue
++        kv = getattr(req, "kv", None)
++        committed = (getattr(kv, "kv_committed_len", 0) or 0) or len(getattr(req, "origin_input_ids", ()))
++        left = max(1, req.sampling_params.max_new_tokens - len(req.output_ids))
++        peers.append((left, committed))
++        total_pinned += committed
++    if allocator.size - total_pinned >= head_need:
++        return 0
++    peers.sort(key=lambda item: item[0])
++    freed = 0
++    for left, committed in peers:
++        freed += committed
++        if allocator.size - (total_pinned - freed) >= head_need:
++            return left
++    return peers[-1][0] if peers else 0
++'''
++    return source + helper
++
++
++def patch_full_rolling_capacity_cost(source: str) -> str:
++    """Scale `MAX_HOLD_S` from Triton-era 30 s to FA3-era 10 s (overridable via `OSDI_MAX_HOLD_S`)."""
++    return replace(
++        source,
++        "MAX_HOLD_S = 30.0",
++        'MAX_HOLD_S = float(os.environ.get("OSDI_MAX_HOLD_S", "10.0"))',
++    )
++
++
++def patch_full_scheduler(source: str) -> str:
++    """Patch Full arm's `scheduler.py` with TP-unanimous EASY-Backfilling shadow-time support."""
++    # 1. Reopen hard sweep when a new follower arrives while a running peer physically shadows head
++    source = replace(
++        source,
++        "                    before_deadline = time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS\n",
++        """                    before_deadline = (
++                        time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
++                        or ceiling_guard.head_shadow_steps(head, running_batch, self.token_to_kv_pool_allocator) > 0
++                    )
++""",
++    )
++    # 2. Evaluate EASY-Backfilling shadow time after BACKFILL_NS expires
++    old_head = """        tp2_head_before_deadline = True
++        for timing_position, req in enumerate(self.waiting_queue):
++            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
++                tp2_head_before_deadline = tp2_unanimous(
++                    self.tree_cache, "backfill_head_deadline",
++                    (tp2_head.rid, tp2_head_handle.attempt_id),
++                    now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
++                if not tp2_head_before_deadline:
++                    break"""
++    new_head = """        tp2_head_before_deadline = True
++        tp2_shadow_steps = 0
++        tp2_shadow_active = False
++        for timing_position, req in enumerate(self.waiting_queue):
++            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
++                tp2_head_before_deadline = tp2_unanimous(
++                    self.tree_cache, "backfill_head_deadline",
++                    (tp2_head.rid, tp2_head_handle.attempt_id),
++                    now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
++                if not tp2_head_before_deadline:
++                    tp2_shadow_steps = ceiling_guard.head_shadow_steps(
++                        tp2_head, running_batch, self.token_to_kv_pool_allocator)
++                    tp2_shadow_active = tp2_unanimous(
++                        self.tree_cache, "backfill_head_shadow",
++                        (tp2_head.rid, tp2_head_handle.attempt_id),
++                        tp2_shadow_steps > 0)
++                    if not tp2_shadow_active:
++                        break
++            if (enable_tp2_bypass and timing_position >= 1
++                    and not tp2_head_before_deadline and tp2_shadow_active):
++                req_left = max(1, req.sampling_params.max_new_tokens - len(req.output_ids))
++                shadow_ok = tp2_unanimous(
++                    self.tree_cache, "backfill_follower_shadow",
++                    (req.rid, req.cache_request_handle.attempt_id, timing_position),
++                    req_left <= int(tp2_shadow_steps * 0.8))
++                if not shadow_ok:
++                    continue"""
++    source = replace(source, old_head, new_head)
++
++    # 3. Propagate EASY-Backfilling allowance into prefetch candidate check
++    source = replace(
++        source,
++        "backfill=enable_tp2_bypass and tp2_head_before_deadline and not _osdi_chunked_active,",
++        "backfill=enable_tp2_bypass and (tp2_head_before_deadline or tp2_shadow_active) and not _osdi_chunked_active,",
++    )
++
++    # 4. Allow multi_blocked_backfill at timing_position==0 when EASY shadow is active
++    old_can_try = """                can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active
++                           and adder.new_chunked_req is None and req not in adder.can_run_list
++                           and tp2_head_before_deadline
++                           and (timing_position != 0 or now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
++                           and adder.budget_state() == AddReqResult.CONTINUE)"""
++    new_can_try = """                head_shadow = (
++                    ceiling_guard.head_shadow_steps(tp2_head, running_batch, self.token_to_kv_pool_allocator)
++                    if timing_position == 0 else 0
++                )
++                can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active
++                           and adder.new_chunked_req is None and req not in adder.can_run_list
++                           and (tp2_head_before_deadline or tp2_shadow_active)
++                           and (timing_position != 0
++                                or now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
++                                or head_shadow > 0)
++                           and adder.budget_state() == AddReqResult.CONTINUE)"""
++    return replace(source, old_can_try, new_can_try)
++
++
++def verify_repo(repo_root: Path) -> dict:
++    """Dry-run every patcher against this repository's pinned Full overlay & SGLang tarball."""
++    results = {}
++    ls = repo_root / "runtime/arms/full/overlay/worker/launch-sources"
++    sched = repo_root / "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py"
++    tar_path = repo_root / "vendor/sglang-runtime.tar.gz"
++
++    full_files = {
++        "full/triton_backend.py": (
++            (ls / "resident/triton_backend.py").read_text(),
++            lambda s: patch_full_triton_backend(s, "both"),
++        ),
++        "full/decode_cuda_graph_runner.py": (
++            (ls / "decode-graph/decode_cuda_graph_runner.py").read_text(),
++            lambda s: patch_full_decode_runner(s, "both", True),
++        ),
++        "full/multi_worker.py": (
++            (ls / "multi_worker.py").read_text(),
++            patch_full_multi_worker,
++        ),
++        "full/rolling_private.py": (
++            (ls / "rolling_private.py").read_text(),
++            patch_full_rolling_private,
++        ),
++        "full/ceiling_guard.py": (
++            (ls / "ceiling_guard.py").read_text(),
++            patch_full_ceiling_guard,
++        ),
++        "full/rolling_capacity_cost.py": (
++            (ls / "rolling_capacity_cost.py").read_text(),
++            patch_full_rolling_capacity_cost,
++        ),
++        "full/scheduler.py": (
++            sched.read_text(),
++            patch_full_scheduler,
++        ),
++    }
++    for name, (src, fn) in full_files.items():
++        patched = fn(src)
++        compile(patched, name, "exec")
++        results[name] = "ok"
++
++    tar_checks = {
++        "stock/triton_backend.py": (
++            "engine/sglang/srt/layers/attention/triton_backend.py",
++            lambda s: patch_stock_triton_backend(s, "both"),
++        ),
++        "stock/decode_cuda_graph_runner.py": (
++            "engine/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
++            lambda s: patch_stock_decode_runner(s, "both", True),
++        ),
++        "shared/prefill_cuda_graph_runner.py": (
++            "engine/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py",
++            patch_prefill_runner,
++        ),
++        "shared/gdn_backend.py": (
++            "engine/sglang/srt/layers/attention/linear/gdn_backend.py",
++            patch_gdn_backend,
++        ),
++        "shared/gdn_flashinfer.py": (
++            "engine/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py",
++            patch_gdn_flashinfer,
++        ),
++    }
++    with tarfile.open(tar_path) as tf:
++        for name, (member, fn) in tar_checks.items():
++            src = tf.extractfile(member).read().decode()
++            patched = fn(src)
++            compile(patched, name, "exec")
++            results[name] = "ok"
++
++    return results
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--verify-repo", action="store_true",
++                        help="Verify all patch anchors compile cleanly against this repo")
++    args = parser.parse_args()
++    if args.verify_repo:
++        root = Path(__file__).resolve().parents[2]
++        print(json.dumps(verify_repo(root), indent=2, sort_keys=True))
+diff --git a/backend-study/fa3-flashinfer/test_fa3_flashinfer_reference.py b/backend-study/fa3-flashinfer/test_fa3_flashinfer_reference.py
+new file mode 100644
+index 0000000..a614ff9
+--- /dev/null
++++ b/backend-study/fa3-flashinfer/test_fa3_flashinfer_reference.py
+@@ -0,0 +1,668 @@
++"""CPU & exact-SDPA math tests for the fixed FA3 + FlashInfer GDN reference code.
++
++Verifies:
++  1. Dynamic geometry on BOTH H200 TP2 27B (12Q/2KV/D256, 16 dense, 48 GDN)
++     AND H20 TP8 122B (4Q/1KV/D256, 12 dense, 36 GDN).
++  2. Ordinary-only batches STILL run FA3 even when another unrelated request is in resident.ACTIVE.
++  3. Exact mathematical parity (via reference SDPA oracle!) of:
++       - Full mixed_decode_fa3: ordinary native peers + private owner native prefix/tail
++         + direct native view + rolling Host-expanded Q4 blocks + FP32 LSE merge
++       - Full mixed_decode_fa3 with batched multi-owner shared Host-expanded blocks
++       - Full mixed_extend_fa3: ordinary peer (causal) + private owner native (causal)
++         + rolling expanded history blocks (non-causal) + FP32 LSE merge
++       - Single-owner rolling_private_forward_fa3 (both decode and extend)
++  4. SM90 FP32 indexed FlashInfer GDN decode:
++       - Dynamic TP2 (8K/24V) and TP8 (2K/8V) geometry
++       - Dummy slot 0 and repeated padding -1 never touch live state slots
++  5. Anchor verification against the real OmniKVS runtime files & sglang-runtime.tar.gz.
++"""
++
++from collections import namedtuple
++from contextlib import contextmanager
++from contextvars import ContextVar
++import math
++import os
++from pathlib import Path
++import sys
++import types
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++import torch
++
++HERE = Path(__file__).resolve().parent
++REPO_ROOT = HERE.parents[1]
++if str(HERE) not in sys.path:
++    sys.path.insert(0, str(HERE))
++
++import backend_study_fa3 as fa3
++import backend_study_gdn_decode as gdn_decode
++import backend_study_gdn_prefill as gdn_prefill
++import patch_worker
++
++
++DECODER = object()
++ShapeKey = namedtuple("ShapeKey", "size stream_idx variant_label attention_variant")
++
++
++def cpu_sdpa_fa3(*, q, k_cache, v_cache, page_table, cache_seqlens, cu_seqlens_q,
++                 max_seqlen_q, softmax_scale, causal, return_softmax_lse=False, ver=3, out=None):
++    """Exact FP32 CPU reference oracle matching sgl_kernel FA3 flash_attn_with_kvcache contract."""
++    assert ver == 3
++    total_q, q_heads, head_dim = q.shape
++    num_pages, page_size, kv_heads, v_dim = k_cache.shape
++    assert v_dim == head_dim and q_heads % kv_heads == 0
++    group = q_heads // kv_heads
++    bs = int(cache_seqlens.numel())
++    assert cu_seqlens_q.numel() == bs + 1
++
++    res = torch.empty_like(q) if out is None else out
++    lse_out = torch.empty((q_heads, total_q), dtype=torch.float32)
++
++    for row in range(bs):
++        q0 = int(cu_seqlens_q[row].item())
++        q1 = int(cu_seqlens_q[row + 1].item())
++        q_len = q1 - q0
++        kv_len = int(cache_seqlens[row].item())
++        assert q_len > 0 and kv_len > 0
++
++        n_pages = (kv_len + page_size - 1) // page_size
++        pages = page_table[row, :n_pages].long()
++        k_seq = k_cache[pages].reshape(n_pages * page_size, kv_heads, head_dim)[:kv_len].float()
++        v_seq = v_cache[pages].reshape(n_pages * page_size, kv_heads, head_dim)[:kv_len].float()
++        k_exp = k_seq.repeat_interleave(group, dim=1)  # [kv_len, q_heads, head_dim]
++        v_exp = v_seq.repeat_interleave(group, dim=1)
++
++        q_row = q[q0:q1].float()  # [q_len, q_heads, head_dim]
++        # scores: [q_heads, q_len, kv_len]
++        scores = torch.einsum("qhd,khd->hqk", q_row, k_exp) * softmax_scale
++        if causal:
++            # Bottom-right causal mask matching FlashAttention-3
++            q_pos = torch.arange(q_len)[:, None] + (kv_len - q_len)
++            k_pos = torch.arange(kv_len)[None, :]
++            mask = k_pos > q_pos
++            scores = scores.masked_fill(mask.unsqueeze(0), float("-inf"))
++        lse = torch.logsumexp(scores, dim=-1)  # [q_heads, q_len] natural log!
++        probs = torch.exp(scores - lse.unsqueeze(-1))
++        o_row = torch.einsum("hqk,khd->qhd", probs, v_exp)  # [q_len, q_heads, head_dim]
++        res[q0:q1].copy_(o_row.to(res.dtype))
++        lse_out[:, q0:q1] = lse
++
++    if return_softmax_lse:
++        return res, lse_out
++    return res
++
++
++def cpu_merge_state(prefix_output, prefix_lse, suffix_output, suffix_lse,
++                    output=None, output_lse=None):
++    """Exact CPU mirror of sglang.kernels.ops.attention.merge_state.merge_state_triton."""
++    max_lse = torch.maximum(prefix_lse, suffix_lse)
++    p = torch.exp(prefix_lse - max_lse)
++    s = torch.exp(suffix_lse - max_lse)
++    denom = p + s
++    merged_lse = torch.log(denom) + max_lse
++    merged_out = (
++        prefix_output.float() * (p / denom).unsqueeze(-1)
++        + suffix_output.float() * (s / denom).unsqueeze(-1)
++    )
++    if output is not None:
++        output.copy_(merged_out)
++    else:
++        output = merged_out
++    if output_lse is not None:
++        output_lse.copy_(merged_lse)
++    else:
++        output_lse = merged_lse
++    return output, output_lse
++
++
++def cpu_fill(lengths, offsets, pages, req_map, slots, width, seq_lens, delta, page_size):
++    lengths.copy_(seq_lens + delta)
++    offsets[0] = 0
++    offsets[1:] = lengths.cumsum(0)
++    for row, length in enumerate(lengths):
++        first_tokens = torch.arange(0, int(length), page_size)
++        pages[row, :len(first_tokens)] = req_map[slots[row], first_tokens] // page_size
++
++
++def exact_monolithic_attention(q_row, k_seq, v_seq, scale, *, causal):
++    """Ground-truth monolithic attention over concatenated [head, history, tail] tokens."""
++    q_len, q_heads, d = q_row.shape
++    kv_len, kv_heads, _ = k_seq.shape
++    group = q_heads // kv_heads
++    k_exp = k_seq.float().repeat_interleave(group, dim=1)
++    v_exp = v_seq.float().repeat_interleave(group, dim=1)
++    scores = torch.einsum("qhd,khd->hqk", q_row.float(), k_exp) * scale
++    if causal:
++        q_pos = torch.arange(q_len)[:, None] + (kv_len - q_len)
++        k_pos = torch.arange(kv_len)[None, :]
++        scores = scores.masked_fill((k_pos > q_pos).unsqueeze(0), float("-inf"))
++    probs = torch.softmax(scores, dim=-1)
++    return torch.einsum("hqk,khd->qhd", probs, v_exp)
++
++
++class FakeOwnerArena:
++    def __init__(self, q_heads, head_dim):
++        self.q_heads = q_heads
++        self.head_dim = head_dim
++        self._scratch = None
++
++    @contextmanager
++    def scratch(self, compute):
++        yield
++
++    def get_scratch(self, count):
++        if self._scratch is None or self._scratch[0].shape[1] < count:
++            self._scratch = (
++                torch.zeros((2, count, self.q_heads, self.head_dim), dtype=torch.float32),
++                torch.zeros((2, count, self.q_heads), dtype=torch.float32),
++            )
++        return self._scratch[0][:, :count], self._scratch[1][:, :count]
++
++
++class FA3MixedAndDynamicGeometryTest(unittest.TestCase):
++    def _make_backend(self, q_heads, kv_heads, dense_layers, kcache, vcache):
++        return SimpleNamespace(
++            page_size=256, num_head=q_heads, num_kv_head=kv_heads, v_head_dim=256,
++            dcp_size=1, use_mla=False, enable_deterministic=False,
++            use_sliding_window_kv_pool=False,
++            kv_index_translator=SimpleNamespace(is_translating=False),
++            device="cpu", max_context_len=2048,
++            req_to_token=torch.arange(2048).unsqueeze(0).expand(8, -1).clone(),
++            cuda_graph_kv_indices=object(),
++            forward_metadata=SimpleNamespace(kv_indices=None, num_kv_splits=None),
++            token_to_kv_pool=SimpleNamespace(
++                get_kv_buffer=lambda _: (kcache, vcache),
++                full_attention_layer_id_mapping={lid: i for i, lid in enumerate(dense_layers)},
++            ),
++        )
++
++    def _run_mixed_decode_math(self, q_heads, kv_heads, dense_layers):
++        """Test Full mixed_decode_fa3 with ordinary peer + private owner (native + direct + expanded)."""
++        torch.manual_seed(42)
++        P, D = 256, 256
++        scale = D ** -0.5
++        # Pool with 16 pages (page 0 is dummy, pages 1..15 are real)
++        kcache = torch.randn((16 * P, kv_heads, D), dtype=torch.bfloat16)
++        vcache = torch.randn((16 * P, kv_heads, D), dtype=torch.bfloat16)
++        backend = self._make_backend(q_heads, kv_heads, dense_layers, kcache, vcache)
++        layer = SimpleNamespace(layer_id=dense_layers[-1], scaling=scale)
++
++        # Row 0: ordinary native peer using physical pages [2, 5] + 17 tokens on page 6 (len=529)
++        peer_slots = torch.cat((
++            torch.arange(2 * P, 3 * P),
++            torch.arange(5 * P, 6 * P),
++            torch.arange(6 * P, 6 * P + 17),
++        ))
++        # Row 1: private owner with:
++        #   - native head: page 1 (256 tokens)
++        #   - direct native view block: pages [3, 4] (512 tokens)
++        #   - Host-expanded Q4 blocks: 2 rolling chunks of [2 pages, 1 page] (768 tokens total)
++        #   - native tail: page 7 + 33 tokens on page 8 (289 tokens)
++        priv_native_slots = torch.cat((
++            torch.arange(1 * P, 2 * P),
++            torch.arange(7 * P, 8 * P),
++            torch.arange(8 * P, 8 * P + 33),
++        ))
++        direct_slots = torch.cat((torch.arange(3 * P, 4 * P), torch.arange(4 * P, 5 * P)))
++        exp_k1 = torch.randn((2, P, kv_heads, D), dtype=torch.bfloat16)
++        exp_v1 = torch.randn((2, P, kv_heads, D), dtype=torch.bfloat16)
++        exp_k2 = torch.randn((1, P, kv_heads, D), dtype=torch.bfloat16)
++        exp_v2 = torch.randn((1, P, kv_heads, D), dtype=torch.bfloat16)
++
++        arena = FakeOwnerArena(q_heads, D)
++        priv_obj = {
++            "id": "priv-0",
++            "layers": list(dense_layers),
++            "arena_owner": arena,
++            "shape": SimpleNamespace(head=P, missing=5 * P, missing_pages=5, endpoint=6 * P),
++            "strict_multi_steps": {"decode": 1},
++        }
++
++        class FakeArenaPipe:
++            def __init__(self, obj, compute, reads, **kwargs):
++                pass
++
++            @contextmanager
++            def attention_blocks(self, layer_idx, dtype, *, direct=False, page_plan=False):
++                assert page_plan is False
++                yield [
++                    (2, None, direct_slots, None),
++                    (2, (exp_k1, exp_v1), None, None),
++                    (1, (exp_k2, exp_v2), None, None),
++                ]
++
++        row0 = SimpleNamespace(slot=0, obj=None, indices=peer_slots, native_prefix_pages=0, borrowed=None)
++        row1 = SimpleNamespace(slot=1, obj=priv_obj, indices=priv_native_slots, native_prefix_pages=0, borrowed=None)
++        plan = SimpleNamespace(
++            rows=(row0, row1),
++            local_slots=torch.arange(32 * P, dtype=torch.int32),
++            block_offsets={1: None, 2: None},
++            step_reads=(),
++            history_range=None,
++        )
++
++        q = torch.randn((2, q_heads, D), dtype=torch.bfloat16)
++        out = torch.empty_like(q)
++        workspace = (
++            torch.zeros((8, q_heads, D), dtype=torch.float32),
++            torch.zeros((8, q_heads), dtype=torch.float32),
++            torch.zeros((2, 1024), dtype=torch.int64),
++        )
++        recorded = []
++        trace = Mock()
++
++        with (patch.object(fa3, "_kernel", return_value=cpu_sdpa_fa3),
++              patch.object(fa3, "_merge_state", return_value=cpu_merge_state),
++              patch.object(fa3, "_event", trace)):
++            shared, separate = fa3.mixed_decode(
++                backend, layer, plan, q, out, kcache, vcache, workspace, None, [0, 0, 0, 0], 1,
++                arena_pipe_cls=FakeArenaPipe,
++                query_scratch_fn=lambda owner, cnt: owner.get_scratch(cnt),
++                consume_shared_fn=None,
++                shared_blocks_fn=lambda _: (),
++                history_range_usable_fn=lambda *_: False,
++                record_fn=lambda *a: recorded.append(a),
++                step_read_cls=type("StepRead", (), {}),
++            )
++
++        self.assertEqual((shared, separate), (0, 1))
++        self.assertEqual(len(recorded), 1)
++        trace.assert_called_once()
++        self.assertEqual(trace.call_args.args[0], "backend_study_fa3_private_decode_enqueued")
++
++        # Verify Row 0 (ordinary peer) matches exact monolithic attention
++        ref0 = exact_monolithic_attention(q[0:1], kcache[peer_slots], vcache[peer_slots], scale, causal=False)
++        self.assertLess((out[0:1].float() - ref0).abs().max().item(), 2e-2)
++
++        # Verify Row 1 (private owner across native + direct + 2 expanded chunks) matches exact monolithic attention
++        full_k1 = torch.cat((
++            kcache[priv_native_slots],
++            kcache[direct_slots],
++            exp_k1.view(-1, kv_heads, D),
++            exp_k2.view(-1, kv_heads, D),
++        ), dim=0)
++        full_v1 = torch.cat((
++            vcache[priv_native_slots],
++            vcache[direct_slots],
++            exp_v1.view(-1, kv_heads, D),
++            exp_v2.view(-1, kv_heads, D),
++        ), dim=0)
++        ref1 = exact_monolithic_attention(q[1:2], full_k1, full_v1, scale, causal=False)
++        max_err = (out[1:2].float() - ref1).abs().max().item()
++        rel_err = ((out[1:2].float() - ref1).norm() / ref1.norm().clamp_min(1e-6)).item()
++        self.assertLess(max_err, 2e-2)
++        self.assertLess(rel_err, 1e-2)
++
++    def test_mixed_decode_exact_math_tp2_27b_and_tp8_122b(self):
++        # H200 TP2 Qwen3.8-27B geometry
++        self._run_mixed_decode_math(12, 2, tuple(range(3, 64, 4)))
++        # H20 TP8 Qwen3.5-122B-A10B geometry
++        self._run_mixed_decode_math(4, 1, tuple(range(3, 48, 4)))
++
++    def test_mixed_extend_exact_causal_and_noncausal_history_math(self):
++        """Test Full mixed_extend_fa3: ordinary peer (causal) + private owner (native causal + history non-causal)."""
++        torch.manual_seed(123)
++        P, D, QH, H = 256, 256, 4, 1  # H20 TP8 122B geometry
++        dense_layers = tuple(range(3, 48, 4))
++        scale = D ** -0.5
++
++        kcache = torch.randn((16 * P, H, D), dtype=torch.bfloat16)
++        vcache = torch.randn((16 * P, H, D), dtype=torch.bfloat16)
++        backend = self._make_backend(QH, H, dense_layers, kcache, vcache)
++        layer = SimpleNamespace(layer_id=dense_layers[-1], scaling=scale)
++
++        # Row 0: ordinary peer, prefix = page 2 (256), new = 5 tokens at page 3[0:5]
++        peer_prefix = torch.arange(2 * P, 3 * P)
++        peer_new = torch.arange(3 * P, 3 * P + 5)
++
++        # Row 1: private owner, native head = page 1 (256), native tail prefix = page 4[0:10],
++        #        new suffix = page 4[10:17] (7 new tokens), compressed history = 2 pages (512 tokens)
++        priv_prefix = torch.cat((torch.arange(1 * P, 2 * P), torch.arange(4 * P, 4 * P + 10)))
++        priv_new = torch.arange(4 * P + 10, 4 * P + 17)
++        hist_k = torch.randn((2, P, H, D), dtype=torch.bfloat16)
++        hist_v = torch.randn((2, P, H, D), dtype=torch.bfloat16)
++
++        out_cache_loc = torch.cat((peer_new, priv_new))
++        batch = SimpleNamespace(out_cache_loc=out_cache_loc)
++        arena = FakeOwnerArena(QH, D)
++        priv_obj = {
++            "id": "priv-ext",
++            "layers": list(dense_layers),
++            "arena_owner": arena,
++        }
++
++        class FakeExtendPipe:
++            def __init__(self, obj, compute, reads):
++                pass
++
++            @contextmanager
++            def blocks(self, layer_idx):
++                yield [(2, (hist_k, hist_v))]
++
++        row0 = SimpleNamespace(slot=0, obj=None, low=0, high=5, indices=peer_prefix)
++        row1 = SimpleNamespace(slot=1, obj=priv_obj, low=5, high=12, indices=priv_prefix)
++        plan = SimpleNamespace(rows=(row0, row1), block_offsets={2: None})
++
++        q = torch.randn((12, QH, D), dtype=torch.bfloat16)
++        out = torch.empty_like(q)
++
++        with (patch.object(fa3, "_kernel", return_value=cpu_sdpa_fa3),
++              patch.object(fa3, "_merge_state", return_value=cpu_merge_state),
++              patch.object(fa3, "_event")):
++            ok = fa3.mixed_extend(
++                backend, layer, plan, batch, q, out, kcache, vcache, None, [0, 0, 0, 0],
++                arena_pipe_cls=FakeExtendPipe,
++                query_scratch_fn=lambda owner, cnt: owner.get_scratch(cnt),
++            )
++        self.assertTrue(ok)
++
++        # Ground truth Row 0: [peer_prefix, peer_new] with causal=True
++        ref0 = exact_monolithic_attention(
++            q[0:5],
++            kcache[torch.cat((peer_prefix, peer_new))],
++            vcache[torch.cat((peer_prefix, peer_new))],
++            scale,
++            causal=True,
++        )
++        self.assertLess((out[0:5].float() - ref0).abs().max().item(), 2e-2)
++
++        # Ground truth Row 1: ALL history precedes ALL queries, so ordering [history, priv_prefix, priv_new]
++        # with bottom-right causal=True matches mathematically!
++        full_k1 = torch.cat((hist_k.view(-1, H, D), kcache[priv_prefix], kcache[priv_new]), dim=0)
++        full_v1 = torch.cat((hist_v.view(-1, H, D), vcache[priv_prefix], vcache[priv_new]), dim=0)
++        ref1 = exact_monolithic_attention(q[5:12], full_k1, full_v1, scale, causal=True)
++        self.assertLess((out[5:12].float() - ref1).abs().max().item(), 2e-2)
++
++    def test_ordinary_batch_runs_fa3_even_when_unrelated_private_active(self):
++        """Regression test: resident.ACTIVE having slot 9 must NOT block ordinary batch [0, 1] from FA3."""
++        P, D, QH, H = 256, 256, 4, 1
++        dense_layers = tuple(range(3, 48, 4))
++        kcache = torch.randn((8 * P, H, D), dtype=torch.bfloat16)
++        vcache = torch.randn((8 * P, H, D), dtype=torch.bfloat16)
++        backend = self._make_backend(QH, H, dense_layers, kcache, vcache)
++        backend.max_context_len = 512
++        backend.req_to_token = torch.stack((
++            torch.arange(1 * P, 3 * P),
++            torch.arange(3 * P, 5 * P),
++        ))
++        backend.forward_metadata = SimpleNamespace(
++            kv_indices=backend.cuda_graph_kv_indices,
++            qo_indptr=torch.tensor([0, 2, 3], dtype=torch.int32),
++        )
++        layer = SimpleNamespace(
++            tp_q_head_num=QH, tp_k_head_num=H, tp_v_head_num=H,
++            qk_head_dim=D, v_head_dim=D, k_scale=None, v_scale=None,
++            attn_type=DECODER, is_cross_attention=False, sliding_window_size=-1,
++            logit_cap=0, xai_temperature_len=-1, layer_id=3, scaling=D ** -0.5,
++        )
++        fake_resident = SimpleNamespace(ACTIVE={9: {"id": "unrelated-private"}}, write=Mock())
++        fake_missing = SimpleNamespace(
++            CAPTURE_MISSING=ContextVar("cap", default=False),
++            REPLAY_MISSING=ContextVar("rep", default=None),
++        )
++        q = torch.randn((2, QH * D), dtype=torch.bfloat16)
++        kv = torch.randn((2, H, D), dtype=torch.bfloat16)
++        out = torch.empty_like(q)
++        decode_batch = SimpleNamespace(
++            batch_size=2, spec_info=None,
++            forward_mode=SimpleNamespace(name="DECODE", is_decode=lambda: True),
++            req_pool_indices=torch.tensor([0, 1]),
++            req_pool_indices_cpu=torch.tensor([0, 1]),
++            seq_lens=torch.tensor([257, 10]),
++            rids=["ord-a", "ord-b"],
++        )
++        with (patch.dict(sys.modules, {"resident": fake_resident, "missing_decode_graph": fake_missing}),
++              patch.object(fa3, "_fill_metadata", return_value=cpu_fill),
++              patch.object(fa3, "_kernel", return_value=cpu_sdpa_fa3),
++              patch.object(torch.cuda, "is_current_stream_capturing", return_value=False)):
++            fa3.init_decode(backend, 4, "both")
++            fa3.update_decode(backend, decode_batch)
++            res = fa3.decode(backend, decode_batch, layer, q, kv, kv, out, DECODER)
++            self.assertIs(res, out)
++
++            # Prefill ordinary batch while slot 9 is in resident.ACTIVE
++            ext_batch = SimpleNamespace(
++                batch_size=2, spec_info=None,
++                forward_mode=SimpleNamespace(name="EXTEND", is_decode=lambda: False),
++                req_pool_indices=torch.tensor([0, 1]),
++                req_pool_indices_cpu=torch.tensor([0, 1]),
++                seq_lens=torch.tensor([258, 11]),
++                rids=["ord-a", "ord-b"],
++                extend_seq_lens_cpu=[2, 1],
++                extend_prefix_lens_cpu=[256, 10],
++            )
++            q_ext = torch.randn((3, QH * D), dtype=torch.bfloat16)
++            kv_ext = torch.randn((3, H, D), dtype=torch.bfloat16)
++            out_ext = torch.empty_like(q_ext)
++            res_ext = fa3.prefill(backend, ext_batch, layer, q_ext, kv_ext, kv_ext, out_ext, DECODER, True)
++            self.assertIs(res_ext, out_ext)
++
++    def test_mixed_decode_batched_shared_multi_owner_exact_math(self):
++        """Verify batched FA3 attend_partial_rows for 2 private owners sharing a Host Q4 block + 1 peer."""
++        torch.manual_seed(99)
++        P, D, QH, H = 256, 256, 4, 1
++        dense_layers = tuple(range(3, 48, 4))
++        scale = D ** -0.5
++        kcache = torch.randn((16 * P, H, D), dtype=torch.bfloat16)
++        vcache = torch.randn((16 * P, H, D), dtype=torch.bfloat16)
++        backend = self._make_backend(QH, H, dense_layers, kcache, vcache)
++        layer = SimpleNamespace(layer_id=dense_layers[-1], scaling=scale)
++
++        peer_slots = torch.arange(2 * P, 3 * P + 13)
++        priv0_native = torch.cat((torch.arange(1 * P, 2 * P), torch.arange(5 * P, 5 * P + 21)))
++        priv1_native = torch.cat((torch.arange(1 * P, 2 * P), torch.arange(6 * P, 6 * P + 19)))
++        shared_k = torch.randn((2, P, H, D), dtype=torch.bfloat16)
++        shared_v = torch.randn((2, P, H, D), dtype=torch.bfloat16)
++
++        arena0, arena1 = FakeOwnerArena(QH, D), FakeOwnerArena(QH, D)
++        proof0, proof1 = SimpleNamespace(rid="p0"), SimpleNamespace(rid="p1")
++        obj0 = {
++            "id": "p0", "layers": list(dense_layers), "arena_owner": arena0,
++            "shape": SimpleNamespace(head=P, missing=2 * P, missing_pages=2, endpoint=3 * P),
++            "host_read_proof": proof0, "strict_multi_steps": {"decode": 1},
++        }
++        obj1 = {
++            "id": "p1", "layers": list(dense_layers), "arena_owner": arena1,
++            "shape": SimpleNamespace(head=P, missing=2 * P, missing_pages=2, endpoint=3 * P),
++            "host_read_proof": proof1, "strict_multi_steps": {"decode": 1},
++        }
++        group = SimpleNamespace(owners=(proof0, proof1), begin=1, end=3, layers=list(dense_layers))
++
++        class FakePipe:
++            def __init__(self, *args, **kwargs):
++                pass
++
++        @contextmanager
++        def fake_consume_shared(grp, live, *, attend_rows, **kwargs):
++            def consumer(layer_idx, q_in, accum_in, lse_in):
++                attend_rows(2, (shared_k, shared_v))
++            yield consumer
++
++        rows = (
++            SimpleNamespace(slot=0, obj=None, indices=peer_slots, native_prefix_pages=0, borrowed=None),
++            SimpleNamespace(slot=1, obj=obj0, indices=priv0_native, native_prefix_pages=0, borrowed=None),
++            SimpleNamespace(slot=2, obj=obj1, indices=priv1_native, native_prefix_pages=0, borrowed=None),
++        )
++        plan = SimpleNamespace(
++            rows=rows, local_slots=torch.arange(32 * P, dtype=torch.int32),
++            block_offsets={2: None}, step_reads=(group,), history_range=None,
++        )
++        q = torch.randn((3, QH, D), dtype=torch.bfloat16)
++        out = torch.empty_like(q)
++        workspace = (
++            torch.zeros((8, QH, D), dtype=torch.float32),
++            torch.zeros((8, QH), dtype=torch.float32),
++            torch.zeros((2, 1024), dtype=torch.int64),
++        )
++        with (patch.object(fa3, "_kernel", return_value=cpu_sdpa_fa3),
++              patch.object(fa3, "_merge_state", return_value=cpu_merge_state),
++              patch.object(fa3, "_event")):
++            shared_cnt, sep_cnt = fa3.mixed_decode(
++                backend, layer, plan, q, out, kcache, vcache, workspace, None, [0, 0, 0, 0], 1,
++                arena_pipe_cls=FakePipe,
++                query_scratch_fn=lambda owner, cnt: owner.get_scratch(cnt),
++                consume_shared_fn=fake_consume_shared,
++                shared_blocks_fn=lambda _: (),
++                history_range_usable_fn=lambda *_: False,
++                record_fn=lambda *_: None,
++                step_read_cls=type("StepRead", (), {}),
++            )
++        self.assertEqual((shared_cnt, sep_cnt), (2, 0))
++        ref_peer = exact_monolithic_attention(q[0:1], kcache[peer_slots], vcache[peer_slots], scale, causal=False)
++        ref_p0 = exact_monolithic_attention(
++            q[1:2],
++            torch.cat((kcache[priv0_native], shared_k.view(-1, H, D))),
++            torch.cat((vcache[priv0_native], shared_v.view(-1, H, D))),
++            scale, causal=False,
++        )
++        ref_p1 = exact_monolithic_attention(
++            q[2:3],
++            torch.cat((kcache[priv1_native], shared_k.view(-1, H, D))),
++            torch.cat((vcache[priv1_native], shared_v.view(-1, H, D))),
++            scale, causal=False,
++        )
++        self.assertLess((out[0:1].float() - ref_peer).abs().max().item(), 2e-2)
++        self.assertLess((out[1:2].float() - ref_p0).abs().max().item(), 2e-2)
++        self.assertLess((out[2:3].float() - ref_p1).abs().max().item(), 2e-2)
++
++
++class GDNSM90DynamicGeometryTest(unittest.TestCase):
++    def _verify_gdn(self, k_heads, v_heads, slots_cap):
++        slots = [slots_cap - 1, 1, -1, -1, 0]
++        rows = len(slots)
++        q = torch.zeros((rows, 1, k_heads, 128), dtype=torch.bfloat16)
++        v = torch.zeros((rows, 1, v_heads, 128), dtype=torch.bfloat16)
++        a = torch.zeros((rows, 1, v_heads), dtype=torch.bfloat16)
++        pool = torch.empty((slots_cap, v_heads, 128, 128), dtype=torch.float32, device="meta")
++        states = {0: 0, 1: 10, slots_cap - 1: 20}
++
++        def kernel(**kwargs):
++            self.assertIs(kwargs["initial_state"], pool)
++            out = torch.zeros_like(v)
++            for r, s in enumerate(kwargs["initial_state_indices"].tolist()):
++                if s >= 0:
++                    states[s] += r + 1
++                    out[r].fill_(states[s])
++            return out, pool
++
++        res = gdn_decode.indexed_decode(
++            kernel, q=q, k=q, v=v, a=a, b=a,
++            A_log=torch.zeros(v_heads), dt_bias=torch.zeros(v_heads),
++            pool=pool, slots=torch.tensor(slots, dtype=torch.int32),
++        )
++        self.assertEqual(states, {0: 0, 1: 12, slots_cap - 1: 21})
++        self.assertEqual(res[:, 0, 0, 0].tolist(), [21, 12, 0, 0, 0])
++
++    def test_sm90_gdn_decode_tp2_27b_and_tp8_122b(self):
++        # H200 TP2 Qwen3.8-27B: 8 K heads, 24 V heads, 198 slots
++        self._verify_gdn(8, 24, 198)
++        # H20 TP8 Qwen3.5-122B-A10B: 2 K heads, 8 V heads, 198 slots
++        self._verify_gdn(2, 8, 198)
++
++
++class ControlPlaneFA3PatchTest(unittest.TestCase):
++    def _load_patched_ceiling_guard(self):
++        src = (REPO_ROOT / "runtime/arms/full/overlay/worker/launch-sources/ceiling_guard.py").read_text()
++        patched = patch_worker.patch_full_ceiling_guard(src)
++        ns = {}
++        # Provide minimal rolling_capacity_cost & full_tp stubs for isolated unit execution
++        fake_cost = types.ModuleType("rolling_capacity_cost")
++        fake_cost._prices = None
++        fake_cost.MIN_RELATIVE_SAVING = 0.15
++        fake_tp = types.ModuleType("full_tp")
++        fake_tp.request = lambda req: req.rid
++        fake_tp.unanimous = lambda _tag, _scope, val: bool(val)
++        old_cost = sys.modules.get("rolling_capacity_cost")
++        old_tp = sys.modules.get("full_tp")
++        sys.modules["rolling_capacity_cost"] = fake_cost
++        sys.modules["full_tp"] = fake_tp
++        try:
++            exec(compile(patched, "ceiling_guard_patched.py", "exec"), ns)
++        finally:
++            if old_cost is None:
++                sys.modules.pop("rolling_capacity_cost", None)
++            else:
++                sys.modules["rolling_capacity_cost"] = old_cost
++            if old_tp is None:
++                sys.modules.pop("full_tp", None)
++            else:
++                sys.modules["full_tp"] = old_tp
++        return ns
++
++    def test_allow_rolling_shape_blocks_oversized_when_can_run_list_nonempty(self):
++        ns = self._load_patched_ceiling_guard()
++        old_cap = os.environ.get("OSDI_SLAB_ROLLING_MAX_TOKENS")
++        old_tp = sys.modules.get("full_tp")
++        fake_tp = types.ModuleType("full_tp")
++        fake_tp.request = lambda req: req.rid
++        fake_tp.unanimous = lambda _tag, _scope, val: bool(val)
++        sys.modules["full_tp"] = fake_tp
++        os.environ["OSDI_SLAB_ROLLING_MAX_TOKENS"] = "32768"
++        try:
++            req = types.SimpleNamespace(rid="req-o128")
++            shape = types.SimpleNamespace(head=0, missing=233472)
++            emitted = []
++            emit = lambda name, **kw: emitted.append((name, kw))
++            # running_batch empty, but can_run_list already holds another req on the same tick -> MUST REJECT!
++            adder_busy = types.SimpleNamespace(
++                running_batch=types.SimpleNamespace(is_empty=lambda: True),
++                can_run_list=[object()],
++            )
++            self.assertFalse(ns["allow_rolling_shape"](adder_busy, req, shape, emit))
++            self.assertEqual(emitted[-1][1]["reason"], "exceeds_gpu_slab_rolling_cap")
++            # Both running_batch and can_run_list empty -> liveness fallback still allowed
++            adder_empty = types.SimpleNamespace(
++                running_batch=types.SimpleNamespace(is_empty=lambda: True),
++                can_run_list=[],
++            )
++            self.assertTrue(ns["allow_rolling_shape"](adder_empty, req, shape, emit))
++        finally:
++            if old_tp is None:
++                sys.modules.pop("full_tp", None)
++            else:
++                sys.modules["full_tp"] = old_tp
++            if old_cap is None:
++                os.environ.pop("OSDI_SLAB_ROLLING_MAX_TOKENS", None)
++            else:
++                os.environ["OSDI_SLAB_ROLLING_MAX_TOKENS"] = old_cap
++
++    def test_head_shadow_steps_easy_backfilling(self):
++        ns = self._load_patched_ceiling_guard()
++        allocator = types.SimpleNamespace(size=393216)
++        head = types.SimpleNamespace(origin_input_ids=[0] * 234880)
++        # Long peer o009-i13 (180k committed, 11000 left) physically blocks 235k head (393k - 180k = 213k < 235k)
++        long_peer = types.SimpleNamespace(
++            finished=lambda: False,
++            kv=types.SimpleNamespace(kv_committed_len=180000),
++            origin_input_ids=[0] * 166208,
++            sampling_params=types.SimpleNamespace(max_new_tokens=13753),
++            output_ids=[0] * 2753,
++        )
++        short_peer = types.SimpleNamespace(
++            finished=lambda: False,
++            kv=types.SimpleNamespace(kv_committed_len=104000),
++            origin_input_ids=[0] * 104000,
++            sampling_params=types.SimpleNamespace(max_new_tokens=500),
++            output_ids=[0] * 100,
++        )
++        rb_blocked = types.SimpleNamespace(is_empty=lambda: False, reqs=[long_peer, short_peer])
++        self.assertEqual(ns["head_shadow_steps"](head, rb_blocked, allocator), 11000)
++        # Once only short_peer (104k) remains, 393k - 104k = 289k >= 235k -> shadow is 0 (no bypass past deadline!)
++        rb_fits = types.SimpleNamespace(is_empty=lambda: False, reqs=[short_peer])
++        self.assertEqual(ns["head_shadow_steps"](head, rb_fits, allocator), 0)
++        # Default FA3 horizons
++        self.assertEqual(ns["BACKFILL_NS"], 8_000_000_000)
++        self.assertEqual(ns["HOLD_S"], 10.0)
++
++
++class RepoPatchAnchorTest(unittest.TestCase):
++    def test_all_patch_anchors_match_and_compile_against_omnikvs_repo(self):
++        results = patch_worker.verify_repo(REPO_ROOT)
++        self.assertEqual(len(results), 12)
++        self.assertTrue(all(v == "ok" for v in results.values()))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/backend_gpu_probe.py b/backend_gpu_probe.py
+new file mode 100644
+index 0000000..9bf11c1
+--- /dev/null
++++ b/backend_gpu_probe.py
+@@ -0,0 +1,37 @@
++"""Pre-model real FA3 and indexed GDN smoke including padding and CUDA Graph."""
++import json,os
++from pathlib import Path
++import torch
++from backend_study_fa3 import _call_fa3_raw
++from backend_study_gdn_decode import indexed_decode
++from sglang.srt.layers.attention.linear.kernels.gdn_flashinfer import _get_flashinfer_gdn_kernels
++available,prefill,mtp,decode,mtpbf16=_get_flashinfer_gdn_kernels()
++assert available and callable(prefill) and callable(decode)
++torch.manual_seed(42)
++device='cuda';dtype=torch.bfloat16
++q=torch.randn(2,4,256,device=device,dtype=dtype);k=torch.randn(1,256,1,256,device=device,dtype=dtype);v=torch.randn_like(k)
++pages=torch.zeros((1,1),device=device,dtype=torch.int32);lens=torch.tensor([8],device=device,dtype=torch.int32);offs=torch.tensor([0,2],device=device,dtype=torch.int32)
++actual=_call_fa3_raw(q,k,v,pages,lens,offs,2,256**-0.5,causal=False)
++qq=q.permute(1,0,2).float();kk=k[0,:8].transpose(0,1).repeat_interleave(4,0).float();vv=v[0,:8].transpose(0,1).repeat_interleave(4,0).float()
++ref=torch.nn.functional.scaled_dot_product_attention(qq,kk,vv).permute(1,0,2).to(dtype)
++assert torch.isfinite(actual).all()
++torch.testing.assert_close(actual,ref,atol=0.01,rtol=0.02)
++fa3_error=float((actual.float()-ref.float()).abs().max())
++rows=5;qg=torch.randn(rows,1,2,128,device=device,dtype=dtype);kg=torch.randn_like(qg);vg=torch.randn(rows,1,8,128,device=device,dtype=dtype)
++a=torch.zeros(rows,1,8,device=device,dtype=dtype);b=torch.zeros_like(a);A=torch.zeros(8,device=device,dtype=torch.float32);dt=torch.zeros_like(A)
++initial=torch.randn(4,8,128,128,device=device,dtype=torch.float32)*.01;pool=initial.clone();slots=torch.tensor([3,1,-1,-1,0],device=device,dtype=torch.int32)
++def call():return indexed_decode(decode,q=qg,k=kg,v=vg,a=a,b=b,A_log=A,dt_bias=dt,pool=pool,slots=slots)
++result=call();torch.cuda.synchronize();assert torch.isfinite(result[:2]).all();assert torch.equal(pool[[0,2]],initial[[0,2]])
++refpool=initial.clone();single=indexed_decode(decode,q=qg[:2].contiguous(),k=kg[:2].contiguous(),v=vg[:2].contiguous(),a=a[:2].contiguous(),b=b[:2].contiguous(),A_log=A,dt_bias=dt,pool=refpool,slots=slots[:2].contiguous());torch.cuda.synchronize()
++torch.testing.assert_close(result[:2],single,atol=.002,rtol=.02);torch.testing.assert_close(pool,refpool,atol=1e-5,rtol=1e-5)
++# Warm on another stream before capture, then reset state outside graph.
++stream=torch.cuda.Stream();stream.wait_stream(torch.cuda.current_stream())
++with torch.cuda.stream(stream):call();call()
++torch.cuda.current_stream().wait_stream(stream);torch.cuda.synchronize();pool.copy_(initial)
++graph=torch.cuda.CUDAGraph()
++with torch.cuda.graph(graph):gr=call()
++pool.copy_(initial);graph.replay();torch.cuda.synchronize()
++assert torch.equal(pool[[0,2]],initial[[0,2]])
++torch.testing.assert_close(pool,refpool,atol=1e-5,rtol=1e-5);torch.testing.assert_close(gr[:2],single,atol=.002,rtol=.02)
++r={'pass':True,'sm':torch.cuda.get_device_capability(),'fa3_max_abs_vs_fp32_sdpa_bf16':fa3_error,'gdn_padding_state_untouched':True,'gdn_padded_vs_unpadded_agree':True,'gdn_cuda_graph_replay_pass':True,'scope':'tiny kernel probe, not 122B end-to-end qualification','cutlass_pythonpath':os.environ.get('PYTHONPATH')}
++Path('/run/osdi/backend-gpu-probe.json').write_text(json.dumps(r,indent=2));print(json.dumps(r),flush=True)
+diff --git a/backend_integration.py b/backend_integration.py
+new file mode 100644
+index 0000000..12455fd
+--- /dev/null
++++ b/backend_integration.py
+@@ -0,0 +1,43 @@
++"""Apply the pinned reference to an exclusively materialized worker, before resealing."""
++from pathlib import Path
++import hashlib,json,shutil,sys
++HERE=Path(__file__).resolve().parent
++REF=HERE/'backend-study/fa3-flashinfer'
++sys.path.insert(0,str(REF))
++import patch_worker as p
++update_server_args=p.update_server_args
++
++def patch_materialized(work, arm, destination):
++    site=work/'env/sglang/lib/python3.12/site-packages/sglang/srt'
++    launch=work/'worker/launch-sources'
++    edits=[]
++    if arm=='full':
++        edits += [(site/'layers/attention/triton_backend.py',p.patch_full_triton_backend),
++                  (site/'model_executor/runner/decode_cuda_graph_runner.py',p.patch_full_decode_runner),
++                  (launch/'resident/triton_backend.py',p.patch_full_triton_backend),
++                  (launch/'decode-graph/decode_cuda_graph_runner.py',p.patch_full_decode_runner),
++                  (launch/'multi_worker.py',p.patch_full_multi_worker),
++                  (launch/'rolling_private.py',p.patch_full_rolling_private),
++                  (launch/'ceiling_guard.py',p.patch_full_ceiling_guard),
++                  (launch/'rolling_capacity_cost.py',p.patch_full_rolling_capacity_cost),
++                  (site/'managers/scheduler.py',p.patch_full_scheduler)]
++    else:
++        edits += [(site/'layers/attention/triton_backend.py',p.patch_stock_triton_backend),
++                  (site/'model_executor/runner/decode_cuda_graph_runner.py',p.patch_stock_decode_runner)]
++    edits += [(site/'model_executor/runner/prefill_cuda_graph_runner.py',p.patch_prefill_runner),
++              (site/'layers/attention/linear/gdn_backend.py',p.patch_gdn_backend),
++              (site/'layers/attention/linear/kernels/gdn_flashinfer.py',p.patch_gdn_flashinfer)]
++    hashes=[]
++    for path,fn in edits:
++        old=path.read_text();new=fn(old);compile(new,str(path),'exec')
++        path.write_text(new)
++        hashes.append({'path':str(path.relative_to(work)),'patcher':fn.__name__,
++                       'before_sha256':hashlib.sha256(old.encode()).hexdigest(),
++                       'after_sha256':hashlib.sha256(new.encode()).hexdigest()})
++    target=work/'worker/backend-study';target.mkdir(exist_ok=False)
++    for name in ['backend_study_fa3.py','backend_study_gdn_decode.py','backend_study_gdn_prefill.py']:
++        shutil.copyfile(REF/name,target/name)
++    record={'reference':'fc8132b288ec69d19f6bf565d4bd1d5bf6311860','arm':arm,'patches':hashes,
++            'helpers':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in target.iterdir()},
++            'scope':'candidate requires GPU qualification; shared backend in all four arms; Full also includes the reference control-plane patches'}
++    (destination/'backend-patches.json').write_text(json.dumps(record,indent=2)+'\n')
+diff --git a/osdi_tp8_live.py b/osdi_tp8_live.py
+index 308810e..81f0883 100644
+--- a/osdi_tp8_live.py
++++ b/osdi_tp8_live.py
+@@ -6,7 +6,7 @@ from pathlib import Path
+ import sys
+ import time
+ 
+-from assemble import BACKENDS, write_json
++from assemble import BACKENDS, BACKEND_EXPECTATIONS, write_json
+ from osdi_tp8_geometry import MIB, profile_geometry, require, verify_pool
+ 
+ _shared_witness = None
+@@ -33,7 +33,7 @@ def record(scheduler, phase):
+     profile = json.loads(Path(os.environ["OSDI_TP8_PROFILE"]).read_text())
+     require((parallel.tp_size, parallel.attn_tp_size, args.ep_size, args.dp_size, args.pp_size)
+             == (8, 8, 1, 1, 1), "resolved serving parallel layout is not TP8/EP1/DP1/PP1")
+-    require(all(getattr(args, key) == "triton" for key in BACKENDS), "resolved backend differs from Triton")
++    require(all(getattr(args, key) == BACKEND_EXPECTATIONS[key] for key in BACKENDS), "resolved backend differs from the frozen FA3 + FlashInfer configuration")
+     verify_cpu_group(parallel.tp_group.cpu_group)
+     cache_group = scheduler.tree_cache.tp_group
+     verify_cpu_group(cache_group)
+@@ -52,7 +52,7 @@ def record(scheduler, phase):
+     require(type(attn.full_attn_backend).__name__ == "TritonAttnBackend"
+             and tuple(attn.full_attn_layers) == g.dense_ids, "actual dense backend/layer dispatch mismatch")
+     linear = attn.linear_attn_backend.linear_attn_backends
+-    require(linear.prefill.is_triton() and linear.decode.is_triton(), "actual GDN kernel dispatch mismatch")
++    require(linear.prefill.is_flashinfer() and linear.decode.is_flashinfer(), "actual GDN kernel dispatch mismatch")
+     actual_qkv = {}
+     for module in runner.model.modules():
+         if hasattr(module, "tp_q_head_num") and module.layer_id in g.dense_ids:
+@@ -164,15 +164,32 @@ def verify_native_peers(backend, layer, batch, plan, q, k, v, output):
+     tiles = md.attn_logits.new_empty((bucket, *md.attn_logits.shape[1:]))
+     norms = md.attn_lse.new_empty((bucket, *md.attn_lse.shape[1:]))
+     bases = build(offsets, indices) if eligible(backend, bucket) else None
+-    backend.decode_attention_fwd(query, k, v, answer, offsets, indices, tiles, norms, cuts,
+-                                 backend.max_kv_splits, layer.scaling, 1., 1., has_mla=False,
+-                                 use_pdl=backend.use_pdl, page_size=backend.page_size, page_bases=bases)
++    # Independent stock-CSR reconstruction, using the same FA3 backend as the
++    # ordinary-only arm. Triton bit equality is not a same-backend reference.
++    from backend_study_fa3 import _call_fa3_raw
++    page = int(backend.page_size)
++    require(page == 256, "unexpected FA3 page width")
++    page_table = torch.zeros((bucket, (max(lengths) + page - 1) // page),
++                             dtype=torch.int32, device=q.device)
++    for row_idx, length in enumerate(lengths):
++        row_slots = indices[offsets[row_idx].item():offsets[row_idx+1].item()]
++        first = row_slots[::page]
++        require(bool((first.remainder(page) == 0).all()), "unaligned stock KV page")
++        expected_slots = (first[:, None] + torch.arange(page, device=q.device)).flatten()[:length]
++        require(torch.equal(expected_slots, row_slots), "stock CSR is not page contiguous")
++        page_table[row_idx, :len(first)] = first // page
++    answer.copy_(_call_fa3_raw(query, k.view(-1, page, *k.shape[1:]),
++                             v.view(-1, page, *v.shape[1:]), page_table,
++                             torch.tensor(lengths, device=q.device, dtype=torch.int32),
++                             torch.arange(bucket + 1, device=q.device, dtype=torch.int32),
++                             1, layer.scaling, causal=True))
+     actual, expected = output[ordinary].contiguous(), answer[:real].contiguous()
+     mismatch = (actual.view(torch.int16) != expected.view(torch.int16)).flatten(1).sum(1).tolist()
+     good = not any(mismatch) and bool(torch.isfinite(actual).all())
+     resident.write("tp8_native_peer_numerics", **trace_fields(), rid=owner["id"], rids=list(rids),
+                    ordinary_rids=[rids[i] for i in ordinary], forward_iter=batch.forward_iter,
+                    layer=layer.layer_id, graph_batch_size=frame.graph_bs, stock_batch_size=bucket,
+-                   mismatched_bf16_words=mismatch, passed=good)
+-    require(good, "mixed decode ordinary outputs differ from stock Triton")
++                   mismatched_bf16_words=mismatch, passed=good, reference_backend="FA3",
++                   reference_layout="independently reconstructed stock CSR and stock padding")
++    require(good, "mixed decode ordinary outputs differ from stock FA3")
+     _shared_witness = batch.forward_iter
+diff --git a/run.py b/run.py
+index f4b63ca..aa75e33 100755
+--- a/run.py
++++ b/run.py
+@@ -17,7 +17,7 @@ import time
+ from urllib.request import urlopen
+ from uuid import uuid4
+ 
+-from assemble import BACKENDS, ENGINE, HERE, ORIGINS, PACKAGE, RUN, digest, materialize, release_signature, write_json
++from assemble import BACKEND_EXPECTATIONS, BACKENDS, ENGINE, HERE, ORIGINS, PACKAGE, RUN, digest, materialize, release_signature, write_json
+ from evidence import audit, rank_receipts, read_json, rows, wait_drain
+ from osdi_tp8_geometry import GIB, MIB, MODEL_REVISION, Geometry, profile_geometry, require
+ from prices import load_prices
+@@ -292,7 +292,9 @@ def run_preflight(args, profile):
+                        env={**full_env, "PYTHONDONTWRITEBYTECODE": "1",
+                             "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
+     with (run / "preflight.log").open("wb") as log:
+-        for argv in ([f"{PACKAGE}/runtime_check.py", "check"],
++        for argv in (["-m", "unittest", "discover", "-s", f"{PACKAGE}/backend-study/fa3-flashinfer", "-p", "test_fa3_flashinfer_reference.py", "-v"],
++                     [f"{PACKAGE}/backend_gpu_probe.py"],
++                     [f"{PACKAGE}/runtime_check.py", "check"],
+                      ["-m", "torch.distributed.run", "--standalone", "--nproc-per-node=8",
+                       f"{PACKAGE}/runtime_check.py", "nccl"]):
+             checked_worker([*common, *argv], args, log, 450)
+@@ -338,7 +340,7 @@ def wait_ready(process, run, port, profile):
+                 continue
+             ranks = rank_receipts(run)
+             require(tuple(server[k] for k in ("tp_size", "ep_size", "dp_size", "pp_size")) == (8, 1, 1, 1)
+-                    and all(server[k] == "triton" for k in BACKENDS)
++                    and all(server[k] == BACKEND_EXPECTATIONS[k] for k in BACKENDS)
+                     and server["max_total_tokens"] == profile["native_slots"], "live server config drift")
+             pids = {r["pid"] for r in ranks.values()}
+             host = {r["pid"]: r for r in rows(run / "host-compression.jsonl", live=True)
+diff --git a/runtime_check.py b/runtime_check.py
+index 6c154e4..f8da543 100644
+--- a/runtime_check.py
++++ b/runtime_check.py
+@@ -8,7 +8,7 @@ from pathlib import Path
+ import platform
+ import sys
+ 
+-from assemble import BACKENDS, ENGINE, RUN, digest, write_json
++from assemble import BACKEND_EXPECTATIONS, BACKENDS, ENGINE, RUN, digest, write_json
+ from osdi_tp8_geometry import require
+ 
+ 
+@@ -34,7 +34,7 @@ def cli_parser(argv, *, resolve=False, construct=False):
+     result = {key: getattr(parsed, key) for key in keys}
+     require(tuple(result[k] for k in ("tp_size", "ep_size", "pp_size", "dp_size", "attn_cp_size")) == (8, 1, 1, 1, 1)
+             and not result["enable_dp_attention"], "actual CLI topology drift")
+-    require(all(result[key] == "triton" for key in BACKENDS), "actual CLI backend drift")
++    require(all(result[key] == BACKEND_EXPECTATIONS[key] for key in BACKENDS), "actual CLI backend drift")
+     require(result["hicache_storage_backend"] == "dynamic", "actual CLI storage backend drift")
+     return result
+ 
+@@ -194,6 +194,15 @@ def overlay():
+         policy = dict(rolling_owners=ceiling_guard.owner_limit(), mixed_graph_rows=ceiling_guard.GRAPH_ROWS,
+                       wait_prices_loaded=ceiling_guard.WAIT_PRICES is not None)
+         modules += (ceiling_guard, missing_decode_graph, multi_worker, resident)
++    # Check imported package files, not an inactive launch-source duplicate.
++    from sglang.srt.layers.attention import triton_backend as actual_dense
++    from sglang.srt.model_executor.runner import decode_cuda_graph_runner as actual_graph
++    dense_source = Path(actual_dense.__file__).read_text()
++    graph_source = Path(actual_graph.__file__).read_text()
++    require(all(x in dense_source for x in ("_study_init_decode", "_study_prefill", "_study_decode"))
++            and all(x in graph_source for x in ("_study_capture", "_study_replayed")),
++            "imported Dense/graph package lacks FA3 patch (inactive copy is insufficient)")
++    modules += (actual_dense, actual_graph)
+     paths = {m.__name__: Path(m.__file__).relative_to("/work").as_posix() for m in modules}
+     if manifest["arm"] == "full":
+         require(paths["missing_decode_graph"] ==

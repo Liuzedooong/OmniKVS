@@ -1,0 +1,26 @@
+--- v05/workload.py
++++ v05-harness-r1/workload.py
+@@ -82,7 +82,7 @@
+             self.events[name] = {"start": start / 1e9}
+         tokens, count, meta, terminal, first, cache = [], 0, None, None, None, {}
+         receipt = sha256()
+-        with path.open("wb") as log, urlopen(request, timeout=300) as reply:
++        with path.open("wb") as log, urlopen(request, timeout=None) as reply:
+             for line in reply:
+                 log.write(line)
+                 receipt.update(line)
+@@ -350,12 +350,10 @@
+         pending = remaining
+         delay = None if next_due is None else max(0, start + next_due - monotonic())
+         if running:
+-            timeout = 0.01 if waiting_live_edge else 420
++            timeout = 0.01 if waiting_live_edge else None
+             if delay is not None:
+-                timeout = min(timeout, delay)
++                timeout = delay if timeout is None else min(timeout, delay)
+             completed, _ = await_any(running.values(), timeout=timeout, return_when=FIRST_COMPLETED)
+-            if not completed and timeout == 420:
+-                raise TimeoutError("replay stopped receiving completions")
+         elif delay is not None:
+             sleep(delay)
+         else:

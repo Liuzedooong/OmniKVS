@@ -1,0 +1,108 @@
+{
+  "status": "accepted",
+  "accepted_beijing": "2026-12-03T23:37:25.160881+08:00",
+  "pages": 14,
+  "pdf_sha256": "861827c57e33c4117fd63a66952e7fba6092c63b4fd88742e5605e170eb24faf",
+  "render_dpi": 100,
+  "all_pages_visually_verified": true,
+  "pages_detail": [
+    {
+      "page": 1,
+      "render_sha256": "ba9d7fe3c4ce331f5f562926be5307dcc4d825b7d595734aad726dede24a5463",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 2,
+      "render_sha256": "cd75ccc8b3d5e6414f20b787909364c0b720e6ade224f89654ca92e923ce2310",
+      "visual_acceptance_passed": true,
+      "verification": "identical pixels to previously visually inspected final page"
+    },
+    {
+      "page": 3,
+      "render_sha256": "345f5a688f9e941ffe480a627b5b0dc12121e28b17b2e9ee6ddd37f5014882f0",
+      "visual_acceptance_passed": true,
+      "verification": "identical pixels to previously visually inspected final page"
+    },
+    {
+      "page": 4,
+      "render_sha256": "f82c9c83b684d2fcc2e401e1d7423995128952ddee51378a20a76a59c838e796",
+      "visual_acceptance_passed": true,
+      "verification": "identical pixels to previously visually inspected final page"
+    },
+    {
+      "page": 5,
+      "render_sha256": "c8b63f5829b822a69e699bdb9932aef018bec977ff91c4c7a764dd8422f2cbbd",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 6,
+      "render_sha256": "086bb1b65d94cba09a4f4737bf01f65952202cf3901f2100f8fd81d5d98bbd3e",
+      "visual_acceptance_passed": true,
+      "verification": "identical pixels to previously visually inspected final page"
+    },
+    {
+      "page": 7,
+      "render_sha256": "15f55b9d53aefdd0e81faf0b6505bc241047e1b8ab3b6de450f9b066c419a3eb",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 8,
+      "render_sha256": "873a6dc281a5e4c34f8cc807f8257e166ada87ddae6592ce66cf2c220a496776",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 9,
+      "render_sha256": "6f9ce402d5c2d68ce1f42876c67a0651f716a395594536d81d47a8e1fa372a9d",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 10,
+      "render_sha256": "055a5361c6396f248a4a8d4be7db6c27b1803b1681b7402df308e55cfadde9c8",
+      "visual_acceptance_passed": true,
+      "verification": "identical pixels to previously visually inspected final page"
+    },
+    {
+      "page": 11,
+      "render_sha256": "cc08d4d1151d32d00bfab1adcff035df19fdfa93c3ad6fb5cf03929b62f8f4da",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 12,
+      "render_sha256": "384b4a7c57d0511e71582cc87446e0dfb875c1b2d99ef060d014529bc287fe0a",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 13,
+      "render_sha256": "a57c33ea1961761bfbfaa2443f5a34a0d7ce67763e41727f2b408a83f25e4823",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    },
+    {
+      "page": 14,
+      "render_sha256": "607847803ecccb696d8844f1e6209759f60efc0af7f6aa3282ca04e201e45712",
+      "visual_acceptance_passed": true,
+      "verification": "latest render visually inspected"
+    }
+  ],
+  "science_checks": {
+    "all_four_original_log_archives_verified": true,
+    "all_624_client_request_journals_verified": true,
+    "portable_recompute_receipt": "PACKAGED_RESULTS_RECOMPUTED.json",
+    "diagnostic_rows": 468,
+    "matched_input_prefill_rows": 156,
+    "verified_effective_source_snapshots": 5,
+    "joint_price_gap_disclosed": true,
+    "as_run_not_claimed_fully_price_optimized_Full": true,
+    "rolling_overlap_not_treated_as_causal_cost": true,
+    "no_pure_GPU_phase_timing_fabricated": true,
+    "machine_snapshot_time_and_shell_vs_experiment_separated": true,
+    "all_original_28_archives_in_verified_LFS_branch": true
+  }
+}

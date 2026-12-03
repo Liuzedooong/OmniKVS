@@ -1,0 +1,74 @@
+{
+  "recorded_epoch": 1796297390.582475,
+  "routine_owner": "/root/manage_230_sol_max (GPT-6.1 Sol Max)",
+  "fault_and_full_launch_owner": "/root/fix_230_astra_max; do not alter prices or start Full before handback",
+  "quickchecks_complete": {
+    "224_strong": {
+      "queue": 449945,
+      "stage": 449946,
+      "requests": 8,
+      "output_tokens": 9382,
+      "verified": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/strong224-prefix-quickcheck-v01/QUICK_LOCAL_VERIFICATION.json"
+    },
+    "230_naive": {
+      "queue": 46471,
+      "stage": 46472,
+      "requests": 8,
+      "output_tokens": 9382,
+      "verified": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/naive230-prefix8-quickcheck-v01/QUICK_LOCAL_VERIFICATION.json"
+    }
+  },
+  "subset_wire_sha256": "8166fd3e563ecf4b06a474eb10c2f9fc356855747da0152070960817ef193c1e",
+  "comparison_outputs": [
+    "first-request-comparison.csv",
+    "\u5b9e\u6d4b\u5bf9\u7167\u6458\u8981.txt",
+    "INDEX.json"
+  ],
+  "formal_strong_complete": {
+    "node": "230",
+    "requests": 156,
+    "archive_bytes": 771755346,
+    "archive_sha256": "b2550a8260702ba85dafd4d29ba80432f27bbf826f412e933cd06807af76d344",
+    "remote_archive": "/home/shared/moccl/omnikvs-230-fa3-v05-20261203T0900Z/strong-and-preflight-harness-r1.tar.gz",
+    "all_payload_remote_sha_verified": true,
+    "all_local_payload_verification_pending": true
+  },
+  "current_price_repair": {
+    "directory": "price224-fa3-v01-r4",
+    "queue": 454763,
+    "observer": 76391,
+    "collector": 76392,
+    "local_recompute": 76393,
+    "reuses_valid_native0": "r2 native0",
+    "new_jobs_authorized_by_parent": [
+      "rolling0",
+      "rolling1",
+      "native1"
+    ],
+    "full_successor": 454764,
+    "full_archive_destination": "price224-fa3-v01-r2/archives/full156-harness-r1"
+  },
+  "backup_followers": {
+    "230_collector": 34516,
+    "230_explicit_required_archives": [
+      "strong-smoke15",
+      "strong-formal-failed-300s",
+      "strong-and-preflight-harness-r1",
+      "naive230-prefix8-failure-1796294496",
+      "naive230-prefix8-quickcheck"
+    ],
+    "230_collector_old_exit_condition": "waits canceled230Full; after required archives verified, write Strong/Naive-only completion and retire only idle collector",
+    "224_recovered_r2_collector": 66730,
+    "224_full_follower": 71080,
+    "224_full_follower_waits_for": 66730,
+    "parent_raw_naive_transfer": "parent owns; leave untouched"
+  },
+  "actual_import_fault": "queue.py shadowed Python stdlib queue; Astra repaired sys.path, preserved import revision and successful standard-library proof; no additional GPU run beyond the requested quickchecks",
+  "policy": [
+    "do not duplicate existing monitors/downloads",
+    "other chat messages queue",
+    "no new automations or agents",
+    "all actual new faults go to Astra Max",
+    "full logs/config/source/time artifacts must join four-arm Git delivery after all four finish"
+  ]
+}

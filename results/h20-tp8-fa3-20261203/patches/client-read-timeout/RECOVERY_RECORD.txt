@@ -1,0 +1,21 @@
+230 Strong 实际客户端超时修复记录（GPT-6 Astra / Max）
+
+实际故障：原 Strong 正式33912提交76、完成75；session-20-r50排队274.787s，加前向26.936s，在300s客户端读期限后服务仍计算且输出2token，客户端SSE为空。旧阶段和所有失败收据保留。
+
+修复：新source /home/local/coccl/omnikvs-h20-20261202/repo-fa3-fi-v05-harness-r1-230。与原source比较，唯一改变是workload.py：urlopen(timeout=None)；dispatch_replay无固定420s无完成截止。冻结到达/依赖/分发、模型、profile、622runtime、FA3+FlashInfer、预算和冷缓存政策不变。原7200s阶段时限仍在。补丁及sha见PATCH.diff、STARTED.json、REVISION.json。FOCUSED_CLIENT_CHECK.json为针对已发生故障的本地客户端检查，未跑GPU重复短测。
+原workload SHA bc10bae515d26f35bc7aeb8132f1f50b12cc4f71046365e0091f46cc59796aa3
+新workload SHA 0cf4ec9ef423e6132b1ac7fc803434bcd329f861e680ff749d1a7ba3ceb1f24a
+原bundle 785bfae194e8cc413afc29434a9e96ef7869c4e4d2947c6797edecb961950642
+新bundle a4e4ff222bb08312bfde5a78a2e7130bf81c9d49c6ca3926e251dea23613b3ef
+
+Strong：北京时间17:57:50从全新worker/KV/Host/SSD/compiler cache启动完整156请求，不拼接失败75条。queue39188，stage39189，client39191。输出R/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay；阶段R/stages/n230-fa3-fi-v05-strong-formal-harness-r1。原Strong15 audit真实通过，new qualification_reuse明确引用原文件SHA且new_smoke_executed=false。旧preflight按仅harness变化明确复用，未假造新预检。
+
+Full：原等待后继40782已在没有价格worker的情况下停止，原日志/记录保留。新后继42880，R/fa3-v05-full-230-harness-r1/after_strong_prices224.py，等待本次Strong。Strong结束后归档异步进行，不等待本地下载。按父任务新分工，唯一一次AB/BA标定移到224并与230 Strong重跑重叠；230不会启动这四个标定worker。收到224实测prices与FIT_EVIDENCE，再明确复用旧机制和v05实际27请求FA3证据，直接Full156，不重跑fullreference/fullpair。
+224价格交付目录R/fa3-v05-full-230-harness-r1/measured-prices-224/；prices.json、FIT_EVIDENCE.json上传后，以PRICE_DELIVERY_COMPLETE.json原子发布measurement_node=224和files各文件sha256。Full记录测价机器224。
+
+后台：旧observer93315、collector87969和其下载子进程已实查退出。新独立后台observer34515、collector34516，日志在harness-r1/monitor.log与collect.log，PID记录LOCAL_BACKGROUND_PROCESSES.json。监控根LATEST.json已改新阶段；collect仍用原verified chunks和collect-node230.lock。失败archive输出完成75为子集，以failed_run明确标记，不把失败archive的76条请求强称全部完成。完整lanes仍要求所有SSE token数及SHA吻合。
+
+旧失败归档38918已正常完成后退出；NFS strong-formal-failed-300s.tar.gz，475489033字节，SHA5e0e52d3eaabde8a7e5293bae627aecb7b7015943ad59cb899cc9cc44d889cbf。原Strong15 NFS73文件391402350字节，SHA9c5836c0b821afeace01ab46457e40cf307ef367b9fb2689c72b9fea670b911d。仅已归档的旧worker可重建SSD scratch已清除，原模型/日志/源码/失败数据全部保留。
+
+恢复确认尚待正式请求证据：必须观察超过300s首token等待仍成功的请求，或本次156完整完成；不以总时长>300s冒充首token超时已覆盖。确认后交回GPT-6.1 Sol Max持续跟进，交接不停止远端实验/本地备份。
+R=/home/local/coccl/omnikvs-h20-20261202。合法租约北京时间12月4日00:13:54。只操作230，224由父任务/Sol协调。其他聊天消息排队。

@@ -1,0 +1,46 @@
+{
+  "plan.json": {
+    "bytes": 10182,
+    "sha256": "19c9f81c596ec49238febf232526aef51ea7564e6d566003169e4247f09e7fa8"
+  },
+  "source-selection.json": {
+    "bytes": 11247,
+    "sha256": "8a455462c52f2dd2fa6f96c4d8e13e4de5d0abe89ece802b389e2ebac42c9bf3"
+  },
+  "projection.json": {
+    "bytes": 3235,
+    "sha256": "a7a6a92f039713bf3982b5c445a8ed641b0215c077aff4418d8a01dea3c74a65"
+  },
+  "verify_candidate.py": {
+    "bytes": 2361,
+    "sha256": "e548bb0201eeb73ab019257d7f11ee665aafab68a28b7232054029213d4ebe34"
+  },
+  "README.txt": {
+    "bytes": 2387,
+    "sha256": "cc725466e1081b3edd88ebb1278e68a59cf02889a51e4b95be30857a037372fc"
+  },
+  "VERIFICATION.json": {
+    "bytes": 569,
+    "sha256": "f7e76b037a4a4d2362dbc189090ba05948e2d7c2427064e0f36a8665d0548f4f"
+  },
+  "build_candidate.py": {
+    "bytes": 4069,
+    "sha256": "c3692fd2b980e3295eaef402364be54bd9e9aefa2f15cede7e13f0ce4dbb178a"
+  },
+  "wire.json": {
+    "bytes": 86475964,
+    "sha256": "f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a"
+  },
+  "frozen-builder/agentx_plan.py": {
+    "bytes": 20325,
+    "sha256": "aed6b34c14c578cb4b8b30df552e821d829acf02e732ffdd8871637a62bc440d"
+  },
+  "frozen-builder/osdi_tp8_geometry.py": {
+    "bytes": 9339,
+    "sha256": "64573863043bd92b3184eecefbb54642fc44c7416d996a492e61ae73b61d39dc"
+  },
+  "frozen-builder/config/qwen35-122b.json": {
+    "bytes": 3798,
+    "sha256": "af07d0423658865afb52bd0d6fd3c2cc45d988425b76193467fd19129655cecd"
+  }
+}

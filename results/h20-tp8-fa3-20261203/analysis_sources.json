@@ -1,0 +1,345 @@
+[
+  {
+    "arm": "raw",
+    "kind": "requests.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/requests.json",
+    "bytes": 36069,
+    "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+  },
+  {
+    "arm": "raw",
+    "kind": "outputs.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/outputs.json",
+    "bytes": 2679407,
+    "sha256": "a62f17534657fbf5a327f27e3b10fe1dfe3985106b83d5553f6753a05ec3c921"
+  },
+  {
+    "arm": "raw",
+    "kind": "profile.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/profile.json",
+    "bytes": 274,
+    "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+  },
+  {
+    "arm": "raw",
+    "kind": "launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/launch.json",
+    "bytes": 2485,
+    "sha256": "7ce4751be18d4f179f753c68b26ac2e29f2a98b77d22e694325da0fd3aa8873c"
+  },
+  {
+    "arm": "raw",
+    "kind": "command.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/command.json",
+    "bytes": 16918,
+    "sha256": "df4c2854343c6ed8675212564cd50fe1464b1e4506a336967e47595a5495c30d"
+  },
+  {
+    "arm": "raw",
+    "kind": "isolated-launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/isolated-launch.json",
+    "bytes": 16025,
+    "sha256": "5226daee72a7af8f73a75d46f435efca945a1ec309324b8c411928571f4430c7"
+  },
+  {
+    "arm": "raw",
+    "kind": "ready.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/ready.json",
+    "bytes": 130967,
+    "sha256": "aa89711f1e37019516d79c88e180b84f1b08a4142595996913a8712f36e1fc5a"
+  },
+  {
+    "arm": "raw",
+    "kind": "physical-drain.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/physical-drain.json",
+    "bytes": 25311,
+    "sha256": "0213472056eabb2d16ed76198dd011ccfb810203474208cdd335fedcf1e80828"
+  },
+  {
+    "arm": "raw",
+    "kind": "replay-arrivals.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/replay-arrivals.json",
+    "bytes": 15162,
+    "sha256": "152215180d9a0bd83a2d5f99ebd6ca45cb301151ff3ea997eb69cd97254dae6f"
+  },
+  {
+    "arm": "raw",
+    "kind": "workload.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/workload.json",
+    "bytes": 106,
+    "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+  },
+  {
+    "arm": "raw",
+    "kind": "backend-patches.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/backend-patches.json",
+    "bytes": 2302,
+    "sha256": "ba62d6deed423e0cb0133dad1055ae4602d58dd7cc253de6f475c21dc19909c2"
+  },
+  {
+    "arm": "raw",
+    "kind": "mounts.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/runs/fa3-fi-v05/raw-replay/mounts.json",
+    "bytes": 896251,
+    "sha256": "d465cacf93b56f9779ff39d815d4ab9522fb3b09fce3bbd475ffaa6331d64ecb"
+  },
+  {
+    "arm": "naive",
+    "kind": "requests.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/requests.json",
+    "bytes": 36069,
+    "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+  },
+  {
+    "arm": "naive",
+    "kind": "outputs.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/outputs.json",
+    "bytes": 2703488,
+    "sha256": "b1ed2835179c956bb8310c5fa2a2937fdda444de46cc2f9203081c31802d7611"
+  },
+  {
+    "arm": "naive",
+    "kind": "profile.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/profile.json",
+    "bytes": 274,
+    "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+  },
+  {
+    "arm": "naive",
+    "kind": "launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/launch.json",
+    "bytes": 2489,
+    "sha256": "a186a5e8712eff87ad533a29348902a33056d55064b7901137cc62ac4ed4ab2b"
+  },
+  {
+    "arm": "naive",
+    "kind": "command.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/command.json",
+    "bytes": 16990,
+    "sha256": "a6bd641e62a6419245919f2a8f0940e4a1fd8a6559fc02067083816ca0530c62"
+  },
+  {
+    "arm": "naive",
+    "kind": "isolated-launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/isolated-launch.json",
+    "bytes": 16103,
+    "sha256": "76c287401c1a1646c0e8a2709c8e1948c6381db9b8271a135e40d4e0ad655a88"
+  },
+  {
+    "arm": "naive",
+    "kind": "ready.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/ready.json",
+    "bytes": 130967,
+    "sha256": "412b392059742653286ab0258425329e5d61de8b502ddd6c28128d6ff6f9905a"
+  },
+  {
+    "arm": "naive",
+    "kind": "physical-drain.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/physical-drain.json",
+    "bytes": 25310,
+    "sha256": "bf38fe87229f49719c152ae218e5f94579bfb34578e6b0ca190060f5805ae550"
+  },
+  {
+    "arm": "naive",
+    "kind": "replay-arrivals.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/replay-arrivals.json",
+    "bytes": 15140,
+    "sha256": "57955003b99fc9ff60504458d0ebb03872464e7fce3be455c1700c6d483a27a9"
+  },
+  {
+    "arm": "naive",
+    "kind": "workload.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/workload.json",
+    "bytes": 106,
+    "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+  },
+  {
+    "arm": "naive",
+    "kind": "backend-patches.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/backend-patches.json",
+    "bytes": 2304,
+    "sha256": "7f063ba6ae9bc046538563cb96202ec14fe5dc5909c5837348ec342b2250a676"
+  },
+  {
+    "arm": "naive",
+    "kind": "mounts.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay/mounts.json",
+    "bytes": 896507,
+    "sha256": "8488f4dd320804f4b74c1d055d54e1de246929afab046747a88ab94221be6b7b"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "requests.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/requests.json",
+    "bytes": 36069,
+    "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "outputs.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/outputs.json",
+    "bytes": 2722990,
+    "sha256": "00a28f8efaeaa0f9eefa3f1eb737450de5fa3ecf5469c4c6f7de436dc9e97923"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "profile.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/profile.json",
+    "bytes": 274,
+    "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/launch.json",
+    "bytes": 2496,
+    "sha256": "9732584a06329f52349eea8e5258c8272ba070210cccb1747bf7262489bbbc9b"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "command.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/command.json",
+    "bytes": 20503,
+    "sha256": "faab66433c1d0bf1f04ef6bae34798b14c4ec216d7b30fc63f73b17d88fd1d10"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "isolated-launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/isolated-launch.json",
+    "bytes": 19669,
+    "sha256": "0978280a1445f3052424b740b88c9c76750e481dca813ab09db13506b66c518a"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "ready.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/ready.json",
+    "bytes": 131016,
+    "sha256": "ec23cc0e3f5a9f931eb20c0b89b1d633871fad2f9462a275205b004b95597b51"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "physical-drain.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/physical-drain.json",
+    "bytes": 59948,
+    "sha256": "e16c7e8a4ed262e9bacbacb8887e3751f92414b858d02aad022c54b11680cb59"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "replay-arrivals.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/replay-arrivals.json",
+    "bytes": 15164,
+    "sha256": "f2f861c08f7c0f22a88e2d75b633227b2ac8437e67403c0521a51af531355015"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "workload.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/workload.json",
+    "bytes": 106,
+    "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "backend-patches.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/backend-patches.json",
+    "bytes": 2308,
+    "sha256": "c66c8511a6fddee42bda9aa1ac8df8bd93b053d2bf1f2bb532640885f1bb9869"
+  },
+  {
+    "arm": "strong-gg",
+    "kind": "mounts.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/formal156-small/payload/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/mounts.json",
+    "bytes": 892205,
+    "sha256": "506ca2ccf4f3d7bffc338c2d76d8191a31c47cf8a8d235915a3d72710e6f1b60"
+  },
+  {
+    "arm": "full",
+    "kind": "requests.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/requests.json",
+    "bytes": 36069,
+    "sha256": "4f749254fd9a427e563841b6f3a18c53a3d6d2aabea6cec0c8268b704f2b1791"
+  },
+  {
+    "arm": "full",
+    "kind": "outputs.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/outputs.json",
+    "bytes": 2674250,
+    "sha256": "2e826fe539d8f3118050a918c479796576e51b20da2ed776c62c543efb0d08b2"
+  },
+  {
+    "arm": "full",
+    "kind": "profile.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/profile.json",
+    "bytes": 274,
+    "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+  },
+  {
+    "arm": "full",
+    "kind": "launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/launch.json",
+    "bytes": 2488,
+    "sha256": "e9912be1e6e5f70dd9a40b19f5af598820c264c8f9c240c0bfea20c621a619e6"
+  },
+  {
+    "arm": "full",
+    "kind": "command.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/command.json",
+    "bytes": 22817,
+    "sha256": "b2f9995780906af0935a2f825d0f1e3b6c76ce9d706dc3168b1f96298d6d58cb"
+  },
+  {
+    "arm": "full",
+    "kind": "isolated-launch.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/isolated-launch.json",
+    "bytes": 21998,
+    "sha256": "a2b4a9b123fc2782e19815b9ee68f25eab86f55a3747bd839d7353d75f969eee"
+  },
+  {
+    "arm": "full",
+    "kind": "ready.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/ready.json",
+    "bytes": 131041,
+    "sha256": "5c6ec4a64ebb365bf9f0c28a69a4f7adab43435f170132022671d4e820696ea1"
+  },
+  {
+    "arm": "full",
+    "kind": "physical-drain.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/physical-drain.json",
+    "bytes": 59975,
+    "sha256": "e278bec85248bc746ef0322dd9e8f9690e98921947bb15a6c730278a04e0d587"
+  },
+  {
+    "arm": "full",
+    "kind": "replay-arrivals.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/replay-arrivals.json",
+    "bytes": 15170,
+    "sha256": "cb34983d5fdc9abe2fb57b66f180b8cffeaac026e2aebc4f6460056c6035198c"
+  },
+  {
+    "arm": "full",
+    "kind": "workload.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/workload.json",
+    "bytes": 106,
+    "sha256": "07e716f3b731c31dee9f6e14fe699437dc379d0a91223f22866988a0a0928612"
+  },
+  {
+    "arm": "full",
+    "kind": "backend-patches.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/backend-patches.json",
+    "bytes": 4442,
+    "sha256": "3252cb46c94457791c51724707351595fd88f5ebddcb862456e8a39fc022ebf0"
+  },
+  {
+    "arm": "full",
+    "kind": "mounts.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/mounts.json",
+    "bytes": 924609,
+    "sha256": "acfd474784f2be5b1b3b32b9ecbf54877c53cd37871e2f5d6e5fbcd91958c8fc"
+  },
+  {
+    "arm": "full",
+    "kind": "prices.json",
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/prices.json",
+    "bytes": 355,
+    "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f"
+  }
+]

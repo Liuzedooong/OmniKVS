@@ -1,0 +1,27 @@
+--- r3/calibrate_worker.py
++++ r4/calibrate_worker.py
+@@ -26,7 +26,10 @@
+ # Actual execution imports the analysis path; patch both active and launch copies.
+ for rel in ['analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py','worker/launch-sources/resident/missing_suffix/execution.py']:
+  dest=work/rel;s=dest.read_text();before=runner.digest(dest);anchor='def try_promote(scheduler, req, obj):\n';assert s.count(anchor)==1
+- s=s.replace(anchor,anchor+'    import tp8_price_probe\n    if tp8_price_probe.hold_promotion(req):\n        return\n');compile(s,str(dest),'exec');dest.write_text(s);patches[rel]={'before':before,'after':runner.digest(dest)}
++ s=s.replace(anchor,anchor+'    import tp8_price_probe\n    if tp8_price_probe.hold_promotion(req):\n        return\n')
++ anchor='def after_batch(scheduler, batch):\n    if PARTIAL_NATIVE_PAGES and resident.ACTIVE:\n';assert s.count(anchor)==1
++ s=s.replace(anchor,'def after_batch(scheduler, batch):\n    import tp8_price_probe\n    calibration_hold = any(tp8_price_probe.hold_promotion(req) for req in batch.reqs)\n    if PARTIAL_NATIVE_PAGES and resident.ACTIVE and not calibration_hold:\n')
++ compile(s,str(dest),'exec');dest.write_text(s);patches[rel]={'before':before,'after':runner.digest(dest)}
+ # Correct the actual Rev15 subclass used by this runtime, not its overridden base.
+ rel='rev15/backend-a3/experimental/rev15_restore.py';dest=work/rel
+ s=dest.read_text();before=runner.digest(dest)
+@@ -47,9 +50,9 @@
+  cases.append(dict(side=opt.side,case_id=f'{opt.side}-rep{opt.replica}-{length}',pair_id=f'rep{opt.replica}-{length}',rids=[rid],focal_rid=rid,start_progress=[32],steps=32,measure_restore=opt.side=='native',output_dir=f'/run/osdi/price-cases/{length}'))
+ cfg=dict(tp_size=8,backend=['fa3','flashinfer'],carrier_backend='triton',identity=identity,prepare_device_cache=True,native_slots=profile['native_slots'],recurrent_slots=profile['recurrent_slots'],cases=cases)
+ runner.write_json(run/'price-config.json',cfg);runner.write_json(run/'CALIBRATION_OVERLAY.json',dict(patches=patches,identity=identity,side=opt.side,replica=opt.replica,scope='same input and one-reader cohort at output progress 32..63; autoregressive history recorded; not bitwise full-state equivalence',production_source_unchanged=True))
+-# Pure mapped calibration excludes the observed elastic paid-native views.
+-# This environment is confined to the diagnostic worker; production is unchanged.
+-env.update(OSDI_STRICT_PARTIAL_NATIVE_PAGES='0',OSDI_TP8_CALIBRATION_ONLY='1',OSDI_TP8_PRICE_PROBE_JSON='/run/osdi/price-config.json',OSDI_TP2_PAIRED_CALIBRATION='admission:'+opt.side,OSDI_TP8_SHARED_NUMERICS='0')
++# The dedicated hook holds elastic views for the same bounded rolling window.
++# Preserve native-view caps so the unchanged online-cohort installer is valid.
++env.update(OSDI_TP8_CALIBRATION_ONLY='1',OSDI_TP8_PRICE_PROBE_JSON='/run/osdi/price-config.json',OSDI_TP2_PAIRED_CALIBRATION='admission:'+opt.side,OSDI_TP8_SHARED_NUMERICS='0')
+ mounts=json.loads((run/'mounts.json').read_text());mounts['effective']={str(p.relative_to(work)):runner.digest(p) for p in work.rglob('*') if p.is_file()};runner.write_json(run/'mounts.json',mounts)
+ runner.write_json(run/'command.json',{'env':env,'args':argv});cmd=runner.container(args,run,ssd,info['devices'],profile,info['model'],env=env);runner.write_json(run/'launch.json',{'arm':'full-calibration-only','ssd':str(ssd),'argv':argv,'identity':identity})
+ process=None

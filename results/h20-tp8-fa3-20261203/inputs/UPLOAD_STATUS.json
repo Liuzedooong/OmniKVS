@@ -1,0 +1,10 @@
+{
+  "phase": "complete",
+  "epoch": 1796285356.365393,
+  "remote": {
+    "path": "/home/shared/moccl/omnikvs-h20-20261202/inputs/formal-fa3-proposal-v01/wire.json",
+    "bytes": 86475964,
+    "sha256": "f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a",
+    "verified": true
+  }
+}

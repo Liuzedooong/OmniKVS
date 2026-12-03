@@ -1,0 +1,187 @@
+--- bench/natural_pressure/service_trace.py
++++ bench/natural_pressure/service_trace.py
+@@ -305,6 +305,8 @@
+ 
+     TpModelWorker.forward_batch_generation = forward
+     Scheduler.get_next_batch_to_run = next_batch
++    import tp8_price_probe
++    tp8_price_probe.install(TpModelWorker, Scheduler)
+     if _TP8_REPLAY:
+         return
+     Scheduler._add_request_to_queue = enqueue
+--- tp2-storage/rev9_async_host.py
++++ tp2-storage/rev9_async_host.py
+@@ -12,6 +12,7 @@
+ import time
+ 
+ import torch
++import tp8_price_probe as _price_probe
+ 
+ from rev3_host_compressed_pool import trace
+ import rev4_host_int4_paths as base
+@@ -268,6 +269,7 @@
+         return prepared
+ 
+     def get(self, tree, req, anchor):
++        price_begin_ns = time.monotonic_ns()
+         frames = self.collect(tree, anchor)
+         key = (req.rid, anchor, tuple(frames))
+         if not frames:
+@@ -293,6 +295,7 @@
+             future = self.executor.submit(self.prepare, frames)
+             ticket = Preparation(key, anchor, pin, future, size, time.monotonic())
+             self.pending[key] = ticket
++            _price_probe.restore_queued(ticket, req, price_begin_ns)
+             self.used += size
+             trace(event="rev9_restore_prepare_queued", rid=req.rid, bytes=size)
+             if self.used > self.peak:
+@@ -324,7 +327,10 @@
+                       cancelled=ticket.touched_at == float("-inf"))
+         remaining = []
+         for completion, copy_intervals, tickets, metadata in self.inflight:
+-            if completion.finish_event.query():
++            price_ready = completion.finish_event.query()
++            _price_probe.restore_poll(tickets, price_ready)
++            if price_ready:
++                _price_probe.restore_complete(tickets, metadata)
+                 for ticket in tickets:
+                     self.release(tree, ticket)
+                 trace(event="rev9_restore_ready", mode=MODE,
+@@ -344,6 +350,7 @@
+             prepared_frames.update(ticket.future.result())
+         stream = engine.host_to_device_stream
+         uploaded = {}
++        price_components = []
+         try:
+             with engine._submission(transfers, stream, "rev9_restore", start_event) as (resolved, completion):
+                 first_layers = []
+@@ -365,6 +372,8 @@
+                         begin = event(self.copy_stream, timing=True)
+                         rows = rows_for(transfer.host_pool, transfer.host_indices,
+                                         transfer.device_pool, transfer.device_indices)
++                        if os.environ.get("OSDI_TP8_PRICE_PROBE_JSON"):
++                            price_components.extend(dict(pool=str(transfer.name), code=g.code, slots=len(g.slots), page_size=g.page_size, layers=len(g.layers)) for g in rows)
+                         with profile_range("rev9_restore_h2d"):
+                             batches = [(group, self.upload_rows(group, prepared_frames, uploaded))
+                                        for group in rows]
+@@ -393,6 +402,7 @@
+         self.active.clear()
+         metadata = {
+             "rids": [ticket.key[0] for ticket in tickets],
++            "price_components": price_components,
+             "frames": len(uploaded),
+             "layers": layer_count,
+             "h2d_bytes": sum(t.numel() * t.element_size() for t in uploaded.values()),
+@@ -563,6 +573,7 @@
+         if len(tree.cache_controller.load_queue) > before:
+             restore.active[ticket.key] = ticket
+             queued = tree.cache_controller.load_queue[-1]
++            _price_probe.restore_admitted(ticket, len(queued.host_indices))
+             trace(event="rev9_restore_admitted", rid=req.rid, node=anchor,
+                   kv_tokens=len(queued.host_indices),
+                   mamba=any(t.name == PoolName.MAMBA for t in queued.pool_transfers or ()),
+--- resident/missing_suffix/execution.py
++++ resident/missing_suffix/execution.py
+@@ -560,6 +560,9 @@
+ 
+ 
+ def try_promote(scheduler, req, obj):
++    import tp8_price_probe
++    if tp8_price_probe.hold_promotion(req):
++        return
+     from sglang.srt.managers.schedule_policy import CLIP_MAX_NEW_TOKENS
+     from sglang.srt.mem_cache.base_prefix_cache import EvictParams
+ 
+--- tp2_prices.py
++++ tp2_prices.py
+@@ -20,7 +20,13 @@
+ SHARD = [16, 12, 2, 256, 256]
+ CALIBRATION = environ.get("OSDI_TP2_PAIRED_CALIBRATION", "")
+ COHORT_PROBE_STEP = environ.get("OSDI_TP2_COHORT_PROBE_STEP", "")
+-if CALIBRATION and (SIZE != 2 or environ.get("OSDI_TP2_CALIBRATION_ONLY") != "1" or
++TP8_CALIBRATION = bool(CALIBRATION and SIZE == 8 and environ.get("OSDI_TP8_CALIBRATION_ONLY") == "1")
++if TP8_CALIBRATION:
++    if any(environ.get(v) for v in VARIABLES.values()):
++        raise ValueError("Dedicated TP8 calibration must not load a TP2 price book")
++    if not environ.get("OSDI_TP8_PRICE_PROBE_JSON"):
++        raise ValueError("TP8 calibration requires bounded measurement receipts")
++if CALIBRATION and (not (TP8_CALIBRATION or (SIZE == 2 and environ.get("OSDI_TP2_CALIBRATION_ONLY") == "1")) or
+                     CALIBRATION not in ("admission:native", "admission:rolling", "cohort:rolling", "cohort:attach")):
+     raise ValueError("TP2 calibration control requires a dedicated qualified worker")
+ if COHORT_PROBE_STEP and (not CALIBRATION.startswith("cohort:") or not COHORT_PROBE_STEP.isdecimal()):
+@@ -182,6 +188,7 @@
+ class Source:
+     def __init__(self, site):
+         self.site = site
++        self.calibration = ("cohort:rolling" if TP8_CALIBRATION and CALIBRATION == "admission:rolling" and site == "cohort" else CALIBRATION)
+         self.profile, self.seal = load(site)
+         self._known_kernels = set()
+         self._ranges = [(row, range_calibration(row, site)) for row in (self.profile or {}).get("rows", ())
+@@ -191,7 +198,7 @@
+             raise ValueError("install TP2 prices after the controlled calibration")
+ 
+     def enabled(self):
+-        return self.profile is not None or CALIBRATION.startswith(self.site + ":")
++        return self.profile is not None or self.calibration.startswith(self.site + ":")
+ 
+     def quote(self, scope, shape, default, actions, allocator, device, emit):
+         site = self.site
+@@ -203,8 +210,8 @@
+         if site == "cohort" and COHORT_PROBE_STEP and shape["rows"][0][1] != int(COHORT_PROBE_STEP):
+             return {}, None, "outside_controlled_probe_step", None
+         platform = snapshot(scope, site, allocator, device)
+-        if CALIBRATION.startswith(site + ":"):
+-            override = CALIBRATION.split(":",1)[1]
++        if self.calibration.startswith(site + ":"):
++            override = self.calibration.split(":",1)[1]
+             if override == "attach" and site == "cohort":
+                 # One mapping only. A separate calibrated fixture is needed
+                 # when it has several eligible aliases or atomic bundles.
+@@ -281,11 +288,18 @@
+     if uuid and not uuid.startswith("GPU-"):
+         uuid = "GPU-" + uuid
+     devices = list(gather("price_platform_" + site, scope, uuid))
+-    return dict(devices=devices, shard=SHARD,
++    shard = SHARD
++    if TP8_CALIBRATION:
++        from osdi_tp8_geometry import profile_geometry, PAGE
++        g = profile_geometry()
++        if g.tp != SIZE or len(devices) != SIZE or len(set(devices)) != SIZE:
++            raise ValueError("TP8 calibration geometry/device mismatch")
++        shard = dict(tp=g.tp, q_heads=g.q_heads, kv_heads=g.kv_heads, kv_replicas=g.kv_replicas, dense_layers=list(g.dense_ids), gdn_layers=list(g.gdn_ids), head_dim=g.width, page_size=PAGE, gdn_key_heads=g.gdn_key_heads, gdn_value_heads=g.gdn_value_heads)
++    return dict(devices=devices, shard=shard,
+                 worker_geometry_sha256=environ.get("OSDI_TP2_PRICE_GEOMETRY_SHA256"),
+                 kernel_seed_sha256=environ.get("OSDI_TP2_PRICE_SEED_SHA256"),
+                 caps=dict(native_slots=getattr(allocator,"size_full",getattr(allocator,"size",None)),
+-                          gg_slab_bytes=384*2**20,
++                          gg_slab_bytes=(int(environ["OSDI_TP_STORAGE_GG_SLAB_MIB"])*2**20 if TP8_CALIBRATION else 384*2**20),
+                           graph_limit_bytes=int(environ["OSDI_MISSING_DECODE_GRAPH_EXTRA_BYTES"])))
+ 
+ 
+@@ -302,7 +316,7 @@
+     prefill = tuple(adder.can_run_list)
+     existing = {id(row) for row in (req, *running, *prefill)}
+     waiting = tuple(row for row in getattr(adder, "_osdi_route_waiters", ()) if id(row) not in existing)
+-    if (not 1 <= len(running) <= 4 or req.output_ids
++    if (not (0 if TP8_CALIBRATION else 1) <= len(running) <= 4 or req.output_ids
+             or (waiter is not None and id(waiter) not in existing and all(waiter is not row for row in waiting))
+             or any(r.finished() for r in (*prefill, *waiting))
+             or len(waiting) + len(prefill) != adder.waiting_queue_len - 1
+@@ -313,7 +327,7 @@
+     if (any(getattr(peer, "_osdi_host_resident", None) is not None for peer in running)
+             or free < native_demand + growth + page):
+         return None
+-    if len(running) > 1 or prefill or waiting or (waiter is not None and waiter is not req):
++    if TP8_CALIBRATION or len(running) > 1 or prefill or waiting or (waiter is not None and waiter is not req):
+         # Preserve row order and the same group-finish objective. Price files
+         # must contain this exact new shape from a paired TP2 measurement.
+         def progress(rows):
+@@ -356,7 +370,7 @@
+                                            coverage={k:coverage[k] for k in WORK},
+                                            common=[[b,e,[ranks[r] for r in rr]]
+                                                    for b,e,rr in limits["shared_ranges"]]))
+-    if any(plan.facts["plans"][action]["new_pages"] != 0 for action in alternatives):
++    if not TP8_CALIBRATION and any(plan.facts["plans"][action]["new_pages"] != 0 for action in alternatives):
+         return None, {}
+     # The mutable fill array also carries old output IDs after a rematch.
+     # Use the actual immutable input; output progress is a separate field.

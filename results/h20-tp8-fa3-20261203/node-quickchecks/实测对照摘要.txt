@@ -1,0 +1,13 @@
+8请求节点快测：早期相同负载对照
+
+输入：统一冻结156请求的arrival_s最早8条，依赖闭合，保留原记录顺序、input_ids、output长度、arrival/after/salt。共550336输入token、9382输出token；wire SHA256=8166fd3e563ecf4b06a474eb10c2f9fc356855747da0152070960817ef193c1e。224只运行一次Strong-GG前缀，230只运行一次Naive前缀；对照均引用另一节点现有有效156正式数据，不补第二个156。两次快测均8/8完成、排空，本地逐文件SHA和所有SSE token/DONE/输入契约均已核验。
+
+最清楚的相同在途比较是首请求session-0-r1（11648输入、1242输出）；两侧该请求结束前均无其他请求到来。Strong-GG：224/230 TTFT=9.050524/8.752014秒，JCT=14.557888/14.217953秒；首token后完整窗口的实际均速225.3347/227.0424 token/s，224相对230为-0.752%。Naive：230/224 TTFT=8.976645/8.843278秒，JCT=18.695377/17.757103秒；首token后完整窗口均速127.6916/139.2219 token/s，230相对224为-8.282%。该均速含该窗口内实际停顿，不能用活跃片段替代。
+
+严格共同decode时间段：Strong首请求后9.050524–14.217953秒，Naive首请求后8.976645–17.757103秒。在完整保守日志时间括号都落在共同窗口、running=1、queued=0且实际CUDA graph的日志样本中，Strong224/230中位数232.795/233.790 token/s（22/22条，-0.426%）；Naive230/224中位数233.540/232.895 token/s（23/28条，+0.277%）。这些是被日志报告的活跃decode速率样本，尚未覆盖没有报告速率的停顿。其结果未显示该早期稳态片段存在显著的大节点差距；Naive整体服务窗口差异仍保留，不能据此归因或排除全部硬件/系统因素。
+
+截断后的尾部单列：Strong224短前缀完整跨度86.484391秒，230参考8条在原156中的跨度147.027617秒；Naive230短前缀83.856340秒，224参考111.405444秒。230 Strong参考首个被截去请求session-0-r5-0实际接收日志的保守边界为首请求后54.429950秒；224 Naive参考为57.466418秒（日志1秒精度）。之后原正式仍有新请求，短前缀已截断，不能将上述完整跨度的差直接称为节点差异或性能收益。
+
+运行证据：两侧已有真实preflight/launch显示OMP、codec和REV15线程均4、CPU可用亲和集合0–191。224 SSD为vgdata-data ext4，底层3块NVMe；230为nvme3n1p1 ext4。独立空worker/KV/Host/SSD和新compiler缓存政策一致。具体实际SSD/cache路径、runtime身份与server后端载体字段已保留；FA3+FlashInfer执行仍依据冻结v05补丁与实际运行收据，不仅凭server载体名字或H20型号判断。
+
+索引：strong224-prefix-quickcheck-v01及naive230-prefix8-quickcheck-v01下的QUICK_LOCAL_VERIFICATION.json、SINGLE_COHORT_COMPARISON.json、quick-small/VERIFIED.json；原正式参考索引为REFERENCE230_PREFIX8.json/REFERENCE224_PREFIX8.json。全部原始server/SSE/阶段/配置/导入修复证据保留，完整大日志按原单节点下载队列交付。Full价格及启动仍由Astra处理实际测量故障，这份快测没有增加性能阈值。

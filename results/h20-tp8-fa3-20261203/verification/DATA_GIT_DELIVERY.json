@@ -1,0 +1,200 @@
+{
+  "schema": "omnikvs_data_git_delivery_v1",
+  "delivered": true,
+  "completed_at": "2026-12-03T23:07:15.719932+08:00",
+  "epoch": 1796310435.721112,
+  "repository": "Liuzedooong/OmniKVS",
+  "branch": "h20-tp8-logs-20261203",
+  "ref": "refs/heads/h20-tp8-logs-20261203",
+  "commit": "f1ab040753f83ce9edda5f11d85b16dbcd030a4a",
+  "parent_commit": "7faca01dd19528fa9e1b15d06e9f780c91d7e691",
+  "remote_ref_verified": true,
+  "remote_ref_readback": "f1ab040753f83ce9edda5f11d85b16dbcd030a4a\trefs/heads/h20-tp8-logs-20261203",
+  "branch_url": "https://github.com/Liuzedooong/OmniKVS/tree/h20-tp8-logs-20261203",
+  "commit_url": "https://github.com/Liuzedooong/OmniKVS/commit/f1ab040753f83ce9edda5f11d85b16dbcd030a4a",
+  "archive_count": 28,
+  "archive_bytes": 4458556797,
+  "all28_lfs_objects_available_by_normal_push_check": true,
+  "lfs_verification_method": "Successful normal git push pre-push LFS check:100%(28/28),4.5GB|0B/s,done;Git push exit0.Independent remote Git ref readback matches exact same commit.",
+  "reused_original_gzip_files_and_preexisting_local_SHA_verification": true,
+  "large_archives_downloaded_again": false,
+  "archives_rebuilt_or_recompressed": false,
+  "new_commit_created": false,
+  "force_push_used": false,
+  "global_git_configuration_changed": false,
+  "command_only_ssh_keepalive_seconds": 30,
+  "command_only_ssh_keepalive_failure_count": 6,
+  "command_only_http_extraheader_cleared": true,
+  "H20_report_branch_modified": false,
+  "GPU_actions": false,
+  "additional_broad_lfs_check": {
+    "executed": false,
+    "automatic_approval_rejected": true,
+    "reason": "git lfs push --all can include historical reachable objects beyond authorized28;already-successfulnormal branch push covers all28",
+    "resolution": "No retry or workaround;used successful bounded normal pre-push validation and exact remote ref verification"
+  },
+  "archives": [
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r1__failure-1796292789.tar.gz",
+      "bytes": 628587,
+      "sha256": "7bdbd25eb05f0fbdff7ffb4fa4dc8b4146d422532689caaad1a6f874c705b80f"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__failure-1796294696.tar.gz",
+      "bytes": 8381992,
+      "sha256": "195fc575b4a738c71245484cb56a01b663c341c4e74103f7c9173cc635fc188b"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__full156-harness-r1.tar.gz",
+      "bytes": 742789339,
+      "sha256": "733065c76bcdaeb4c6cc99a9cd6c47b2da8fd95db754677f7fb956091263d489"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__native-rep0.tar.gz",
+      "bytes": 2148298,
+      "sha256": "7dad36e56853d0157aeb7e55fea4d41182cd9812120e3485acd79fcb7b96383b"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__native-rep1.tar.gz",
+      "bytes": 2118580,
+      "sha256": "953c72ee5bd972f2f3675927e6f9a269ad9043fb7e1c570b952c40c209fbf21d"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__rolling-rep0.tar.gz",
+      "bytes": 2132772,
+      "sha256": "56cfa6fb1c9dc23aadfb0ebfab05b914637813335627806f6b68bcefdb483704"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__rolling-rep1.tar.gz",
+      "bytes": 2119904,
+      "sha256": "a6cbd54d641320ee066072df675fef515cc55e16b8ccbee2e634dd6b99b3bef1"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-failure-1796294698.tar.gz",
+      "bytes": 1402397,
+      "sha256": "c5e12e1062b978f2dda78c0a691ffe6406a236712f29206943f131edda2ce988"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-failure-1796294816.tar.gz",
+      "bytes": 1403364,
+      "sha256": "90e549bcc5727421a7704634a3016916dbf4955daa31b518e0085fd0ad01cfb5"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-quickcheck.tar.gz",
+      "bytes": 18919588,
+      "sha256": "340a9d4215073e5c59e3d4e67138292c3dd9977d9adf5b4a9ab801f39f683078"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r3__failure-1796296100.tar.gz",
+      "bytes": 352457,
+      "sha256": "9a8add31269ae294f1c8944974a9ee5c8899b043080fe52d7db118fc34c92a3d"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r4__failure-1796297492.tar.gz",
+      "bytes": 6279946,
+      "sha256": "b09b715a17eaf20c6eee9ce1f04ea894ad4315b45eff49b3cd88e3604f8fc647"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r4__native-rep1.tar.gz",
+      "bytes": 2107805,
+      "sha256": "02541d52eb3c19a48da3527a5cdc210d5f9228159863ff5ac13e98db048473e8"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r4__rolling-rep0.tar.gz",
+      "bytes": 2141006,
+      "sha256": "3cfa716e7558be89667f99cb467bb3e87bba30f912748d3cb72cdac703413f34"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r4__rolling-rep1.tar.gz",
+      "bytes": 2124934,
+      "sha256": "8e3d98a343390375cea6c10660b87dd794fd94757957a4ba6d8144090abba019"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r5__fit.tar.gz",
+      "bytes": 21513,
+      "sha256": "340035493327d6faacdf5597755e038ac9096a5c7dd396f67b1c7832cbc63ab7"
+    },
+    {
+      "path": "raw-logs/n224-price224-fa3-v01-r5__native-rep1.tar.gz",
+      "bytes": 2200687,
+      "sha256": "d53d9bddfdf95cba3a2d25687d73457ec74a40ee697847e2860344d2a1581965"
+    },
+    {
+      "path": "raw-logs/n224__fa3-fi-v05--formal-r2-naive-receipts-v01.tar.gz",
+      "bytes": 686490982,
+      "sha256": "95753a9f46b987e1139ce1b91b1a07b226344a4f89d16eb0acc00c896e9d5c24"
+    },
+    {
+      "path": "raw-logs/n224__fa3-fi-v05--formal-r2-raw-receipts-v01.tar.gz",
+      "bytes": 649670049,
+      "sha256": "fe9d7068952539d4a15f46a5fa243b91fb9be17e887ba4fd0f41653878ec0d6b"
+    },
+    {
+      "path": "raw-logs/n224__fa3-fi-v05--gpu-validation-receipts-v01.tar.gz",
+      "bytes": 35437310,
+      "sha256": "bafa4c580d9d0e157f62b4af60152a05041c544d14e07c2b42e734243724b19b"
+    },
+    {
+      "path": "raw-logs/n224__fa3-fi-v05--smoke-naive-receipts-v01.tar.gz",
+      "bytes": 413832745,
+      "sha256": "2c23a3d16b5aef431b9a038cbfb4a1eb6dd337a46cc40f7fd489012449687991"
+    },
+    {
+      "path": "raw-logs/n224__fa3-fi-v05--smoke-raw-receipts-v01.tar.gz",
+      "bytes": 221310722,
+      "sha256": "15f84408dd0d12c8d0be0cf16a10a1896214e960fea6b6fa4a8e3ee0b7a64bcc"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__failure-1796291132.tar.gz",
+      "bytes": 398416,
+      "sha256": "65ad22f73e69da404ffcf0065ada97e076032053467cdd333381cc8cab4501cf"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__naive230-prefix8-failure-1796294496.tar.gz",
+      "bytes": 1399721,
+      "sha256": "28e14c6e0c12dce786388f820bae9a3333cca9bf8fa3ca852cdd39a09c7769f5"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__naive230-prefix8-quickcheck.tar.gz",
+      "bytes": 14096954,
+      "sha256": "1f5e383c106c942d280f4ce1399476a6b436adb2aba1df18ac89304789ebc48d"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__strong-and-preflight-harness-r1.tar.gz",
+      "bytes": 771755346,
+      "sha256": "b2550a8260702ba85dafd4d29ba80432f27bbf826f412e933cd06807af76d344"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__strong-formal-failed-300s.tar.gz",
+      "bytes": 475489033,
+      "sha256": "5e0e52d3eaabde8a7e5293bae627aecb7b7015943ad59cb899cc9cc44d889cbf"
+    },
+    {
+      "path": "raw-logs/n230-fa3-v05-20261203__strong-smoke15.tar.gz",
+      "bytes": 391402350,
+      "sha256": "9c5836c0b821afeace01ab46457e40cf307ef367b9fb2689c72b9fea670b911d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/DATA_GIT_PUSH_RETRY.json",
+      "sha256": "895c1f92356f00029f9dc767ed3fe839f465c9c763444a19f07816da060d174b"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/DATA_GIT_PUSH_RETRY.log",
+      "sha256": "d65ae2d8763a805a0079063d32f67dd3a4f822bbaaa54bce3b23233f31d67463"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/DATA_GIT_REMOTE_REF.json",
+      "sha256": "32ed8b65ea31dd802f9a1284b0157989dc7bdd8f477155ee8c546e346bf69dee"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/DATA_GIT_LFS_VERIFICATION.json",
+      "sha256": "c3fd32b0fd96cd578e70193a1115634b3c42e67437402ad30d5535b29643150c"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/DATA_GIT_LOCAL_OBJECTS.json",
+      "sha256": "af1cc0da2956a6ca37b72aa2ab11432190d564aae602e43c7fca84562de4f38e"
+    }
+  ]
+}

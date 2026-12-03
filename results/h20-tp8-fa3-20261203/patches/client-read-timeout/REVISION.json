@@ -1,0 +1,25 @@
+{
+  "revision": "fa3-fi-v05-harness-r1",
+  "epoch": 1796291859.565349,
+  "actual_fault": "300 s client read cutoff during valid queue+prefill; replay also had a 420 s no-completion cutoff",
+  "old_sha256": "bc10bae515d26f35bc7aeb8132f1f50b12cc4f71046365e0091f46cc59796aa3",
+  "new_sha256": "0cf4ec9ef423e6132b1ac7fc803434bcd329f861e680ff749d1a7ba3ceb1f24a",
+  "diff_sha256": "ff5233c1d4a0c2d74490dab34140d7ade3621996b29b996bc0cb3b44af4ba506",
+  "changes": [
+    "SSE read timeout=None",
+    "no artificial no-completion timeout in formal replay"
+  ],
+  "preserved": [
+    "arrival clock",
+    "dependency events",
+    "client dispatch",
+    "server/GPU/runtime source",
+    "model",
+    "profile",
+    "wire156",
+    "cold process and all cache policy",
+    "7200 s stage timeout"
+  ],
+  "smoke_rerun": false,
+  "partial_failed_outputs_reused": false
+}

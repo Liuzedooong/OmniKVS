@@ -1,0 +1,18 @@
+项目,224当前快照,230当前快照
+快照时间（北京时间）,2026-12-03 22:21:27,2026-12-03 22:21:25
+快照时间（UTC）,2026-12-03 14:21:27,2026-12-03 14:21:25
+Pod / 节点,megatron-coccl-v9-worker-3224 / gpulingjun010013003224.et117,coccl-qwen-230-t-mx6foaib340cf9 / gpulingjun010013003230.et117
+Pod requests=limits,CPU150 / RAM1200Gi / H20×8 / 临时盘2000Gi,CPU150 / RAM1200Gi / H20×8 / 临时盘2000Gi
+GPU / 每卡显存,8×NVIDIA H20 / 97871MiB,8×NVIDIA H20 / 97871MiB
+当前显存 / GPU利用率,每卡96990MiB / 0%,每卡1MiB / 0%
+当前GPU占用,NVML PID105032；与已恢复holder收据及GPU UUID匹配,无NVML compute-app记录
+驱动 / nvidia-smi CUDA字段,550.127.08 / 12.8（驱动报告）,550.127.08 / 12.8（驱动报告）
+CPU / NUMA,双路Xeon Platinum8469C；96物理核/192逻辑CPU；2NUMA,双路Xeon Platinum8469C；96物理核/192逻辑CPU；2NUMA
+NVLink拓扑,8卡任意不同GPU对均NV18；G0–3 NUMA0，G4–7 NUMA1,8卡任意不同GPU对均NV18；G0–3 NUMA0，G4–7 NUMA1
+当前任务盘挂载,/dev/mapper/vgdata-data，ext4，/home/shared,/dev/nvme3n1p1，ext4，/home/local
+当前任务盘可用字节,2351855288320（df采样）,1321587773440（df采样）
+当前shell Python / Torch / SGLang,3.10.16 / 2.9.1+cu128 / 0.5.8.post1,3.10.16 / 2.9.1+cu128 / 0.5.8.post1
+实验隔离服务原收据,Torch2.13.0 / torch.version.cuda13.0 / SGLang0.5.21,Torch2.13.0 / torch.version.cuda13.0 / SGLang0.5.21
+实验隔离rootfs身份,bc0d715ab5f7…（原完整SHA见JSON）,dbd15e3bf4ad…（原完整SHA见JSON）
+当前owner / expiry,Pod未暴露owner与expiry：未知,owner=matou-lxc；task=t-mx6foaib340cf9；expiry未知
+当前块设备型号明细,lsblk列不支持，未获取；findmnt/df已成功,lsblk列不支持，未获取；findmnt/df已成功

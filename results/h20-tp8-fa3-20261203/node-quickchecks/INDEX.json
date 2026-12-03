@@ -1,0 +1,73 @@
+{
+  "inputs_sha256": "8166fd3e563ecf4b06a474eb10c2f9fc356855747da0152070960817ef193c1e",
+  "rows": [
+    {
+      "method": "strong-gg",
+      "node": "224",
+      "role": "quick",
+      "request": "session-0-r1",
+      "input_tokens": 11648,
+      "output_tokens": 1242,
+      "ttft_s": 9.050523807294667,
+      "jct_s": 14.55788753926754,
+      "entire_post_first_token_average_tps": 225.33467136692911,
+      "common_active_logged_median_tps": 232.79500000000002,
+      "common_active_logged_samples": 22,
+      "common_decode_begin_s": 9.050523807294667,
+      "common_decode_end_s": 14.217952728271484
+    },
+    {
+      "method": "strong-gg",
+      "node": "230",
+      "role": "reference",
+      "request": "session-0-r1",
+      "input_tokens": 11648,
+      "output_tokens": 1242,
+      "ttft_s": 8.752013683319092,
+      "jct_s": 14.217952772974968,
+      "entire_post_first_token_average_tps": 227.04241481544165,
+      "common_active_logged_median_tps": 233.79,
+      "common_active_logged_samples": 22,
+      "common_decode_begin_s": 9.050523807294667,
+      "common_decode_end_s": 14.217952728271484
+    },
+    {
+      "method": "naive",
+      "node": "230",
+      "role": "quick",
+      "request": "session-0-r1",
+      "input_tokens": 11648,
+      "output_tokens": 1242,
+      "ttft_s": 8.976645320653915,
+      "jct_s": 18.69537729769945,
+      "entire_post_first_token_average_tps": 127.69155444058522,
+      "common_active_logged_median_tps": 233.54,
+      "common_active_logged_samples": 23,
+      "common_decode_begin_s": 8.976645320653915,
+      "common_decode_end_s": 17.757102966308594
+    },
+    {
+      "method": "naive",
+      "node": "224",
+      "role": "reference",
+      "request": "session-0-r1",
+      "input_tokens": 11648,
+      "output_tokens": 1242,
+      "ttft_s": 8.843278359156102,
+      "jct_s": 17.75710292579606,
+      "entire_post_first_token_average_tps": 139.22194585379148,
+      "common_active_logged_median_tps": 232.89499999999998,
+      "common_active_logged_samples": 28,
+      "common_decode_begin_s": 8.976645320653915,
+      "common_decode_end_s": 17.757102966308594
+    }
+  ],
+  "local_verifications": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/strong224-prefix-quickcheck-v01/QUICK_LOCAL_VERIFICATION.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/naive230-prefix8-quickcheck-v01/QUICK_LOCAL_VERIFICATION.json"
+  ],
+  "comparison_sources": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/strong224-prefix-quickcheck-v01/SINGLE_COHORT_COMPARISON.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/naive230-prefix8-quickcheck-v01/SINGLE_COHORT_COMPARISON.json"
+  ]
+}

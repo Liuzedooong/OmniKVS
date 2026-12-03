@@ -1,0 +1,43 @@
+{
+  "packaged_journal_hashes_verified": true,
+  "frozen_input_and_all_request_contracts_verified": true,
+  "all_published_metrics_reproduced": true,
+  "arms": {
+    "raw": {
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1732.489158114,
+      "output_tokens_per_s": 130.30384573705098,
+      "ttft_p50_s": 63.980123535,
+      "ttft_p95_s": 172.161912934,
+      "jct_p95_s": 201.072844593
+    },
+    "naive": {
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1386.701351699,
+      "output_tokens_per_s": 162.79640870286084,
+      "ttft_p50_s": 27.387268516,
+      "ttft_p95_s": 60.832628969,
+      "jct_p95_s": 106.073056749
+    },
+    "strong-gg": {
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 2214.488836634,
+      "output_tokens_per_s": 101.94226146704702,
+      "ttft_p50_s": 76.160357257,
+      "ttft_p95_s": 318.985479132,
+      "jct_p95_s": 373.184247015
+    },
+    "full": {
+      "requests": 156,
+      "output_tokens": 225750,
+      "http_window_s": 1988.938392476,
+      "output_tokens_per_s": 113.50276150030327,
+      "ttft_p50_s": 26.375406908,
+      "ttft_p95_s": 409.853692084,
+      "jct_p95_s": 497.866289977
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "rev19_observer_installed": 35,
+    "rev19_scheduler_snapshot": 14751
+  },
+  "examples": {
+    "rev19_observer_installed": {
+      "line": 1,
+      "record": {
+        "event": "rev19_observer_installed",
+        "pid": 39201,
+        "wall_ns": 1796291884665955155,
+        "monotonic_ns": 37417553891685000,
+        "version": 1,
+        "read_only_full_device_lookup": true
+      }
+    },
+    "rev19_scheduler_snapshot": {
+      "line": 12,
+      "record": {
+        "event": "rev19_scheduler_snapshot",
+        "pid": 39282,
+        "wall_ns": 1796292174194447511,
+        "monotonic_ns": 37417843420177148,
+        "snapshot_kind": "idle",
+        "batch_forward_mode": null,
+        "batch_is_decode": null,
+        "pressure_waiting_rids": [],
+        "pressure_executing_rids": [],
+        "foreground_waiting_rids": [],
+        "foreground_executing_rids": [],
+        "foreground_running_rids": [],
+        "foreground_idle": true,
+        "targets": {},
+        "batch_start_wall_ns": null,
+        "batch_start_monotonic_ns": null,
+        "batch_end_wall_ns": null
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "proven": [
+    {
+      "id": "joint_price_not_connected",
+      "statement_zh": "四系数价格已接入容量等待成本；联合 admission 配对价格未接入，唯一联合计划按 native 默认执行。",
+      "evidence": "joint_price_path_diagnosis.json"
+    },
+    {
+      "id": "queue_dominated_tail",
+      "statement_zh": "Full session-17-r61 与 session-13-r43 的主要等待发生在首次 forward 前；它们自身实际提交预填充仅 896 与 192 tokens。",
+      "evidence": "focus_request_evidence.csv"
+    },
+    {
+      "id": "generation_tail",
+      "statement_zh": "Full session-14-r5 和 session-7-r2-11 的首字后生成窗口分别为 615.724 与 401.775 秒，不能仅用 TTFT 排队解释。",
+      "evidence": "generation_tail_findings.json"
+    },
+    {
+      "id": "extra_prefill",
+      "statement_zh": "同一输入的 session-20-r51、session-23-r15、session-18-r16，Strong 比 Naive 分别多提交 210944、190976、176128 prefill tokens；Naive 在这些请求采用相应 host cache，Strong 采用缓存为零。",
+      "evidence": "same_input_prefill_comparison.csv"
+    },
+    {
+      "id": "logical_pool_promotion_pressure",
+      "statement_zh": "Full session-7-r2-11 的 owner 窗口记录 803 次 native_pages_even_with_victims_insufficient，生成 805 tokens 后 promoted；该次 stock handoff 的 outstanding_upload_credit_bytes=0。仅证明此窗口的逻辑 native 页池受限及该时点 credit 状态。",
+      "evidence": "rolling_owner_evidence.json"
+    }
+  ],
+  "correlations": [
+    {
+      "id": "rolling_and_slow_generation",
+      "statement_zh": "Full 两个慢生成窗口分别与任一 rolling owner 生命周期重叠 341.282 和 339.794 秒；窗口外仍有 274.441 和 61.981 秒。重叠不是 rolling 造成的额外耗时。",
+      "evidence": "generation_tail_findings.json"
+    },
+    {
+      "id": "cache_and_queue",
+      "statement_zh": "Strong 额外 prefill 与较低缓存采用量、较长排队及更多在途请求同现；完成驱动的依赖到达也改变了缓存轨迹，不能据此单独认定缓存实现错误。",
+      "evidence": [
+        "same_input_prefill_comparison.csv",
+        "dependency_gates.csv"
+      ]
+    },
+    {
+      "id": "jit_and_logs",
+      "statement_zh": "JIT 产物时间戳与请求窗口交集、batch 日志间隔仅是关联观察，无法给出编译耗时或 GPU idle/deadtime。",
+      "evidence": [
+        "jit_artifact_associations.csv",
+        "server_batch_log_gaps.csv"
+      ]
+    }
+  ],
+  "unresolved": [
+    "尚不能把 Full 首字后低速精确分解为 mapped attention、恢复、调度、其他并发请求、JIT、同步或 CPU 开销。",
+    "尚未定位 Strong 对特定相同输入丢失可采用 host cache 的具体链路：日志结果不足以区分生命周期、淘汰、发布时机或匹配条件。",
+    "未测得补上联合配对价格后的收益；本轮联合价格缺口的具体性能代价未知。",
+    "没有覆盖同一 forward 全部组件的精确 GPU 计时；forward→prefill_finished 是服务侧墙钟窗口，不能当纯预填充 GPU 时间。",
+    "8 rank 同时出现相同 native 回退已验证；已有稀疏日志与 JIT 产物不支持“无 rank 失衡/无后端 stall”或“HBM 满”等更强断言。"
+  ],
+  "physical_memory_boundary": {
+    "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/four-arm-valid-fa3-v05-index/SYSTEM_EVIDENCE.json#arms.full.hbm_by_rank",
+    "minimum_sampled_free_MiB": 52806.125,
+    "maximum_cumulative_allocated_peak_MiB": 39275.470703125,
+    "interpretation_zh": "逻辑 native 页池、GG slab、credit 或准入限制不等于整卡 HBM 耗尽；free 是采样最小值，allocated peak 为累计峰值，不能视作同时刻配对测量。"
+  },
+  "source_anchors": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/rolling_capacity_cost.py",
+      "line_start": 5,
+      "line_end": 14,
+      "sha256": "0261df20f682148ca80b8c09f9d119828748e60aa8df276e7261041867895284",
+      "meaning": "OSDI_H20_WAIT_PRICES loads the four scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 4,
+      "line_end": 10,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Imports those coefficients from rolling_capacity_cost"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 282,
+      "line_end": 307,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Native-capacity wait decision and its actual trace events"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 334,
+      "line_end": 369,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Common-endpoint wait/rolling cost estimates use scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/ceiling_guard.py",
+      "line_start": 372,
+      "line_end": 378,
+      "sha256": "30b3bf4798c673b47fcf9f4cda1a7b5f609f05abaa1a2e1b169e4287227e1f06",
+      "meaning": "Native step coefficient is the initial proxy; later live cadence may replace it"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+      "line_start": 14,
+      "line_end": 24,
+      "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+      "meaning": "TP size 8 uses the legacy-named TP2 paired-price sources"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 14,
+      "line_end": 19,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Separate admission/cohort paired-price environment variables and horizons"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 127,
+      "line_end": 163,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Paired-price metadata and rows schema differs from four scalar coefficients"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/tp2_prices.py",
+      "line_start": 167,
+      "line_end": 199,
+      "sha256": "300688fa269187f30c627e3e288bff0d6902c6ae7742ad8c28390e65977d7149",
+      "meaning": "Absent paired-price path/seal disables the source and returns no_tp2_price"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/progress_runtime.py",
+      "line_start": 139,
+      "line_end": 174,
+      "sha256": "2b9f0e8f27fb1a38ec3ecc64bdb40c655bd5ea104cabf7b4784f2cb37b4c5fd1",
+      "meaning": "No paired bounds/evidence; uses the native incumbent in the observed quote"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/full-strong-performance-diagnostic-20261203/verified-effective-source/history_plan.py",
+      "line_start": 75,
+      "line_end": 123,
+      "sha256": "b9cc3b43019acdd5a458f60fff71f7af1798a2f5d87d7048151b27e269182910",
+      "meaning": "No evidence yields null bounds and incomparable_or_tied_work fallback"
+    }
+  ]
+}

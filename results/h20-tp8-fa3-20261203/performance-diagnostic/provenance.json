@@ -1,0 +1,17 @@
+{
+  "naive": {
+    "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/runs/fa3-fi-v05/naive-replay",
+    "source_system_evidence": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/four-arm-valid-fa3-v05-index/SYSTEM_EVIDENCE.json",
+    "original_complete_trace_verified": true
+  },
+  "strong-gg": {
+    "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/archive/runs/fa3-fi-v05-230-harness-r1/strong-gg-replay",
+    "source_system_evidence": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/four-arm-valid-fa3-v05-index/SYSTEM_EVIDENCE.json",
+    "original_complete_trace_verified": true
+  },
+  "full": {
+    "lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/archive/runs/fa3-fi-v05-full-priced224-harness-r1/full-replay",
+    "source_system_evidence": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/four-arm-valid-fa3-v05-index/SYSTEM_EVIDENCE.json",
+    "original_complete_trace_verified": true
+  }
+}

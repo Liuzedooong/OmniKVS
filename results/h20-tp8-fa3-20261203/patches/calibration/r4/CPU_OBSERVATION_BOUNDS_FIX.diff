@@ -1,0 +1,33 @@
+--- fit_prices.py
++++ fit_prices_observation_bounds.py
+@@ -65,12 +65,18 @@
+  return dict(tokens=tokens.pop(),native_s=a['step_s'],rolling_s=b['step_s'],delta_s=b['step_s']-a['step_s'],role=spec['role'],order=spec['order'],identity=ca['identity'],history_differences=history_differences,comparison_scope='same input/cohort/progress; autoregressive histories may differ, not bitwise state equivalence',hashes=hashes,observer_before_s=max(a['observer_before_s'],b['observer_before_s']))
+ 
+ def restore(spec,max_bracket_fraction):
+- cfg,ranks,hashes=load_case(spec['path'],spec.get('side','restore'));samples=[];tokens=[];brackets=[]
++ cfg,ranks,hashes=load_case(spec['path'],spec.get('side','restore'));samples=[];tokens=[];brackets=[];lower_sources=[]
+  for rank,rows in ranks.items():
+   events=[x for x in rows if x['event']=='restore_complete'];assert len(events)==1
+   x=events[0];assert x['group_ticket_count']==1 and x['tokens'] and x['tokens']%256==0 and x['attempt'] is not None
+-  assert x['last_notready_ns'] is not None and x['start_ns']<=x['last_notready_ns']<=x['ready_observed_ns']
+-  duration=(x['ready_observed_ns']-x['start_ns'])/1e9;bracket=(x['ready_observed_ns']-x['last_notready_ns'])/1e9
++  assert x['restore_boundary']=='get-entry-to-all-transfer-finish-event-observed'
++  # A completed transfer can already be ready at its first actual query.
++  # Its new-ticket get entry predates transfer submission and is a conservative
++  # lower bound; do not invent a false event query or claim a narrow bracket.
++  lower=x['last_notready_ns'] if x['last_notready_ns'] is not None else x['start_ns']
++  lower_sources.append('last-false-finish-event-query' if x['last_notready_ns'] is not None else 'get-entry-before-transfer-submission')
++  assert x['start_ns']<=lower<=x['ready_observed_ns']
++  duration=(x['ready_observed_ns']-x['start_ns'])/1e9;bracket=(x['ready_observed_ns']-lower)/1e9
+   assert duration>0;brackets.append(bracket)
+   if max_bracket_fraction is not None:assert bracket/duration<=max_bracket_fraction, 'restore ready polling bracket too wide'
+   actual=sorted((r['pool'],r['code'],r['slots'],r['page_size'],r['layers']) for r in x['components'])
+@@ -78,7 +84,7 @@
+   assert actual==expected, 'actual K/V and two recurrent/conv destinations do not match the frozen Qwen runtime'
+   samples.append(duration);tokens.append(x['tokens'])
+  assert len(set(tokens))==1
+- return dict(tokens=tokens[0],seconds=max(samples),role=spec['role'],identity=cfg['identity'],hashes=hashes,ready_observed_upper_bound=True,poll_bracket_s=brackets)
++ return dict(tokens=tokens[0],seconds=max(samples),role=spec['role'],identity=cfg['identity'],hashes=hashes,ready_observed_upper_bound=True,poll_bracket_s=brackets,poll_bracket_lower_bound_sources=lower_sources,first_query_already_ready_count=lower_sources.count('get-entry-before-transfer-submission'))
+ 
+ def estimate(pairs,restores,tolerance):
+  train=[x for x in pairs if x['role']=='fit'];test=[x for x in pairs if x['role']=='holdout'];rt=[x for x in restores if x['role']=='fit'];rh=[x for x in restores if x['role']=='holdout']

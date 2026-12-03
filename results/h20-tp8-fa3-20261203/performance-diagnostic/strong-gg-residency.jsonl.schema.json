@@ -1,0 +1,185 @@
+{
+  "counts": {
+    "backend_study_gdn_decode_enqueued": 72,
+    "backend_study_fa3_decode_enqueued": 72,
+    "backend_study_gdn_prefill_enqueued": 1856,
+    "backend_study_fa3_prefill_enqueued": 1208,
+    "backend_study_fa3_native_graph_replay": 1480,
+    "backend_study_gdn_decode_graph_replay": 4888
+  },
+  "examples": {
+    "backend_study_gdn_decode_enqueued": {
+      "line": 1,
+      "record": {
+        "event": "backend_study_gdn_decode_enqueued",
+        "wall_ns": 1796292157235919976,
+        "pid": 39281,
+        "tp_rank": 6,
+        "monotonic_ns": 37417826461669491,
+        "graph_key": "ShapeKey(size=39, stream_idx=None, variant_label=None, attention_variant=None)",
+        "graph_bucket": 39,
+        "engine": "FullCudaGraphBackend",
+        "missing_suffix": false,
+        "layers": 36,
+        "expected_layers": 36,
+        "kernel": "flashinfer.fp32_indexed_pretranspose"
+      }
+    },
+    "backend_study_fa3_decode_enqueued": {
+      "line": 9,
+      "record": {
+        "event": "backend_study_fa3_decode_enqueued",
+        "wall_ns": 1796292157246614887,
+        "pid": 39281,
+        "monotonic_ns": 37417826472346470,
+        "graph": {
+          "size": 39,
+          "stream_idx": null,
+          "variant_label": null,
+          "attention_variant": null
+        },
+        "engine": "FullCudaGraphBackend",
+        "capture_id": 1,
+        "layer_ids": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39,
+          43,
+          47
+        ],
+        "geometry": [
+          4,
+          1,
+          256
+        ]
+      }
+    },
+    "backend_study_gdn_prefill_enqueued": {
+      "line": 145,
+      "record": {
+        "event": "backend_study_gdn_prefill_enqueued",
+        "wall_ns": 1796292179101698323,
+        "pid": 39281,
+        "monotonic_ns": 37417848327430361,
+        "kernel": "FlashInferGDNKernel",
+        "batch_size": 1,
+        "rids": [
+          "95b716fa5c894401a21ef77270cdc89c"
+        ],
+        "layer_ids": [
+          0
+        ],
+        "prefix_tokens": [
+          0
+        ],
+        "new_tokens": [
+          80
+        ],
+        "state_checkpoints": 0
+      }
+    },
+    "backend_study_fa3_prefill_enqueued": {
+      "line": 153,
+      "record": {
+        "event": "backend_study_fa3_prefill_enqueued",
+        "wall_ns": 1796292179190008070,
+        "pid": 39280,
+        "monotonic_ns": 37417848415740218,
+        "batch_size": 1,
+        "rids": [
+          "95b716fa5c894401a21ef77270cdc89c"
+        ],
+        "prefix_tokens": [
+          0
+        ],
+        "new_tokens": [
+          80
+        ],
+        "layer_ids": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39,
+          43,
+          47
+        ],
+        "breakable_graph": true,
+        "geometry": [
+          4,
+          1,
+          256
+        ]
+      }
+    },
+    "backend_study_fa3_native_graph_replay": {
+      "line": 161,
+      "record": {
+        "event": "backend_study_fa3_native_graph_replay",
+        "wall_ns": 1796292185041484141,
+        "pid": 39280,
+        "monotonic_ns": 37417854267215638,
+        "graph": {
+          "size": 1,
+          "stream_idx": null,
+          "variant_label": null,
+          "attention_variant": null
+        },
+        "engine": "FullCudaGraphBackend",
+        "capture_id": 9,
+        "raw_batch_size": 1,
+        "rids": [
+          "95b716fa5c894401a21ef77270cdc89c"
+        ],
+        "layer_ids": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39,
+          43,
+          47
+        ]
+      }
+    },
+    "backend_study_gdn_decode_graph_replay": {
+      "line": 163,
+      "record": {
+        "event": "backend_study_gdn_decode_graph_replay",
+        "wall_ns": 1796292185041736573,
+        "pid": 39280,
+        "tp_rank": 5,
+        "monotonic_ns": 37417854267481730,
+        "graph_key": "ShapeKey(size=1, stream_idx=None, variant_label=None, attention_variant=None)",
+        "graph_bucket": 1,
+        "engine": "FullCudaGraphBackend",
+        "missing_suffix": false,
+        "layers": 36,
+        "expected_layers": 36,
+        "raw_batch_size": 1,
+        "rids": [
+          "95b716fa5c894401a21ef77270cdc89c"
+        ],
+        "count": 1,
+        "kernel": "flashinfer.fp32_indexed_pretranspose"
+      }
+    }
+  }
+}

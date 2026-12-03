@@ -1,0 +1,158 @@
+{
+  "original_logs_complete_and_unmodified": true,
+  "data_branch_commit": "f1ab040753f83ce9edda5f11d85b16dbcd030a4a",
+  "arms": {
+    "strong-gg": {
+      "all_archive_members": 299,
+      "valid_formal_lane_members": 208,
+      "valid_lane_uncompressed_bytes": 3427480223,
+      "complete_archive_bytes": 771755346,
+      "archive_path_in_data_branch": "raw-logs/n230-fa3-v05-20261203__strong-and-preflight-harness-r1.tar.gz",
+      "archive_sha256": "b2550a8260702ba85dafd4d29ba80432f27bbf826f412e933cd06807af76d344",
+      "formal_lane_prefix": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay"
+    },
+    "full": {
+      "all_archive_members": 245,
+      "valid_formal_lane_members": 211,
+      "valid_lane_uncompressed_bytes": 3448768429,
+      "complete_archive_bytes": 742789339,
+      "archive_path_in_data_branch": "raw-logs/n224-price224-fa3-v01-r2__full156-harness-r1.tar.gz",
+      "archive_sha256": "733065c76bcdaeb4c6cc99a9cd6c47b2da8fd95db754677f7fb956091263d489",
+      "formal_lane_prefix": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay"
+    }
+  },
+  "small_original_log_copies": [
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/metrics/sglang-request-metrics-20261203_10.log.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/metrics/sglang-request-metrics-20261203_10.log",
+      "original_bytes": 237659,
+      "original_sha256": "39bdfc79f778ec1a154b060a84c4ad82682e5facbef3568cd2947f0958eab34e",
+      "packaged_bytes": 22573,
+      "packaged_sha256": "1cd6cdc2e60d2d3c8e97662dfb0c127ac5fbebb74650161abfa818c51069527d",
+      "lossless": true
+    },
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/placement-policy.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/placement-policy.jsonl",
+      "original_bytes": 110914219,
+      "original_sha256": "8d45b3c3fa5efa42be66fe38685710106c23049e925ff8a79b46956b085226dc",
+      "packaged_bytes": 3693562,
+      "packaged_sha256": "c9a755ea52eeac7943dc2679ae15a20786ecac89ef849e6e61d3a1f8e242ae2e",
+      "lossless": true
+    },
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/rev16-metrics.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev16-metrics.jsonl",
+      "original_bytes": 19454001,
+      "original_sha256": "33739118db80d1bddedc975dbcb84413754817a8b2e9ac074b1d58b1482915b1",
+      "packaged_bytes": 1019527,
+      "packaged_sha256": "e6499ba25fef501fa7e92e451491df1abe61aa5b504c3eb5396e2b1fb3925eb5",
+      "lossless": true
+    },
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/rev19-scheduler.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/rev19-scheduler.jsonl",
+      "original_bytes": 11523472,
+      "original_sha256": "9875ec340cca66ba7630af16d9b7a432724ad3dda2b6f9d28bb8868fdb41e9fd",
+      "packaged_bytes": 572022,
+      "packaged_sha256": "f15264ff1f3792569f5c0817fce1d65922e964fc0c4678160bc39fabbd3e4e0b",
+      "lossless": true
+    },
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/server.log.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/server.log",
+      "original_bytes": 2098474,
+      "original_sha256": "d18b62ee05cc277e3c9a1930d96d2214705aa8bbe47f9349cda2a05dc6448fa8",
+      "packaged_bytes": 134605,
+      "packaged_sha256": "472e29cd1bb48d7c579298be5e2e1578d51f254517c9148a95bdd1541211445a",
+      "lossless": true
+    },
+    {
+      "arm": "strong-gg",
+      "path": "detailed-logs/strong-gg/transfers.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-230-harness-r1/strong-gg-replay/transfers.jsonl",
+      "original_bytes": 18082999,
+      "original_sha256": "75b98d4b71cec97c5e4ca2cdce649d55fed5de32d58f608ef48043e132a52cfd",
+      "packaged_bytes": 1197020,
+      "packaged_sha256": "ebe37886c65eab79faafcefdfcba27ed8cc33a4bbae5ac96b4f244d5f2659765",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/metrics/sglang-request-metrics-20261203_11.log.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/metrics/sglang-request-metrics-20261203_11.log",
+      "original_bytes": 81637,
+      "original_sha256": "060e20a2da7465920ed97be7095cca1949e538affebb86d75d6f917d45f3e4d1",
+      "packaged_bytes": 8261,
+      "packaged_sha256": "6af9c3c8a345225b597b5fdeb617d6e77e845bce13171883b605fa0be212bc35",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/metrics/sglang-request-metrics-20261203_12.log.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/metrics/sglang-request-metrics-20261203_12.log",
+      "original_bytes": 156901,
+      "original_sha256": "11f6198423c583ab178838febedbb2740ab002415b889d33e9dda7ec67aec457",
+      "packaged_bytes": 15259,
+      "packaged_sha256": "10f270eab01a865e3879520081e20634fe7f3b7310273e47319ee0978e333094",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/placement-policy.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/placement-policy.jsonl",
+      "original_bytes": 90186905,
+      "original_sha256": "5eaedaf165286c390e6044cdce2baea537c31b004e0ee2a031f2a17f31ed4e82",
+      "packaged_bytes": 2948150,
+      "packaged_sha256": "c7b90f804f20fb03467b8835d636965c2b9a54394c9423f9d68758d610a91498",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/rev16-metrics.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev16-metrics.jsonl",
+      "original_bytes": 15491140,
+      "original_sha256": "3f9e62aa762dc923ebb7b2c784799eb15a411f7c13a3e20c85e23cc5c160b605",
+      "packaged_bytes": 806731,
+      "packaged_sha256": "81468b8162e2d1d41a2c48871afb6178297384c4ef7df446bd56fe41c6f1e7d4",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/rev19-scheduler.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/rev19-scheduler.jsonl",
+      "original_bytes": 10453523,
+      "original_sha256": "b2cbce123de26d49616bdf959933654c783b3aeb2358c6fc274a44b001816845",
+      "packaged_bytes": 534867,
+      "packaged_sha256": "edb439d571c7871ac680002b2daae801ad28dfd5465b8f43b614ef967d33a89b",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/server.log.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/server.log",
+      "original_bytes": 1923541,
+      "original_sha256": "3c37f6f202c416427f60dc04f56940c1bd7438a8a55c3aebb3c3251ae9282a42",
+      "packaged_bytes": 119564,
+      "packaged_sha256": "af0ae0d49b9da635e9fcd4e20fdfa8995d4a585c8821c3329095913cc0696ad4",
+      "lossless": true
+    },
+    {
+      "arm": "full",
+      "path": "detailed-logs/full/transfers.jsonl.gz",
+      "original_member": "runs/fa3-fi-v05-full-priced224-harness-r1/full-replay/transfers.jsonl",
+      "original_bytes": 14642958,
+      "original_sha256": "f4805f88308141522e0a859c80c53e76332c772e5dca3c889f67441c212c68ce",
+      "packaged_bytes": 950669,
+      "packaged_sha256": "058b19126b1b353aa9d795186107b1da3e3c51c03410272f88e6d1fc7d7b6554",
+      "lossless": true
+    }
+  ],
+  "all_huge_original_traces_retained_in_LFS": true,
+  "small_log_copies_do_not_replace_full_archives": true
+}
