@@ -18,13 +18,14 @@ def seed_cache(source, destination):
         if old[key] != new[key]:
             raise ValueError('cache seed deployed code mismatch: ' + key)
     root, target = source / 'triton', destination / 'triton'
-    if not root.is_dir() or root.is_symlink() or target.exists():
+    if (not root.is_dir() or root.is_symlink() or target.is_symlink()
+            or (target.exists() and (not target.is_dir() or any(target.iterdir())))):
         raise ValueError('cache source missing or destination not empty')
     files = sorted(root.rglob('*'))
     if any(p.is_symlink() for p in files):
         raise ValueError('cache seed must not contain symlinks')
     manifest = []
-    target.mkdir()
+    target.mkdir(exist_ok=True)
     for path in files:
         if not path.is_file():
             continue

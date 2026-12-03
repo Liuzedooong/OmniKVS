@@ -24,7 +24,14 @@ with TemporaryDirectory() as tmp:
     (src / 'triton/key/kernel.json').write_text('{"path":"/run/osdi/triton/key/kernel.cubin"}')
     (src / 'sensitive-history').write_bytes(b'must-not-be-copied')
     dst = lane(root, 'destination')
+    (dst / 'triton').mkdir()  # assemble creates this empty mount before seeding
     result = seed_cache(src, dst)
+    try:
+        seed_cache(src, dst)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('nonempty destination accepted')
     assert len(result['files']) == 2 and not (dst / 'sensitive-history').exists()
     assert (dst / 'triton/key/kernel.cubin').read_bytes() == b'compiler-artifact'
     for i, (name, value) in enumerate([
