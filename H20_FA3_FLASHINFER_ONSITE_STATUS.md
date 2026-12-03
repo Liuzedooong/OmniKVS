@@ -8,7 +8,7 @@
 - CUTLASS 已安装，但容器通过 PYTHONPATH 接入包目录，未执行其 .pth；显式加入已有 dsl_packages 路径即可，不修改训练环境、不重复安装。
 - rank-ready 检查遗留全部后端必须 Triton 的断言。改为明确检查冻结配置，GDN 实际 selector 必须 FlashInfer；Dense 外壳仍必须 TritonAttnBackend，几何和内存核验不变。
 
-实际验收：8 项参考 CPU 单测、八卡 NCCL/HBM、四臂物化检查通过；FA3 真 GPU 小测试及 GDN padding、CUDA Graph 状态保护通过。FA3 对 FP32 SDPA 再舍入 BF16 的最大绝对差 0.0078125，未声称逐位相等。完整模型 private/mixed 诊断仍在进行，尚无正式新后端四臂结果。
+实际验收：8 项参考 CPU 单测、八卡 NCCL/HBM、四臂物化检查通过；FA3 真 GPU 小测试及 GDN padding、CUDA Graph 状态保护通过。FA3 对 FP32 SDPA 再舍入 BF16 的最大绝对差 0.0078125，未声称逐位相等。完整模型 v03 已成功进入私有混批请求，但旧验证器仍将普通行 FA3 与 stock Triton 逐位比较并触发失败；v04 改为相同 FA3 内核、独立重建 stock CSR/stock padding 的逐位参考，FP32 共享行标准未变。v04 private/mixed 诊断仍在进行，尚无正式新后端四臂结果。
 
 失败版本 v01/v02 日志已本地归档并逐文件 SHA 校验。230 的旧 Triton 先导四窗口已全部本地备份，449 个 payload、76 条 SSE、四次八 rank 排空记录完整；这些先导数据不能混作新后端正式对照。
 

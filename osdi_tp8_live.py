@@ -164,15 +164,32 @@ def verify_native_peers(backend, layer, batch, plan, q, k, v, output):
     tiles = md.attn_logits.new_empty((bucket, *md.attn_logits.shape[1:]))
     norms = md.attn_lse.new_empty((bucket, *md.attn_lse.shape[1:]))
     bases = build(offsets, indices) if eligible(backend, bucket) else None
-    backend.decode_attention_fwd(query, k, v, answer, offsets, indices, tiles, norms, cuts,
-                                 backend.max_kv_splits, layer.scaling, 1., 1., has_mla=False,
-                                 use_pdl=backend.use_pdl, page_size=backend.page_size, page_bases=bases)
+    # Independent stock-CSR reconstruction, using the same FA3 backend as the
+    # ordinary-only arm. Triton bit equality is not a same-backend reference.
+    from backend_study_fa3 import _call_fa3_raw
+    page = int(backend.page_size)
+    require(page == 256, "unexpected FA3 page width")
+    page_table = torch.zeros((bucket, (max(lengths) + page - 1) // page),
+                             dtype=torch.int32, device=q.device)
+    for row_idx, length in enumerate(lengths):
+        row_slots = indices[offsets[row_idx].item():offsets[row_idx+1].item()]
+        first = row_slots[::page]
+        require(bool((first.remainder(page) == 0).all()), "unaligned stock KV page")
+        expected_slots = (first[:, None] + torch.arange(page, device=q.device)).flatten()[:length]
+        require(torch.equal(expected_slots, row_slots), "stock CSR is not page contiguous")
+        page_table[row_idx, :len(first)] = first // page
+    answer.copy_(_call_fa3_raw(query, k.view(-1, page, *k.shape[1:]),
+                             v.view(-1, page, *v.shape[1:]), page_table,
+                             torch.tensor(lengths, device=q.device, dtype=torch.int32),
+                             torch.arange(bucket + 1, device=q.device, dtype=torch.int32),
+                             1, layer.scaling, causal=True))
     actual, expected = output[ordinary].contiguous(), answer[:real].contiguous()
     mismatch = (actual.view(torch.int16) != expected.view(torch.int16)).flatten(1).sum(1).tolist()
     good = not any(mismatch) and bool(torch.isfinite(actual).all())
     resident.write("tp8_native_peer_numerics", **trace_fields(), rid=owner["id"], rids=list(rids),
                    ordinary_rids=[rids[i] for i in ordinary], forward_iter=batch.forward_iter,
                    layer=layer.layer_id, graph_batch_size=frame.graph_bs, stock_batch_size=bucket,
-                   mismatched_bf16_words=mismatch, passed=good)
-    require(good, "mixed decode ordinary outputs differ from stock Triton")
+                   mismatched_bf16_words=mismatch, passed=good, reference_backend="FA3",
+                   reference_layout="independently reconstructed stock CSR and stock padding")
+    require(good, "mixed decode ordinary outputs differ from stock FA3")
     _shared_witness = batch.forward_iter
