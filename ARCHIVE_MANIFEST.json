@@ -1,0 +1,341 @@
+{
+  "schema": "omnikvs-complete-original-logs-v1",
+  "prepared_at": "2026-12-03T22:49:34.058216+08:00",
+  "archive_count": 28,
+  "archive_bytes": 4458556797,
+  "all_original_payloads_and_SSE_locally_verified": true,
+  "code_branch": "H20",
+  "data_branch": "h20-tp8-logs-20261203",
+  "archives": [
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__failure-1796291132.tar.gz",
+      "bytes": 398416,
+      "sha256": "65ad22f73e69da404ffcf0065ada97e076032053467cdd333381cc8cab4501cf",
+      "classification": "failed_predecessor_excluded",
+      "valid_use": "Preserved abandoned predecessor context; no additional Full230 formal result",
+      "excluded_use": [
+        "formal performance"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/failure-1796291132.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/failure-1796291132-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__naive230-prefix8-failure-1796294496.tar.gz",
+      "bytes": 1399721,
+      "sha256": "28e14c6e0c12dce786388f820bae9a3333cca9bf8fa3ca852cdd39a09c7769f5",
+      "classification": "failed_successor_excluded",
+      "valid_use": "Preserved pre-GPU import/price predecessor failure and recovery context",
+      "excluded_use": [
+        "performance samples"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/naive230-prefix8-failure-1796294496.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/naive230-prefix8-failure-1796294496-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__naive230-prefix8-quickcheck.tar.gz",
+      "bytes": 14096954,
+      "sha256": "1f5e383c106c942d280f4ce1399476a6b436adb2aba1df18ac89304789ebc48d",
+      "classification": "requested_quickcheck",
+      "valid_use": "User-requested same-prefix8 cross-node check;9382 output tokens",
+      "excluded_use": [
+        "second156 formal result",
+        "unmatched tail concurrency hardware comparison"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/naive230-prefix8-quickcheck.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/naive230-prefix8-quickcheck-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__strong-and-preflight-harness-r1.tar.gz",
+      "bytes": 771755346,
+      "sha256": "b2550a8260702ba85dafd4d29ba80432f27bbf826f412e933cd06807af76d344",
+      "classification": "valid_formal",
+      "valid_use": "Strong230 harness-r1 valid complete156 and original qualification receipts",
+      "excluded_use": [],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-and-preflight-harness-r1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-and-preflight-harness-r1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__strong-formal-failed-300s.tar.gz",
+      "bytes": 475489033,
+      "sha256": "5e0e52d3eaabde8a7e5293bae627aecb7b7015943ad59cb899cc9cc44d889cbf",
+      "classification": "failed_run_excluded",
+      "valid_use": "Original actual300s client timeout failure; preserve separately",
+      "excluded_use": [
+        "valid formal performance",
+        "sample splicing"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-formal-failed-300s.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-formal-failed-300s-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n230-fa3-v05-20261203__strong-smoke15.tar.gz",
+      "bytes": 391402350,
+      "sha256": "9c5836c0b821afeace01ab46457e40cf307ef367b9fb2689c72b9fea670b911d",
+      "classification": "qualification",
+      "valid_use": "Existing Strong15 mechanism qualification; each generates one token",
+      "excluded_use": [
+        "formal156 performance",
+        "sole decode performance comparison"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-smoke15.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/agent230/fa3-v05-20261203/strong-smoke15-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r1__failure-1796292789.tar.gz",
+      "bytes": 628587,
+      "sha256": "7bdbd25eb05f0fbdff7ffb4fa4dc8b4146d422532689caaad1a6f874c705b80f",
+      "classification": "calibration_failure_archive",
+      "valid_use": "Preserved actual calibration failure; may also contain unchanged valid decode reused in final fit",
+      "excluded_use": [
+        "whole failed price fit as final price book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01/failure-1796292789.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01/failure-1796292789-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__failure-1796294696.tar.gz",
+      "bytes": 8381992,
+      "sha256": "195fc575b4a738c71245484cb56a01b663c341c4e74103f7c9173cc635fc188b",
+      "classification": "calibration_failure_archive",
+      "valid_use": "Preserved actual calibration failure; may also contain unchanged valid decode reused in final fit",
+      "excluded_use": [
+        "whole failed price fit as final price book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/failure-1796294696.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/failure-1796294696-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__native-rep0.tar.gz",
+      "bytes": 2148298,
+      "sha256": "7dad36e56853d0157aeb7e55fea4d41182cd9812120e3485acd79fcb7b96383b",
+      "classification": "calibration_used",
+      "valid_use": "Valid native AB decode reused in final fit; original restore probe excluded",
+      "excluded_use": [
+        "original restore price"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/native-rep0.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/native-rep0-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__native-rep1.tar.gz",
+      "bytes": 2118580,
+      "sha256": "953c72ee5bd972f2f3675927e6f9a269ad9043fb7e1c570b952c40c209fbf21d",
+      "classification": "calibration_diagnostic_excluded",
+      "valid_use": "Original rolling partial-native contamination or replaced native BA control retained",
+      "excluded_use": [
+        "final fit decode/restore contribution"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/native-rep1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/native-rep1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__rolling-rep0.tar.gz",
+      "bytes": 2132772,
+      "sha256": "56cfa6fb1c9dc23aadfb0ebfab05b914637813335627806f6b68bcefdb483704",
+      "classification": "calibration_diagnostic_excluded",
+      "valid_use": "Original rolling partial-native contamination or replaced native BA control retained",
+      "excluded_use": [
+        "final fit decode/restore contribution"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/rolling-rep0.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/rolling-rep0-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__rolling-rep1.tar.gz",
+      "bytes": 2119904,
+      "sha256": "a6cbd54d641320ee066072df675fef515cc55e16b8ccbee2e634dd6b99b3bef1",
+      "classification": "calibration_diagnostic_excluded",
+      "valid_use": "Original rolling partial-native contamination or replaced native BA control retained",
+      "excluded_use": [
+        "final fit decode/restore contribution"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/rolling-rep1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/rolling-rep1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-failure-1796294698.tar.gz",
+      "bytes": 1402397,
+      "sha256": "c5e12e1062b978f2dda78c0a691ffe6406a236712f29206943f131edda2ce988",
+      "classification": "failed_successor_excluded",
+      "valid_use": "Preserved pre-GPU import/price predecessor failure and recovery context",
+      "excluded_use": [
+        "performance samples"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-failure-1796294698.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-failure-1796294698-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-failure-1796294816.tar.gz",
+      "bytes": 1403364,
+      "sha256": "90e549bcc5727421a7704634a3016916dbf4955daa31b518e0085fd0ad01cfb5",
+      "classification": "failed_successor_excluded",
+      "valid_use": "Preserved pre-GPU import/price predecessor failure and recovery context",
+      "excluded_use": [
+        "performance samples"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-failure-1796294816.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-failure-1796294816-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__strong224-prefix8-quickcheck.tar.gz",
+      "bytes": 18919588,
+      "sha256": "340a9d4215073e5c59e3d4e67138292c3dd9977d9adf5b4a9ab801f39f683078",
+      "classification": "requested_quickcheck",
+      "valid_use": "User-requested same-prefix8 cross-node check;9382 output tokens",
+      "excluded_use": [
+        "second156 formal result",
+        "unmatched tail concurrency hardware comparison"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-quickcheck.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/strong224-prefix8-quickcheck-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r3__failure-1796296100.tar.gz",
+      "bytes": 352457,
+      "sha256": "9a8add31269ae294f1c8944974a9ee5c8899b043080fe52d7db118fc34c92a3d",
+      "classification": "calibration_failure_archive",
+      "valid_use": "Preserved actual calibration failure; may also contain unchanged valid decode reused in final fit",
+      "excluded_use": [
+        "whole failed price fit as final price book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r3/failure-1796296100.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r3/failure-1796296100-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r4__failure-1796297492.tar.gz",
+      "bytes": 6279946,
+      "sha256": "b09b715a17eaf20c6eee9ce1f04ea894ad4315b45eff49b3cd88e3604f8fc647",
+      "classification": "calibration_failure_archive",
+      "valid_use": "Preserved actual calibration failure; may also contain unchanged valid decode reused in final fit",
+      "excluded_use": [
+        "whole failed price fit as final price book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/failure-1796297492.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/failure-1796297492-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r4__native-rep1.tar.gz",
+      "bytes": 2107805,
+      "sha256": "02541d52eb3c19a48da3527a5cdc210d5f9228159863ff5ac13e98db048473e8",
+      "classification": "calibration_used",
+      "valid_use": "Corrected AB/BA decode used in final fit; first-use/negative-slope restore evidence retained separately",
+      "excluded_use": [
+        "r4 restore coefficients as final book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/native-rep1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/native-rep1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r4__rolling-rep0.tar.gz",
+      "bytes": 2141006,
+      "sha256": "3cfa716e7558be89667f99cb467bb3e87bba30f912748d3cb72cdac703413f34",
+      "classification": "calibration_used",
+      "valid_use": "Corrected AB/BA decode used in final fit; first-use/negative-slope restore evidence retained separately",
+      "excluded_use": [
+        "r4 restore coefficients as final book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/rolling-rep0.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/rolling-rep0-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r4__rolling-rep1.tar.gz",
+      "bytes": 2124934,
+      "sha256": "8e3d98a343390375cea6c10660b87dd794fd94757957a4ba6d8144090abba019",
+      "classification": "calibration_used",
+      "valid_use": "Corrected AB/BA decode used in final fit; first-use/negative-slope restore evidence retained separately",
+      "excluded_use": [
+        "r4 restore coefficients as final book"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/rolling-rep1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r4/rolling-rep1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r5__fit.tar.gz",
+      "bytes": 21513,
+      "sha256": "340035493327d6faacdf5597755e038ac9096a5c7dd396f67b1c7832cbc63ab7",
+      "classification": "valid_measured_price_book",
+      "valid_use": "Final real measured positive finite prices used by Full; local raw recomputation verified",
+      "excluded_use": [],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r5/fit.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r5/fit-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r5__native-rep1.tar.gz",
+      "bytes": 2200687,
+      "sha256": "d53d9bddfdf95cba3a2d25687d73457ec74a40ee697847e2860344d2a1581965",
+      "classification": "calibration_used",
+      "valid_use": "Restore-only10 requests; first-use retained separately, four subsequent lengths used for fit/holdout",
+      "excluded_use": [
+        "first-use observation as ordinary warmed restore training point"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r5/native-rep1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r5/native-rep1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224-price224-fa3-v01-r2__full156-harness-r1.tar.gz",
+      "bytes": 742789339,
+      "sha256": "733065c76bcdaeb4c6cc99a9cd6c47b2da8fd95db754677f7fb956091263d489",
+      "classification": "valid_formal",
+      "valid_use": "Full224 valid complete156; measured final price book",
+      "excluded_use": [],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/full156-harness-r1.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/price224-fa3-v01-r2/full156-harness-r1-LOCAL_VERIFICATION.json"
+    },
+    {
+      "target_relative": "raw-logs/n224__fa3-fi-v05--formal-r2-raw-receipts-v01.tar.gz",
+      "bytes": 649670049,
+      "sha256": "fe9d7068952539d4a15f46a5fa243b91fb9be17e887ba4fd0f41653878ec0d6b",
+      "classification": "valid_formal",
+      "valid_use": "Raw/Naive224 valid complete156",
+      "excluded_use": [],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/downloads/fa3-fi-v05--formal-r2-raw-receipts-v01.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-raw/verified.json"
+    },
+    {
+      "target_relative": "raw-logs/n224__fa3-fi-v05--formal-r2-naive-receipts-v01.tar.gz",
+      "bytes": 686490982,
+      "sha256": "95753a9f46b987e1139ce1b91b1a07b226344a4f89d16eb0acc00c896e9d5c24",
+      "classification": "valid_formal",
+      "valid_use": "Raw/Naive224 valid complete156",
+      "excluded_use": [],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/downloads/fa3-fi-v05--formal-r2-naive-receipts-v01.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--formal-r2-naive/verified.json"
+    },
+    {
+      "target_relative": "raw-logs/n224__fa3-fi-v05--smoke-raw-receipts-v01.tar.gz",
+      "bytes": 221310722,
+      "sha256": "15f84408dd0d12c8d0be0cf16a10a1896214e960fea6b6fa4a8e3ee0b7a64bcc",
+      "classification": "qualification",
+      "valid_use": "Existing v05 baseline mechanism qualification",
+      "excluded_use": [
+        "formal156 performance"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/downloads/fa3-fi-v05--smoke-raw-receipts-v01.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--smoke-raw/verified.json"
+    },
+    {
+      "target_relative": "raw-logs/n224__fa3-fi-v05--smoke-naive-receipts-v01.tar.gz",
+      "bytes": 413832745,
+      "sha256": "2c23a3d16b5aef431b9a038cbfb4a1eb6dd337a46cc40f7fd489012449687991",
+      "classification": "qualification",
+      "valid_use": "Existing v05 baseline mechanism qualification",
+      "excluded_use": [
+        "formal156 performance"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/downloads/fa3-fi-v05--smoke-naive-receipts-v01.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--smoke-naive/verified.json"
+    },
+    {
+      "target_relative": "raw-logs/n224__fa3-fi-v05--gpu-validation-receipts-v01.tar.gz",
+      "bytes": 35437310,
+      "sha256": "bafa4c580d9d0e157f62b4af60152a05041c544d14e07c2b42e734243724b19b",
+      "classification": "qualification",
+      "valid_use": "Existing Full27 FA3+FlashInfer actual GPU/backend qualification",
+      "excluded_use": [
+        "formal156 performance"
+      ],
+      "source_absolute": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/downloads/fa3-fi-v05--gpu-validation-receipts-v01.tar.gz",
+      "original_verification_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261202/receipts/fa3-fi-v05--gpu-validation/verified.json"
+    }
+  ]
+}
