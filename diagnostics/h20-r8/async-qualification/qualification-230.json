@@ -1,0 +1,104 @@
+{
+  "schema": "omnikvs_tp8_async_qualification_v1",
+  "node": "230",
+  "policy_authority": "User requested H20_TP8_REVIEW_AND_NEXT_STEPS.md Step2; parent explicitly authorized separate qualification after actual timing control",
+  "qualification_pass": true,
+  "checks": {
+    "full_48_complete_sse": true,
+    "full_8rank_fresh_drain": true,
+    "reference_48_complete_sse": true,
+    "reference_8rank_fresh_drain": true,
+    "identical_full_reference_contract_profile": true,
+    "original_reference_passed": true,
+    "all_original_rank_requirements": true,
+    "all_original_cross_rank_requirements": true,
+    "all_four_private_readers_equal": true,
+    "legacy_pair_record_reconciles": true,
+    "twelve_dense_layers_same_qkv_zero": true,
+    "attention_diagnostic_original_full_output_reproduced": true,
+    "attention_diagnostic_private_audit_pass": true,
+    "timing_local_raw_verification": true,
+    "timing_two_complete_stage_and_lanes": true,
+    "actual_one_beat_in_all_8ranks": true,
+    "timing_initial_peer_prefill_structures_equal": true,
+    "timing_ordinary_peer_drift_private_equal": true,
+    "legacy_stage_known_audit_failure_preserved": true
+  },
+  "old_audit_preserved": {
+    "pass": false,
+    "sha256": "62fb92e5bbfc7d55de84e734674b6719ac3a9c2aade1b85ba69697d8a85b6864"
+  },
+  "old_stage_preserved": {
+    "phase": "failed",
+    "pid": 374381,
+    "time": "2026-12-02T20:55:17.509979+00:00",
+    "error": "RuntimeError('stage command exited 1')",
+    "returncode": 1,
+    "holder_restored": true
+  },
+  "ordinary_drift_retained": {
+    "pure-peer-0": {
+      "first_difference": 698,
+      "lengths": [
+        1024,
+        1024
+      ]
+    },
+    "pure-peer-1": {
+      "first_difference": 26,
+      "lengths": [
+        1024,
+        1024
+      ]
+    },
+    "pure-peer-2": {
+      "first_difference": 30,
+      "lengths": [
+        1024,
+        1024
+      ]
+    },
+    "pure-peer-3": {
+      "first_difference": 18,
+      "lengths": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "private_readers": [
+    "pure-reader-0",
+    "pure-reader-1",
+    "mixed-reader-0",
+    "mixed-reader-1"
+  ],
+  "attention_observed_frames_per_rank": {
+    "0": 61,
+    "1": 61,
+    "2": 61,
+    "3": 61,
+    "4": 61,
+    "5": 61,
+    "6": 61,
+    "7": 61
+  },
+  "scope_limits": [
+    "same-Q/K/V attention equality covers observed 12-layer frames, not all model computations",
+    "timing control proves output sensitivity to one-step batching; it does not identify MoE, NCCL or GDN arithmetic as root cause",
+    "old stage remains failed under old all-sequence policy; new qualification does not rewrite historical exit status",
+    "only node230 evidence; parent coordinates node224 and any formal release"
+  ],
+  "formal_gate_release_performed": false,
+  "evidence_sha256": {
+    "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/audit.json": "62fb92e5bbfc7d55de84e734674b6719ac3a9c2aade1b85ba69697d8a85b6864",
+    "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/audit.json": "a8703779c874c8f5f898ec66a30f764faf03fbadb5f7f1ec808d11d090fafea0",
+    "receipts/node230-full-v3-r8-v01--full-audit-failure/runs/full-v3-r8-v01/full/outputs.json": "828c44cf753f4850d9c891fe9c14c1d49808bbc4c98f6e1dd30978c6a4e3af8f",
+    "receipts/node230-full-v3-r8-v01--independent/runs/full-v3-r8-v01/independent/outputs.json": "eac61cdcbe6a78c0332db4043be7af06fabc76376bfde1d357d7c4799973da95",
+    "receipts/node230-r8-attention-diagnostic-v01--attention/runs/r8-attention-diagnostic-v01/attention-full/residency.jsonl": "5f3ea0117099577b4409a7e4727981ed744b7aa5844f3ff4c3b768482d52f5b4",
+    "agent230/restarted-pod-20261203/LOCAL_VERIFICATION.json": "427b72e1831fb4b20109a9c62ae1a9bc6134c7fc76839b02e78cd02b590ab52c",
+    "agent230/restarted-pod-20261203/ONE_BEAT_RESULT.json": "be7158c3a45e5f1a09c1c1c5bfa768fcaf6685e7983420c1c171b3018a671971",
+    "receipts/node230-full-v3-r8-v01--full-audit-failure/stages/n230-v3r8-smoke-full-v01/stage-status.json": "42446851cb896c5dc3333e266fffc12d561f36081d84e851f6b5299f54f68f30"
+  },
+  "epoch": 1796279233.956789,
+  "parent_review": "All evidence hashes verified and qualification script independently rerun; approved for new Full formal decision on node230 without rewriting legacy failed audit."
+}

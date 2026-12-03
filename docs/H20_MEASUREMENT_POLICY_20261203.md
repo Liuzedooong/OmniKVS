@@ -33,3 +33,11 @@ FA3 + FlashInfer GDN 需要核查 Full 私有图的接口适配。当前 H20 实
 5f8a7e5 更新离线审计：Strong-GG 按实际 early/late 配置检查相应事件，冷热编译政策混用不能通过四臂比较。该提交未替换正在运行的冻结源码。
 
 230 的旧环境与模型文件在新 Pod 中仍可用，独立接管后运行 one-beat 对照：early lane 已完整结束 13/13 请求并通过原 private-branch-check；late lane 仍在运行。最终漂移、8 rank 真实合批位置和新资格结论尚未完成，不提前宣布 Full 通过。FA3 + FlashInfer GDN 的 Full 私有图仍需适配实际接口；已向用户索取 H200 已跑通版本用于对照，当前未把 H200 收益当作 H20 实测。
+
+## 14:28 用户调整分工后的安排
+
+用户要求立即使用 230 跑 Strong-GG 与 Full。224 完成 raw、naive 的冷/预热窗口后停止，不再重复 Strong-GG；230 负责 Strong-GG early、Full 的冷/预热窗口。230 Full 新资格判定已由父代理检查脚本、重算证据 SHA 并独立执行，19 项全部通过，记录于 diagnostics/h20-r8/async-qualification。新运行使用独立资格决定，旧 audit 和失败退出码不改。
+
+资格解释：在关闭 Full 的独立参考中，实际 8 rank 合批晚一拍（peer done 4→5）就使普通 peer 输出发生差异；私有 reader 全等。结合 12 层观测帧同 Q/K/V 零误差、原 Full/reference 四个私有 reader 一致以及全部原机制/排空要求，按用户指定异步资格放行。不能把此结果写成已经定位到特定 MoE/NCCL/GDN 算子，或宣称完全复现旧差异位置。
+
+本轮 Full 保持 r8 的未标定价格配置、384 MiB slab 和相同物理预算，不为等待价格标定而让机器空转；报告须明确 price-driven wait 未启用，另统计实际 slab 拒绝与 SSD 淘汰。跨节点的 raw/naive 与 Strong/Full 结果不能直接作为纯方法因果比较；分别报告节点来源，同节点优势优先，完整四臂的可比结论仍需同节点补齐或适当节点对照。
