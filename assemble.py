@@ -103,7 +103,9 @@ def stage_environment(work, profile, budget, arm, cpus, independent):
         if independent:
             env.update(OSDI_CEILING_DIRECT_VIEW="0", OSDI_PACKED_FRAME_RETENTION="0",
                        OSDI_STRICT_MULTI_SHARE="0", OSDI_STRICT_STEP_READ_PLAN="0",
-                       OSDI_JOIN_READY_HISTORY_VIEW="0", OSDI_STRICT_PARTIAL_SHARED_RANGE="0")
+                       OSDI_JOIN_READY_HISTORY_VIEW="0", OSDI_STRICT_PARTIAL_SHARED_RANGE="0",
+                       OSDI_STRICT_PARTIAL_NATIVE_PAGES="0", OSDI_ONLINE_COHORT_RULE="off",
+                       OSDI_TP8_INDEPENDENT_REFERENCE="1")
     # Update the source seals used by the active installation hooks.
     def reseal(values):
         if isinstance(values, list):

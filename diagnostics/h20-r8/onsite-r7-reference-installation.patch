@@ -1,0 +1,91 @@
+--- a/assemble.py
++++ b/assemble.py
+@@ -104,7 +104,8 @@
+             env.update(OSDI_CEILING_DIRECT_VIEW="0", OSDI_PACKED_FRAME_RETENTION="0",
+                        OSDI_STRICT_MULTI_SHARE="0", OSDI_STRICT_STEP_READ_PLAN="0",
+                        OSDI_JOIN_READY_HISTORY_VIEW="0", OSDI_STRICT_PARTIAL_SHARED_RANGE="0",
+-                       OSDI_STRICT_PARTIAL_NATIVE_PAGES="0")
++                       OSDI_STRICT_PARTIAL_NATIVE_PAGES="0", OSDI_ONLINE_COHORT_RULE="off",
++                       OSDI_TP8_INDEPENDENT_REFERENCE="1")
+     # Update the source seals used by the active installation hooks.
+     def reseal(values):
+         if isinstance(values, list):
+--- a/run_private_diagnostic.py
++++ b/run_private_diagnostic.py
+@@ -133,7 +133,13 @@
+         if not qualified:
+             problems.append(dict(check="private_branch_execution", label=label,
+                                  reason="no authenticated/admitted reader with four live peers, private extend/decode and 12-layer graph"))
++    reference_installation = None
+     if independent:
++        disabled = evidence.items(events, "full_tp2_online_cohort_disabled")
++        installed = evidence.items(events, "full_tp2_online_cohort_installed")
++        reference_installation = dict(disabled_events=len(disabled), installed_events=len(installed))
++        if len(disabled) != 1 or disabled[0].get("policy") != "off" or installed:
++            problems.append(dict(check="reference_installer_disabled_once", **reference_installation))
+         wanted_readers = {f"smoke-{label}-reader-{i}" for label in labels for i in range(2)}
+         proved_readers = {row["logical"][0] for group in private.values() for row in group}
+         if proved_readers != wanted_readers:
+@@ -149,7 +155,7 @@
+         problems.append(dict(check="fresh_physical_drain"))
+     return dict(**{"pass": not problems}, private=private, numeric_graph_witnesses=list(batches),
+                 shared_fp32_checks=len(evidence.items(events, "tp8_shared_row_numerics")),
+-                problems=problems)
++                reference_installation=reference_installation, problems=problems)
+ 
+ 
+ def audit_diagnostic(lane, labels, independent=False):
+@@ -210,7 +216,9 @@
+     disabled = ("OSDI_CEILING_DIRECT_VIEW", "OSDI_PACKED_FRAME_RETENTION", "OSDI_STRICT_MULTI_SHARE",
+                 "OSDI_STRICT_STEP_READ_PLAN", "OSDI_JOIN_READY_HISTORY_VIEW",
+                 "OSDI_STRICT_PARTIAL_SHARED_RANGE", "OSDI_STRICT_PARTIAL_NATIVE_PAGES")
+-    require(all(env.get(key) == "0" for key in disabled),
++    require(all(env.get(key) == "0" for key in disabled)
++            and env.get("OSDI_ONLINE_COHORT_RULE") == "off"
++            and env.get("OSDI_TP8_INDEPENDENT_REFERENCE") == "1",
+             "independent reference must disable sharing, retained views and their native allocation producer")
+ 
+ 
+--- a/runtime/arms/full/overlay/worker/launch-sources/online_cohort.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/online_cohort.py
+@@ -114,12 +114,28 @@
+ 
+ def install():
+     from missing_suffix.execution import PARTIAL_NATIVE_PAGES
++
++    mode = environ["OSDI_ONLINE_COHORT_RULE"]
++    reference = environ.get("OSDI_TP8_INDEPENDENT_REFERENCE") == "1"
++    if mode == "off":
++        disabled = ("OSDI_CEILING_DIRECT_VIEW", "OSDI_PACKED_FRAME_RETENTION",
++                    "OSDI_STRICT_MULTI_SHARE", "OSDI_STRICT_STEP_READ_PLAN",
++                    "OSDI_JOIN_READY_HISTORY_VIEW", "OSDI_STRICT_PARTIAL_SHARED_RANGE",
++                    "OSDI_STRICT_PARTIAL_NATIVE_PAGES")
++        if (not reference or PARTIAL_NATIVE_PAGES != 0
++                or any(environ.get(key) != "0" for key in disabled)):
++            raise ValueError("online cohort off requires the explicit independent reference and all native-view optimizations disabled")
++        return
++    if reference:
++        raise ValueError("independent reference requires online cohort off")
+     import resident
+     from sglang.srt.managers.scheduler import Scheduler
+ 
+-    mode = environ["OSDI_ONLINE_COHORT_RULE"]
+     if mode not in ("simple", "execution") or PARTIAL_NATIVE_PAGES < 2:
+         raise ValueError("invalid online cohort mode or native-view cap")
++    if (environ.get("OSDI_STRICT_MULTI_SHARE") != "1"
++            or environ.get("OSDI_STRICT_STEP_READ_PLAN") != "1"):
++        raise ValueError("online cohort native views require the attested per-step read planner")
+     original = Scheduler.get_next_batch_to_run
+ 
+     @wraps(original)
+--- a/runtime/arms/full/overlay/worker/launch-sources/bench/observability/sitecustomize.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/bench/observability/sitecustomize.py
+@@ -255,6 +255,7 @@
+         if os.environ.get("OSDI_FULL_HISTORY_TP_SIZE") in ("2", "8"):
+             from online_cohort import install as install_online_cohort
+             install_online_cohort()
+-            trace("full_tp2_online_cohort_installed", policy=os.environ.get("OSDI_ONLINE_COHORT_RULE"))
++            trace("full_tp2_online_cohort_disabled" if os.environ.get("OSDI_ONLINE_COHORT_RULE") == "off"
++                  else "full_tp2_online_cohort_installed", policy=os.environ.get("OSDI_ONLINE_COHORT_RULE"))
+     except BaseException as exc:
+         raise SystemExit("OSDI benchmark installation failed: " + repr(exc)) from exc

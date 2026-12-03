@@ -1,15 +1,18 @@
-"""Static Full/KV geometry and shared GG slab leases for a missing Host suffix."""
+"""Model-derived Full/KV geometry for the legacy missing-suffix import path."""
 from dataclasses import dataclass
+from os import environ
+from osdi_tp8_geometry import PAGE, profile_geometry
 
-PAGE = 256
-HEADS = 4
-WIDTH = 256
-QUERY_HEADS = 24
+_g = profile_geometry()
+
+HEADS = _g.kv_heads
+WIDTH = _g.width
+QUERY_HEADS = _g.q_heads
 MAX_PREFILL_QUERY = 4096
-LAYERS = 16
-FRAME_BYTES = 2_166_784
+LAYERS = len(_g.dense_ids)
+FRAME_BYTES = _g.frames()["k"]
 PAGE_SIDE_BYTES = PAGE * HEADS * WIDTH * 2
-GG_SLAB_BYTES = 469762048
+GG_SLAB_BYTES = int(environ["OSDI_TP_STORAGE_GG_SLAB_MIB"]) * 2**20
 ALIGN = 4096
 
 

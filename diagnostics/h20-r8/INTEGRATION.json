@@ -1,0 +1,72 @@
+{
+  "upstream_base": "08ba7e582bcbdd2e4f2536b68a6bba345c78a84c",
+  "onsite_revision": "repo-full-v3-r8",
+  "production_files_imported": [
+    {
+      "path": "assemble.py",
+      "sha256": "4df3d5d8d1f3e071005b0b113afd7396d6da3ef9ee29ec30ac2e3e0a9d9be164"
+    },
+    {
+      "path": "evidence.py",
+      "sha256": "c744f1129f25dd7ffc7c916abe4ec10e138653478b475bef986f9e026b9462c9"
+    },
+    {
+      "path": "review_test.py",
+      "sha256": "e498d3885d89a3f0f4dd70939fb5e9f4fdc18f34aff1fa6807d5320556aac466"
+    },
+    {
+      "path": "run.py",
+      "sha256": "cf50fbf0aa965621330c6756acdca0b34256c5238ca923e42699caba2082a905"
+    },
+    {
+      "path": "runtime/arms/full/overlay/analysis/osdi-agent-resident-service-20261123/engine/resident.py",
+      "sha256": "ad8e7861917d8b502c40dca43acaa328c4801dfc2cd62a8d01c67a4ddbcf99bd"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/bench/observability/sitecustomize.py",
+      "sha256": "1c639a46ff574fc1b58d64e38e4597d04f170a9e8819d7e32cba5d5cff8702c7"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/online_cohort.py",
+      "sha256": "0806f7b53d0474419f46764ac744c24e68af6d41b1f5be7e4ce566609fd657c0"
+    },
+    {
+      "path": "runtime/arms/naive/overlay/rev15/backend-a3/experimental/rev15_observability.py",
+      "sha256": "55d0712c54e0271397e89b12d590e80d3ec4bd287c4741a0801a4bf92e80e776"
+    },
+    {
+      "path": "runtime/arms/raw/overlay/rev15/backend-a3/experimental/rev15_observability.py",
+      "sha256": "2798d8060b71853ceae22edbd7ad590596c2faebe270d346eb934a45ce7f54e9"
+    },
+    {
+      "path": "runtime_check.py",
+      "sha256": "38bb4db7c01bf9a82fd014818813b9c3b05a1599e4463c9b789ea17154f443ee"
+    },
+    {
+      "path": "workload.py",
+      "sha256": "bc10bae515d26f35bc7aeb8132f1f50b12cc4f71046365e0091f46cc59796aa3"
+    },
+    {
+      "path": "ack_witnesses.py",
+      "sha256": "bf1f89e073c1f16a33eca3eab8343e84771b226b83d7f697535673a2464230ad"
+    },
+    {
+      "path": "isolated_runtime.py",
+      "sha256": "c520adb698831b6a3f6b0f03995502b98c3e2ce1ea568c2084247b87fe11035f"
+    },
+    {
+      "path": "run_private_diagnostic.py",
+      "sha256": "29c17da9a20489bcc28e64b880b6b1560013d8001a41369ca1e24be27b7c330f"
+    },
+    {
+      "path": "check_resident_geometry.py",
+      "sha256": "51bd5efb4ca8ec32fd891a4858f693058a1001608e73bfe4839c65df9a5e6077"
+    },
+    {
+      "path": "private_branch_fixture.py",
+      "sha256": "5531ef50be112a523b688e98dfd3efbe26b2e3827b5fed2cb1475dd81c0f0f1c"
+    }
+  ],
+  "diagnostic_only": "diagnostics/h20-r8; diagnostic patches not active in production",
+  "historical_patches": "Original onsite patch artifacts; their original bases differ. Do not apply all blindly on top of the integrated tree."
+}

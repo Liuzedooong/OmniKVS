@@ -1,0 +1,6 @@
+{
+  "repo": "/home/local/coccl/omnikvs-h20-20261202/repo-r8-attention-diagnostic-v01",
+  "returncode": 0,
+  "stdout": "{\"pass\": true, \"dense_layers\": [3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47], \"tests\": [\"all12_layers\", \"row_order\", \"stock_padding\", \"zero_error\", \"injected_difference_visible_not_suppressed\", \"index63_included\", \"index64_excluded\", \"deduplication\", \"stale_frame_rejected\", \"disabled_no_execution\", \"qkv_output_and_metadata_unchanged\", \"original_witness_unmodified\"], \"kernel_calls\": 13}\n",
+  "stderr": ""
+}

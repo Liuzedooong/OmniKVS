@@ -7,6 +7,7 @@ from pathlib import Path
 import time
 
 from assemble import ORIGINS, REPLAY_ENV, digest, write_json
+from ack_witnesses import ack_witnesses
 from osdi_tp8_geometry import require
 
 RANKS = set(range(8))
@@ -300,6 +301,9 @@ def audit(run, reference=None):
             "drain fence predates the final SSE")
     arm = read_json(run / "mounts.json")["arm"]
     full = arm == "full"
+    # User policy (2026-12-02): keep the original raw cache policy. A miss is
+    # an observed baseline outcome, not a reason to tune its cache split.
+    cache_adoption_required = arm != "raw"
     pipeline = arm in {"full", "strong-gg"}
     mixed_expected = full and not read_json(run / "mounts.json")["independent"]
     ssd_used = expected_cache(contract, outcomes, "ssd-return", "storage")
@@ -311,7 +315,7 @@ def audit(run, reference=None):
         successor_used = expected_cache(contract, outcomes, "successor", "total")
     profile = read_json(run / "profile.json")
     report = {}
-    all_ssd, all_host, all_batches, all_private, all_successors = [], [], [], [], []
+    all_ssd, all_host, all_batches, all_private, all_successors, all_acks = [], [], [], [], [], []
     keys, cleaners = set(), []
     for rank in sorted(RANKS):
         ev = evidence[rank]
@@ -349,19 +353,27 @@ def audit(run, reference=None):
         hbm_ok = (0 < hbm.get("peak_allocated_bytes", 0) <= hbm.get("peak_reserved_bytes", 0)
                   < hbm.get("total_bytes", 0)
                   and hbm.get("free_bytes", 0) >= profile["hbm_headroom_mib_per_rank"] * 2**20)
+        ack = ack_witnesses(ev) if pipeline else None
+        all_acks.append(set(ack['logical_ids']) if ack and ack['pass_'] else set())
+        ack_summary = ({key: value for key, value in ack.items()
+                        if key not in {'logical_ids', 'partial_owner_ids'}} if ack else None)
+        if ack:
+            ack_summary['logical_ids_sha256'] = sha256(json.dumps(ack['logical_ids'], separators=(',', ':')).encode()).hexdigest()
         stats = {
             "hbm": classified(hbm if hbm_ok else [], failed=not hbm_ok),
             "ssd_namespace": classified(sorted(sample_keys) if ns_ok else [], failed=not ns_ok),
-            "four_component_async_ack": classified(len(items(ev, "rev15_tp2_final_ready_registration")),
-                                                   expected=pipeline),
+            "four_component_async_ack": classified(ack_summary if ack and ack['pass_'] else [],
+                                                   expected=pipeline, failed=bool(ack and ack['problems'])),
+            "ack_evidence_problems": classified(ack['problems'] if ack else [], expected=False,
+                                                failed=bool(ack and ack['problems'])),
             "incremental_publication": classified(len(items(ev, "osdi_frontier_step")), expected=pipeline),
             "plain_hichq4": classified(len(items(ev, "plain_hichq4_encoder")), expected=arm == "naive",
                                         failed=arm == "raw" and bool(items(ev, "plain_hichq4_encoder"))),
             "native_allocator": classified(reports[rank].get("allocator_backend") == "native"
                                            and reports[rank].get("custom_native_modules") == [],
                                            expected=arm == "naive"),
-            "ssd_adoption": classified(sorted(ssd)),
-            "host_adoption": classified(sorted(host)),
+            "ssd_adoption": classified(sorted(ssd), expected=cache_adoption_required),
+            "host_adoption": classified(sorted(host), expected=cache_adoption_required),
             "late_read": classified(len([r for r in items(ev, "timing_issue") if r.get("where") != "enqueue"]),
                                     expected=arm == "strong-gg"),
             "bounded_waves": classified(len(items(ev, "osdi_restore_wave_verified")), expected=False),
@@ -397,7 +409,8 @@ def audit(run, reference=None):
     common = dict(ssd=sorted(set.intersection(*all_ssd)), host=sorted(set.intersection(*all_host)),
                   forward=sorted(set.intersection(*all_batches)), cleaner_ranks=cleaners,
                   successor=sorted(set.intersection(*all_successors)),
-                  private=sorted(set.intersection(*all_private)), ssd_peak=max(physical, default=None))
+                  private=sorted(set.intersection(*all_private)), ssd_peak=max(physical, default=None),
+                  four_component_final_ack=sorted(set.intersection(*all_acks)))
     pair = None
     reference_passed = False
     if reference is not None:
@@ -419,7 +432,10 @@ def audit(run, reference=None):
     same_private = (not full or (bool(common["successor"])
                     and any(not r[2] and r[0].startswith("smoke-pure-reader-") for r in common["private"])
                     and any(r[2] > 0 and r[0].startswith("smoke-mixed-reader-") for r in common["private"])))
-    complete = (same_private and bool(common["host"]) and bool(common["ssd"])
+    cache_consistent = ((not host_used or bool(common["host"]))
+                        and (not ssd_used or bool(common["ssd"])))
+    complete = (same_private and cache_consistent and (not pipeline or bool(common["four_component_final_ack"]))
+                and (not cache_adoption_required or (bool(common["host"]) and bool(common["ssd"])))
                 and cleaners == [0] and not failures and bool(physical) and max(physical) <= cap
                 and (not mixed_expected or (bool(common["forward"]) and reference_passed
                                              and pair is not None and all(pair.values())))
@@ -427,7 +443,14 @@ def audit(run, reference=None):
                         for group in report.values() for v in group.values()))
     result = {"pass": complete, "ranks": report, "all_rank_common": common, "paired_token_equality": pair,
               "independent_reference_passed": reference_passed if reference is not None else None,
-              "ssd_errors": failures}
+              "ssd_errors": failures,
+              "cache_observation_policy": {
+                  "adoption_required": cache_adoption_required,
+                  "raw_miss_is_valid_observation": arm == "raw",
+                  "raw_cache_misses_are_observed_outcomes": arm == "raw",
+                  "claimed_hits_require_all_rank_receipts": True,
+                  "untriggered_restore_is_not_verified": True,
+                  "authority": "User 2026-12-02: preserve raw baseline; do not optimize misses"}}
     write_json(run / "audit.json", result)
     return result
 

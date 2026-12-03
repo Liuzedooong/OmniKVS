@@ -1,0 +1,623 @@
+--- a/check_resident_geometry.py
++++ b/check_resident_geometry.py
+@@ -0,0 +1,158 @@
++#!/usr/bin/env python3
++"""Check the real resident module before starting a model worker.
++
++Normal mode imports the actual GPU dependency modules but launches no kernels.
++--cpu-import-stubs is a developer-only mode for hosts without torch/Triton:
++only GPU imports are stubbed; resident.py, profile_geometry and the frame
++layout implementation are loaded in full from the supplied source paths.
++"""
++import argparse
++from contextlib import contextmanager
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import sys
++from types import ModuleType, SimpleNamespace
++
++sys.dont_write_bytecode = True
++
++
++def load_module(name, file):
++    spec = importlib.util.spec_from_file_location(name, file)
++    module = importlib.util.module_from_spec(spec)
++    sys.modules[name] = module
++    spec.loader.exec_module(module)
++    return module
++
++
++@contextmanager
++def gpu_import_stubs(enabled):
++    names = ("torch", "triton", "kernels", "kv_direct", "natural_pressure",
++             "natural_pressure.hq_service")
++    saved = {name: sys.modules.get(name) for name in names}
++    try:
++        if enabled:
++            for name in names:
++                sys.modules[name] = ModuleType(name)
++            sys.modules["natural_pressure"].hq_service = sys.modules["natural_pressure.hq_service"]
++        yield
++    finally:
++        if enabled:
++            for name, previous in saved.items():
++                if previous is None:
++                    sys.modules.pop(name, None)
++                else:
++                    sys.modules[name] = previous
++
++
++def check(resident, geometry):
++    """Check actual loaded values and a real layer-map consumer, not assignments."""
++    expected = dict(L=len(geometry.dense_ids), H=geometry.kv_heads,
++                    QH=geometry.q_heads, D=geometry.width, P=256,
++                    GROUP=geometry.q_heads // geometry.kv_heads)
++    actual = {name: getattr(resident, name) for name in expected}
++    problems = []
++    if actual != expected:
++        problems.append(dict(check="resident_geometry", expected=expected, actual=actual))
++    frame = resident.LAYOUT
++    want_frame = dict(raw_bytes=geometry.raw_frames()["k"], dtype_code=1,
++                      count=geometry.raw_frames()["k"] // 2,
++                      encoded_bytes=geometry.frames()["k"])
++    got_frame = {name: getattr(frame, name) for name in want_frame}
++    if got_frame != want_frame:
++        problems.append(dict(check="resident_layout", expected=want_frame, actual=got_frame))
++    if resident.RAW_PAGE_BYTES != geometry.raw_frames()["k"] + geometry.raw_frames()["v"]:
++        problems.append(dict(check="native_page_pair_bytes", actual=resident.RAW_PAGE_BYTES))
++
++    mapping = {layer: i for i, layer in enumerate(geometry.dense_ids)}
++    # Reverse insertion order while keeping buffer offsets intact. The function
++    # must follow the actual buffer index, not accidental dictionary ordering.
++    try:
++        got = resident.get_layers(SimpleNamespace(
++            full_attention_layer_id_mapping=dict(reversed(list(mapping.items())))))
++        if tuple(got) != geometry.dense_ids:
++            problems.append(dict(check="live_layer_order", actual=got))
++    except Exception as error:
++        problems.append(dict(check="live_layer_order", error=repr(error)))
++
++    wrong_maps = {
++        "missing_layer": dict(list(mapping.items())[:-1]),
++        "wrong_layer_id_same_count": {layer + 1: offset for layer, offset in mapping.items()},
++        "permuted_buffer_order": {layer: len(mapping) - 1 - offset for layer, offset in mapping.items()},
++        "duplicate_buffer_offset": {layer: 0 for layer in mapping},
++        "noncontiguous_buffer_offsets": {layer: offset + 1 for layer, offset in mapping.items()},
++    }
++    rejected = []
++    for name, wrong in wrong_maps.items():
++        try:
++            resident.get_layers(SimpleNamespace(full_attention_layer_id_mapping=wrong))
++        except (AssertionError, ValueError, RuntimeError):
++            rejected.append(name)
++        else:
++            problems.append(dict(check="invalid_map_accepted", case=name))
++
++    # This is independent of the frame-size formula: every dense layer owns one
++    # contiguous page in each K/V frame, with no overlap or uncovered elements.
++    span = resident.P * resident.H * resident.D
++    intervals = [(i * span, (i + 1) * span) for i in range(resident.L)]
++    if (not intervals or intervals[-1][1] != want_frame["count"]
++            or frame.count != want_frame["count"]
++            or span != 256 * geometry.kv_heads * geometry.width):
++        problems.append(dict(check="dense_frame_offsets", span=span, intervals=intervals,
++                             expected_count=want_frame["count"]))
++    return dict(pass_=not problems, geometry=actual, expected=expected,
++                frame=got_frame, native_page_pair_bytes=resident.RAW_PAGE_BYTES,
++                invalid_maps_rejected=rejected, problems=problems)
++
++
++def configure_paths(package, work=None):
++    """Use the frozen environment's actual import precedence."""
++    environment = json.loads((package / "runtime/arms/full/environment.json").read_text())
++    paths = [str(package)]
++    overlay, shared = package / "runtime/arms/full/overlay", package / "runtime/shared"
++    for value in environment["PYTHONPATH"].split(":"):
++        if value.startswith("/work/"):
++            rel = value[6:]
++            candidates = [work / rel] if work else [overlay / rel, shared / rel]
++            paths.extend(str(path) for path in candidates if path.is_dir())
++    sys.path[:0] = paths
++    os.environ.setdefault("RESIDENT_RUN", "/run/osdi")
++    return environment
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--package", type=Path, required=True)
++    parser.add_argument("--resident", type=Path, required=True)
++    parser.add_argument("--work", type=Path,
++                        help="materialized worker root; use this in live preflight")
++    parser.add_argument("--cpu-import-stubs", action="store_true")
++    parser.add_argument("--json", type=Path)
++    args = parser.parse_args()
++    package, source = args.package.resolve(), args.resident.resolve()
++    configure_paths(package, args.work.resolve() if args.work else None)
++    # Always load the real pinned model configuration and real codec format.
++    geometry_module = load_module("osdi_tp8_geometry", package / "osdi_tp8_geometry.py")
++    geometry = geometry_module.profile_geometry()
++    framing = __import__("rev3_int4_cpu")
++    with gpu_import_stubs(args.cpu_import_stubs):
++        resident = load_module("resident_geometry_under_check", source)
++        report = check(resident, geometry)
++    report.update(resident=str(source), resident_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
++                  framing=str(Path(framing.__file__).resolve()),
++                  framing_sha256=hashlib.sha256(Path(framing.__file__).read_bytes()).hexdigest(),
++                  geometry_source=str(package / "osdi_tp8_geometry.py"),
++                  model_config_sha256=hashlib.sha256((package / "config/qwen35-122b.json").read_bytes()).hexdigest(),
++                  mode="cpu_import_stubs" if args.cpu_import_stubs else "real_module_import",
++                  gpu_kernels_executed=False)
++    text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
++    if args.json:
++        args.json.write_text(text)
++    print(text, end="")
++    return 0 if report["pass_"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/private_branch_fixture.py
++++ b/private_branch_fixture.py
+@@ -0,0 +1,72 @@
++"""Standalone diagnostic subset of the r3 Full mechanism fixture.
++
++Call only after an isolated Full worker is ready, under the normal GPU-stage
++controller. This module does not start workers, change runtime policy, write
++audit.json/qualification.json, or substitute for the complete mechanism audit.
++"""
++import time
++
++from assemble import write_json
++from evidence import wait_drain
++from osdi_tp8_geometry import PAGE, profile_geometry, require
++from workload import Stream, ids
++
++
++def private_branches(run, port, profile, budget, ranks, *,
++                     labels=("pure", "mixed"), alive=None):
++    """Keep the existing branch inputs/budgets, skip SSD/Host-return/successor."""
++    require(tuple(labels) in (("pure",), ("mixed",), ("pure", "mixed")),
++            "diagnostic labels must preserve the original branch order")
++    slots, context = profile["native_slots"], profile["context"]
++    seed_bound = (context - 8 * PAGE) // PAGE * PAGE
++    peer_output, native_tail_reserve = 1024, 48 * PAGE
++    peer_length = (slots - 4 * peer_output - native_tail_reserve) // 4 // PAGE * PAGE
++    kv_frame_bytes = 2 * profile_geometry().frames()["k"]
++    slab_cap = budget["slab_mib"] * 2**20 * 7 // 10 // kv_frame_bytes * PAGE
++    seed = min(seed_bound, (slab_cap - 8 * PAGE) // 4096 * 4096)
++    require(4 * peer_length + 4 * peer_output + native_tail_reserve <= slots
++            and seed >= 8192 and 0 < slots - 4 * peer_length < seed,
++            "private diagnostic violates the r3 branch geometry")
++    write_json(run / "private-branch-plan.json", dict(
++        purpose="Full private geometry diagnostic only; not a complete mechanism qualification",
++        labels=list(labels), branch_seed_tokens=seed, rolling_slab_cap_tokens=slab_cap,
++        peer_tokens=peer_length, peer_output_tokens=peer_output,
++        native_tail_reserve_tokens=native_tail_reserve,
++        removed_sections=["ssd-return", "host-return", "successor"],
++        required_followup="complete unchanged Full mechanism smoke and formal workload"))
++    requests = Stream(run, port)
++
++    def request(name, prompt, new=1):
++        return requests.send(name, prompt, new).result(timeout=420)
++
++    def settle():
++        wait_drain(run, ranks, time.time(), alive=alive)
++
++    try:
++        for label in labels:
++            common = ids(f"{label}-common", seed - 6 * PAGE)
++            branches = [common + ids(f"{label}-branch-{i}", 6 * PAGE) for i in range(2)]
++            for i, branch in enumerate(branches):
++                request(f"{label}-seed-{i}", branch + [4600])
++                settle()
++            for i in range((slots + seed - 1) // seed):
++                request(f"{label}-turn-{i}", ids(f"{label}-turn-{i}", seed))
++            settle()
++            peers = [(f"{label}-peer-{i}", requests.send(
++                f"{label}-peer-{i}", ids(f"{label}-peer-{i}", peer_length), peer_output))
++                for i in range(4)]
++            for name, future in peers:
++                requests.until_tokens(name, 1, future)
++            if label == "mixed":
++                request("mixed-native-head", common[:4 * PAGE] + [4700])
++            left = requests.send(f"{label}-reader-0", branches[0] + ids(f"{label}-tail-0", PAGE), 320)
++            requests.until_tokens(f"{label}-reader-0", 2, left)
++            right = requests.send(f"{label}-reader-1", branches[1] + ids(f"{label}-tail-1", PAGE), 176)
++            left.result(timeout=420)
++            right.result(timeout=420)
++            for _, future in peers:
++                future.result(timeout=420)
++            settle()
++        return requests.out
++    finally:
++        requests.close()
+--- a/run_private_diagnostic.py
++++ b/run_private_diagnostic.py
+@@ -0,0 +1,305 @@
++#!/usr/bin/env python3
++"""Run a bounded Full private-path diagnostic after this exact source preflight.
++
++This is not a complete mechanism qualification. It never writes audit.json,
++qualification.json or READY_FOR_FORMAL. Run it under the existing GPU-stage
++controller, which owns the GPU lock and restoration of the original holder.
++"""
++import argparse
++from collections import defaultdict
++import json
++from pathlib import Path
++import re
++import shutil
++import signal
++import subprocess
++import sys
++import time
++import traceback
++from uuid import uuid4
++
++sys.dont_write_bytecode = True
++
++import run as runtime
++import evidence
++from assemble import PACKAGE, RUN, digest, materialize, release_signature, write_json
++from osdi_tp8_geometry import GIB, Geometry, profile_geometry, require
++from private_branch_fixture import private_branches
++
++SCHEMA = "omnikvs_private_diagnostic_v1"
++SCOPE = "geometry_private_diagnostic"
++RESIDENT = "analysis/osdi-agent-resident-service-20261123/engine/resident.py"
++NOT_COVERED = ["ssd_return_adoption", "host_return_adoption", "successor_endpoint",
++               "complete_mechanism_qualification", "formal_four_arm_comparison"]
++
++
++def validate_preflight(args, profile):
++    """Keep run.launch_smoke's complete source/runtime/model/device boundary."""
++    info = evidence.read_json(args.out / "preflight/preflight.json")
++    require(info["pass"] and info["profile"] == profile
++            and info["model"]["model_path"] == str(args.model)
++            and info.get("prices_sha256") == (digest(args.prices) if args.prices else None)
++            and info.get("bundle_source") == release_signature()
++            and info["cpu_affinity"] == runtime.host_cpu_ids() and info["port"] == args.port
++            and info["runtime_env"] == (str(args.runtime_env) if args.runtime_env else None)
++            and info["image_id"] == runtime.runtime_identity(args)
++            and [(d["uuid"], d["pci"]) for d in runtime.gpu_inventory(args.gpus)] ==
++                [(d["uuid"], d["pci"]) for d in info["devices"]]
++            and info["ssd"]["mount"] == runtime.command(
++                "findmnt", "--target", str(args.ssd), "--noheadings", "--output", "SOURCE,FSTYPE,OPTIONS"),
++            "diagnostic model, budget, source, runtime, CPU affinity or hardware changed after preflight")
++    Geometry.from_bytes((args.model / "config.json").read_bytes(), 8, pinned=True)
++    require(digest(args.model / "model.safetensors.index.json") == info["model"]["index_sha256"],
++            "model index changed after preflight")
++    return info
++
++
++def expected_names(labels, turns):
++    names = set()
++    for label in labels:
++        names.update(f"{label}-seed-{i}" for i in range(2))
++        names.update(f"{label}-turn-{i}" for i in range(turns))
++        names.update(f"{label}-peer-{i}" for i in range(4))
++        names.update(f"{label}-reader-{i}" for i in range(2))
++        if label == "mixed":
++            names.add("mixed-native-head")
++    return names
++
++
++def peer_overlap(admitted, label, outcomes):
++    """Use server wall-clock intervals, not client buffering or file mtimes."""
++    moment = admitted.get("wall_ns", 0) / 1e9
++    peers = []
++    for i in range(4):
++        key = f"{label}-peer-{i}"
++        meta = outcomes[key].get("meta", {})
++        start, end = meta.get("prefill_finished_time"), meta.get("request_finished_ts")
++        if isinstance(start, (int, float)) and isinstance(end, (int, float)) and start <= moment < end:
++            peers.append(meta.get("id"))
++    return peers
++
++
++def rank_diagnostic(events, report, labels, outcomes, drain, after):
++    geometry = profile_geometry()
++    dense = len(geometry.dense_ids)
++    problems, private = [], {}
++    admitted = evidence.items(events, "missing_suffix_admitted")
++    forwards = evidence.items(events, "missing_suffix_strict_multi_forward")
++    graphs = evidence.items(events, "missing_suffix_decode_graph_replay")
++    batches, violations = evidence.mixed_graph_witnesses(events, dense)
++    if violations:
++        problems.append(dict(check="single_owner_graph_invariants", count=len(violations),
++                             examples=violations[:4]))
++    bad_numbers = [row for row in events if row.get("event") in {
++        "tp8_native_peer_numerics", "tp8_shared_row_numerics"} and row.get("passed") is not True]
++    if bad_numbers:
++        problems.append(dict(check="numerical_failure", examples=bad_numbers[:4]))
++    if tuple(report.get("dense_layers", ())) != geometry.dense_ids:
++        problems.append(dict(check="ready_dense_layer_geometry"))
++    if report.get("head_replica") != geometry.head_ids(report["rank"]):
++        problems.append(dict(check="ready_head_geometry"))
++
++    for label in labels:
++        qualified = []
++        for auth in evidence.items(events, "missing_suffix_authenticated"):
++            rid = auth.get("rid", "")
++            head, missing = auth.get("head_tokens", -1), auth.get("missing_tokens", 0)
++            if (rid not in {f"smoke-{label}-reader-0", f"smoke-{label}-reader-1"}
++                    or (head != 0 if label == "pure" else head <= 0)
++                    or missing <= 0 or not auth.get("anchor_hash")
++                    or auth.get("proved_host_pages", 0) <= 0
++                    or {c.get("kind") for c in auth.get("state_components", [])} != {"temporal", "conv"}):
++                continue
++            for take in admitted:
++                if (take.get("rid") != rid or take.get("missing_tokens") != missing
++                        or not 0 < auth.get("wall_ns", 0) <= take.get("wall_ns", 0)):
++                    continue
++                peers = peer_overlap(take, label, outcomes)
++                # All four ordinary peers must already be decoding and still live.
++                if len(peers) != 4:
++                    continue
++                phases = {row.get("phase") for row in forwards
++                          if rid in row.get("private_rids", []) and row.get("host_expanded_pages", 0) > 0}
++                real_graphs = [row for row in graphs if row.get("rid") == rid
++                               and row.get("layer_calls") == dense and row.get("unchanged_gdn_graph") is True
++                               and row.get("private_rids") == [rid] and row.get("private_owner_count") == 1
++                               and 1 <= row.get("batch_size", 0) <= row.get("graph_batch_size", 0) <= 8]
++                if not {"extend", "decode"} <= phases or not real_graphs:
++                    continue
++                qualified.append(dict(logical=[rid, str(auth["anchor_hash"]), head, missing],
++                                      admitted_wall_ns=take["wall_ns"], native_peers_inflight=peers,
++                                      phases=sorted(phases), graph_replays=len(real_graphs)))
++        private[label] = qualified
++        if not qualified:
++            problems.append(dict(check="private_branch_execution", label=label,
++                                 reason="no authenticated/admitted reader with four live peers, private extend/decode and 12-layer graph"))
++    if (drain.get("pid") != report["pid"] or drain.get("tp_rank") != report["rank"]
++            or drain.get("time_unix", 0) < after or not evidence.drain_ok(drain)):
++        problems.append(dict(check="fresh_physical_drain"))
++    return dict(**{"pass": not problems}, private=private, numeric_graph_witnesses=list(batches),
++                shared_fp32_checks=len(evidence.items(events, "tp8_shared_row_numerics")),
++                problems=problems)
++
++
++def audit_diagnostic(lane, labels):
++    """Use existing SSE/drain/graph joins; deliberately no complete-audit result."""
++    reports = evidence.rank_receipts(lane)
++    pids = {row["pid"]: rank for rank, row in reports.items()}
++    per_rank = defaultdict(list)
++    for name in evidence.TRACE_FILES:
++        for event in evidence.rows(lane / name):
++            rank = pids.get(event.get("pid"))
++            if rank is None:
++                continue
++            require(event.get("tp_rank", rank) == rank, f"rank identity mismatch in {name}")
++            per_rank[rank].append(event)
++    contract = evidence.read_json(lane / "requests.json")
++    outcomes = evidence.read_json(lane / "outputs.json")
++    plan = evidence.read_json(lane / "private-branch-plan.json")
++    profile = evidence.read_json(lane / "profile.json")
++    turns = (profile["native_slots"] + plan["branch_seed_tokens"] - 1) // plan["branch_seed_tokens"]
++    wanted = expected_names(labels, turns)
++    require(set(contract) == set(outcomes) == wanted, "diagnostic request set is incomplete or changed")
++    for name in sorted(contract):
++        require(evidence.verified_sse(lane / "sse" / f"{name}.sse", contract[name], outcomes[name]),
++                f"diagnostic SSE/output/hash mismatch: {name}")
++    drain = evidence.read_json(lane / "physical-drain.json")
++    require(drain["after"] >= max(row["ended_ns"] for row in outcomes.values()) / 1e9,
++            "diagnostic drain predates final SSE")
++    mounts = evidence.read_json(lane / "mounts.json")
++    env = evidence.read_json(lane / "command.json")["env"]
++    require(mounts["arm"] == "full" and mounts["independent"] is False
++            and env["OSDI_TP8_SHARED_NUMERICS"] == "1", "diagnostic Full numerical mode drift")
++    require(digest(lane / "work" / RESIDENT) == mounts["effective"][RESIDENT]
++            == digest(runtime.HERE / "runtime/arms/full/overlay" / RESIDENT),
++            "materialized resident differs from the frozen source")
++    rank_results = {rank: rank_diagnostic(per_rank[rank], reports[rank], labels, outcomes,
++                                        drain["ranks"].get(str(rank), {}), drain["after"])
++                    for rank in sorted(evidence.RANKS)}
++    common_private = {label: sorted(set.intersection(*[
++        {tuple(row["logical"]) for row in rank_results[rank]["private"][label]}
++        for rank in sorted(evidence.RANKS)])) for label in labels}
++    common_numeric = sorted(set.intersection(*[
++        set(rank_results[rank]["numeric_graph_witnesses"]) for rank in sorted(evidence.RANKS)]))
++    good = all(row["pass"] for row in rank_results.values()) and all(common_private.values()) and bool(common_numeric)
++    return dict(schema=SCHEMA, scope=SCOPE, **{"pass": good}, labels=list(labels),
++                complete_mechanism_qualification=False, formal_ready=False,
++                requests=dict(expected=len(wanted), completed=len(outcomes), sse_hashes_verified=True),
++                common_private=common_private, common_stock_peer_numeric_graph=common_numeric,
++                ranks=rank_results, not_covered=NOT_COVERED,
++                evidence_sha256={name: digest(lane / name) for name in (
++                    "requests.json", "outputs.json", "physical-drain.json", "mounts.json", "command.json")},
++                loaded_resident_sha256=mounts["effective"][RESIDENT])
++
++
++def start_diagnostic(args, profile, info):
++    lane = args.out / args.lane
++    require(not lane.exists(), "diagnostic lane already exists; keep its receipts and use a new lane")
++    budget = profile_geometry().budget(profile, arm="full")
++    runtime.check_port(args.port)
++    free = shutil.disk_usage(args.ssd).free
++    require(free >= budget["ssd_cap_bytes"] + 4 * GIB, "insufficient fresh SSD space for diagnostic")
++    phase = "materialize"
++    try:
++        argv, env = materialize(lane, "full", profile, budget, info["cpu_affinity"], args.port,
++                                independent=False, replay=False)
++        ssd = runtime.new_ssd(args, args.lane)
++        runtime.init_run(lane, args.lane, profile, "full")
++        if args.prices:
++            shutil.copyfile(args.prices, lane / "prices.json")
++            env["OSDI_H20_WAIT_PRICES"] = f"{RUN}/prices.json"
++        env["OSDI_TP8_SHARED_NUMERICS"] = "1"
++        write_json(lane / "command.json", {"env": env, "args": argv})
++        name = f"osdi-122b-private-diagnostic-{uuid4().hex[:12]}"
++        cmd = runtime.container(args, lane, ssd, info["devices"], profile, info["model"], name, env)
++        write_json(lane / "launch.json", dict(
++            arm="full", ssd=str(ssd), container=name, argv=argv, ssd_free_before_lane=free,
++            preflight=digest(args.out / "preflight/preflight.json"),
++            scope=SCOPE, labels=list(args.labels), complete_mechanism_qualification=False))
++        phase = "launch"
++        with (lane / "server.log").open("wb") as log:
++            process = subprocess.Popen([*cmd, "-u", "-m", "sglang.launch_server", *argv],
++                                       stdout=log, stderr=subprocess.STDOUT,
++                                       start_new_session=bool(args.isolated_rootfs))
++            try:
++                phase = "wait_ready"
++                ranks = runtime.wait_ready(process, lane, args.port, profile)
++                print(f"{args.lane} READY {lane}", flush=True)
++                phase = "private_branches"
++                outputs = private_branches(lane, args.port, profile, budget, ranks,
++                                           labels=args.labels, alive=lambda: process.poll() is None)
++                phase = "physical_drain"
++                after = max(row["ended_ns"] for row in outputs.values()) / 1e9
++                drain = evidence.wait_drain(lane, ranks, after, alive=lambda: process.poll() is None)
++                write_json(lane / "physical-drain.json", dict(after=after, ranks=drain))
++            finally:
++                runtime.stop_worker(process, args, name)
++        phase = "diagnostic_evidence"
++        result = audit_diagnostic(lane, args.labels)
++        write_json(lane / "private-branch-check.json", result)
++        if not result["pass"]:
++            runtime.failure(lane, RuntimeError("private diagnostic evidence did not pass; see private-branch-check.json"))
++        print(lane / "private-branch-check.json", flush=True)
++        return bool(result["pass"])
++    except FileExistsError as error:
++        if error.filename != str(lane):
++            runtime.failure(lane, error)
++        raise
++    except BaseException as error:
++        if lane.is_dir():
++            runtime.failure(lane, error)
++            write_json(lane / "diagnostic-failure.json", dict(
++                schema=SCHEMA, scope=SCOPE, **{"pass": False}, phase=phase,
++                error=repr(error), traceback=traceback.format_exc(), labels=list(args.labels),
++                complete_mechanism_qualification=False, formal_ready=False, not_covered=NOT_COVERED))
++        raise
++
++
++def parse():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("action", nargs="?", choices=("smoke",), default="smoke",
++                        help="accepted for compatibility with run.py smoke job arguments")
++    parser.add_argument("--arm", choices=("full",), default="full")
++    parser.add_argument("--model", type=Path, required=True)
++    parser.add_argument("--out", type=Path, required=True,
++                        help="new source's run root containing its completed preflight")
++    parser.add_argument("--ssd", type=Path)
++    parser.add_argument("--image", default=runtime.DEFAULT_IMAGE)
++    parser.add_argument("--runtime-env", type=Path)
++    parser.add_argument("--isolated-rootfs", type=Path)
++    parser.add_argument("--gpus")
++    parser.add_argument("--profile", type=Path, default=runtime.DEFAULT_PROFILE)
++    parser.add_argument("--port", type=int, default=32962)
++    parser.add_argument("--prices", type=Path)
++    parser.add_argument("--lane", default="private-diagnostic")
++    parser.add_argument("--labels", nargs="+", default=["pure", "mixed"],
++                        help="pure, mixed, or pure mixed (comma-separated also accepted)")
++    args = parser.parse_args()
++    args.labels = tuple(label for value in args.labels for label in value.split(","))
++    if args.labels not in (("pure",), ("mixed",), ("pure", "mixed")):
++        parser.error("labels must be pure, mixed, or pure mixed in that order")
++    if not re.fullmatch(r"[A-Za-z0-9_-]+", args.lane):
++        parser.error("lane must be one safe directory name")
++    for key in ("model", "out", "runtime_env", "isolated_rootfs", "profile", "prices"):
++        value = getattr(args, key)
++        if value is not None:
++            setattr(args, key, value.resolve())
++    args.ssd = (args.ssd or args.out).resolve()
++    args.arm, args.workload, args.serve_only = "full", None, False
++    return args
++
++
++def main():
++    args = parse()
++    profile = evidence.read_json(args.profile)
++    info = validate_preflight(args, profile)
++    return 0 if start_diagnostic(args, profile, info) else 2
++
++
++if __name__ == "__main__":
++    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt("termination requested")))
++    try:
++        raise SystemExit(main())
++    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
++        print(f"PRIVATE DIAGNOSTIC FAILED: {error}", file=sys.stderr)
++        raise SystemExit(2)
+--- a/runtime/arms/full/overlay/analysis/osdi-agent-resident-service-20261123/engine/resident.py
++++ b/runtime/arms/full/overlay/analysis/osdi-agent-resident-service-20261123/engine/resident.py
+@@ -13,15 +13,23 @@
+ import kernels
+ import kv_direct
+ 
+-P = 256
+-L = 16
+-D = 256
+-H = 4
+-QH = 24
++from osdi_tp8_geometry import PAGE, profile_geometry
++
++_g = profile_geometry()
++P = PAGE
++L = len(_g.dense_ids)
++D = _g.width
++H = _g.kv_heads
++QH = _g.q_heads
+ N = 4096
+ TAIL_MAX = 2 * P
++# The signed HICHQ4 kernels use a 256-element rotation and a 16-row Q tile.
++assert P == D == framing.GROUP == 256, (P, D, framing.GROUP)
++assert H > 0 and QH % H == 0 and 0 < QH // H <= 16, (QH, H)
+ GROUP = QH // H
+ LAYOUT = framing.layout(L * P * H * D * 2, 1)
++assert LAYOUT.raw_bytes == _g.raw_frames()["k"], (LAYOUT, _g.raw_frames())
++assert LAYOUT.encoded_bytes == _g.frames()["k"], (LAYOUT, _g.frames())
+ RAW_PAGE_BYTES = 2 * LAYOUT.raw_bytes
+ CHARGE_PAGES = 6
+ A = "resident-a"
+@@ -53,8 +61,11 @@
+ 
+ def get_layers(pool):
+     mapping = pool.full_attention_layer_id_mapping
+-    assert len(mapping) == L
+-    return sorted(mapping, key=mapping.get)
++    assert len(mapping) == L, (len(mapping), L)
++    layers = sorted(mapping, key=mapping.get)
++    assert tuple(layers) == _g.dense_ids, (tuple(layers), _g.dense_ids)
++    assert tuple(mapping[layer] for layer in layers) == tuple(range(L)), mapping
++    return layers
+ 
+ 
+ def sha(tensor):
+--- a/runtime_check.py
++++ b/runtime_check.py
+@@ -176,6 +176,15 @@
+         import ceiling_guard
+         import missing_decode_graph
+         import multi_worker
++        import resident
++        from check_resident_geometry import check as check_resident_geometry
++        from osdi_tp8_geometry import profile_geometry
++        resident_geometry = check_resident_geometry(resident, profile_geometry())
++        resident_geometry.update(resident=str(Path(resident.__file__)),
++                                 resident_sha256=digest(Path(resident.__file__)),
++                                 mode="actual_serving_module_import", gpu_kernels_executed=False)
++        write_json(run / "resident-geometry-preflight.json", resident_geometry)
++        require(resident_geometry["pass_"], "Full resident geometry disagrees with current model")
+         require(ceiling_guard.owner_limit() == 1 and ceiling_guard.GRAPH_ROWS == 8,
+                 "Full v3 requires one rolling owner and the eight-row mixed graph")
+         require(hasattr(missing_decode_graph, "select_tp8") and hasattr(multi_worker, "_osdi_prime_native_decode_splits"),
+@@ -184,12 +193,13 @@
+                 "Full price selection disagrees with the mounted H20 table")
+         policy = dict(rolling_owners=ceiling_guard.owner_limit(), mixed_graph_rows=ceiling_guard.GRAPH_ROWS,
+                       wait_prices_loaded=ceiling_guard.WAIT_PRICES is not None)
+-        modules += (ceiling_guard, missing_decode_graph, multi_worker)
++        modules += (ceiling_guard, missing_decode_graph, multi_worker, resident)
+     paths = {m.__name__: Path(m.__file__).relative_to("/work").as_posix() for m in modules}
+     if manifest["arm"] == "full":
+         require(paths["missing_decode_graph"] ==
+                 "analysis/osdi-restore-execution-20261124/decode-graph/missing_decode_graph.py"
+-                and all(paths[name] == f"worker/launch-sources/{name}.py" for name in ("multi_worker", "ceiling_guard")),
++                and all(paths[name] == f"worker/launch-sources/{name}.py" for name in ("multi_worker", "ceiling_guard"))
++                and paths["resident"] == "analysis/osdi-agent-resident-service-20261123/engine/resident.py",
+                 "Full v3 imported an inactive launch-source copy")
+     require(rev15_install._INSTALLED and tp2_storage.active() and tp2_storage.SIZE == 8,
+             "TP8 cache installation did not complete")

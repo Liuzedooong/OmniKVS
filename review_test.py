@@ -505,7 +505,19 @@ def adoption_audit(run):
             trace.append(dict(event=event, pid=pid, tp_rank=rank, **kwargs))
         row("osdi_tp_storage_ssd_verified", key_suffix=f"_model_{rank}_8", cleaner_owner=(rank == 0),
             component_key_examples=[f"key-{rank}-{k}" for k in ("k", "v", "temporal", "conv")])
-        row("rev15_tp2_final_ready_registration")
+        # Early registration is normal: certify the four sealed component
+        # owners and real final ACK, without a supplemental-registration event.
+        row("rev9_backup_submitted", sequence=0, time_unix=1)
+        owner=dict(action_attempt_id=1, intent_id=1, node_id=2, route="default", frames=4, staging_bytes=64)
+        row("osdi_placement_ticket_owners", sequence=0, owners=[owner], time_unix=2)
+        for i, component in enumerate(("k", "v", "temporal", "conv")):
+            fields=dict(sequence=0, frame_key=[pid,i], frame_generation=0, component=component,
+                        raw_bytes=64, staging_bytes=16, **{k:owner[k] for k in ("action_attempt_id","intent_id","node_id","route")})
+            for event, stamp in [("rev15_frame_enqueued",3),("rev15_frame_captured",4),("rev15_frame_sealed",5)]:
+                row(event, time_unix=stamp, **fields)
+        row("rev15_ticket_capture_complete", sequence=0, frames=4, time_unix=5)
+        row("rev15_ticket_seal_complete", sequence=0, frames=4, time_unix=6)
+        row("rev15_native_write_ack", ack_id=2, time_unix=7)
         row("osdi_frontier_step")
         row("tp2_native_restore_queued", rid="smoke-host-return", attempt_id=2, node=5, receipt_id=pid,
             kv_tokens=256, recurrent_source_refs=1, monotonic_ns=1)
@@ -520,6 +532,14 @@ def adoption_audit(run):
         (run / "host-compression.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events))
     publish(trace)
     assert audit(run)["pass"]
+    # Missing a component, changing its generation, or accepting an early ACK
+    # must fail even though a registration counter could still be positive.
+    publish([row for row in trace if not (row["tp_rank"] == 7 and row["event"] == "rev15_frame_sealed" and row.get("component") == "conv")])
+    assert not audit(run)["pass"]
+    publish([dict(row, frame_generation=1) if row["tp_rank"] == 7 and row["event"] == "rev15_frame_sealed" and row.get("component") == "conv" else row for row in trace])
+    assert not audit(run)["pass"]
+    publish([dict(row, time_unix=2) if row["tp_rank"] == 7 and row["event"] == "rev15_native_write_ack" else row for row in trace])
+    assert not audit(run)["pass"]
     publish([row for row in trace if (row["tp_rank"], row["event"]) != (7, "tp2_ssd_native_span_taken")])
     missed = audit(run)
     assert not missed["pass"] and missed["ranks"][7]["ssd_adoption"]["status"] == "未触发"

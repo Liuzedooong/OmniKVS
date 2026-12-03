@@ -5,6 +5,7 @@ import csv
 from hashlib import sha256
 import json
 import os
+import signal
 from pathlib import Path
 import shutil
 import socket
@@ -30,6 +31,56 @@ MODEL_ASSET_SUFFIXES = {".json", ".model", ".txt", ".jinja", ".tiktoken", ".voca
 
 def command(*args):
     return subprocess.check_output(args, text=True).strip()
+
+
+def runtime_identity(args):
+    if getattr(args, "isolated_rootfs", None):
+        from isolated_runtime import identity
+        return identity(args.isolated_rootfs, args.runtime_env)
+    return command("docker", "image", "inspect", "-f", "{{.Id}}", args.image)
+
+
+def stop_worker(process, args, name):
+    if getattr(args, "isolated_rootfs", None):
+        # Only this launch's fresh process group is signalled, never a GPU-wide kill.
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=30)
+        # A launcher can fail before its already-started rank children exit.
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            try:
+                os.killpg(process.pid, 0)
+            except ProcessLookupError:
+                break
+            time.sleep(.2)
+        else:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    elif process.poll() is None:
+        subprocess.run(["docker", "stop", "--time", "30", name], check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=50)
+        process.wait(timeout=60)
+
+
+def checked_worker(cmd, args, log, timeout):
+    if not getattr(args, "isolated_rootfs", None):
+        return subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+    p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        code = p.wait(timeout=timeout)
+        if code:
+            raise subprocess.CalledProcessError(code, cmd)
+    finally:
+        stop_worker(p, args, None)
 
 
 def model_revision(directory):
@@ -118,16 +169,46 @@ def gpu_inventory(selector):
     return devices
 
 
+def ssd_topology(directory, source):
+    device = source.split("[", 1)[0]
+    if Path(device).is_block_device():
+        topology = command("lsblk", "-s", "-n", "-o", "NAME,ROTA,TRAN", device)
+        leaf = [row.split() for row in topology.splitlines() if len(row.split()) == 3]
+        require(leaf and all(row[1] == "0" and row[2] in ("nvme", "sata", "sas") for row in leaf),
+                f"unable to certify SSD backing for {source}")
+        return topology
+    # A Kubernetes bind mount can expose a filesystem without /dev/mapper's
+    # host symlinks. Trace the mount's kernel device number to its real NVMe leaves.
+    major_minor = command("findmnt", "--target", str(directory), "--noheadings", "--output", "MAJ:MIN")
+    origin = Path("/sys/dev/block") / major_minor
+    require(origin.exists(), f"missing kernel block identity for {source}")
+    pending, seen, leaves = [origin.resolve()], set(), []
+    while pending:
+        node = pending.pop().resolve()
+        if node in seen:
+            continue
+        seen.add(node)
+        children = list((node / "slaves").glob("*"))
+        if children:
+            pending.extend(children)
+            continue
+        disk = node.parent if (node / "partition").exists() else node
+        rotational = (disk / "queue/rotational").read_text().strip()
+        require(rotational == "0" and "/nvme/" in str(disk),
+                f"not a verified nonrotational NVMe leaf: {disk}")
+        leaves.append(dict(device=node.name, kernel_path=str(node), disk=str(disk), rotational=rotational, transport="nvme"))
+    require(bool(leaves), "no physical SSD leaves resolved")
+    return json.dumps(dict(method="kernel major:minor and sysfs slaves", major_minor=major_minor,
+                           leaves=leaves), sort_keys=True)
+
+
 def host_preflight(args, profile, budget):
     require(sys.platform == "linux", "onsite preflight requires Linux")
     require(args.ssd.is_dir(), "SSD mount root must exist")
     mount = command("findmnt", "--target", str(args.ssd), "--noheadings", "--output", "SOURCE,FSTYPE,OPTIONS")
     src, fstype, options = mount.split(maxsplit=2)
     require(fstype in ("ext4", "xfs") and "rw" in options.split(","), f"unsupported NIXL POSIX backing {mount}")
-    topology = command("lsblk", "-s", "-n", "-o", "NAME,ROTA,TRAN", src.split("[", 1)[0])
-    leaf = [row.split() for row in topology.splitlines() if len(row.split()) == 3]
-    require(leaf and all(row[1] == "0" and row[2] in ("nvme", "sata", "sas") for row in leaf),
-            f"unable to certify SSD backing for {src}")
+    topology = ssd_topology(args.ssd, src)
     free = shutil.disk_usage(args.ssd).free
     require(free >= budget["ssd_cap_bytes"] + 4 * GIB, "SSD free bytes below test budget and headroom")
     profile_memory = budget["host_charged_global"] + 8 * GIB
@@ -142,7 +223,7 @@ def host_preflight(args, profile, budget):
     return dict(model=model, devices=devices, topology=command("nvidia-smi", "topo", "-m"),
                 ssd=dict(mount=mount, topology=topology, free_bytes=free), min_hbm_per_rank=min_hbm,
                 profile=profile, budget=budget, runtime_env=str(args.runtime_env) if args.runtime_env else None,
-                image_id=command("docker", "image", "inspect", "-f", "{{.Id}}", args.image))
+                image_id=runtime_identity(args))
 
 
 def container(args, run, ssd, devices, profile, model, name=None, env=None):
@@ -152,6 +233,14 @@ def container(args, run, ssd, devices, profile, model, name=None, env=None):
     if args.runtime_env:
         mounts.append((args.runtime_env, "/runtime", "readonly"))
     uuids = ",".join(d["uuid"] for d in devices)
+    if getattr(args, "isolated_rootfs", None):
+        require(args.runtime_env is not None, "isolated rootfs requires an explicit runtime venv")
+        spec = run / "isolated-launch.json"
+        write_json(spec, dict(rootfs=str(args.isolated_rootfs), mounts=[(str(a),b,c) for a,b,c in mounts],
+                             env={**(env or {}), "CUDA_VISIBLE_DEVICES": uuids}, shm_gib=profile["shm_gib"],
+                             runtime_identity=runtime_identity(args)))
+        return ["unshare", "--mount", "--propagation", "private", sys.executable,
+                str(HERE / "isolated_runtime.py"), str(spec)]
     switches = ["docker", "run", "--rm", "--pull=never", "--network=host", "--ulimit", "memlock=-1:-1",
                 "--shm-size", f'{profile["shm_gib"]}g', "--gpus", '"device=' + uuids + '"']
     if name:
@@ -200,13 +289,13 @@ def run_preflight(args, profile):
     write_json(run / "host-preflight.json", info)
     common = container(args, run, ssd, info["devices"], profile,
                        info["model"],
-                       env={"PYTHONPATH": f"{PACKAGE}:{ENGINE}", "PYTHONDONTWRITEBYTECODE": "1",
+                       env={**full_env, "PYTHONDONTWRITEBYTECODE": "1",
                             "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
     with (run / "preflight.log").open("wb") as log:
         for argv in ([f"{PACKAGE}/runtime_check.py", "check"],
                      ["-m", "torch.distributed.run", "--standalone", "--nproc-per-node=8",
                       f"{PACKAGE}/runtime_check.py", "nccl"]):
-            subprocess.run([*common, *argv], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=450)
+            checked_worker([*common, *argv], args, log, 450)
         overlay_checks = {}
         for arm in ORIGINS:
             lane, env = run, full_env
@@ -218,8 +307,7 @@ def run_preflight(args, profile):
                 shutil.copyfile(args.prices, lane / "prices.json")
                 env["OSDI_H20_WAIT_PRICES"] = f"{RUN}/prices.json"
             cmd = container(args, lane, ssd, info["devices"], profile, info["model"], env=env)
-            subprocess.run([*cmd, f"{PACKAGE}/runtime_check.py", "overlay"],
-                           check=True, stdout=log, stderr=subprocess.STDOUT, timeout=450)
+            checked_worker([*cmd, f"{PACKAGE}/runtime_check.py", "overlay"], args, log, 450)
             overlay_checks[arm] = read_json(lane / "overlay-preflight.json")
     rank_checks = [read_json(run / f"nccl-rank-{i}.json") for i in range(8)]
     require(all(r["rank"] == i and r["value"] == 36 and r["free_bytes"] >= info["min_hbm_per_rank"]
@@ -236,6 +324,11 @@ def wait_ready(process, run, port, profile):
     start = time.monotonic()
     while time.monotonic() - start < 1500:
         require(process.poll() is None, "SGLang exited before ready, inspect server.log")
+        # /server_info responds before SGLang's built-in warmup is complete.
+        # Keep that startup work outside every arm's measured request window.
+        if "The server is fired up and ready to roll!" not in (run / "server.log").read_text(errors="replace"):
+            time.sleep(1)
+            continue
         if all((run / f"rank-{i}-ready.json").is_file() for i in range(8)):
             try:
                 with urlopen(f"http://127.0.0.1:{port}/server_info", timeout=5) as response:
@@ -319,7 +412,8 @@ def start(args, profile, info, lane, independent=False, reference=None):
                                        "preflight": digest(args.out / "preflight/preflight.json")})
         with (run / "server.log").open("wb") as log:
             process = subprocess.Popen([*cmd, "-u", "-m", "sglang.launch_server", *argv],
-                                       stdout=log, stderr=subprocess.STDOUT)
+                                       stdout=log, stderr=subprocess.STDOUT,
+                                       start_new_session=bool(getattr(args, "isolated_rootfs", None)))
             try:
                 ranks = wait_ready(process, run, args.port, profile)
                 print(f"{lane} READY {run}", flush=True)
@@ -343,10 +437,7 @@ def start(args, profile, info, lane, independent=False, reference=None):
                     census["after_drain"] = triton_artifacts(run)
                     write_json(run / "triton-replay.json", census)
             finally:
-                if process.poll() is None:
-                    subprocess.run(["docker", "stop", "--time", "30", name], check=False,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=50)
-                    process.wait(timeout=60)
+                stop_worker(process, args, name)
         return True if args.workload else audit(run, reference)["pass"]
     except FileExistsError as exc:
         # materialize exclusively creates the lane. Preserve an earlier run's receipts.
@@ -366,7 +457,7 @@ def launch_smoke(args, profile):
             and info.get("bundle_source") == release_signature()
             and info["cpu_affinity"] == host_cpu_ids() and info["port"] == args.port
             and info["runtime_env"] == (str(args.runtime_env) if args.runtime_env else None)
-            and info["image_id"] == command("docker", "image", "inspect", "-f", "{{.Id}}", args.image)
+            and info["image_id"] == runtime_identity(args)
             and [(d["uuid"], d["pci"]) for d in gpu_inventory(args.gpus)] ==
                 [(d["uuid"], d["pci"]) for d in info["devices"]]
             and info["ssd"]["mount"] == command("findmnt", "--target", str(args.ssd), "--noheadings",
@@ -398,6 +489,8 @@ def parse():
     parser.add_argument("--ssd", type=Path, help="NVMe SSD mount directory (default: --out)")
     parser.add_argument("--image", default=DEFAULT_IMAGE)
     parser.add_argument("--runtime-env", type=Path, help="existing pinned Python 3.12 venv instead of the built image venv")
+    parser.add_argument("--isolated-rootfs", type=Path,
+                        help="existing private rootfs in the allocated Pod; no Docker daemon required")
     parser.add_argument("--gpus", help="comma-separated eight GPU UUIDs, in rank order (default: all eight)")
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--port", type=int, default=32962)
@@ -413,6 +506,7 @@ def parse():
         args.model = args.model.resolve()
         args.ssd = (args.ssd or args.out).resolve()
         args.runtime_env = args.runtime_env.resolve() if args.runtime_env else None
+        args.isolated_rootfs = args.isolated_rootfs.resolve() if args.isolated_rootfs else None
     args.serve_only = args.action == "serve"
     if args.action == "serve" and args.arm == "all":
         parser.error("serve requires one --arm")
@@ -482,6 +576,7 @@ def main():
 
 
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt("termination requested")))
     try:
         sys.exit(main())
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:

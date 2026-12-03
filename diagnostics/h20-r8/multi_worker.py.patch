@@ -1,0 +1,11 @@
+--- r8/runtime/arms/full/overlay/worker/launch-sources/multi_worker.py
++++ diagnostic/runtime/arms/full/overlay/worker/launch-sources/multi_worker.py
+@@ -684,6 +684,8 @@
+         if _SMOKE_PEER_NUMERICS:
+             from osdi_tp8_live import verify_native_peers
+             verify_native_peers(backend, layer, batch, plan, q, kcache, vcache, output)
++            from osdi_tp8_live import diagnose_native_peers
++            diagnose_native_peers(backend, layer, batch, plan, q, kcache, vcache, output)
+         resident.COUNTS["decode"] += 1
+         resident.COUNTS["mixed_decode"] += len(plan.rows)>1
+         resident.COUNTS["materialized_decode"] += 1

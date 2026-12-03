@@ -212,6 +212,10 @@ def snapshot(tree,mode):
                              peak_allocated_bytes=torch.cuda.max_memory_allocated(),
                              peak_reserved_bytes=torch.cuda.max_memory_reserved())
     c=result['components']; detail=result['detail']
+    if mode == 'NATIVE_RAW':
+        # Native cache publication does not install the compressed debt FIFO.
+        # Declare the absent mechanism explicitly; do not infer a zero count.
+        c['serial_publication_debt'] = _component(None, applicable=False)
     if result.get('tp_size') == 8:
         from rev18_ssd import cleaner_active
         owner = result['tp_rank'] == 0

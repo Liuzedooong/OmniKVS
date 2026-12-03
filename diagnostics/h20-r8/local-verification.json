@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "bytes": 17676193,
+    "sha256": "c431554bd2649dbb2f61c0eaae90c6fb08706d9e402d5b2f69ab91843369a1c4",
+    "files": 92,
+    "payload_verified": true
+  },
+  "all_summary_fields_match_remote": true,
+  "same_qkv_attention_equal": true,
+  "ranks_complete": true,
+  "stage": {
+    "phase": "complete",
+    "pid": 399829,
+    "time": "2026-12-03T03:28:51.692809+00:00",
+    "error": null,
+    "returncode": 0,
+    "holder_restored": true
+  }
+}

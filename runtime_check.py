@@ -55,13 +55,28 @@ def direct_io(directory):
 
 def check():
     import ctypes
+    import hashlib
+    import struct
     import torch
     import torch.distributed as dist
     from nixl._api import nixl_agent, nixl_agent_config
     import sglang
+    from sglang.srt.mem_cache.host_memory import available_host_memory_bytes, _cgroup_memory_headroom
 
     require(platform.machine() == "x86_64" and sys.version_info[:2] == (3, 12), "worker requires Linux x86_64 CPython 3.12")
+    cgroup_headroom = _cgroup_memory_headroom()
+    host_headroom = available_host_memory_bytes()
+    require(host_headroom > 0, "no allocatable Host memory under the visible cgroup hierarchy")
     require(Path(sglang.__file__).is_relative_to(ENGINE), "wrong SGLang package")
+    # HiCache first loads this C++ extension on the storage-prefetch thread.
+    # A compile failure there can leave an otherwise responsive HTTP service
+    # waiting forever. Verify real page hashes before model startup.
+    from sglang.srt.mem_cache.cpp_utils.native_hash import get_native_hash
+    token_ids = list(range(512))
+    first_hash = hashlib.sha256(struct.pack("<256I", *token_ids[:256])).digest()
+    second_hash = hashlib.sha256(first_hash + struct.pack("<256I", *token_ids[256:])).hexdigest()
+    actual_hashes = get_native_hash(token_ids, None, page_size=256)
+    require(actual_hashes == [first_hash.hex(), second_hash], "HiCache native page-hash JIT mismatch")
     pin_file = Path(__file__).resolve().parent / "config/requirements-linux-x86_64.lock"
     pins = dict(line.split("==", 1) for line in pin_file.read_text().splitlines() if line)
     important = ("torch", "triton", "sglang-kernel", "transformers", "humming-kernels", "nixl", "nixl-cu13")
@@ -71,6 +86,48 @@ def check():
             f"core worker dependency version drift: {versions}")
     require(torch.cuda.device_count() == 8 and dist.is_nccl_available() and dist.is_gloo_available(),
             "container does not expose eight CUDA devices and both distributed backends")
+    # The isolated runtime must compile and execute Triton, not silently fall back
+    # to CPU when its native compiler or CUDA driver shim is missing.
+    import triton
+    import triton.language as tl
+
+    @triton.jit
+    def increment(x, y, BLOCK: tl.constexpr):
+        offsets = tl.arange(0, BLOCK)
+        tl.store(y + offsets, tl.load(x + offsets) + 1)
+
+    sample = torch.arange(256, dtype=torch.float32, device="cuda")
+    actual = torch.empty_like(sample)
+    increment[(1,)](sample, actual, 256)
+    require(torch.equal(actual, sample + 1), "Triton on-device JIT probe mismatch")
+    triton_device = triton.runtime.driver.active.utils.get_device_properties(0)
+    # SGLang initializes DeepGEMM on Hopper even for this BF16 model. Verify the
+    # CUDA toolkit dependency now, before loading 122B weights in eight workers.
+    import deep_gemm
+    deep_gemm.set_pdl(True)
+    from sgl_kernel import gemma_rmsnorm
+    norm_input = torch.ones((2, 3072), dtype=torch.bfloat16, device="cuda")
+    norm_weight = torch.zeros(3072, dtype=torch.bfloat16, device="cuda")
+    norm_result = gemma_rmsnorm(norm_input, norm_weight, 1e-6)
+    require(torch.equal(norm_result, norm_input), "FlashInfer BF16 Gemma RMSNorm JIT probe mismatch")
+    # Execute the actual service codec before loading model weights. This also
+    # exercises NVRTC's child compiler and its dynamically loaded builtins.
+    from natural_pressure.hq_service import HummingEncoder, decode_range, layout
+    codec_probes = {}
+    for dtype, code in ((torch.bfloat16, 1), (torch.float32, 2)):
+        codec_input = torch.ones((2, 3072), device="cuda", dtype=dtype)
+        codec_input[1].mul_(2)
+        shape = layout(codec_input.shape[1] * codec_input.element_size(), code)
+        frame = torch.zeros((2, shape.encoded_bytes), device="cuda", dtype=torch.uint8)
+        decoded = torch.empty_like(codec_input)
+        encoder = HummingEncoder(dtype)
+        encoder.encode(codec_input, frame)
+        decode_range(frame, decoded, 3072, 0, 3072)
+        require(torch.isfinite(decoded).all().item() and
+                torch.allclose(decoded.float(), codec_input.float(), atol=1e-5, rtol=1e-5),
+                f"HICHQ4 constant-vector roundtrip failed for {dtype}")
+        codec_probes[str(dtype)] = dict(cubin_sha256=encoder.cubin_sha256,
+                                       max_abs_error=(decoded.float() - codec_input.float()).abs().max().item())
     direct_io(Path("/ssd"))
     agent = nixl_agent("osdi-tp8-preflight", nixl_agent_config(backends=[]))
     require("POSIX" in agent.plugin_list, "NIXL POSIX plugin is absent")
@@ -95,7 +152,13 @@ def check():
     result = cli_parser(spec["args"], resolve=True)
     write_json(Path(f"{RUN}/container-preflight.json"), dict(
         versions=versions, resolved_cli=result, torch_cuda=torch.version.cuda, nccl=torch.cuda.nccl.version(),
-        direct_io=True, verified_mounts=len(m["effective"])))
+        direct_io=True, triton_jit_executed=True, deepgemm_jit_initialized=True,
+        flashinfer_norm_jit_executed=True,
+        hicache_native_page_hashes=actual_hashes,
+        host_headroom_bytes=host_headroom, cgroup_headroom_bytes=cgroup_headroom,
+        hichq4_gpu_roundtrip_probes=codec_probes,
+        triton_multiprocessors=triton_device["multiprocessor_count"],
+        verified_mounts=len(m["effective"])))
 
 
 def overlay():
@@ -113,6 +176,15 @@ def overlay():
         import ceiling_guard
         import missing_decode_graph
         import multi_worker
+        import resident
+        from check_resident_geometry import check as check_resident_geometry
+        from osdi_tp8_geometry import profile_geometry
+        resident_geometry = check_resident_geometry(resident, profile_geometry())
+        resident_geometry.update(resident=str(Path(resident.__file__)),
+                                 resident_sha256=digest(Path(resident.__file__)),
+                                 mode="actual_serving_module_import", gpu_kernels_executed=False)
+        write_json(run / "resident-geometry-preflight.json", resident_geometry)
+        require(resident_geometry["pass_"], "Full resident geometry disagrees with current model")
         require(ceiling_guard.owner_limit() == 1 and ceiling_guard.GRAPH_ROWS == 8,
                 "Full v3 requires one rolling owner and the eight-row mixed graph")
         require(hasattr(missing_decode_graph, "select_tp8") and hasattr(multi_worker, "_osdi_prime_native_decode_splits"),
@@ -121,12 +193,13 @@ def overlay():
                 "Full price selection disagrees with the mounted H20 table")
         policy = dict(rolling_owners=ceiling_guard.owner_limit(), mixed_graph_rows=ceiling_guard.GRAPH_ROWS,
                       wait_prices_loaded=ceiling_guard.WAIT_PRICES is not None)
-        modules += (ceiling_guard, missing_decode_graph, multi_worker)
+        modules += (ceiling_guard, missing_decode_graph, multi_worker, resident)
     paths = {m.__name__: Path(m.__file__).relative_to("/work").as_posix() for m in modules}
     if manifest["arm"] == "full":
         require(paths["missing_decode_graph"] ==
                 "analysis/osdi-restore-execution-20261124/decode-graph/missing_decode_graph.py"
-                and all(paths[name] == f"worker/launch-sources/{name}.py" for name in ("multi_worker", "ceiling_guard")),
+                and all(paths[name] == f"worker/launch-sources/{name}.py" for name in ("multi_worker", "ceiling_guard"))
+                and paths["resident"] == "analysis/osdi-agent-resident-service-20261123/engine/resident.py",
                 "Full v3 imported an inactive launch-source copy")
     require(rev15_install._INSTALLED and tp2_storage.active() and tp2_storage.SIZE == 8,
             "TP8 cache installation did not complete")
@@ -134,8 +207,17 @@ def overlay():
             "startup imported a different worker source")
     spec = json.loads((run / "command.json").read_text())
     result = cli_parser(spec["args"], resolve=True)
+    # This hook runs late in Scheduler construction in the real service. Execute
+    # its source/CRC library validation here, before loading model weights.
+    import async_admission
+    async_admission.start(scheduler.__file__, 8, 1, False)
+    crc_installed = getattr(__import__('rev15_restore'), '_osdi_crc_installed', False)
+    require(crc_installed == (manifest["arm"] in {"strong-gg", "full"}),
+            "CRC restore startup hook differs from the arm's actual policy")
     write_json(run / "overlay-preflight.json", {"arm": manifest["arm"], "resolved_cli": result,
-                                               "imported": paths, "full_policy": policy})
+                                               "imported": paths, "full_policy": policy,
+                                               "async_admission_started": True,
+                                               "optimized_crc_installed": crc_installed})
 
 
 def nccl():

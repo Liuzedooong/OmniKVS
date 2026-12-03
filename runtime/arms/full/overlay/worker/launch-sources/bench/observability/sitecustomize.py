@@ -255,6 +255,7 @@ if os.environ.get("REV15_MODE"):
         if os.environ.get("OSDI_FULL_HISTORY_TP_SIZE") in ("2", "8"):
             from online_cohort import install as install_online_cohort
             install_online_cohort()
-            trace("full_tp2_online_cohort_installed", policy=os.environ.get("OSDI_ONLINE_COHORT_RULE"))
+            trace("full_tp2_online_cohort_disabled" if os.environ.get("OSDI_ONLINE_COHORT_RULE") == "off"
+                  else "full_tp2_online_cohort_installed", policy=os.environ.get("OSDI_ONLINE_COHORT_RULE"))
     except BaseException as exc:
         raise SystemExit("OSDI benchmark installation failed: " + repr(exc)) from exc

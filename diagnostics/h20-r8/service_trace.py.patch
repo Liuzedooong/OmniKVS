@@ -1,0 +1,12 @@
+--- r8/runtime/arms/full/overlay/worker/launch-sources/bench/natural_pressure/service_trace.py
++++ diagnostic/runtime/arms/full/overlay/worker/launch-sources/bench/natural_pressure/service_trace.py
+@@ -141,6 +141,9 @@
+         if _TP8_REPLAY and (_anchor is None or not extend):
+             return old_forward(worker, batch, *args, **kwargs)
+         rids = tuple(req.rid for req in batch.reqs)
++        if environ.get("OSDI_TP8_ATTENTION_DIAGNOSTIC") == "1" and batch.forward_mode.is_decode():
++            from osdi_tp8_live import mark_diagnostic_frame
++            mark_diagnostic_frame(batch.forward_iter, rids, [len(req.output_ids) for req in batch.reqs])
+         decode = _anchor is not None and batch.forward_mode.is_decode() and bool(rids)
+         runner = worker.model_runner
+         live = (strict_native_types(runner, runner.attn_backend)

@@ -1,0 +1,10 @@
+--- r8/run_private_diagnostic.py
++++ diagnostic/run_private_diagnostic.py
+@@ -241,6 +241,7 @@
+             shutil.copyfile(args.prices, lane / "prices.json")
+             env["OSDI_H20_WAIT_PRICES"] = f"{RUN}/prices.json"
+         env["OSDI_TP8_SHARED_NUMERICS"] = "1"
++        env["OSDI_TP8_ATTENTION_DIAGNOSTIC"] = "1"
+         write_json(lane / "command.json", {"env": env, "args": argv})
+         name = f"osdi-122b-private-diagnostic-{uuid4().hex[:12]}"
+         cmd = runtime.container(args, lane, ssd, info["devices"], profile, info["model"], name, env)

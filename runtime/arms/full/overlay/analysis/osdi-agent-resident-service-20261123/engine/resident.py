@@ -13,15 +13,23 @@ import rev3_int4_cpu as framing
 import kernels
 import kv_direct
 
-P = 256
-L = 16
-D = 256
-H = 4
-QH = 24
+from osdi_tp8_geometry import PAGE, profile_geometry
+
+_g = profile_geometry()
+P = PAGE
+L = len(_g.dense_ids)
+D = _g.width
+H = _g.kv_heads
+QH = _g.q_heads
 N = 4096
 TAIL_MAX = 2 * P
+# The signed HICHQ4 kernels use a 256-element rotation and a 16-row Q tile.
+assert P == D == framing.GROUP == 256, (P, D, framing.GROUP)
+assert H > 0 and QH % H == 0 and 0 < QH // H <= 16, (QH, H)
 GROUP = QH // H
 LAYOUT = framing.layout(L * P * H * D * 2, 1)
+assert LAYOUT.raw_bytes == _g.raw_frames()["k"], (LAYOUT, _g.raw_frames())
+assert LAYOUT.encoded_bytes == _g.frames()["k"], (LAYOUT, _g.frames())
 RAW_PAGE_BYTES = 2 * LAYOUT.raw_bytes
 CHARGE_PAGES = 6
 A = "resident-a"
@@ -53,8 +61,11 @@ def write(name, **values):
 
 def get_layers(pool):
     mapping = pool.full_attention_layer_id_mapping
-    assert len(mapping) == L
-    return sorted(mapping, key=mapping.get)
+    assert len(mapping) == L, (len(mapping), L)
+    layers = sorted(mapping, key=mapping.get)
+    assert tuple(layers) == _g.dense_ids, (tuple(layers), _g.dense_ids)
+    assert tuple(mapping[layer] for layer in layers) == tuple(range(L)), mapping
+    return layers
 
 
 def sha(tensor):

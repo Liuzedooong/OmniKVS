@@ -1,0 +1,59 @@
+--- a/workload.py
++++ b/workload.py
+@@ -147,6 +147,7 @@
+             and 0 < slots - 4 * peer_length < seed, "smoke profile cannot expose both private routes")
+     branch_seed = seed
+     peer_output = 384
++    pure_reader_output, mixed_reader_output, second_reader_output = 320, 2048, 176
+     if full:
+         # Full's new rolling guard admits only a suffix that fits its GPU Q4
+         # slab. Exercise that supported shape in this mechanism-only fixture;
+@@ -166,11 +167,34 @@
+         branch_seed = min(seed, (slab_cap - 8 * PAGE) // 4096 * 4096)
+         require(branch_seed >= 8192 and 0 < slots - 4 * peer_length < branch_seed,
+                 "Full mechanism fixture cannot expose a supported rolling shape")
++        # A private owner cannot publish its generated endpoint until it has
++        # promoted to native. Keep the mixed publisher decoding after the
++        # pressure peers can finish; its prior 320-token run ended too early.
++        # This changes only the Full mechanism fixture, including its reference.
++        require(mixed_reader_output >= peer_output + 4 * PAGE,
++                "mixed publisher needs a decode window after pressure peers")
++        page_ceil = lambda count: (count + PAGE - 1) // PAGE * PAGE
++        mixed_head_tokens = page_ceil(4 * PAGE + 1 + 1)
++        private_tail_tokens = sum(page_ceil(PAGE + n)
++                                  for n in (max(pure_reader_output, mixed_reader_output), second_reader_output))
++        require(mixed_head_tokens + private_tail_tokens <= native_tail_reserve,
++                "Full mechanism native head/tails exceed the unchanged reservation")
++        require(peer_length + peer_output <= context
++                and branch_seed + PAGE + max(pure_reader_output, mixed_reader_output, second_reader_output) <= context
++                and branch_seed + PAGE + mixed_reader_output + PAGE + 8 <= context,
++                "Full mechanism producer/successor exceeds context")
+         write_json(run / "smoke-plan.json", dict(
+             purpose="Full mechanism coverage only; formal AgentX and baseline fixtures unchanged",
+             cache_seed_tokens=seed, branch_seed_tokens=branch_seed,
+             rolling_slab_cap_tokens=slab_cap, peer_tokens=peer_length,
+-            peer_output_tokens=peer_output, native_tail_reserve_tokens=native_tail_reserve))
++            peer_output_tokens=peer_output, native_tail_reserve_tokens=native_tail_reserve,
++            pure_reader0_output_tokens=pure_reader_output,
++            mixed_reader0_output_tokens=mixed_reader_output,
++            reader1_output_tokens=second_reader_output,
++            planned_mixed_native_head_tokens=mixed_head_tokens,
++            planned_private_native_tail_tokens=private_tail_tokens,
++            prior_publication_limit="320-token private publisher finished before 1024-token peers; packed finish cannot publish generated endpoint",
++            required_runtime_evidence="all-rank promotion before producer finish, generated endpoint publication, then same-RID successor Host restore ACK"))
+     requests = Stream(run, port)
+     def request(name, prompt, n=1, expectation=None):
+         return requests.send(name, prompt, n, expectation=expectation).result(timeout=420)
+@@ -234,9 +258,10 @@
+                     requests.until_tokens(name, 1, future)
+                 if label == "mixed":
+                     request("mixed-native-head", common[:4 * PAGE] + [4700])
+-                left = requests.send(f"{label}-reader-0", branches[0] + ids(f"{label}-tail-0", PAGE), 320)
++                left_output = mixed_reader_output if label == "mixed" else pure_reader_output
++                left = requests.send(f"{label}-reader-0", branches[0] + ids(f"{label}-tail-0", PAGE), left_output)
+                 requests.until_tokens(f"{label}-reader-0", 2, left)
+-                right = requests.send(f"{label}-reader-1", branches[1] + ids(f"{label}-tail-1", PAGE), 176)
++                right = requests.send(f"{label}-reader-1", branches[1] + ids(f"{label}-tail-1", PAGE), second_reader_output)
+                 first = left.result(timeout=420)
+                 right.result(timeout=420)
+                 for _, future in peers:

@@ -145,6 +145,56 @@ def smoke(run, port, profile, budget, ranks, *, full, alive=None):
     peer_length = min(seed, (slots - 8 * PAGE) // 4 // PAGE * PAGE)
     require(seed >= 8192 and seed + 8 * PAGE <= context
             and 0 < slots - 4 * peer_length < seed, "smoke profile cannot expose both private routes")
+    branch_seed = seed
+    peer_output = 384
+    pure_reader_output, mixed_reader_output, second_reader_output = 320, 2048, 176
+    if full:
+        # Full's new rolling guard admits only a suffix that fits its GPU Q4
+        # slab. Exercise that supported shape in this mechanism-only fixture;
+        # preserve baseline fixtures and every formal AgentX request verbatim.
+        from osdi_tp8_geometry import profile_geometry
+        # Leave real native slots for peer decode growth, a small Device
+        # head, and the private reader tail. The previous 97,792-token peers
+        # left only 1,024 free slots and a negative admission budget. This is
+        # only the mechanism fixture; frozen AgentX inputs are unchanged.
+        peer_output = 1024
+        native_tail_reserve = 48 * PAGE
+        peer_length = (slots - 4 * peer_output - native_tail_reserve) // 4 // PAGE * PAGE
+        require(4 * peer_length + 4 * peer_output + native_tail_reserve <= slots,
+                "Full smoke tail reservation exceeds the native pool")
+        kv_frame_bytes = 2 * profile_geometry().frames()["k"]
+        slab_cap = (budget["slab_mib"] * 2**20 * 7 // 10 // kv_frame_bytes) * PAGE
+        branch_seed = min(seed, (slab_cap - 8 * PAGE) // 4096 * 4096)
+        require(branch_seed >= 8192 and 0 < slots - 4 * peer_length < branch_seed,
+                "Full mechanism fixture cannot expose a supported rolling shape")
+        # A private owner cannot publish its generated endpoint until it has
+        # promoted to native. Keep the mixed publisher decoding after the
+        # pressure peers can finish; its prior 320-token run ended too early.
+        # This changes only the Full mechanism fixture, including its reference.
+        require(mixed_reader_output >= peer_output + 4 * PAGE,
+                "mixed publisher needs a decode window after pressure peers")
+        page_ceil = lambda count: (count + PAGE - 1) // PAGE * PAGE
+        mixed_head_tokens = page_ceil(4 * PAGE + 1 + 1)
+        private_tail_tokens = sum(page_ceil(PAGE + n)
+                                  for n in (max(pure_reader_output, mixed_reader_output), second_reader_output))
+        require(mixed_head_tokens + private_tail_tokens <= native_tail_reserve,
+                "Full mechanism native head/tails exceed the unchanged reservation")
+        require(peer_length + peer_output <= context
+                and branch_seed + PAGE + max(pure_reader_output, mixed_reader_output, second_reader_output) <= context
+                and branch_seed + PAGE + mixed_reader_output + PAGE + 8 <= context,
+                "Full mechanism producer/successor exceeds context")
+        write_json(run / "smoke-plan.json", dict(
+            purpose="Full mechanism coverage only; formal AgentX and baseline fixtures unchanged",
+            cache_seed_tokens=seed, branch_seed_tokens=branch_seed,
+            rolling_slab_cap_tokens=slab_cap, peer_tokens=peer_length,
+            peer_output_tokens=peer_output, native_tail_reserve_tokens=native_tail_reserve,
+            pure_reader0_output_tokens=pure_reader_output,
+            mixed_reader0_output_tokens=mixed_reader_output,
+            reader1_output_tokens=second_reader_output,
+            planned_mixed_native_head_tokens=mixed_head_tokens,
+            planned_private_native_tail_tokens=private_tail_tokens,
+            prior_publication_limit="320-token private publisher finished before 1024-token peers; packed finish cannot publish generated endpoint",
+            required_runtime_evidence="all-rank promotion before producer finish, generated endpoint publication, then same-RID successor Host restore ACK"))
     requests = Stream(run, port)
     def request(name, prompt, n=1, expectation=None):
         return requests.send(name, prompt, n, expectation=expectation).result(timeout=420)
@@ -158,6 +208,21 @@ def smoke(run, port, profile, budget, ranks, *, full, alive=None):
         settle()
         host_pressure = budget["host_kv_pages_per_rank"] * PAGE
         turnover = (host_pressure + slots + seed - 1) // seed
+        arm = json.loads((run / "mounts.json").read_text())["arm"]
+        if full or arm == "strong-gg":
+            # Full and Strong-GG's Host mirror already includes native history.
+            # Ten turnover requests in Strong-GG crossed the SSD cleaner's
+            # high watermark and deleted all 1,016 target pages before revisit.
+            # This dedicated mechanism probe revisits after Host eviction but
+            # before exhausting SSD retention; runtime and formal inputs stay fixed.
+            pressure = max(host_pressure, budget["host_states_per_rank"] * 4096, slots)
+            turnover = (pressure + seed - 1) // seed
+        if arm == "strong-gg":
+            write_json(run / "ssd-mechanism-plan.json", dict(
+                purpose="Exercise real SSD recovery before normal SSD eviction; retain original miss as an observed outcome",
+                original_turnover=(host_pressure + slots + seed - 1) // seed,
+                turnover=turnover, seed_tokens=seed, host_capacity_tokens=host_pressure,
+                runtime_unchanged=True, formal_AgentX_unchanged=True))
         require(turnover <= 48, "smoke Host pressure exceeds the registered test bound")
         for i in range(turnover):
             request(f"ssd-turn-{i:02}", ids(f"ssd-turn-{i}", seed + PAGE))
@@ -174,6 +239,7 @@ def smoke(run, port, profile, budget, ranks, *, full, alive=None):
         request("host-return", host + ids("host-tail", PAGE), expectation={"tier": "host", "min_tokens": PAGE})
         settle()
         if full:
+            seed = branch_seed
             labels = ("pure", "mixed")
             for label in labels:
                 common = ids(f"{label}-common", seed - 6 * PAGE)
@@ -187,14 +253,15 @@ def smoke(run, port, profile, budget, ranks, *, full, alive=None):
                 peers = []
                 for i in range(4):
                     name = f"{label}-peer-{i}"
-                    peers.append((name, requests.send(name, ids(name, peer_length), 384)))
+                    peers.append((name, requests.send(name, ids(name, peer_length), peer_output)))
                 for name, future in peers:
                     requests.until_tokens(name, 1, future)
                 if label == "mixed":
                     request("mixed-native-head", common[:4 * PAGE] + [4700])
-                left = requests.send(f"{label}-reader-0", branches[0] + ids(f"{label}-tail-0", PAGE), 320)
+                left_output = mixed_reader_output if label == "mixed" else pure_reader_output
+                left = requests.send(f"{label}-reader-0", branches[0] + ids(f"{label}-tail-0", PAGE), left_output)
                 requests.until_tokens(f"{label}-reader-0", 2, left)
-                right = requests.send(f"{label}-reader-1", branches[1] + ids(f"{label}-tail-1", PAGE), 176)
+                right = requests.send(f"{label}-reader-1", branches[1] + ids(f"{label}-tail-1", PAGE), second_reader_output)
                 first = left.result(timeout=420)
                 right.result(timeout=420)
                 for _, future in peers:

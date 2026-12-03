@@ -114,12 +114,28 @@ def planned(scheduler, batch, active, cap, emit, *, candidate):
 
 def install():
     from missing_suffix.execution import PARTIAL_NATIVE_PAGES
+
+    mode = environ["OSDI_ONLINE_COHORT_RULE"]
+    reference = environ.get("OSDI_TP8_INDEPENDENT_REFERENCE") == "1"
+    if mode == "off":
+        disabled = ("OSDI_CEILING_DIRECT_VIEW", "OSDI_PACKED_FRAME_RETENTION",
+                    "OSDI_STRICT_MULTI_SHARE", "OSDI_STRICT_STEP_READ_PLAN",
+                    "OSDI_JOIN_READY_HISTORY_VIEW", "OSDI_STRICT_PARTIAL_SHARED_RANGE",
+                    "OSDI_STRICT_PARTIAL_NATIVE_PAGES")
+        if (not reference or PARTIAL_NATIVE_PAGES != 0
+                or any(environ.get(key) != "0" for key in disabled)):
+            raise ValueError("online cohort off requires the explicit independent reference and all native-view optimizations disabled")
+        return
+    if reference:
+        raise ValueError("independent reference requires online cohort off")
     import resident
     from sglang.srt.managers.scheduler import Scheduler
 
-    mode = environ["OSDI_ONLINE_COHORT_RULE"]
     if mode not in ("simple", "execution") or PARTIAL_NATIVE_PAGES < 2:
         raise ValueError("invalid online cohort mode or native-view cap")
+    if (environ.get("OSDI_STRICT_MULTI_SHARE") != "1"
+            or environ.get("OSDI_STRICT_STEP_READ_PLAN") != "1"):
+        raise ValueError("online cohort native views require the attested per-step read planner")
     original = Scheduler.get_next_batch_to_run
 
     @wraps(original)
