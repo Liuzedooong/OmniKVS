@@ -21,6 +21,7 @@ ORIGINS = {
 }
 BACKENDS = ("attention_backend", "prefill_attention_backend", "decode_attention_backend",
             "linear_attn_backend", "linear_attn_prefill_backend", "linear_attn_decode_backend", "mamba_backend")
+BACKEND_EXPECTATIONS = {k: ("flashinfer" if k in {"linear_attn_prefill_backend", "linear_attn_decode_backend"} else "triton") for k in BACKENDS}
 REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
@@ -33,7 +34,7 @@ def digest(path):
 
 def release_signature():
     files = [*HERE.glob("*.py"), HERE / "Dockerfile", HERE / "vendor/seal.json",
-             *HERE.glob("config/*"), *HERE.joinpath("runtime").rglob("*")]
+             *HERE.glob("config/*"), *HERE.joinpath("backend-study/fa3-flashinfer").glob("*.py"), *HERE.joinpath("runtime").rglob("*")]
     return hashlib.sha256(json.dumps(
         [(str(path.relative_to(HERE)), digest(path)) for path in sorted(files) if path.is_file()],
         separators=(",", ":")).encode()).hexdigest()
@@ -156,7 +157,8 @@ def server_args(profile, port):
     storage.update(l3_cleaner_high_watermark=profile["ssd_gib"] * 5 // 6,
                    l3_cleaner_low_watermark=profile["ssd_gib"] * 2 // 3)
     command[i] = json.dumps(storage)
-    return command
+    from backend_integration import update_server_args
+    return update_server_args(command)
 
 
 def materialize(destination, arm, profile, budget, cpus, port, independent=False, *, replay=False):
@@ -173,7 +175,12 @@ def materialize(destination, arm, profile, budget, cpus, port, independent=False
     (destination / "engine").rename(engine)
     shutil.copytree(HERE / "runtime/shared", work, dirs_exist_ok=True)
     shutil.copytree(HERE / "runtime/arms" / arm / "overlay", work, dirs_exist_ok=True)
+    from backend_integration import patch_materialized
+    patch_materialized(work, arm, destination)
     env = stage_environment(work, profile, budget, arm, cpus, independent)
+    env.update(SGLANG_USE_SGL_FA3_KERNEL="1", OSDI_BACKEND_STUDY_PRIVATE_FA3="1",
+               OSDI_BACKEND_STUDY_EVENTS=f"{RUN}/residency.jsonl",
+               PYTHONPATH="/work/worker/backend-study:/opt/sglang-0521/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages:" + env["PYTHONPATH"])
     if replay:
         env.update(REPLAY_ENV)
     args = server_args(profile, port)

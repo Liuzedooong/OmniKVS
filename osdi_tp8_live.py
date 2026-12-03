@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import time
 
-from assemble import BACKENDS, write_json
+from assemble import BACKENDS, BACKEND_EXPECTATIONS, write_json
 from osdi_tp8_geometry import MIB, profile_geometry, require, verify_pool
 
 _shared_witness = None
@@ -33,7 +33,7 @@ def record(scheduler, phase):
     profile = json.loads(Path(os.environ["OSDI_TP8_PROFILE"]).read_text())
     require((parallel.tp_size, parallel.attn_tp_size, args.ep_size, args.dp_size, args.pp_size)
             == (8, 8, 1, 1, 1), "resolved serving parallel layout is not TP8/EP1/DP1/PP1")
-    require(all(getattr(args, key) == "triton" for key in BACKENDS), "resolved backend differs from Triton")
+    require(all(getattr(args, key) == BACKEND_EXPECTATIONS[key] for key in BACKENDS), "resolved backend differs from the frozen FA3 + FlashInfer configuration")
     verify_cpu_group(parallel.tp_group.cpu_group)
     cache_group = scheduler.tree_cache.tp_group
     verify_cpu_group(cache_group)
@@ -52,7 +52,7 @@ def record(scheduler, phase):
     require(type(attn.full_attn_backend).__name__ == "TritonAttnBackend"
             and tuple(attn.full_attn_layers) == g.dense_ids, "actual dense backend/layer dispatch mismatch")
     linear = attn.linear_attn_backend.linear_attn_backends
-    require(linear.prefill.is_triton() and linear.decode.is_triton(), "actual GDN kernel dispatch mismatch")
+    require(linear.prefill.is_flashinfer() and linear.decode.is_flashinfer(), "actual GDN kernel dispatch mismatch")
     actual_qkv = {}
     for module in runner.model.modules():
         if hasattr(module, "tp_q_head_num") and module.layer_id in g.dense_ids:

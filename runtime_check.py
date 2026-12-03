@@ -8,7 +8,7 @@ from pathlib import Path
 import platform
 import sys
 
-from assemble import BACKENDS, ENGINE, RUN, digest, write_json
+from assemble import BACKEND_EXPECTATIONS, BACKENDS, ENGINE, RUN, digest, write_json
 from osdi_tp8_geometry import require
 
 
@@ -34,7 +34,7 @@ def cli_parser(argv, *, resolve=False, construct=False):
     result = {key: getattr(parsed, key) for key in keys}
     require(tuple(result[k] for k in ("tp_size", "ep_size", "pp_size", "dp_size", "attn_cp_size")) == (8, 1, 1, 1, 1)
             and not result["enable_dp_attention"], "actual CLI topology drift")
-    require(all(result[key] == "triton" for key in BACKENDS), "actual CLI backend drift")
+    require(all(result[key] == BACKEND_EXPECTATIONS[key] for key in BACKENDS), "actual CLI backend drift")
     require(result["hicache_storage_backend"] == "dynamic", "actual CLI storage backend drift")
     return result
 

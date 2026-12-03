@@ -17,7 +17,7 @@ import time
 from urllib.request import urlopen
 from uuid import uuid4
 
-from assemble import BACKENDS, ENGINE, HERE, ORIGINS, PACKAGE, RUN, digest, materialize, release_signature, write_json
+from assemble import BACKEND_EXPECTATIONS, BACKENDS, ENGINE, HERE, ORIGINS, PACKAGE, RUN, digest, materialize, release_signature, write_json
 from evidence import audit, rank_receipts, read_json, rows, wait_drain
 from osdi_tp8_geometry import GIB, MIB, MODEL_REVISION, Geometry, profile_geometry, require
 from prices import load_prices
@@ -292,7 +292,9 @@ def run_preflight(args, profile):
                        env={**full_env, "PYTHONDONTWRITEBYTECODE": "1",
                             "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
     with (run / "preflight.log").open("wb") as log:
-        for argv in ([f"{PACKAGE}/runtime_check.py", "check"],
+        for argv in (["-m", "unittest", "discover", "-s", f"{PACKAGE}/backend-study/fa3-flashinfer", "-p", "test_fa3_flashinfer_reference.py", "-v"],
+                     [f"{PACKAGE}/backend_gpu_probe.py"],
+                     [f"{PACKAGE}/runtime_check.py", "check"],
                      ["-m", "torch.distributed.run", "--standalone", "--nproc-per-node=8",
                       f"{PACKAGE}/runtime_check.py", "nccl"]):
             checked_worker([*common, *argv], args, log, 450)
@@ -338,7 +340,7 @@ def wait_ready(process, run, port, profile):
                 continue
             ranks = rank_receipts(run)
             require(tuple(server[k] for k in ("tp_size", "ep_size", "dp_size", "pp_size")) == (8, 1, 1, 1)
-                    and all(server[k] == "triton" for k in BACKENDS)
+                    and all(server[k] == BACKEND_EXPECTATIONS[k] for k in BACKENDS)
                     and server["max_total_tokens"] == profile["native_slots"], "live server config drift")
             pids = {r["pid"] for r in ranks.values()}
             host = {r["pid"]: r for r in rows(run / "host-compression.jsonl", live=True)
