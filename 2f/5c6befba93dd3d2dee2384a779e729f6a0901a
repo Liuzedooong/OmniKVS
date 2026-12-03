@@ -1,0 +1,43 @@
+H20_FA3_FLASHINFER_ONSITE_STATUS.md
+  s_4513a7b60443d8::t_0dbf308ee58c9c 1-15
+assemble.py
+  s_4513a7b60443d8::t_77e00ddfca376f 24,37,160-161,178-179,181-183
+backend-study/fa3-flashinfer/README.md
+  s_4513a7b60443d8::t_11ed20aaf9b9ea 1-73
+backend-study/fa3-flashinfer/backend_study_fa3.py
+  s_4513a7b60443d8::t_866775fcc4cb34 1-1068
+backend-study/fa3-flashinfer/backend_study_gdn_decode.py
+  s_4513a7b60443d8::t_296a470deb4357 1-176
+backend-study/fa3-flashinfer/backend_study_gdn_prefill.py
+  s_4513a7b60443d8::t_1a41513abf014e 1-111
+backend-study/fa3-flashinfer/patch_worker.py
+  s_4513a7b60443d8::t_50bea9504a4ca3 1-694
+backend-study/fa3-flashinfer/test_fa3_flashinfer_reference.py
+  s_4513a7b60443d8::t_3526add90a32b6 1-668
+backend_gpu_probe.py
+  s_4513a7b60443d8::t_026b61dcc66b09 1-37
+backend_integration.py
+  s_4513a7b60443d8::t_bf753af364031d 1-41
+osdi_tp8_live.py
+  s_4513a7b60443d8::t_98b0f17d42de92 9,36,55
+run.py
+  s_4513a7b60443d8::t_a308a3f568bbd2 20,295-297,343
+runtime_check.py
+  s_4513a7b60443d8::t_4fa32ef3e965b5 11,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2f5c6befba93dd3d2dee2384a779e729f6a0901a",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
