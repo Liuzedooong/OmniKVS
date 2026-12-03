@@ -1,0 +1,23 @@
+H20_FA3_FLASHINFER_ONSITE_STATUS.md
+  s_4513a7b60443d8::t_47314f2a574509 16-20
+backend_integration.py
+  s_4513a7b60443d8::t_d613f00be6a23f 15-17
+runtime_check.py
+  s_4513a7b60443d8::t_d86cddfd3f7e41 197-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1e3c3826f082672c701af42058ac2a8b90e8efba",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
