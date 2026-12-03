@@ -12,7 +12,9 @@ def patch_materialized(work, arm, destination):
     launch=work/'worker/launch-sources'
     edits=[]
     if arm=='full':
-        edits += [(launch/'resident/triton_backend.py',p.patch_full_triton_backend),
+        edits += [(site/'layers/attention/triton_backend.py',p.patch_full_triton_backend),
+                  (site/'model_executor/runner/decode_cuda_graph_runner.py',p.patch_full_decode_runner),
+                  (launch/'resident/triton_backend.py',p.patch_full_triton_backend),
                   (launch/'decode-graph/decode_cuda_graph_runner.py',p.patch_full_decode_runner),
                   (launch/'multi_worker.py',p.patch_full_multi_worker),
                   (launch/'rolling_private.py',p.patch_full_rolling_private),

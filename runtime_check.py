@@ -194,6 +194,15 @@ def overlay():
         policy = dict(rolling_owners=ceiling_guard.owner_limit(), mixed_graph_rows=ceiling_guard.GRAPH_ROWS,
                       wait_prices_loaded=ceiling_guard.WAIT_PRICES is not None)
         modules += (ceiling_guard, missing_decode_graph, multi_worker, resident)
+    # Check imported package files, not an inactive launch-source duplicate.
+    from sglang.srt.layers.attention import triton_backend as actual_dense
+    from sglang.srt.model_executor.runner import decode_cuda_graph_runner as actual_graph
+    dense_source = Path(actual_dense.__file__).read_text()
+    graph_source = Path(actual_graph.__file__).read_text()
+    require(all(x in dense_source for x in ("_study_init_decode", "_study_prefill", "_study_decode"))
+            and all(x in graph_source for x in ("_study_capture", "_study_replayed")),
+            "imported Dense/graph package lacks FA3 patch (inactive copy is insufficient)")
+    modules += (actual_dense, actual_graph)
     paths = {m.__name__: Path(m.__file__).relative_to("/work").as_posix() for m in modules}
     if manifest["arm"] == "full":
         require(paths["missing_decode_graph"] ==
