@@ -24,7 +24,7 @@ BACKENDS = ("attention_backend", "prefill_attention_backend", "decode_attention_
 REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
-PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "late", "full": "early"}
+PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "early"}
 
 
 def digest(path):

@@ -405,6 +405,9 @@ def start(args, profile, info, lane, independent=False, reference=None):
             env["OSDI_H20_WAIT_PRICES"] = f"{RUN}/prices.json"
         env["OSDI_TP8_SHARED_NUMERICS"] = "1" if arm == "full" and not (independent or args.workload or args.serve_only) else "0"
         write_json(run / "command.json", {"env": env, "args": argv})
+        if getattr(args, "triton_cache_seed", None):
+            from triton_seed import seed_cache
+            seed_cache(args.triton_cache_seed, run)
         name = f"osdi-122b-{uuid4().hex[:12]}"
         cmd = container(args, run, ssd, info["devices"], profile, info["model"], name, env)
         write_json(run / "launch.json", {"arm": arm, "ssd": str(ssd), "container": name, "argv": argv,
@@ -498,8 +501,12 @@ def parse():
     parser.add_argument("--workload", type=Path)
     parser.add_argument("--seconds", type=int, help="optional site time budget after worker readiness")
     parser.add_argument("--prices", type=Path, help="measured H20 bounded-wait costs for Full")
+    parser.add_argument("--triton-cache-seed", type=Path,
+                        help="completed same-arm lane whose compiler cache seeds a fresh replay worker")
     args = parser.parse_args()
     args.out = args.out.resolve()
+    if args.triton_cache_seed and (args.action != "replay" or args.arm == "all"):
+        parser.error("--triton-cache-seed requires replay with one explicit arm")
     if args.action != "audit":
         if args.model is None:
             parser.error("--model is required for preflight and smoke")
