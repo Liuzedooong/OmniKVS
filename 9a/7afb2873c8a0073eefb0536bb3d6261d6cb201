@@ -1,0 +1,16 @@
+H20_FA3_FLASHINFER_ONSITE_STATUS.md
+  h_949bc2aaaebf3c 11
+osdi_tp8_live.py
+  h_949bc2aaaebf3c 167-185,192-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9a7afb2873c8a0073eefb0536bb3d6261d6cb201",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
