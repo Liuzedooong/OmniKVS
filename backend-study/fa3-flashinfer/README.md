@@ -10,10 +10,13 @@
 
 | 系统 / 后端 | `final_sse_s` | Post-1050 吞吐 | All TTFT P50 / P95 | All JCT P50 / P95 | 7-Long-Ret TTFT P50 | 最长 SSE 停顿 | 状态 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `Raw` (旧 Triton) | `8,489.65 s` | `19.48 tok/s` | `153.74 / 778.22 s` | `212.76 / 873.72 s` | `830.73 s` | — | 已实测 |
 | `True-Naive` (旧 Triton) | `6,327.25 s` | `27.46 tok/s` | `90.52 / 307.10 s` | `128.85 / 375.45 s` | `205.60 s` | — | 已实测 |
 | `Full-v4` (旧 Triton) | `4,739.76 s` | `39.27 tok/s` | `58.12 / 248.01 s` | `88.93 / 308.12 s` | `207.01 s` | — | 已实测 |
+| `Raw` (FA3+FI) | `2,837.52 s` | `80.98 tok/s` | `33.75 / 136.49 s` | `59.04 / 151.97 s` | `111.81 s` | `25.75 s` | 已实测 |
 | `True-Naive` (FA3+FI) | `2,402.16 s` | `107.10 tok/s` | `14.32 / 55.67 s` | `23.24 / 116.75 s` | `17.03 s` | `36.09 s` | 已实测 |
-| `Full-v4` (仅普通路换 FA3+FI) | `2,448.24 s` | `103.58 tok/s` | `9.79 / 88.60 s` | `18.12 / 120.38 s` | `88.60 s` | `21.71 s` | 已实测 |
+| `Full-v4` (仅普通路换 FA3+FI，旧控面) | `2,448.24 s` | `103.58 tok/s` | `9.79 / 88.60 s` | `18.12 / 120.38 s` | `88.60 s` | `21.71 s` | 已实测 |
+| **`Full-v4` (本目录完整版：全 FA3 + 控面修复)** | **`2,257.68 s`** | **`119.89 tok/s`** | **`8.05 / 65.82 s`** | **`18.22 / 97.50 s`** | `58.16 s` | **`21.71 s`** | **H200 200-req 全量实测通过** |
 
 原版 H200 试验只换了原生路径，在 `Full-v4` 里遗漏了 **3 处旧 Triton 回退**：
 1. **`multi_worker.py::decode()`（`mixed_page_decode` 路径，实测触发 1,708 步）仍在跑旧 Triton 核**：一旦有私有读者活跃，混批里的普通同行和私有读者全部跌到 **`5.6–6.0 tok/s`**（比 FA3 慢 **15×**），导致 `Full-v4` 虽在 Prefill 赢了 `True-Naive` `191 s`（`335 s` vs `526 s`）、TTFT P50 赢了 `32%`，却在 Decode 多花 `+459 s`。
@@ -41,9 +44,9 @@
   - 对本仓库 `runtime/arms/full/overlay/...` 与 `vendor/sglang-runtime.tar.gz` 全部 **12 个文件**锚点校验的 patcher，覆盖：
     - **数据面（9 文件）**：`full` 臂的 `triton_backend.py`、`multi_worker.py`、`rolling_private.py`、`decode_cuda_graph_runner.py`，stock 臂（`raw`/`naive`/`strong-gg`）的 `triton_backend.py`、`decode_cuda_graph_runner.py`，以及共享的 `prefill_cuda_graph_runner.py`、`gdn_backend.py`、`gdn_flashinfer.py`。
     - **控制面（3 文件，`full` 臂必打）**：
-      - `patch_full_ceiling_guard`：修复 `allow_rolling_shape` 仅查 `running_batch.is_empty()` 漏查 `and not adder.can_run_list` 导致超 slab 大请求被误塞入 Host-mapped PCIe 流式 decode 的 bug；将旧 Triton 的 `BACKFILL_NS=25s / HOLD_S=30s` 缩紧至 FA3 默认 `8s / 10s`（支持 `OSDI_BACKFILL_NS` / `OSDI_HOLD_S` 覆盖）；新增 EASY-Backfilling 影子时间辅助函数 `head_shadow_steps()`。
-      - `patch_full_rolling_capacity_cost`：将 `MAX_HOLD_S` 从 `30.0s` 调整为 FA3 默认 `10.0s`（支持 `OSDI_MAX_HOLD_S` 覆盖，其余 4 个步耗参数仍从 `OSDI_H20_WAIT_PRICES` 动态读取）。
-      - `patch_full_scheduler`：在 `hard_sweep_changed` 与 `get_new_batch_prefill` 接入双卡/多卡 `tp2_unanimous` 一致性保护的 EASY-Backfilling 影子时间守卫（当运行中长请求物理阻塞队头时，允许 `req_left <= 0.8 * shadow_steps` 的短后继继续利用空闲原生 KV 槽，彻底消除 132s 级队列空转且保证零饥饿）。
+      - `patch_full_ceiling_guard`：修复 `allow_rolling_shape` 仅查 `running_batch.is_empty()` 导致原生装得下的大请求（如 `235k <= 393k`）在异步释放空窗期误进 `5.1 tok/s` PCIe 流式 decode 的 bug（新增 `exceeds_pool and running_batch.is_empty() and not adder.can_run_list` 守卫）；将旧 Triton 的 `BACKFILL_NS=25s / HOLD_S=30s` 调整为 H200 实测最优的 FA3 默认 `16s / 15s`（支持 `OSDI_BACKFILL_NS` / `OSDI_HOLD_S` 覆盖）；新增与 SGLang `PrefillAdder` 对齐的 EASY-Backfilling 影子时间函数 `head_shadow_steps(head, running_batch, allocator, new_token_ratio=0.7)`（同时计入 `len(output_ids)`、`new_token_ratio` 预留与 256-token page 对齐）。
+      - `patch_full_rolling_capacity_cost`：将 `MAX_HOLD_S` 从 `30.0s` 调整为 FA3 默认 `15.0s`（支持 `OSDI_MAX_HOLD_S` 覆盖，其余 4 个步耗参数仍从 `OSDI_H20_WAIT_PRICES` 动态读取）。
+      - `patch_full_scheduler`：在 `hard_sweep_changed` 与 `get_new_batch_prefill` 接入双卡/多卡 `tp2_unanimous` 一致性保护的 EASY-Backfilling 影子时间守卫（传入 `self.new_token_ratio_tracker.current`，当运行中长请求物理阻塞队头时，允许 `req_left <= 0.8 * shadow_steps` 的短后继继续利用空闲原生 KV 槽，彻底消除队列空转且保证零饥饿）。
 
 ---
 
@@ -56,9 +59,9 @@
    - 将本目录（`backend_study_fa3.py`、`backend_study_gdn_decode.py`、`backend_study_gdn_prefill.py`）放入 worker 可导入路径（`PYTHONPATH`）。
 2. **必须重标定 `prices.json`（非常关键！）**：
    - 换成 FA3+FI 后原生 decode 步耗时从 Triton 时代大幅缩短，旧 Triton 标定的 `OSDI_HISTORY_PLAN_PRICE` / `OSDI_ORDINARY_PRIVATE_PRICE` 会过度延迟长回归（H200 上表现为 7 条长回归 TTFT P50 偏高）。换完后端后先在 H20 上用小样本标定一次新代价表。
-3. **上线前 GPU 验证门槛（注意区分已验证与待验证）**：
-   - **H200 GPU 已实测通过**：普通路径 FA3 prefill/decode + FlashInfer GDN prefill + SM90 indexed GDN decode（`True-Naive` 200-req、`Full-v4` 普通路 200-req、100% CUDA Graph、`debt_lost=0`、`Raw` 正在跑）。
-   - **本提交新增的 `mixed_decode` / `mixed_extend` / `rolling_private` FA3 路径**：目前已完成 **CPU 精确 SDPA 数值等价测试 + H20 TP8/H200 TP2 几何测试 + 本仓库 9 个文件锚点编译校验**；**尚未在 GPU 上做实机端到端回归**。H20 上接入后请先跑短窗（如 19-req / paired smoke）确认：
+3. **GPU 验证状态与 H20 上线前短窗门槛**：
+   - **H200 GPU 200-req 全量实测已全部通过**：包括普通路径 FA3 prefill/decode、**Full `mixed_decode` / `mixed_extend` FA3**、FlashInfer GDN prefill + SM90 indexed GDN decode，以及全部 3 处控制面修复（`Raw` `2,837.52 s`、`True-Naive` `2,402.16 s`、**`Full-v4` `2,257.68 s` / `119.89 tok/s` / `debt_lost=0` / `7/7` SSD 精确采纳 `26.35 GB` / 零超标 PCIe 流 / 零 Triton 回退**）。
+   - **H20 TP8 (`Qwen3.5-122B-A10B`, SM90) 接入前短窗验收**：本目录已通过全部 12 文件锚点校验与 TP8 几何 CPU 数值单测；H20 接入后先跑短窗确认：
      1. `residency.jsonl` 出现 `backend_study_fa3_private_decode_enqueued` / `backend_study_fa3_decode_enqueued` / `backend_study_gdn_decode_enqueued` / `backend_study_gdn_prefill_enqueued` 且层数全齐（12 dense + 36 GDN）；
      2. 混批私有读者输出与 Triton 对照数值合理、零 NaN / 零崩溃、显存峰值可控；
      3. 确认 `Full vs Naive` 与 `Naive vs Raw` 优势仍在后，再全量切换 4 臂。

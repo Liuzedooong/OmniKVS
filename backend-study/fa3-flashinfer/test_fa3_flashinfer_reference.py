@@ -591,7 +591,7 @@ class ControlPlaneFA3PatchTest(unittest.TestCase):
                 sys.modules["full_tp"] = old_tp
         return ns
 
-    def test_allow_rolling_shape_blocks_oversized_when_can_run_list_nonempty(self):
+    def test_allow_rolling_shape_blocks_oversized_unless_exceeds_pool(self):
         ns = self._load_patched_ceiling_guard()
         old_cap = os.environ.get("OSDI_SLAB_ROLLING_MAX_TOKENS")
         old_tp = sys.modules.get("full_tp")
@@ -601,23 +601,39 @@ class ControlPlaneFA3PatchTest(unittest.TestCase):
         sys.modules["full_tp"] = fake_tp
         os.environ["OSDI_SLAB_ROLLING_MAX_TOKENS"] = "32768"
         try:
-            req = types.SimpleNamespace(rid="req-o128")
+            # Native-fittable request o128 (235k <= 393k) must NEVER enter oversized PCIe streaming,
+            # even when running_batch and can_run_list are both empty (e.g. during transient write_ack release).
+            req_fits = types.SimpleNamespace(
+                rid="req-o128",
+                origin_input_ids=[0] * 234880,
+                output_ids=[],
+                sampling_params=types.SimpleNamespace(max_new_tokens=661),
+            )
             shape = types.SimpleNamespace(head=0, missing=233472)
             emitted = []
             emit = lambda name, **kw: emitted.append((name, kw))
-            # running_batch empty, but can_run_list already holds another req on the same tick -> MUST REJECT!
-            adder_busy = types.SimpleNamespace(
-                running_batch=types.SimpleNamespace(is_empty=lambda: True),
-                can_run_list=[object()],
-            )
-            self.assertFalse(ns["allow_rolling_shape"](adder_busy, req, shape, emit))
-            self.assertEqual(emitted[-1][1]["reason"], "exceeds_gpu_slab_rolling_cap")
-            # Both running_batch and can_run_list empty -> liveness fallback still allowed
+            allocator = types.SimpleNamespace(size=393216)
             adder_empty = types.SimpleNamespace(
                 running_batch=types.SimpleNamespace(is_empty=lambda: True),
                 can_run_list=[],
+                token_to_kv_pool_allocator=allocator,
             )
-            self.assertTrue(ns["allow_rolling_shape"](adder_empty, req, shape, emit))
+            self.assertFalse(ns["allow_rolling_shape"](adder_empty, req_fits, shape, emit))
+            self.assertEqual(emitted[-1][1]["reason"], "exceeds_gpu_slab_rolling_cap")
+            # Request physically exceeding the entire native pool (420k > 393k):
+            req_huge = types.SimpleNamespace(
+                rid="req-huge",
+                origin_input_ids=[0] * 420000,
+                output_ids=[],
+                sampling_params=types.SimpleNamespace(max_new_tokens=512),
+            )
+            adder_busy = types.SimpleNamespace(
+                running_batch=types.SimpleNamespace(is_empty=lambda: True),
+                can_run_list=[object()],
+                token_to_kv_pool_allocator=allocator,
+            )
+            self.assertFalse(ns["allow_rolling_shape"](adder_busy, req_huge, shape, emit))
+            self.assertTrue(ns["allow_rolling_shape"](adder_empty, req_huge, shape, emit))
         finally:
             if old_tp is None:
                 sys.modules.pop("full_tp", None)
@@ -631,30 +647,33 @@ class ControlPlaneFA3PatchTest(unittest.TestCase):
     def test_head_shadow_steps_easy_backfilling(self):
         ns = self._load_patched_ceiling_guard()
         allocator = types.SimpleNamespace(size=393216)
-        head = types.SimpleNamespace(origin_input_ids=[0] * 234880)
-        # Long peer o009-i13 (180k committed, 11000 left) physically blocks 235k head (393k - 180k = 213k < 235k)
-        long_peer = types.SimpleNamespace(
+        # Regression test: real SGLang Req has NO .kv attribute; o009-i13 (166,208 + 5,500 out)
+        # physically blocks o031 (221,824 + 1,125 max_new) -> must return remaining steps > 0!
+        head_o031 = types.SimpleNamespace(
+            origin_input_ids=[0] * 221824,
+            output_ids=[],
+            sampling_params=types.SimpleNamespace(max_new_tokens=1125),
+        )
+        long_peer_no_kv = types.SimpleNamespace(
             finished=lambda: False,
-            kv=types.SimpleNamespace(kv_committed_len=180000),
             origin_input_ids=[0] * 166208,
             sampling_params=types.SimpleNamespace(max_new_tokens=13753),
-            output_ids=[0] * 2753,
+            output_ids=[0] * 5500,
         )
         short_peer = types.SimpleNamespace(
             finished=lambda: False,
-            kv=types.SimpleNamespace(kv_committed_len=104000),
             origin_input_ids=[0] * 104000,
             sampling_params=types.SimpleNamespace(max_new_tokens=500),
             output_ids=[0] * 100,
         )
-        rb_blocked = types.SimpleNamespace(is_empty=lambda: False, reqs=[long_peer, short_peer])
-        self.assertEqual(ns["head_shadow_steps"](head, rb_blocked, allocator), 11000)
-        # Once only short_peer (104k) remains, 393k - 104k = 289k >= 235k -> shadow is 0 (no bypass past deadline!)
+        rb_blocked = types.SimpleNamespace(is_empty=lambda: False, reqs=[long_peer_no_kv, short_peer])
+        self.assertEqual(ns["head_shadow_steps"](head_o031, rb_blocked, allocator, 0.2), 8253)
+        # Once only short_peer (104k) remains, 393k - 104k = 289k >= 222k -> shadow is 0 (no bypass past deadline!)
         rb_fits = types.SimpleNamespace(is_empty=lambda: False, reqs=[short_peer])
-        self.assertEqual(ns["head_shadow_steps"](head, rb_fits, allocator), 0)
-        # Default FA3 horizons
-        self.assertEqual(ns["BACKFILL_NS"], 8_000_000_000)
-        self.assertEqual(ns["HOLD_S"], 10.0)
+        self.assertEqual(ns["head_shadow_steps"](head_o031, rb_fits, allocator, 0.7), 0)
+        # GPU-verified default FA3 horizons
+        self.assertEqual(ns["BACKFILL_NS"], 16_000_000_000)
+        self.assertEqual(ns["HOLD_S"], 15.0)
 
 
 class RepoPatchAnchorTest(unittest.TestCase):

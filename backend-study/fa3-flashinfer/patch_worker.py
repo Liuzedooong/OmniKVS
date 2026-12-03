@@ -456,23 +456,25 @@ def update_server_args(argv: list[str], *, gdn_prefill: bool = True, gdn_decode:
 def patch_full_ceiling_guard(source: str) -> str:
     """Patch Full arm's `ceiling_guard.py` for FA3+FlashInfer GDN control-plane stability.
 
-    Fixes two critical control-plane bugs observed on H200 FA3+FlashInfer 200-req runs:
-      1. `allow_rolling_shape`: require BOTH `running_batch.is_empty()` AND `not adder.can_run_list`
-         before admitting an oversized (`missing > GPU slab cap`) request into Host-mapped PCIe
-         streaming. Previously, when `running_batch` emptied while another request had already
-         entered `can_run_list` on the same tick, a 233k request slipped into PCIe streaming.
-      2. Scale Triton-era `BACKFILL_NS` (25 s) and `HOLD_S` (30 s) to FA3 defaults (8 s / 10 s,
-         overridable via `OSDI_BACKFILL_NS` / `OSDI_HOLD_S`) and add textbook EASY-Backfilling
-         `head_shadow_steps(head, running_batch, allocator)` so short followers can utilize idle
-         native KV slots while a long running peer physically blocks the queue head.
+    Fixes two critical control-plane bugs verified on H200 FA3+FlashInfer 200-req runs:
+      1. `allow_rolling_shape`: only allow an oversized (`missing > GPU slab cap`) request into
+         Host-mapped PCIe streaming when the request physically `exceeds_pool`
+         (`origin_input_ids + remaining > allocator.size`) AND BOTH `running_batch.is_empty()`
+         AND `not adder.can_run_list`. Prevents native-fittable requests (e.g. 235k <= 393k)
+         from entering 5.1 tok/s PCIe streaming during transient async write-through release.
+      2. Scale Triton-era `BACKFILL_NS` (25 s) and `HOLD_S` (30 s) to GPU-verified FA3 defaults
+         (16 s / 15 s, overridable via `OSDI_BACKFILL_NS` / `OSDI_HOLD_S`) and add textbook
+         EASY-Backfilling `head_shadow_steps(head, running_batch, allocator, new_token_ratio=0.7)`
+         matching SGLang PrefillAdder token accounting (`len(output_ids)` + `new_token_ratio` +
+         256-token page rounding).
     """
     source = replace(
         source,
         """BACKFILL_NS = 25_000_000_000
 HOLD_S = 30""",
         """import os as _os
-BACKFILL_NS = int(_os.environ.get("OSDI_BACKFILL_NS", str(8_000_000_000)))
-HOLD_S = float(_os.environ.get("OSDI_HOLD_S", "10"))""",
+BACKFILL_NS = int(_os.environ.get("OSDI_BACKFILL_NS", str(16_000_000_000)))
+HOLD_S = float(_os.environ.get("OSDI_HOLD_S", "15"))""",
     )
     source = replace(
         source,
@@ -481,23 +483,36 @@ HOLD_S = float(_os.environ.get("OSDI_HOLD_S", "10"))""",
         or adder.running_batch.is_empty()
         or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
     )""",
-        """    fits = (
+        """    req_out = len(getattr(req, "output_ids", ()))
+    req_sp = getattr(req, "sampling_params", None)
+    req_left = max(0, (getattr(req_sp, "max_new_tokens", 0) or 0) - req_out)
+    req_total = len(getattr(req, "origin_input_ids", ())) + req_out + req_left
+    pool_size = getattr(getattr(adder, "token_to_kv_pool_allocator", None), "size", 0)
+    exceeds_pool = bool(pool_size > 0 and req_total > pool_size)
+    fits = (
         shape.missing <= cap
-        or (adder.running_batch.is_empty() and not adder.can_run_list)
+        or (exceeds_pool and adder.running_batch.is_empty() and not adder.can_run_list)
         or os.environ.get("OSDI_FULL_COST_DIAGNOSTIC_BYPASS") == "1"
     )""",
     )
     helper = '''
 
-def head_shadow_steps(head, running_batch, allocator):
+def head_shadow_steps(head, running_batch, allocator, new_token_ratio=0.7):
     """Return EASY-Backfilling shadow steps before running peers free enough native pool for head.
 
-    Returns 0 whenever the currently running batch does NOT physically prevent `head`
-    from fitting natively in `allocator.size` (preserving strict anti-starvation).
+    Matches SGLang PrefillAdder token accounting: includes committed output tokens
+    (`len(output_ids)`) and decode headroom (`new_token_ratio * remaining_steps`), plus
+    256-token page rounding. Returns 0 whenever running peers do NOT prevent `head` from
+    fitting natively in `allocator.size` (preserving strict anti-starvation).
     """
     if head is None or running_batch is None or running_batch.is_empty():
         return 0
-    head_need = len(getattr(head, "origin_input_ids", ()))
+    ratio = max(0.0, float(new_token_ratio))
+    head_out = len(getattr(head, "output_ids", ()))
+    head_sp = getattr(head, "sampling_params", None)
+    head_left = max(0, (getattr(head_sp, "max_new_tokens", 0) or 0) - head_out)
+    head_need = len(getattr(head, "origin_input_ids", ())) + head_out + int(head_left * ratio)
+    head_need = ((head_need + 255) // 256) * 256 if head_need > 0 else 0
     if head_need <= 0 or head_need > allocator.size:
         return 0
     peers = []
@@ -506,16 +521,21 @@ def head_shadow_steps(head, running_batch, allocator):
         if req is head or req.finished():
             continue
         kv = getattr(req, "kv", None)
-        committed = (getattr(kv, "kv_committed_len", 0) or 0) or len(getattr(req, "origin_input_ids", ()))
-        left = max(1, req.sampling_params.max_new_tokens - len(req.output_ids))
-        peers.append((left, committed))
-        total_pinned += committed
+        out_len = len(getattr(req, "output_ids", ()))
+        committed = max(
+            getattr(kv, "kv_committed_len", 0) or 0,
+            len(getattr(req, "origin_input_ids", ())) + out_len,
+        )
+        left = max(1, req.sampling_params.max_new_tokens - out_len)
+        pinned = ((committed + int(left * ratio) + 255) // 256) * 256
+        peers.append((left, pinned))
+        total_pinned += pinned
     if allocator.size - total_pinned >= head_need:
         return 0
     peers.sort(key=lambda item: item[0])
     freed = 0
-    for left, committed in peers:
-        freed += committed
+    for left, pinned in peers:
+        freed += pinned
         if allocator.size - (total_pinned - freed) >= head_need:
             return left
     return peers[-1][0] if peers else 0
@@ -524,11 +544,11 @@ def head_shadow_steps(head, running_batch, allocator):
 
 
 def patch_full_rolling_capacity_cost(source: str) -> str:
-    """Scale `MAX_HOLD_S` from Triton-era 30 s to FA3-era 10 s (overridable via `OSDI_MAX_HOLD_S`)."""
+    """Scale `MAX_HOLD_S` from Triton-era 30 s to FA3-era 15 s (overridable via `OSDI_MAX_HOLD_S`)."""
     return replace(
         source,
         "MAX_HOLD_S = 30.0",
-        'MAX_HOLD_S = float(os.environ.get("OSDI_MAX_HOLD_S", "10.0"))',
+        'MAX_HOLD_S = float(os.environ.get("OSDI_MAX_HOLD_S", "15.0"))',
     )
 
 
@@ -540,7 +560,9 @@ def patch_full_scheduler(source: str) -> str:
         "                    before_deadline = time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS\n",
         """                    before_deadline = (
                         time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
-                        or ceiling_guard.head_shadow_steps(head, running_batch, self.token_to_kv_pool_allocator) > 0
+                        or ceiling_guard.head_shadow_steps(
+                            head, running_batch, self.token_to_kv_pool_allocator,
+                            self.new_token_ratio_tracker.current) > 0
                     )
 """,
     )
@@ -565,7 +587,8 @@ def patch_full_scheduler(source: str) -> str:
                     now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
                 if not tp2_head_before_deadline:
                     tp2_shadow_steps = ceiling_guard.head_shadow_steps(
-                        tp2_head, running_batch, self.token_to_kv_pool_allocator)
+                        tp2_head, running_batch, self.token_to_kv_pool_allocator,
+                        self.new_token_ratio_tracker.current)
                     tp2_shadow_active = tp2_unanimous(
                         self.tree_cache, "backfill_head_shadow",
                         (tp2_head.rid, tp2_head_handle.attempt_id),
@@ -597,7 +620,9 @@ def patch_full_scheduler(source: str) -> str:
                            and (timing_position != 0 or now - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS)
                            and adder.budget_state() == AddReqResult.CONTINUE)"""
     new_can_try = """                head_shadow = (
-                    ceiling_guard.head_shadow_steps(tp2_head, running_batch, self.token_to_kv_pool_allocator)
+                    ceiling_guard.head_shadow_steps(
+                        tp2_head, running_batch, self.token_to_kv_pool_allocator,
+                        self.new_token_ratio_tracker.current)
                     if timing_position == 0 else 0
                 )
                 can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active

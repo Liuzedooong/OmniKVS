@@ -231,16 +231,24 @@ def _assert_page_aligned_slots(indices, first_tokens):
 
 
 def _normalize_lse(softmax_lse, total_q, q_heads):
-    """Normalize FA3 natural-log LSE from [q_heads, total_q] to [total_q, q_heads] fp32."""
+    """Normalize FA3 natural-log LSE to [total_q, q_heads] fp32 across varlen/batched layouts."""
     torch = _torch()
-    if softmax_lse.shape != (q_heads, total_q):
+    if softmax_lse.shape == (q_heads, total_q):
+        out = softmax_lse.T
+    elif softmax_lse.shape == (total_q, q_heads):
+        out = softmax_lse
+    elif softmax_lse.shape == (total_q, q_heads, 1):
+        out = softmax_lse.squeeze(-1)
+    elif softmax_lse.shape == (1, q_heads, total_q):
+        out = softmax_lse.squeeze(0).T
+    else:
         raise RuntimeError(
             f"Unexpected FA3 softmax_lse shape {tuple(softmax_lse.shape)} "
             f"for (q_heads={q_heads}, total_q={total_q})"
         )
-    if softmax_lse.dtype != torch.float32:
-        softmax_lse = softmax_lse.float()
-    return softmax_lse.T.contiguous()
+    if out.dtype != torch.float32:
+        out = out.float()
+    return out.contiguous()
 
 
 def _call_fa3_raw(query, k_4d, v_4d, pages, lengths, query_offsets, max_query,
@@ -678,7 +686,7 @@ def mixed_decode(backend, layer, plan, q, out, kcache, vcache, workspace, comput
         record_fn(plan, private, layer, fa3_plan.page_table, fa3_plan.identity_pages)
         return (0, len(private))
 
-    accum, lse, address = workspace
+    accum, lse, address = workspace[0], workspace[1], workspace[-1]
     accum, lse = accum[:n], lse[:n]
     accum.copy_(native_out)
     lse.copy_(native_lse)
