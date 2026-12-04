@@ -1,0 +1,80 @@
+{
+  "files": {
+    "OmniKVS-H20-Full-v3\u6b63\u5f0f\u590d\u6d4b\u62a5\u544a-20261205.pdf": {
+      "bytes": 317474,
+      "sha256": "8fda0ea57cfa78d82a3a819f14ebf4bba73035fed85799e4cc655dda3e6d7619"
+    },
+    "summary_metrics.csv": {
+      "bytes": 1028,
+      "sha256": "d761032769085d10c0a8f054edb65b369bbc2e5cfab1a710a5412339f538b807"
+    },
+    "per_request_metrics.csv": {
+      "bytes": 130782,
+      "sha256": "d0f09f1a8fcd0768290e7be398c88040d86665110ee81a911b8125d4c7e08454"
+    },
+    "branch_join_metrics.csv": {
+      "bytes": 1164,
+      "sha256": "d6df881cc5d3a4a6b56e7cd7d111121c2e74d187d72517c8d5134230cf1be0fd"
+    },
+    "DELIVERY_RESULT.json": {
+      "bytes": 32536,
+      "sha256": "be88ae4deb591a6498f57dad9903e410aad321d0826289cb78086c2eb58b5b78"
+    },
+    "actual_configurations_full.json": {
+      "bytes": 1984554,
+      "sha256": "62268e62af52a18371d03f563cf2d516ff25f8857889d36e6aed9f3c02d3193f"
+    },
+    "local_data_index.json": {
+      "bytes": 1418285,
+      "sha256": "504cf3081557d20f0a6d3e24d3edc404405cd6e3379bea6a3cc78c2a9eb6a235"
+    },
+    "FULL_V3.patch": {
+      "bytes": 10845,
+      "sha256": "f620db38f95297a87dd500841a5caa862d1f0f65210b655f14170330afdcb379"
+    },
+    "CPU_CONTRACT_224.json": {
+      "bytes": 5976,
+      "sha256": "3a790f32a8d2b393ae5a3faf58cfab1348bff0a64f99a932ff4f1a16f0fdc4ab"
+    },
+    "MECHANISM_VALIDATION.json": {
+      "bytes": 37770,
+      "sha256": "4a7e07bf7a882050da5ffa4581c03bd64e79da18ec7bc46023b9ce2e1970313c"
+    },
+    "REPORT_ACCEPTANCE.json": {
+      "bytes": 1511,
+      "sha256": "a95fb84c080b4d4d31ece2569b193201498e5b6252c4094e17b83ca9621bfa67"
+    },
+    "build_report.py": {
+      "bytes": 12885,
+      "sha256": "60f0076b2474ab37902ee8208e8211681fde3a11c374e2c1a4b9e3fa3dc42f63"
+    },
+    "Full-v3\u590d\u6d4b\u62a5\u544a_\u8868\u683c\u914d\u7f6e\u7d22\u5f15.zip": {
+      "bytes": 1092454,
+      "sha256": "00f035f6e3d9606ea217f0cc5c1d86c1f8820f0583361001b67df3d32bed95a2"
+    },
+    "figures/throughput.png": {
+      "bytes": 56851,
+      "sha256": "201cf117fe5c7aefc59e43b9197cfdfc26e2b0fb4a9a3751961b276f3edc9c97"
+    },
+    "figures/latency.png": {
+      "bytes": 52940,
+      "sha256": "79f874ca4fbc7ce120f28e7224a67524b95a73fc8f3db7181f7feee906b0b755"
+    },
+    "renders/page-1.png": {
+      "bytes": 183362,
+      "sha256": "a6b4218e18ab3032562c0692d567e9ef177d2446c372ad181013996f48b503b0"
+    },
+    "renders/page-3.png": {
+      "bytes": 233955,
+      "sha256": "cdfc7e28290d66f882e90f2bc0d78334e49a6d1e3fdd5255e718d08479289e4e"
+    },
+    "renders/page-2.png": {
+      "bytes": 171181,
+      "sha256": "08d5a9b3b8075fc5bd8d3dfa96418db277ac56ac3512ddb9c5cf4284192254fd"
+    },
+    "renders/page-4.png": {
+      "bytes": 203664,
+      "sha256": "0efcf264d35022f4f98ee68bcbb3ab5432c9cb1b21c6b69bee007631861fe306"
+    }
+  }
+}

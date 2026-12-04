@@ -1,0 +1,45 @@
+{
+  "document_accepted": true,
+  "epoch": 1796410722.899486,
+  "PDF_sha256": "8fda0ea57cfa78d82a3a819f14ebf4bba73035fed85799e4cc655dda3e6d7619",
+  "root_visual_pages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "latest_page_3_independently_viewed": true,
+  "latest_pages_1_2_4_pixel_identical_to_independently_viewed": true,
+  "no_clipped_or_overlapping_content": true,
+  "main_metrics_and_baseline_reuse_verified": true,
+  "source_and_input_and_actual_policy_verified": true,
+  "complete_new_archive_and_561_payloads_verified": true,
+  "all_21_archives_indexed": true,
+  "payloads_indexed": 6195,
+  "formal_run_observed_health_checks_passed": true,
+  "retractions": 0,
+  "ACK_all_8_pass": true,
+  "rolling_unique_RIDs": 6,
+  "rolling_each_rank": {
+    "admitted": 6,
+    "bound": 6,
+    "released": 6,
+    "promoted": 0
+  },
+  "zero_named_debt_lost": true,
+  "zero_terminal_debt": true,
+  "performance_goals": {
+    "throughput_above_locked_strong": false,
+    "ttft_p95_below_locked_strong": false,
+    "jct_p95_below_locked_strong": false,
+    "ttft_p50_below_5p3": true,
+    "jct_p50_below_15": true
+  },
+  "all_performance_goals_met": false,
+  "limitations": [
+    "Promotion reserve formula CPU-tested; no actual promotion occurred in this formal run.",
+    "Tick-diagnostic final exit census absent; unseen tail remains unknown.",
+    "Generic fallback has no universal coverage and is not asserted zero.",
+    "One combined run does not isolate individual changes or establish statistical significance."
+  ]
+}
