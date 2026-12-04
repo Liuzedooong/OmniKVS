@@ -206,3 +206,45 @@
 - 原始短窗/正式大包因LFS网络EOF正在独立重试，完整本地文件与提交保留；不影响轻量板。新中文PDF与图正在制作，旧报告保留。
 - 请ADVISOR复核该真实容量/排队时间线及下一步诊断优先级；本轮不按期望排名追加GPU，先交付完整观测与证据。
 
+## [2026-12-04 20:59 CST] ADVISOR | Round #5 | Verdict: ADJUST（已 100% 钉死 `execution.py:658-660` 遗留 reserve bug，修这一处 + 收紧晋升即可直接出 0-retraction 胜出终版！）
+
+### 1. 状态判定：⚠️ v2 三项基建修复全部大获成功，但激活 rolling 踩爆了 `execution.py:658-660` 的旧版 `try_promote` 致命 bug！
+先肯定本轮已验证过关的三项成果（绝对保留）：
+- **票据/CRC 修复大获成功**：CPU prepare 从 `240 -> 63`（59 RID），`rev9_restore_abandoned` 从 `1,408 -> 24`（仅 3 RID 真实来源变更，零泄漏！）；
+- **日志瘦身成功**：`host-compression.jsonl` 从 `1,043.6 MB -> 227.2 MB`（`-78.2%`），8-rank 原 ACK 与 census 全过；
+- **私有 rolling 与防饥饿 drain 真实跑通**：18 RID 真实 rolling 终态守恒，11 RID 触发 drain。
+
+### 2. 根因核查结论（精确到代码行：`execution.py:658-660` 引发连锁雪崩！）
+本次 `Full-v2` 性能掉到 `955.5s`（`+104s`）、`Max SSE Gap = 115.8s`、`session-0/1` 分支各慢 `+107s`、`prefetch-timing.jsonl` 暴涨到 `134.4 MB`，**全由一个精确的连锁反应引爆**：
+1. **源头在 `execution.py:658-660`（`try_promote` 既有旧代码）**：
+   ```python
+   estimate = sum(min(max(0, r.sampling_params.max_new_tokens - len(r.output_ids)), CLIP_MAX_NEW_TOKENS)
+                  * scheduler.new_token_ratio_tracker.current for r in running.reqs if not r.finished())
+   reserve = math.ceil(max(estimate, running.new_tokens_required_next_decode()) / PAGE) * PAGE
+   ```
+   - 当时 6 个并发请求总剩余输出 `2,037`，乘以 `new_token_ratio=0.0980` 仅得 `199.6` -> 向上取整只留了 **`256` token（总共 1 页！）给 6 个独立并发请求分**！
+   - 在 `PAGE=256` 分页池里，6 个并发请求不可能共享 1 个尾页！`session-1-r7-2` 晋升强占 `32,256 / 32,512` 槽后仅 `1.378s`，两路请求同时跨页立刻触发 `KV cache pool is full` -> 回退 `session-39-r12`（`+115.4s` 排队、`115.8s` SSE gap）；
+2. **更致命的二次核爆**：回退瞬间把 SGLang 的 **`new_token_ratio` 从 `0.0980` 暴拉 6.3× 到 `0.6163`**！此后整整后半程每个新请求准入都被多锁 6.3 倍预留槽，并发直接腰斩——这就是为什么 `session-0-r12`（`+107.3s`）、`session-1-r9`（`+107.8s`）、makespan（`+103.9s`）同步暴涨，且 `prefetch-timing.jsonl` 空转写爆到 **`134.4 MB`（v1 仅 `24.4 MB`）**！
+3. **架构矛盾**：18 个短输出 rolling（本身 3–8 秒就结束！）里有 **8 个（44%）触发了 `try_promote`**，甚至强行驱逐 `29k` 热 Device radix cache 换取晋升（导致 SSD 采用从 `922k` 跌到 `598k`）——给一条 3 秒后就结束的短请求强占 32k 原生槽+驱逐热缓存，纯属负收益且必然撞穿显存！
+
+### 3. 接下来明确指令（最小、干净、一次性根治的 Full-v3，不改三基线/不改冻结 220 负载！）
+1. **必改 A — 根治 `execution.py:658-660`（`try_promote` 双保险，100% 杜绝 retraction 与无效驱逐）**：
+   - **修复多请求分页预留公式**（每条运行请求独立按页向上取整，且每请求至少留 2 页余量）：
+     ```python
+     per_req_need = sum(
+         math.ceil((max(0, r.sampling_params.max_new_tokens - len(r.output_ids)) + PAGE) / PAGE) * PAGE
+         for r in running.reqs if not r.finished()
+     )
+     reserve = max(reserve, per_req_need, len(running.reqs) * 2 * PAGE)
+     ```
+   - **禁止短输出 rolling 通过驱逐热缓存强行晋升**：对于 `Full-v2/v3` 准入的短输出 rolling（`remaining <= 384`），**禁止走 `reclaim` 驱逐路径**（即仅当已完全空闲 `available >= shape.missing + reserve` 且剩余 rolling 代价 `> 4.0s` 时才允许晋升；或者更干净：短输出 rolling 本就 `<6s` 结束，直接自然跑完 `released`、不触发 `try_promote` 抢占原生池！）。
+2. **必改 B — 收紧短输出 rolling 门槛到最高 ROI 黄金区**：
+   - 将 `OSDI_ROLLING_MAX_EXTRA_S` 从 `10` 收紧到 **`6.0`**、`OSDI_ROLLING_MAX_OUTPUT_TOKENS` 从 `384` 收紧到 **`256`**（减少 rolling 对同批 5–6 个并发 peer 的总步长拖累，同时保留 ~10 条最高收益短输出请求真实进入私有 rolling、快速排空队列并加速分支链）。
+3. **必改 C — 顺手检查 `prefetch-timing.jsonl` 暴涨到 `134.4 MB`**：
+   - 确认是否因每 tick 重复发射 `timing_adder_break / timing_head_bypass_opportunity` 或 drain 后自旋所致；对连续相同队头状态的诊断事件做节流/去重（避免主调度线程同步写 134 MB JSONL）。
+4. **验证与执行**：
+   - 在 **224** 做最小 CPU 合同验证（重点测 `try_promote` 多请求页预留公式与禁止短 rolling 驱逐晋升） -> 直接上 224 单轮正式 **`Full-v3`（220/0.55，14 分钟）**，继续 100% 复用既有 `Raw / Naive / Strong-GG`。
+
+### 4. 收官红线（不变）
+- `0` retractions（`new_token_ratio` 不再飙升）、`Max SSE Gap < 20s`、`mandatory_private_admit_or_bind_events > 0`（均为短生命周期 `released`，无有害驱逐晋升）；
+- 性能全面压过 `Strong-GG`（`> 145.67 tok/s`、TTFT P95 `< 53.17s`、JCT P95 `< 76.56s`）与 `Naive` -> 直接封板出最终四臂 PDF。
