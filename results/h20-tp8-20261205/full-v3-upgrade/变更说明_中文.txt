@@ -1,0 +1,27 @@
+Full-v3 三处最小修改与 CPU 证据
+
+依据：用户最新授权的 H20_SYNC_BOARD.md，ADVISOR Round #5（8a99dbc）。以已运行 v07 Full-v2 原目录复制为独立 v08，不使用公开树覆盖现场修复。v07 保留。
+
+A. 晋升容量与短 rolling 生命周期
+实际加载的 analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py 保留原 reserve，再按每条未 finished 的运行请求独立分页计算：sum(ceil((max(0, remaining) + PAGE) / PAGE) * PAGE)。最终 reserve = max(原 reserve, 此和, 活动运行请求数 * 2 * PAGE)。finished 请求不进入新求和和活动计数。CPU 重现六请求共2037个剩余输出时，原合并取整仅256，新公式4096；更大的原next-decode预留仍保留。
+
+短 rolling 采用直接自然完成方案。当前准入为剩余输出<=256、估计额外时间<=6.0秒；自然释放阈值保留384，以覆盖 Round #5 指定的既有短 owner 范围。首次 decode 通过原 full_tp.agreed 在8 rank间一次确认 finish_private；之后不再调用 try_promote。try_promote 的直接入口也将<=384的请求排除在晋升资格之外，原全rank capacity snapshot使各rank共同返回，且在任何 allocator/reclaim 调用之前结束。不以等待队列是否为空重开短 rolling 晋升。
+
+原生命周期未改：finished 请求不再进入decode/promotion；UnifiedRadixCache.on_release调用原drop，原owner.release关闭原lease，再将status设为released并清除ACTIVE与请求对象。CPU调用了实际on_release/drop函数，确认恰好一次释放、原组件清理与原missing_suffix_released事件。Owner.close、CRC、DMA及原TP归属代码未改。source中的resident/missing_suffix历史副本未改；有效analysis模块的装配SHA已核实。
+
+B. Full默认与装配环境
+full_v2_runtime.py的rolling_fit默认、assemble.py中Full专属环境均设为OSDI_ROLLING_MAX_EXTRA_S=6.0和OSDI_ROLLING_MAX_OUTPUT_TOKENS=256。其余v2票据保活、GPU credit park/reacquire、Host ACK日志压缩、防饥饿drain和物理预算不变。Raw/Naive/Strong-GG运行树及装配分支均未改，不重跑基线。
+
+C. prefetch-timing诊断去重
+读取原Full-v2正式完整日志后确认：timing_adder_break 164120条/82498328字节；timing_head_bypass_opportunity 152632条/48288648字节。二者合计130786976字节，是本次日志暴涨的直接观测来源；不据此断言全部性能回退的唯一原因。
+
+仅对这两类诊断按进程、事件、RID、attempt、enqueue epoch及同队头下的完整状态去重。只忽略单调递增scan号；容量、verdict、position、follower、committed等任一字段变化均保留原事件。两类诊断可以交错而各自合并；队头变化或任何非过滤事件都会先冲刷重复计数并结束已有重复段。错误、drain、真实backfill准入等均逐条保留。
+
+重复计数以timing_tick_repeats记录：source_event、repeated_state、suppressed_count、首末单调时间及首末scan。每秒心跳、状态变化/非过滤事件和进程正常退出都会冲刷。timing_tick_census明确记录observed/raw_written/suppressed/reported_suppressed、pending、write_errors和覆盖时间。计数为原事件行数加对应suppressed_count，不把包含性census再相加。没有当前PID最终complete=true、或存在write_errors/pending时，只能认定已记录前缀，不把未知尾部或缺失事件当0。未改变Host ACK/census格式和完整性判据。
+
+验证与交接
+62项必要CPU合同通过；实际装配一次并执行有效函数，未导入Torch、未用GPU、未联网、未下载、未安装包。包含多请求分页/至少2页总余量/finished排除、短rolling禁止晋升及原自然释放、8rank一致性、真实日志状态变化与错误保留/重复数守恒。复用v2实际get/reap/release票据合同与fairness合同。CPU通过不表示正式实测已达标，也不承诺0回退或全面胜出。
+
+当前源码冻结，仅4文件变化，其余664文件SHA与v07相同。root是唯一远端运行和发布者；同一CPU脚本支持--source和--output，不依赖本地原始receipt。root按授权在224 CPU通过后直接单轮220/0.55 Full-v3；无新增10请求短窗，无基线运行。
+
+冻结负载SHA256：06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076

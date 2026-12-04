@@ -1,0 +1,26 @@
+{
+  "source_changes": [
+    {
+      "path": "assemble.py",
+      "before_sha256": "f92777f92bb9f7d22be732457407a686f012e0873690ee98a622523f807e30f7",
+      "after_sha256": "ca7b8f8a723787176213c4ec32d80af1e7f17014e91e1db18b16ca49f778366e"
+    },
+    {
+      "path": "runtime/arms/full/overlay/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py",
+      "before_sha256": "e8bdaaf0865034d2c23c74c275193b23f5d5a029519b772dabef00458e90f21c",
+      "after_sha256": "3db83036cb9458d11c23353cb322d9d0a4c09cddb7f909ad480bad9a350f69fe"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py",
+      "before_sha256": "9093ca267e4f5cd8a1df6fcf12f28b4d2144a71a7a8ffe9e07ccec39948a0e3e",
+      "after_sha256": "7d9250e3da6873956a80ddaf1e38286eab947372c7785d7600d3aa14b783bf53"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py",
+      "before_sha256": "821f5b3a716c68552f072a7ae0ceecb50483af5eab1fc0fbdfbd398fa4f0778d",
+      "after_sha256": "d95c80591a63a6244e681fe6a97daa1ebf5d30374eb629fa49e0431d76c9d924"
+    }
+  ],
+  "unchanged_files": 664,
+  "original_file_count": 668
+}

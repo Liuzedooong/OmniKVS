@@ -1,0 +1,340 @@
+{
+  "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-final220-v01--full-v2-final220-v01/runs/h20-20261204-full-v2-final220-v01/full-replay/prefetch-timing.jsonl",
+  "bytes": 134380266,
+  "events": [
+    {
+      "event": "timing_adder_break",
+      "count": 164120,
+      "bytes": 82498328,
+      "sample": {
+        "attempt_id": 0,
+        "batch_marked_full": false,
+        "committed": true,
+        "enqueue_epoch": 1,
+        "event": "timing_adder_break",
+        "free_native": 393216,
+        "monotonic_ns": 3181462704648468,
+        "pid": 246752,
+        "position": 0,
+        "queue_head": "smoke-session-3-r8",
+        "remaining_chunk_tokens": 0,
+        "remaining_input_tokens": 12288,
+        "remaining_mamba_slots": null,
+        "remaining_total_tokens": 388864,
+        "request_host_tokens": 0,
+        "rid": "smoke-session-3-r8",
+        "running_bs": 0,
+        "verdict": "OTHER",
+        "wall_ns": 1796373898324166124
+      }
+    },
+    {
+      "event": "timing_head_bypass_opportunity",
+      "count": 152632,
+      "bytes": 48288648,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_head_bypass_opportunity",
+        "follower": "smoke-session-14-r115",
+        "monotonic_ns": 3181539724326656,
+        "pid": 246752,
+        "position": 0,
+        "queue_head": "smoke-session-11-r109",
+        "rid": "smoke-session-11-r109",
+        "scan": 2781,
+        "verdict": "OTHER",
+        "wall_ns": 1796373975343844346
+      }
+    },
+    {
+      "event": "timing_enqueue",
+      "count": 1776,
+      "bytes": 478192,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_enqueue",
+        "inherited_native": false,
+        "is_retracted": false,
+        "monotonic_ns": 3181447487026327,
+        "pid": 246757,
+        "policy": "early",
+        "queue_len_before": 0,
+        "rid": "7a08039ce0834e66802c2add6e2dad59",
+        "wall_ns": 1796373883106543498
+      }
+    },
+    {
+      "event": "timing_issue",
+      "count": 1776,
+      "bytes": 636706,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_issue",
+        "monotonic_ns": 3181447488951318,
+        "native_call_end_ns": 3181447488936260,
+        "native_call_start_ns": 3181447487710098,
+        "native_call_wall_s": 0.001226162,
+        "operation_id": null,
+        "pid": 246752,
+        "repeat_enqueue": false,
+        "rid": "7a08039ce0834e66802c2add6e2dad59",
+        "wall_ns": 1796373883108468892,
+        "where": "enqueue"
+      }
+    },
+    {
+      "event": "timing_first_gate",
+      "count": 1776,
+      "bytes": 746952,
+      "sample": {
+        "allocatable_reqs": 39,
+        "already_admitted": 0,
+        "attempt_id": 0,
+        "chunked_active": false,
+        "enqueue_epoch": 1,
+        "event": "timing_first_gate",
+        "monotonic_ns": 3181447496289760,
+        "operation_id": null,
+        "pid": 246753,
+        "policy": "early",
+        "position": 0,
+        "remaining_chunk_tokens": 4096,
+        "remaining_input_tokens": 16384,
+        "remaining_mamba_slots": null,
+        "rid": "7a08039ce0834e66802c2add6e2dad59",
+        "running_bs": 0,
+        "wall_ns": 1796373883115807267
+      }
+    },
+    {
+      "event": "timing_first_progress_clear",
+      "count": 1776,
+      "bytes": 438584,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_progress_clear",
+        "monotonic_ns": 3181447496365985,
+        "operation_id_after": null,
+        "operation_id_before": null,
+        "pid": 246752,
+        "rid": "7a08039ce0834e66802c2add6e2dad59",
+        "wall_ns": 1796373883115883538
+      }
+    },
+    {
+      "event": "timing_first_pending",
+      "count": 1216,
+      "bytes": 290632,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_first_pending",
+        "monotonic_ns": 3181457159962174,
+        "operation_id_after": 0,
+        "operation_id_before": 0,
+        "pid": 246759,
+        "rid": "smoke-session-3-r8",
+        "wall_ns": 1796373892779479751
+      }
+    },
+    {
+      "event": "timing_scan_suppressed",
+      "count": 824,
+      "bytes": 246808,
+      "sample": {
+        "allocatable_reqs": 35,
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_scan_suppressed",
+        "free_native": 3840,
+        "monotonic_ns": 3181539507567787,
+        "pid": 246757,
+        "queued": 1,
+        "reason": "running_batch_marked_full",
+        "rid": "smoke-session-11-r109",
+        "running_bs": 4,
+        "wall_ns": 1796373975127085369
+      }
+    },
+    {
+      "event": "timing_ceiling_backfill_growth_deferred",
+      "count": 680,
+      "bytes": 529200,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_ceiling_backfill_growth_deferred",
+        "growth_bill": {
+          "combined_growth_slots": 56576,
+          "device_hit_tokens": 0,
+          "host_hit_tokens": 0,
+          "input_tokens": 55168,
+          "lock_evictable_charge_tokens": null,
+          "new_input_slots": 55296,
+          "new_output_slots": 1280,
+          "output_tokens_remaining": 1238,
+          "reason": "bounded_follower_output"
+        },
+        "monotonic_ns": 3181812816203678,
+        "pid": 246752,
+        "rid": "smoke-session-9-r4",
+        "rows": 6,
+        "wall_ns": 1796374248435721127
+      }
+    },
+    {
+      "event": "timing_backfill_admitted",
+      "count": 376,
+      "bytes": 95472,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_backfill_admitted",
+        "monotonic_ns": 3181540342887868,
+        "pid": 246752,
+        "position": 1,
+        "queue_head": "smoke-session-11-r109",
+        "rid": "smoke-session-14-r115",
+        "scan": 2785,
+        "wall_ns": 1796373975962405528
+      }
+    },
+    {
+      "event": "full_v2_backfill_counted",
+      "count": 344,
+      "bytes": 85592,
+      "sample": {
+        "admitted_bypasses": 1,
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "full_v2_backfill_counted",
+        "monotonic_ns": 3181540342844085,
+        "pid": 246752,
+        "queue_head": "smoke-session-11-r109",
+        "rid": "smoke-session-14-r115",
+        "wall_ns": 1796373975962361693
+      }
+    },
+    {
+      "event": "full_v2_drain_for_head",
+      "count": 88,
+      "bytes": 20632,
+      "sample": {
+        "admitted_bypasses": 3,
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "full_v2_drain_for_head",
+        "monotonic_ns": 3181796723894487,
+        "pid": 246753,
+        "rid": "smoke-session-41-r15",
+        "waited_s": 14.598426955,
+        "wall_ns": 1796374232343412059
+      }
+    },
+    {
+      "event": "timing_hard_sweep_reopened",
+      "count": 32,
+      "bytes": 8752,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_hard_sweep_reopened",
+        "monotonic_ns": 3181539704490237,
+        "peer_departed": false,
+        "pid": 246752,
+        "prior_rows": 4,
+        "rid": "smoke-session-11-r109",
+        "rows": 4,
+        "tail": "smoke-session-14-r115",
+        "wall_ns": 1796373975324007383
+      }
+    },
+    {
+      "event": "timing_fcfs_head_write_ack_retry",
+      "count": 16,
+      "bytes": 4168,
+      "sample": {
+        "attempt_id": 0,
+        "capacity": 35328,
+        "enqueue_epoch": 1,
+        "event": "timing_fcfs_head_write_ack_retry",
+        "monotonic_ns": 3181804764388937,
+        "pid": 246753,
+        "previous_capacity": 2560,
+        "rid": "smoke-session-12-r7",
+        "wall_ns": 1796374240383906509,
+        "write_epoch": 108
+      }
+    },
+    {
+      "event": "timing_ceiling_graph_rows_deferred",
+      "count": 16,
+      "bytes": 3520,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_ceiling_graph_rows_deferred",
+        "limit": 8,
+        "monotonic_ns": 3181878560509346,
+        "pid": 246752,
+        "rid": "smoke-session-53-r10",
+        "rows": 8,
+        "wall_ns": 1796374314180026918
+      }
+    },
+    {
+      "event": "timing_startup",
+      "count": 8,
+      "bytes": 1328,
+      "sample": {
+        "event": "timing_startup",
+        "monotonic_ns": 3181445953601962,
+        "pid": 246753,
+        "policy": "early",
+        "scheduler_pid": 246753,
+        "wall_ns": 1796373881573119115,
+        "window": 2
+      }
+    },
+    {
+      "event": "timing_ceiling_backfill_growth_approved",
+      "count": 8,
+      "bytes": 6752,
+      "sample": {
+        "attempt_id": 0,
+        "enqueue_epoch": 1,
+        "event": "timing_ceiling_backfill_growth_approved",
+        "growth_bill": {
+          "combined_growth_slots": 50944,
+          "device_hit_tokens": 0,
+          "evictable_after_lock_tokens": 105472,
+          "evictable_before_lock_tokens": 105472,
+          "free_tokens": 3584,
+          "handoff_floor_tokens": 64000,
+          "handoff_was_feasible": true,
+          "hard_supply_after_debit": 57856,
+          "host_hit_tokens": 0,
+          "input_tokens": 50240,
+          "lock_evictable_charge_tokens": 0,
+          "locked_adder_remaining_tokens": 107722.95950898848,
+          "native_adder_demand_tokens": 51126,
+          "new_input_slots": 50432,
+          "new_output_slots": 768,
+          "output_tokens_remaining": 630,
+          "physical_slack_tokens": 768,
+          "reason": "eligible",
+          "revocable_handoff_tokens": 6912,
+          "total_growth_debit_tokens": 51200
+        },
+        "monotonic_ns": 3181978441858932,
+        "pid": 246759,
+        "rid": "smoke-session-24-r5",
+        "wall_ns": 1796374414061376363
+      }
+    }
+  ]
+}

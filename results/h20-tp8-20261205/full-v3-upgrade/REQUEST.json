@@ -1,0 +1,29 @@
+{
+  "user_authorized": true,
+  "epoch": 1796408694.331864,
+  "scope": "Full-v3 three changes, then exactly one Full-only formal220 on224 after targeted CPU tests; no GPU short window",
+  "node": "224",
+  "debug_model": "gpt-6-astra/max",
+  "formal_model": "gpt-6.1-sol/max",
+  "source_base": "source-h20-v07-full-v2",
+  "advisor_commit": "8a99dbc",
+  "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "requests": 220,
+  "arrival_scale": 0.55,
+  "baseline_reuse_only": [
+    "raw",
+    "naive",
+    "strong-gg"
+  ],
+  "new_baseline_GPU_runs": 0,
+  "new_formal_runs": 1,
+  "short_explicitly_waived_by_user": true,
+  "outputs": [
+    "lightweight CSV/JSON",
+    "append-only board update",
+    "complete original archives",
+    "local QC and comparison",
+    "final report"
+  ],
+  "no_automatic_performance_rerun": true
+}
