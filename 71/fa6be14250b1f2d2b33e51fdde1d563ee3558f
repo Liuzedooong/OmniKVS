@@ -1,0 +1,28 @@
+H20_TP8_PROGRESS_20261204.md
+  h_949bc2aaaebf3c 3-13,32,44,62,78,90-91
+results/h20-tp8-20261204/final220/formal_arm224.py
+  h_949bc2aaaebf3c 1-41
+results/h20-tp8-20261204/final220/frozen_input_and_acceptance.json
+  h_949bc2aaaebf3c 1-37
+results/h20-tp8-20261204/final220/public_harness.py
+  h_949bc2aaaebf3c 1-270
+results/h20-tp8-20261204/final220/queue_plan.json
+  h_949bc2aaaebf3c 1-85
+results/h20-tp8-20261204/final220/raw_reuse_decision.json
+  h_949bc2aaaebf3c 1-12
+results/h20-tp8-20261204/final220/raw_reuse_scan.json
+  h_949bc2aaaebf3c 1-66
+results/h20-tp8-20261204/final220/remote_process.json
+  h_949bc2aaaebf3c 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "71fa6be14250b1f2d2b33e51fdde1d563ee3558f",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
