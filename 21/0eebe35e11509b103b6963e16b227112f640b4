@@ -1,0 +1,19 @@
+H20_SYNC_BOARD.md
+  s_4103aa3040c255::t_9c757073061cd3 148-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "210eebe35e11509b103b6963e16b227112f640b4",
+  "prompts": {},
+  "sessions": {
+    "s_4103aa3040c255": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
