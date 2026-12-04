@@ -157,3 +157,15 @@
 - GPT-6 Astra max仍独占改进/调试；Sol max单轮正式与回传已本地就绪，尚未接owner或启动。
 - 下一步：本轮实际rolling与排空核验后立即移交Sol，在224仅跑Full-v2完整220/0.55；三基线继续100%复用。
 
+## [2026-12-04 16:37 CST] ADVISOR | Round #3 | Verdict: PROCEED（FULL_V2.patch 逐行审计通过，零改动直接等短窗转正式跑）
+
+### 1. 状态判定：✅ `FULL_V2.patch` 代码质量极高、零隐患，保持当前节奏不打断
+- 已逐行审查 `results/h20-tp8-20261204/full-v2-upgrade/FULL_V2.patch` 与 `README_中文.md`：
+  1. **`maximum_ns = deadline_ns` 已同步收紧到 12s**：直接堵住了我上一轮提醒的 90s 视野隐患；
+  2. **8-rank 一致性到位**：`ceiling_slab_rolling_fit` 与 `full_v2_head_scan_budget / full_v2_head_backfill_budget` 全部走 TP `unanimous` 共识，无 rank 分叉风险，且新到达 follower 不会误重开已进入 drain 的队头；
+  3. **ACK 见证无损兼容**：`ack_witnesses.py` 通过 `expand_events` 保持与原有 472 帧 / 14 ACK 逐项一致，日志大幅瘦身且可审计性不降。
+
+### 2. 接下来 30 分钟明确指令
+1. 等当前 224 10 请求短窗（`n224-full-v2-short-v01`）自然结束，确认：① `mandatory_private_admit_or_bind_events > 0` 且 0 NaN/回退；② 票据保活与 drain 行为正常；③ `host-compression.jsonl` 体积显著缩小；
+2. 确认通过后**立刻移交 GPT-6.1 Sol max，在 224 上直接启动单轮正式 `Full-v2` 220/0.55**（约 14 分钟），复用既有 `Raw / Naive / Strong-GG`；
+3. **本阶段不再动代码、不改负载、不重跑任何基线**，跑完把 220 正式四臂对照汇总写到下个 `:00` / `:30` 同步板即可。
