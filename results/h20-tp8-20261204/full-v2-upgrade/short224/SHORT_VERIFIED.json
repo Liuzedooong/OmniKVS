@@ -1,0 +1,361 @@
+{
+  "phase": "combined_short_verified",
+  "passed": true,
+  "archive": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-short-v01--full-v2-short-v01",
+  "archive_sha256": "cccec6e7616908fa432f2ee5f741762f628169b8b06b2444c0d51181bdf95560",
+  "source_archive_sha256": "82fc4139daaeb867b43276d8819e320b650dd600500b7105e29bd57ec46468d3",
+  "requests": 10,
+  "output_tokens": 4596,
+  "all_original_SSE_verified": true,
+  "all8_budget_and_physical_drain": true,
+  "all8_rank_exits": null,
+  "no_GPU_contexts_in_five_pre_holder_samples": true,
+  "holder_restored": true,
+  "actual_rolling_ranks": {
+    "missing_suffix_admitted": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "missing_suffix_bound": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "actual_policy": {
+    "0": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "1": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "2": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "3": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "4": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "5": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "6": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    },
+    "7": {
+      "backfill_ns": 16000000000,
+      "coefficients": {
+        "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe",
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "native_step_s": 0.004443461225806452,
+        "restore_fixed_s": 0.077914807,
+        "restore_s_per_token": 1.6839227469308035e-06
+      },
+      "extra_step_ratio_at_cap": null,
+      "extra_step_ratio_limit": null,
+      "hard_cap_tokens": null,
+      "head_max_admitted_bypasses": 3,
+      "head_max_wait_s": 18.0,
+      "hold_s": 12.0,
+      "loaded": true,
+      "max_extra_s": 10.0,
+      "max_hold_s": 12.0,
+      "max_remaining_output_tokens": 384,
+      "page_tokens": 256,
+      "q4_frame_bytes": 409600,
+      "resident_fraction_denominator": 10,
+      "resident_fraction_numerator": 7,
+      "rolling_cap_tokens": 88064,
+      "rolling_policy": "full_v2_physical_slab_online_remaining_cost",
+      "sha256": "ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f",
+      "slab_bytes": 402653184,
+      "source_path": "/run/osdi/prices.json"
+    }
+  },
+  "requests_and_cache": {
+    "pure-peer-0": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1024
+    },
+    "pure-peer-1": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1024
+    },
+    "pure-peer-2": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1024
+    },
+    "pure-peer-3": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1024
+    },
+    "pure-reader-0": {
+      "cache": {
+        "device": 0,
+        "host": 12288,
+        "storage": 0,
+        "total": 12288
+      },
+      "output_tokens": 320
+    },
+    "pure-reader-1": {
+      "cache": {
+        "device": 0,
+        "host": 10752,
+        "storage": 0,
+        "total": 10752
+      },
+      "output_tokens": 176
+    },
+    "pure-seed-0": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1
+    },
+    "pure-seed-1": {
+      "cache": {
+        "device": 8192,
+        "host": 0,
+        "storage": 0,
+        "total": 8192
+      },
+      "output_tokens": 1
+    },
+    "pure-turn-0": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1
+    },
+    "pure-turn-1": {
+      "cache": {
+        "total": 0
+      },
+      "output_tokens": 1
+    }
+  },
+  "witness_counts": {
+    "rev15_restore_prepare_queued": 16,
+    "full_v2_restore_credit_parked": 16,
+    "full_v2_restore_credit_reacquired": 16,
+    "full_v2_rolling_shape_eligible": 16,
+    "missing_suffix_admitted": 16,
+    "missing_suffix_bound": 16,
+    "missing_suffix_released": 16
+  },
+  "head_drain_coverage": "not_triggered_in_this_window_CPU_contract_only",
+  "original_ACK_audit_passed_all8": true,
+  "exact_census_matches_expanded_host_rows_all8": true,
+  "formal_comparison_row": false,
+  "additional_GPU_runs_requested": false,
+  "limits": [
+    "Functionality window only; no throughput ranking claim.",
+    "Remaining/physical-cap/failure branches also covered by the recorded CPU contracts.",
+    "Census scope is the two Host trace writers; do not add it to raw counts.",
+    "Untriggered head thresholds remain explicitly untriggered, not fabricated coverage."
+  ]
+}

@@ -1,0 +1,1921 @@
+{
+  "rev15_restore_prepare_queued": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 36817,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373010.695622,
+        "pid": 243303,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36819,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373010.6950557,
+        "pid": 243305,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36820,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373010.6958997,
+        "pid": 243300,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36822,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373010.6953125,
+        "pid": 243302,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36823,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373010.6970792,
+        "pid": 243306,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36825,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373010.6965418,
+        "pid": 243301,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36832,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373010.6999707,
+        "pid": 243299,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36839,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373010.711953,
+        "pid": 243304,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-0",
+        "logical_admission_bytes": 42090496
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37981,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373020.823476,
+        "pid": 243305,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37982,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373020.8233442,
+        "pid": 243299,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37983,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373020.8235,
+        "pid": 243304,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37984,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373020.8233457,
+        "pid": 243300,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37985,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373020.8235316,
+        "pid": 243303,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37986,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373020.8235254,
+        "pid": 243306,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37987,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373020.8234355,
+        "pid": 243302,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37988,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373020.8234265,
+        "pid": 243301,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-pure-reader-1",
+        "logical_admission_bytes": 37175296
+      }
+    }
+  ],
+  "full_v2_restore_credit_parked": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 36861,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373010.7668955,
+        "pid": 243301,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36862,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373010.7668982,
+        "pid": 243300,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36863,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373010.7669039,
+        "pid": 243303,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36864,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373010.7669113,
+        "pid": 243305,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36865,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373010.766919,
+        "pid": 243304,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36866,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373010.7669194,
+        "pid": 243299,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36867,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373010.7670228,
+        "pid": 243302,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 36868,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373010.7670445,
+        "pid": 243306,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "released_credit_bytes": 42090496,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38005,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373020.831145,
+        "pid": 243299,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38006,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373020.831149,
+        "pid": 243301,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38007,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373020.831155,
+        "pid": 243303,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38008,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373020.831156,
+        "pid": 243302,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38009,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373020.831159,
+        "pid": 243304,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38010,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373020.8311687,
+        "pid": 243305,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38011,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373020.8311646,
+        "pid": 243300,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38012,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373020.8311853,
+        "pid": 243306,
+        "event": "full_v2_restore_credit_parked",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "released_credit_bytes": 37175296,
+        "used_credit_bytes": 0,
+        "host_pin_retained": true,
+        "preparation_future_retained": true
+      }
+    }
+  ],
+  "full_v2_restore_credit_reacquired": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 37629,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373010.879857,
+        "pid": 243300,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37630,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373010.8798652,
+        "pid": 243306,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37631,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373010.879937,
+        "pid": 243299,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37632,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373010.879953,
+        "pid": 243303,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37633,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373010.8799534,
+        "pid": 243304,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37634,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373010.8799605,
+        "pid": 243305,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37635,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373010.8799746,
+        "pid": 243302,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 37636,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373010.8804927,
+        "pid": 243301,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-0",
+        "attempt_id": 0,
+        "anchor": 4,
+        "reserved_credit_bytes": 42090496,
+        "used_credit_bytes": 42090496,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38013,
+      "rank": "1",
+      "record": {
+        "time_unix": 1796373020.8393838,
+        "pid": 243300,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38014,
+      "rank": "0",
+      "record": {
+        "time_unix": 1796373020.839387,
+        "pid": 243299,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38015,
+      "rank": "6",
+      "record": {
+        "time_unix": 1796373020.839437,
+        "pid": 243305,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38016,
+      "rank": "2",
+      "record": {
+        "time_unix": 1796373020.8394365,
+        "pid": 243301,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38017,
+      "rank": "7",
+      "record": {
+        "time_unix": 1796373020.839448,
+        "pid": 243306,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38018,
+      "rank": "5",
+      "record": {
+        "time_unix": 1796373020.8394673,
+        "pid": 243304,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38019,
+      "rank": "4",
+      "record": {
+        "time_unix": 1796373020.839469,
+        "pid": 243303,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 38020,
+      "rank": "3",
+      "record": {
+        "time_unix": 1796373020.8394742,
+        "pid": 243302,
+        "event": "full_v2_restore_credit_reacquired",
+        "rid": "smoke-pure-reader-1",
+        "attempt_id": 0,
+        "anchor": 5,
+        "reserved_credit_bytes": 37175296,
+        "used_credit_bytes": 37175296,
+        "credit_cap_bytes": 939524096,
+        "ticket_cap": 4
+      }
+    }
+  ],
+  "full_v2_rolling_shape_eligible": [
+    {
+      "file": "residency.jsonl",
+      "line": 665,
+      "rank": "0",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415357502,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 666,
+      "rank": "7",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415613366,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 667,
+      "rank": "3",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415625122,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 668,
+      "rank": "2",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415666344,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 669,
+      "rank": "5",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415694115,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 670,
+      "rank": "4",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415853307,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 671,
+      "rank": "6",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010415982355,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 672,
+      "rank": "1",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373010416010511,
+        "rid": "smoke-pure-reader-0",
+        "head_tokens": 0,
+        "missing_tokens": 12288,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 320,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 2.8080356792626726,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3705,
+      "rank": "0",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556286755,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3706,
+      "rank": "1",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556305826,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3707,
+      "rank": "7",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556312899,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3708,
+      "rank": "6",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556324570,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3709,
+      "rank": "2",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556378171,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3710,
+      "rank": "5",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556403001,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3711,
+      "rank": "3",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556402092,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3712,
+      "rank": "4",
+      "record": {
+        "event": "full_v2_rolling_shape_eligible",
+        "wall_ns": 1796373020556415833,
+        "rid": "smoke-pure-reader-1",
+        "head_tokens": 0,
+        "missing_tokens": 10752,
+        "cap_tokens": 88064,
+        "reason": "eligible",
+        "remaining_output_tokens": 176,
+        "max_remaining_output_tokens": 384,
+        "mapped_extra_s_per_token": 7.141204018307172e-07,
+        "estimated_extra_s": 1.3513671706451613,
+        "max_extra_s": 10.0,
+        "physical_slab_cap_tokens": 88064,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    }
+  ],
+  "missing_suffix_admitted": [
+    {
+      "file": "residency.jsonl",
+      "line": 739,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010906998099,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 740,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907028499,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 743,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907102718,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 744,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907126607,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 747,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907189900,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 748,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907194602,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 751,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907252940,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 752,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373010907271242,
+        "rid": "smoke-pure-reader-0",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 13120,
+        "charged_tokens": 832,
+        "tail": 256,
+        "missing_tokens": 12288,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3778,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848510012,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3780,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848549741,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3785,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848642688,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3787,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848646076,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3788,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848655795,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3790,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848673375,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3791,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848685400,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3792,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_admitted",
+        "wall_ns": 1796373020848698409,
+        "rid": "smoke-pure-reader-1",
+        "raw_head_node": 1,
+        "real_lock": true,
+        "native_rejected": true,
+        "initial_tokens": 12976,
+        "charged_tokens": 2224,
+        "tail": 1792,
+        "missing_tokens": 10752,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    }
+  ],
+  "missing_suffix_bound": [
+    {
+      "file": "residency.jsonl",
+      "line": 754,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916350611,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575296804747,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 757,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916441478,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575296894724,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 758,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916482371,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575296934634,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 760,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916630322,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575297082349,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 764,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916864445,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575297315260,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 765,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916888794,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575297341222,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 766,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916901880,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575297353361,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 768,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373010916975101,
+        "rid": "smoke-pure-reader-0",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-0"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180575297427605,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3795,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851350510,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231804047,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3797,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851391881,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231844807,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3799,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851439755,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231892249,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3804,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851474233,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231926310,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3805,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851491274,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231945460,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3806,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851503912,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231955534,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3807,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851508204,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231959176,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3808,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_bound",
+        "wall_ns": 1796373020851520704,
+        "rid": "smoke-pure-reader-1",
+        "slot": 35,
+        "raw_head_node": 1,
+        "active_private_rids": [
+          "smoke-pure-reader-1"
+        ],
+        "pending_private_rids": [],
+        "monotonic_ns": 3180585231972522,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    }
+  ],
+  "missing_suffix_released": [
+    {
+      "file": "residency.jsonl",
+      "line": 3687,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548324020,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3690,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548363116,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3692,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548388704,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3696,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548420737,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3697,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548442048,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3700,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548510129,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3701,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548514143,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 3704,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373020548740356,
+        "rid": "smoke-pure-reader-0",
+        "published": false,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5574,
+      "rank": "7",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272489321,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243306,
+        "tp_rank": 7
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5581,
+      "rank": "1",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272537684,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243300,
+        "tp_rank": 1
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5583,
+      "rank": "5",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272565274,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243304,
+        "tp_rank": 5
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5584,
+      "rank": "6",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272569442,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243305,
+        "tp_rank": 6
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5586,
+      "rank": "4",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272599096,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243303,
+        "tp_rank": 4
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5588,
+      "rank": "0",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272617995,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243299,
+        "tp_rank": 0
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5589,
+      "rank": "2",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272635729,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243301,
+        "tp_rank": 2
+      }
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 5592,
+      "rank": "3",
+      "record": {
+        "event": "missing_suffix_released",
+        "wall_ns": 1796373025272817893,
+        "rid": "smoke-pure-reader-1",
+        "published": false,
+        "pid": 243302,
+        "tp_rank": 3
+      }
+    }
+  ],
+  "full_v2_drain_for_head": []
+}

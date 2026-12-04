@@ -1,0 +1,181 @@
+{
+  "source": "SHORT_WITNESSES.json",
+  "source_sha256": "bfc40e5ba4ef6bec362583050b51fc2a8222922e080286269c2893b6e8e9a210",
+  "definition": "Rank-local CPU wall timestamp admission to release; includes waiting/execution and is not a GPU-kernel timing.16rankinstances represent2requests.",
+  "requests": 2,
+  "rank_instances": 16,
+  "per_request": {
+    "smoke-pure-reader-0": {
+      "rank_instances": 8,
+      "min_s": 9.64113412,
+      "max_s": 9.641711857
+    },
+    "smoke-pure-reader-1": {
+      "rank_instances": 8,
+      "min_s": 4.423843245,
+      "max_s": 4.424144518
+    }
+  },
+  "rows": [
+    {
+      "pid": 243299,
+      "rid": "smoke-pure-reader-0",
+      "rank": "0",
+      "admitted_wall_ns": 1796373010906998099,
+      "bound_wall_ns": 1796373010916482371,
+      "released_wall_ns": 1796373020548363116,
+      "admitted_to_released_s": 9.641365017,
+      "bound_to_released_s": 9.631880745
+    },
+    {
+      "pid": 243299,
+      "rid": "smoke-pure-reader-1",
+      "rank": "0",
+      "admitted_wall_ns": 1796373020848510012,
+      "bound_wall_ns": 1796373020851350510,
+      "released_wall_ns": 1796373025272617995,
+      "admitted_to_released_s": 4.424107983,
+      "bound_to_released_s": 4.421267485
+    },
+    {
+      "pid": 243300,
+      "rid": "smoke-pure-reader-0",
+      "rank": "1",
+      "admitted_wall_ns": 1796373010907189900,
+      "bound_wall_ns": 1796373010916630322,
+      "released_wall_ns": 1796373020548324020,
+      "admitted_to_released_s": 9.64113412,
+      "bound_to_released_s": 9.631693698
+    },
+    {
+      "pid": 243300,
+      "rid": "smoke-pure-reader-1",
+      "rank": "1",
+      "admitted_wall_ns": 1796373020848549741,
+      "bound_wall_ns": 1796373020851391881,
+      "released_wall_ns": 1796373025272537684,
+      "admitted_to_released_s": 4.423987943,
+      "bound_to_released_s": 4.421145803
+    },
+    {
+      "pid": 243301,
+      "rid": "smoke-pure-reader-0",
+      "rank": "2",
+      "admitted_wall_ns": 1796373010907271242,
+      "bound_wall_ns": 1796373010916975101,
+      "released_wall_ns": 1796373020548420737,
+      "admitted_to_released_s": 9.641149495,
+      "bound_to_released_s": 9.631445636
+    },
+    {
+      "pid": 243301,
+      "rid": "smoke-pure-reader-1",
+      "rank": "2",
+      "admitted_wall_ns": 1796373020848642688,
+      "bound_wall_ns": 1796373020851439755,
+      "released_wall_ns": 1796373025272635729,
+      "admitted_to_released_s": 4.423993041,
+      "bound_to_released_s": 4.421195974
+    },
+    {
+      "pid": 243302,
+      "rid": "smoke-pure-reader-0",
+      "rank": "3",
+      "admitted_wall_ns": 1796373010907252940,
+      "bound_wall_ns": 1796373010916864445,
+      "released_wall_ns": 1796373020548388704,
+      "admitted_to_released_s": 9.641135764,
+      "bound_to_released_s": 9.631524259
+    },
+    {
+      "pid": 243302,
+      "rid": "smoke-pure-reader-1",
+      "rank": "3",
+      "admitted_wall_ns": 1796373020848673375,
+      "bound_wall_ns": 1796373020851503912,
+      "released_wall_ns": 1796373025272817893,
+      "admitted_to_released_s": 4.424144518,
+      "bound_to_released_s": 4.421313981
+    },
+    {
+      "pid": 243303,
+      "rid": "smoke-pure-reader-0",
+      "rank": "4",
+      "admitted_wall_ns": 1796373010907194602,
+      "bound_wall_ns": 1796373010916350611,
+      "released_wall_ns": 1796373020548510129,
+      "admitted_to_released_s": 9.641315527,
+      "bound_to_released_s": 9.632159518
+    },
+    {
+      "pid": 243303,
+      "rid": "smoke-pure-reader-1",
+      "rank": "4",
+      "admitted_wall_ns": 1796373020848698409,
+      "bound_wall_ns": 1796373020851508204,
+      "released_wall_ns": 1796373025272599096,
+      "admitted_to_released_s": 4.423900687,
+      "bound_to_released_s": 4.421090892
+    },
+    {
+      "pid": 243304,
+      "rid": "smoke-pure-reader-0",
+      "rank": "5",
+      "admitted_wall_ns": 1796373010907126607,
+      "bound_wall_ns": 1796373010916441478,
+      "released_wall_ns": 1796373020548514143,
+      "admitted_to_released_s": 9.641387536,
+      "bound_to_released_s": 9.632072665
+    },
+    {
+      "pid": 243304,
+      "rid": "smoke-pure-reader-1",
+      "rank": "5",
+      "admitted_wall_ns": 1796373020848685400,
+      "bound_wall_ns": 1796373020851520704,
+      "released_wall_ns": 1796373025272565274,
+      "admitted_to_released_s": 4.423879874,
+      "bound_to_released_s": 4.42104457
+    },
+    {
+      "pid": 243305,
+      "rid": "smoke-pure-reader-0",
+      "rank": "6",
+      "admitted_wall_ns": 1796373010907102718,
+      "bound_wall_ns": 1796373010916901880,
+      "released_wall_ns": 1796373020548442048,
+      "admitted_to_released_s": 9.64133933,
+      "bound_to_released_s": 9.631540168
+    },
+    {
+      "pid": 243305,
+      "rid": "smoke-pure-reader-1",
+      "rank": "6",
+      "admitted_wall_ns": 1796373020848655795,
+      "bound_wall_ns": 1796373020851491274,
+      "released_wall_ns": 1796373025272569442,
+      "admitted_to_released_s": 4.423913647,
+      "bound_to_released_s": 4.421078168
+    },
+    {
+      "pid": 243306,
+      "rid": "smoke-pure-reader-0",
+      "rank": "7",
+      "admitted_wall_ns": 1796373010907028499,
+      "bound_wall_ns": 1796373010916888794,
+      "released_wall_ns": 1796373020548740356,
+      "admitted_to_released_s": 9.641711857,
+      "bound_to_released_s": 9.631851562
+    },
+    {
+      "pid": 243306,
+      "rid": "smoke-pure-reader-1",
+      "rank": "7",
+      "admitted_wall_ns": 1796373020848646076,
+      "bound_wall_ns": 1796373020851474233,
+      "released_wall_ns": 1796373025272489321,
+      "admitted_to_released_s": 4.423843245,
+      "bound_to_released_s": 4.421015088
+    }
+  ]
+}
