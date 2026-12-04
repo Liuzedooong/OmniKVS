@@ -1,0 +1,47 @@
+results/h20-tp8-20261205/full-v3-formal/ARCHIVE.sha256
+  s_4513a7b60443d8::t_83f18db7c1b103 1
+results/h20-tp8-20261205/full-v3-formal/archives/h20-20261205-full-v3-final220-v01--full-v3-final220-v01-receipts-v01.tar.gz
+  s_4513a7b60443d8::t_a071f1348d9c8e 1-3
+results/h20-tp8-20261205/full-v3-formal/execution-source/analyze_local_lane.py
+  s_4513a7b60443d8::t_50cd10606b076a 1-166
+results/h20-tp8-20261205/full-v3-formal/execution-source/counter_report.py
+  s_4513a7b60443d8::t_d1f90084eea49f 1-155
+results/h20-tp8-20261205/full-v3-formal/execution-source/dev_harness.py
+  s_4513a7b60443d8::t_2500f910a6e5a6 1-270
+results/h20-tp8-20261205/full-v3-formal/execution-source/formal_arm224.py
+  s_4513a7b60443d8::t_15fcd86d21331b 1-41
+results/h20-tp8-20261205/full-v3-formal/execution-source/logical_ack_report.py
+  s_4513a7b60443d8::t_1696f94640e17e 1-39
+results/h20-tp8-20261205/full-v3-formal/execution-source/node224_driver.py
+  s_4513a7b60443d8::t_744f3c44130cf9 1-76
+results/h20-tp8-20261205/full-v3-formal/execution-source/qc_full_v3.py
+  s_4513a7b60443d8::t_ace6c0d6c5909f 1-147
+results/h20-tp8-20261205/full-v3-formal/execution-source/run_full_v3.py
+  s_4513a7b60443d8::t_eaff2c846c11e1 1-65
+results/h20-tp8-20261205/full-v3-formal/execution-source/summarize_output_clocks.py
+  s_4513a7b60443d8::t_df14317e81ffdc 1-103
+results/h20-tp8-20261205/full-v3-formal/execution-source/summarize_results.py
+  s_4513a7b60443d8::t_43778c95cb5242 1-132
+results/h20-tp8-20261205/full-v3-formal/execution-source/verify_mechanisms.py
+  s_4513a7b60443d8::t_432c54c7d19a4d 1-91
+results/h20-tp8-20261205/full-v3-formal/execution-source/versioned224.py
+  s_4513a7b60443d8::t_ded96c6f5be7a6 1-178
+results/h20-tp8-20261205/full-v3-formal/original-data-verified.json
+  s_4513a7b60443d8::t_11e6959b568538 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f0fe4be67472d3523946bfbf66223168ab7d80d5",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
