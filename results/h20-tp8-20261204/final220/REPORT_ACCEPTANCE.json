@@ -1,0 +1,205 @@
+{
+  "accepted_utc": "2026-12-04T06:58:41.895461+00:00",
+  "scope": "Fixed220 single-run H20 TP8 service performance and disclosed implementation-path limits",
+  "original_full_feature_formal_gate_claimed": false,
+  "pdf": {
+    "file": "OmniKVS-H20-220请求正式对照报告-20261204.pdf",
+    "sha256": "cef914a5159973572146746c28b977ac1d003ad13c65586f31aa1870eb946449",
+    "pages": 7,
+    "visually_inspected_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "all_pages_readable": true,
+    "figure_legend_overlaps_corrected": true,
+    "rendered_pages": [
+      {
+        "file": "page-1.png",
+        "sha256": "02a4ff4d59388bb3367424e6b3dce54d11fa07fbc9492be9eb0a5b3d1c10efa8"
+      },
+      {
+        "file": "page-2.png",
+        "sha256": "92d752691b22edcc7a1f1b1fd0f84da6da1a817a8d33ddbd14d6f6ebb4a96e60"
+      },
+      {
+        "file": "page-3.png",
+        "sha256": "0600b6db2de302c438dfcf5bd8e67cc519c3d05e6f86a960be88a059d46601ba"
+      },
+      {
+        "file": "page-4.png",
+        "sha256": "866a4f2f2e6e1aeb9c5dcaeb89fb1911b094306d35591c1b7431e7cdf3e745e0"
+      },
+      {
+        "file": "page-5.png",
+        "sha256": "1c543556d30e30d02d91a93af85fab2029b4a9aff7483497e76c97e285d02ab2"
+      },
+      {
+        "file": "page-6.png",
+        "sha256": "28db7392a1bd37735591edbe1769fb8cc9d9bababb6436fec9890f79df9bda79"
+      },
+      {
+        "file": "page-7.png",
+        "sha256": "8588172bee01eed7b9b1dbfa1e5965477be341341f88be4842d0c620517c4b17"
+      }
+    ]
+  },
+  "formal_rows": [
+    {
+      "method": "Raw",
+      "node": "224",
+      "requests": 220,
+      "output_tokens": 120009,
+      "makespan_s": 968.073331348,
+      "output_tokens_per_s": 123.96684849575671,
+      "TTFT_mean_s": 35.308141942654544,
+      "TTFT_p50_s": 6.3185255995,
+      "TTFT_p95_s": 109.11355669285,
+      "JCT_p95_s": 137.64407583065,
+      "queue_mean_s": 32.659760889861815,
+      "Host_adopted_token_occurrences": 8704,
+      "SSD_adopted_token_occurrences": 45824,
+      "SSD_peak_GiB": 94.55149459838867
+    },
+    {
+      "method": "Naive",
+      "node": "224",
+      "requests": 220,
+      "output_tokens": 120009,
+      "makespan_s": 845.412276812,
+      "output_tokens_per_s": 141.95322600772596,
+      "TTFT_mean_s": 21.699236002913636,
+      "TTFT_p50_s": 5.2646891655,
+      "TTFT_p95_s": 61.16062174335,
+      "JCT_p95_s": 91.91002780419997,
+      "queue_mean_s": 19.704156298431652,
+      "Host_adopted_token_occurrences": 2384640,
+      "SSD_adopted_token_occurrences": 711168,
+      "SSD_peak_GiB": 81.95759963989258
+    },
+    {
+      "method": "Strong-GG",
+      "node": "224",
+      "requests": 220,
+      "output_tokens": 120009,
+      "makespan_s": 823.830612578,
+      "output_tokens_per_s": 145.6719356718947,
+      "TTFT_mean_s": 18.754365889336363,
+      "TTFT_p50_s": 6.583817184,
+      "TTFT_p95_s": 53.167058781449995,
+      "JCT_p95_s": 76.5560826543499,
+      "queue_mean_s": 16.81953053823884,
+      "Host_adopted_token_occurrences": 2449664,
+      "SSD_adopted_token_occurrences": 784128,
+      "SSD_peak_GiB": 83.91183471679688
+    },
+    {
+      "method": "Full",
+      "node": "224",
+      "requests": 220,
+      "output_tokens": 120009,
+      "makespan_s": 851.593487429,
+      "output_tokens_per_s": 140.92287197065434,
+      "TTFT_mean_s": 23.530301167613636,
+      "TTFT_p50_s": 5.1196180465,
+      "TTFT_p95_s": 96.42719381164984,
+      "JCT_p95_s": 119.89687926394984,
+      "queue_mean_s": 21.6420800793408,
+      "Host_adopted_token_occurrences": 2520320,
+      "SSD_adopted_token_occurrences": 922368,
+      "SSD_peak_GiB": 84.85037994384766
+    }
+  ],
+  "all_original_archives_local": true,
+  "local_archive_count": 18,
+  "local_payload_count": 4937,
+  "source_fairness": {
+    "changed_files": {
+      "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py": {
+        "before": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+        "after": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+      },
+      "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py": {
+        "before": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+        "after": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py": {
+        "before": "76fe1413c8d4e0229851efa94bbab5857b00f6906c805e42e81d437a7bc71193",
+        "after": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py": {
+        "before": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+        "after": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+      },
+      "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py": {
+        "before": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+        "after": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+      },
+      "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py": {
+        "before": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+        "after": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+      },
+      "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py": {
+        "before": "e59328246c929a556d3fa199ba45ec249e9e44b39cd3a874d53a6d965fde3049",
+        "after": "8cf8e947f01ac5f9fc235dce6f33e2336df12f1282e339ee117a3ab3c7b719d9"
+      }
+    },
+    "raw_naive_and_shared_files_unchanged": true,
+    "same_framework_backend_model_and_physical_profile": true,
+    "same_frozen_input_contract": true,
+    "same_output_token_budgets": true,
+    "all_formal_measurements_on224": true,
+    "compression_internal_buffer_layouts_and_scheduling_intentionally_differ": true,
+    "no_equal_generated_token_value_requirement": "Graph batch and cache quantization can change values; same counts do not prove quality.",
+    "no_compilation_time_subtraction": true,
+    "compiler_candidate_coverage_is_observed_not_assumed_equal": true,
+    "runtime_first_use_costs_included": true,
+    "triton_added_and_rewritten_files": {
+      "raw": {
+        "added": 2,
+        "rewritten": 0
+      },
+      "naive": {
+        "added": 0,
+        "rewritten": 0
+      },
+      "strong-gg": {
+        "added": 8,
+        "rewritten": 0
+      },
+      "full": {
+        "added": 0,
+        "rewritten": 0
+      }
+    },
+    "no_pure_algorithmic_latency_attribution_without_paired_cache_state_control": true,
+    "runs_per_arm": 1,
+    "inferential_significance_not_established": true
+  },
+  "full_private_rolling_adoptions": 0,
+  "boundaries": [
+    "Single measured run per arm; compilation candidate coverage differs and first-use costs remain included.",
+    "Synthetic deterministic input IDs preserve source lengths/prefix/dependency structure; no model-quality claim.",
+    "No private rolling admission/binding was observed; loaded modules do not prove actual adoption.",
+    "Observed Full result does not establish overall superiority over Strong-GG.",
+    "No 16GPU, multi-load, or compression-training performance claim."
+  ],
+  "raw_reuse_decision": {
+    "epoch": 1796361284.529375,
+    "same220_raw_exists": false,
+    "existing_raw_request_counts": [
+      19,
+      19,
+      156
+    ],
+    "expected_wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "decision": "RunRaw last afterFull/Strong under user conditional authorization; do not reuse19/156 request rows as220.",
+    "user_latest": "IfRaw has same220 result then do not rerun;actualscanfoundnone"
+  },
+  "no_new_experiments": true,
+  "node_handoff_sent": true
+}

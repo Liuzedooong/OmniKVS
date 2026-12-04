@@ -1,0 +1,47 @@
+{
+  "epoch": 1796366020.520181,
+  "controller": {
+    "phase": "calibration_complete_awaiting_local_assessment",
+    "node": "224",
+    "pid": 222204,
+    "epoch": 1796365040.8684537,
+    "completed": {
+      "n224-final220-full-v01": {
+        "phase": "complete",
+        "pid": 222205,
+        "time": "2026-12-04T05:35:35.058079+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "n224-final220-strong-gg-v01": {
+        "phase": "complete",
+        "pid": 226363,
+        "time": "2026-12-04T05:55:08.690628+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "n224-final220-raw-v01": {
+        "phase": "complete",
+        "pid": 230984,
+        "time": "2026-12-04T06:17:14.940735+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      }
+    },
+    "formal_four_arm_qualification": false,
+    "holder_restored": true
+  },
+  "queries": {
+    "gpus": {
+      "returncode": 0,
+      "stdout": "0, 96990, 0\n1, 96990, 0\n2, 96990, 0\n3, 96990, 0\n4, 96990, 0\n5, 96990, 0\n6, 96990, 0\n7, 96990, 0\n"
+    },
+    "processes": {
+      "returncode": 0,
+      "stdout": "196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n196370, [Not Found], 96982\n"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "h20-20261204-final220-v01--raw-final220-v01": {
+    "final_comparison": true,
+    "arm": "raw",
+    "node": "224",
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "analysis_sha256": "42b8d82ab4820f33331d279e8520f3ffc19dfa2bfa840824a87caf31d9ed3c87",
+    "scientific_scope": "Single fixed220 causal replay; no model quality or multi-load/16GPU claim"
+  },
+  "h20-20261204-v06--naive-calibration-v06": {
+    "final_comparison": true,
+    "arm": "naive",
+    "node": "224",
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "analysis_sha256": "5228acee1824c195190b1c79a5a92538200debbda5138011de8cfecbf503e62f",
+    "scientific_scope": "Single fixed220 causal replay; no model quality or multi-load/16GPU claim"
+  },
+  "h20-20261204-final220-v01--strong-gg-final220-v01": {
+    "final_comparison": true,
+    "arm": "strong-gg",
+    "node": "224",
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "analysis_sha256": "a7bd50e50a89c4b91654596f6d18636e0c0a3848d4dfed343c6f81167e9bb939",
+    "scientific_scope": "Single fixed220 causal replay; no model quality or multi-load/16GPU claim"
+  },
+  "h20-20261204-final220-v01--full-final220-v01": {
+    "final_comparison": true,
+    "arm": "full",
+    "node": "224",
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "analysis_sha256": "16d562fdcd6300ab2c819d18542f613d30368ca042a5e9ec07de6e87d7a5cc74",
+    "scientific_scope": "Single fixed220 causal replay; no model quality or multi-load/16GPU claim"
+  }
+}

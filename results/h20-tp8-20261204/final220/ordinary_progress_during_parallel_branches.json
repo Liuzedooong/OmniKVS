@@ -1,0 +1,1590 @@
+{
+  "raw": {
+    "ordinary_requests_with_progress": 80,
+    "requests": {
+      "session-3-r9": {
+        "new_tokens_received": 185,
+        "token_bearing_packets": 185
+      },
+      "session-4-r2": {
+        "new_tokens_received": 227,
+        "token_bearing_packets": 227
+      },
+      "session-6-r36": {
+        "new_tokens_received": 660,
+        "token_bearing_packets": 660
+      },
+      "session-9-r4": {
+        "new_tokens_received": 1238,
+        "token_bearing_packets": 1238
+      },
+      "session-10-r21": {
+        "new_tokens_received": 57,
+        "token_bearing_packets": 57
+      },
+      "session-12-r7": {
+        "new_tokens_received": 222,
+        "token_bearing_packets": 222
+      },
+      "session-13-r13": {
+        "new_tokens_received": 114,
+        "token_bearing_packets": 114
+      },
+      "session-15-r5": {
+        "new_tokens_received": 203,
+        "token_bearing_packets": 203
+      },
+      "session-16-r529": {
+        "new_tokens_received": 1140,
+        "token_bearing_packets": 1140
+      },
+      "session-18-r8": {
+        "new_tokens_received": 210,
+        "token_bearing_packets": 210
+      },
+      "session-19-r30": {
+        "new_tokens_received": 181,
+        "token_bearing_packets": 181
+      },
+      "session-21-r10": {
+        "new_tokens_received": 945,
+        "token_bearing_packets": 945
+      },
+      "session-22-r19": {
+        "new_tokens_received": 1340,
+        "token_bearing_packets": 1340
+      },
+      "session-24-r5": {
+        "new_tokens_received": 630,
+        "token_bearing_packets": 630
+      },
+      "session-25-r20": {
+        "new_tokens_received": 77,
+        "token_bearing_packets": 77
+      },
+      "session-27-r24": {
+        "new_tokens_received": 592,
+        "token_bearing_packets": 592
+      },
+      "session-28-r2": {
+        "new_tokens_received": 279,
+        "token_bearing_packets": 279
+      },
+      "session-30-r23": {
+        "new_tokens_received": 664,
+        "token_bearing_packets": 664
+      },
+      "session-31-r20": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-33-r4": {
+        "new_tokens_received": 320,
+        "token_bearing_packets": 320
+      },
+      "session-34-r28": {
+        "new_tokens_received": 1109,
+        "token_bearing_packets": 1109
+      },
+      "session-36-r6": {
+        "new_tokens_received": 1611,
+        "token_bearing_packets": 1611
+      },
+      "session-37-r6": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      },
+      "session-39-r12": {
+        "new_tokens_received": 841,
+        "token_bearing_packets": 841
+      },
+      "session-40-r5": {
+        "new_tokens_received": 765,
+        "token_bearing_packets": 765
+      },
+      "session-41-r15": {
+        "new_tokens_received": 519,
+        "token_bearing_packets": 519
+      },
+      "session-42-r835": {
+        "new_tokens_received": 239,
+        "token_bearing_packets": 239
+      },
+      "session-43-r429": {
+        "new_tokens_received": 112,
+        "token_bearing_packets": 112
+      },
+      "session-44-r22": {
+        "new_tokens_received": 152,
+        "token_bearing_packets": 152
+      },
+      "session-44-r23": {
+        "new_tokens_received": 287,
+        "token_bearing_packets": 287
+      },
+      "session-45-r14": {
+        "new_tokens_received": 806,
+        "token_bearing_packets": 806
+      },
+      "session-45-r15": {
+        "new_tokens_received": 1018,
+        "token_bearing_packets": 1018
+      },
+      "session-46-r7": {
+        "new_tokens_received": 169,
+        "token_bearing_packets": 169
+      },
+      "session-46-r8": {
+        "new_tokens_received": 146,
+        "token_bearing_packets": 146
+      },
+      "session-47-r38": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-47-r39": {
+        "new_tokens_received": 494,
+        "token_bearing_packets": 494
+      },
+      "session-48-r0": {
+        "new_tokens_received": 148,
+        "token_bearing_packets": 148
+      },
+      "session-48-r1": {
+        "new_tokens_received": 178,
+        "token_bearing_packets": 178
+      },
+      "session-49-r26": {
+        "new_tokens_received": 13,
+        "token_bearing_packets": 13
+      },
+      "session-49-r27": {
+        "new_tokens_received": 1102,
+        "token_bearing_packets": 1102
+      },
+      "session-50-r12": {
+        "new_tokens_received": 1188,
+        "token_bearing_packets": 1188
+      },
+      "session-50-r13": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-51-r19": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-51-r20": {
+        "new_tokens_received": 76,
+        "token_bearing_packets": 76
+      },
+      "session-52-r18": {
+        "new_tokens_received": 1591,
+        "token_bearing_packets": 1591
+      },
+      "session-52-r19": {
+        "new_tokens_received": 231,
+        "token_bearing_packets": 231
+      },
+      "session-53-r10": {
+        "new_tokens_received": 164,
+        "token_bearing_packets": 164
+      },
+      "session-53-r11": {
+        "new_tokens_received": 725,
+        "token_bearing_packets": 725
+      },
+      "session-54-r13": {
+        "new_tokens_received": 1012,
+        "token_bearing_packets": 1012
+      },
+      "session-54-r14": {
+        "new_tokens_received": 749,
+        "token_bearing_packets": 749
+      },
+      "session-55-r21": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-55-r22": {
+        "new_tokens_received": 97,
+        "token_bearing_packets": 97
+      },
+      "session-56-r51": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-56-r52": {
+        "new_tokens_received": 80,
+        "token_bearing_packets": 80
+      },
+      "session-57-r6": {
+        "new_tokens_received": 437,
+        "token_bearing_packets": 437
+      },
+      "session-57-r7": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-58-r21": {
+        "new_tokens_received": 636,
+        "token_bearing_packets": 636
+      },
+      "session-58-r22": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-59-r35": {
+        "new_tokens_received": 1502,
+        "token_bearing_packets": 1502
+      },
+      "session-59-r36": {
+        "new_tokens_received": 312,
+        "token_bearing_packets": 312
+      },
+      "session-60-r156": {
+        "new_tokens_received": 7,
+        "token_bearing_packets": 7
+      },
+      "session-60-r157": {
+        "new_tokens_received": 1834,
+        "token_bearing_packets": 1834
+      },
+      "session-61-r7": {
+        "new_tokens_received": 667,
+        "token_bearing_packets": 667
+      },
+      "session-61-r8": {
+        "new_tokens_received": 1353,
+        "token_bearing_packets": 1353
+      },
+      "session-62-r2": {
+        "new_tokens_received": 283,
+        "token_bearing_packets": 283
+      },
+      "session-62-r3": {
+        "new_tokens_received": 463,
+        "token_bearing_packets": 463
+      },
+      "session-63-r14": {
+        "new_tokens_received": 119,
+        "token_bearing_packets": 119
+      },
+      "session-63-r15": {
+        "new_tokens_received": 120,
+        "token_bearing_packets": 120
+      },
+      "session-64-r15": {
+        "new_tokens_received": 17,
+        "token_bearing_packets": 17
+      },
+      "session-64-r16": {
+        "new_tokens_received": 86,
+        "token_bearing_packets": 86
+      },
+      "session-65-r11": {
+        "new_tokens_received": 1580,
+        "token_bearing_packets": 1580
+      },
+      "session-65-r12": {
+        "new_tokens_received": 128,
+        "token_bearing_packets": 128
+      },
+      "session-66-r3": {
+        "new_tokens_received": 707,
+        "token_bearing_packets": 707
+      },
+      "session-66-r4": {
+        "new_tokens_received": 326,
+        "token_bearing_packets": 326
+      },
+      "session-67-r35": {
+        "new_tokens_received": 22,
+        "token_bearing_packets": 22
+      },
+      "session-67-r36": {
+        "new_tokens_received": 1107,
+        "token_bearing_packets": 1107
+      },
+      "session-68-r14": {
+        "new_tokens_received": 423,
+        "token_bearing_packets": 423
+      },
+      "session-68-r15": {
+        "new_tokens_received": 145,
+        "token_bearing_packets": 145
+      },
+      "session-69-r142": {
+        "new_tokens_received": 831,
+        "token_bearing_packets": 831
+      },
+      "session-69-r143": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      }
+    },
+    "tokens_received": 38925,
+    "intervals_from_first_request_s": [
+      [
+        320.957068431,
+        787.384829018
+      ],
+      [
+        787.710655994,
+        798.636804587
+      ],
+      [
+        799.791165177,
+        812.786096964
+      ],
+      [
+        818.750582767,
+        820.121642274
+      ],
+      [
+        820.213503793,
+        833.071502126
+      ],
+      [
+        835.073499012,
+        847.848471266
+      ],
+      [
+        851.192919116,
+        853.227511572
+      ],
+      [
+        853.990032922,
+        860.714391353
+      ],
+      [
+        861.567712116,
+        864.608109549
+      ],
+      [
+        865.523116624,
+        871.293542536
+      ],
+      [
+        872.201281308,
+        874.765988049
+      ],
+      [
+        875.649053111,
+        881.098360817
+      ]
+    ],
+    "definition": "Ordinary nonfork requests receive new-token SSE packets while at least two requests of the same fork window are in flight. In-flight includes queueing; not proof of concurrent GPU kernels."
+  },
+  "naive": {
+    "ordinary_requests_with_progress": 79,
+    "requests": {
+      "session-3-r9": {
+        "new_tokens_received": 185,
+        "token_bearing_packets": 185
+      },
+      "session-4-r2": {
+        "new_tokens_received": 265,
+        "token_bearing_packets": 265
+      },
+      "session-6-r36": {
+        "new_tokens_received": 660,
+        "token_bearing_packets": 660
+      },
+      "session-9-r4": {
+        "new_tokens_received": 1238,
+        "token_bearing_packets": 1238
+      },
+      "session-10-r21": {
+        "new_tokens_received": 57,
+        "token_bearing_packets": 57
+      },
+      "session-12-r7": {
+        "new_tokens_received": 222,
+        "token_bearing_packets": 222
+      },
+      "session-13-r13": {
+        "new_tokens_received": 114,
+        "token_bearing_packets": 114
+      },
+      "session-15-r5": {
+        "new_tokens_received": 203,
+        "token_bearing_packets": 203
+      },
+      "session-16-r529": {
+        "new_tokens_received": 1140,
+        "token_bearing_packets": 1140
+      },
+      "session-18-r8": {
+        "new_tokens_received": 210,
+        "token_bearing_packets": 210
+      },
+      "session-19-r30": {
+        "new_tokens_received": 181,
+        "token_bearing_packets": 181
+      },
+      "session-21-r10": {
+        "new_tokens_received": 945,
+        "token_bearing_packets": 945
+      },
+      "session-22-r19": {
+        "new_tokens_received": 1340,
+        "token_bearing_packets": 1340
+      },
+      "session-24-r5": {
+        "new_tokens_received": 630,
+        "token_bearing_packets": 630
+      },
+      "session-25-r20": {
+        "new_tokens_received": 77,
+        "token_bearing_packets": 77
+      },
+      "session-27-r24": {
+        "new_tokens_received": 592,
+        "token_bearing_packets": 592
+      },
+      "session-28-r2": {
+        "new_tokens_received": 279,
+        "token_bearing_packets": 279
+      },
+      "session-30-r23": {
+        "new_tokens_received": 643,
+        "token_bearing_packets": 643
+      },
+      "session-31-r20": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-33-r4": {
+        "new_tokens_received": 320,
+        "token_bearing_packets": 320
+      },
+      "session-34-r28": {
+        "new_tokens_received": 1109,
+        "token_bearing_packets": 1109
+      },
+      "session-36-r6": {
+        "new_tokens_received": 1611,
+        "token_bearing_packets": 1611
+      },
+      "session-37-r6": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      },
+      "session-39-r12": {
+        "new_tokens_received": 841,
+        "token_bearing_packets": 841
+      },
+      "session-40-r5": {
+        "new_tokens_received": 765,
+        "token_bearing_packets": 765
+      },
+      "session-41-r15": {
+        "new_tokens_received": 517,
+        "token_bearing_packets": 517
+      },
+      "session-42-r835": {
+        "new_tokens_received": 239,
+        "token_bearing_packets": 239
+      },
+      "session-43-r429": {
+        "new_tokens_received": 112,
+        "token_bearing_packets": 112
+      },
+      "session-44-r23": {
+        "new_tokens_received": 254,
+        "token_bearing_packets": 254
+      },
+      "session-45-r14": {
+        "new_tokens_received": 683,
+        "token_bearing_packets": 683
+      },
+      "session-45-r15": {
+        "new_tokens_received": 1018,
+        "token_bearing_packets": 1018
+      },
+      "session-46-r7": {
+        "new_tokens_received": 169,
+        "token_bearing_packets": 169
+      },
+      "session-46-r8": {
+        "new_tokens_received": 146,
+        "token_bearing_packets": 146
+      },
+      "session-47-r38": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-47-r39": {
+        "new_tokens_received": 494,
+        "token_bearing_packets": 494
+      },
+      "session-48-r0": {
+        "new_tokens_received": 148,
+        "token_bearing_packets": 148
+      },
+      "session-48-r1": {
+        "new_tokens_received": 178,
+        "token_bearing_packets": 178
+      },
+      "session-49-r26": {
+        "new_tokens_received": 13,
+        "token_bearing_packets": 13
+      },
+      "session-49-r27": {
+        "new_tokens_received": 1102,
+        "token_bearing_packets": 1102
+      },
+      "session-50-r12": {
+        "new_tokens_received": 1188,
+        "token_bearing_packets": 1188
+      },
+      "session-50-r13": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-51-r19": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-51-r20": {
+        "new_tokens_received": 76,
+        "token_bearing_packets": 76
+      },
+      "session-52-r18": {
+        "new_tokens_received": 1591,
+        "token_bearing_packets": 1591
+      },
+      "session-52-r19": {
+        "new_tokens_received": 231,
+        "token_bearing_packets": 231
+      },
+      "session-53-r10": {
+        "new_tokens_received": 164,
+        "token_bearing_packets": 164
+      },
+      "session-53-r11": {
+        "new_tokens_received": 725,
+        "token_bearing_packets": 725
+      },
+      "session-54-r13": {
+        "new_tokens_received": 1012,
+        "token_bearing_packets": 1012
+      },
+      "session-54-r14": {
+        "new_tokens_received": 749,
+        "token_bearing_packets": 749
+      },
+      "session-55-r21": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-55-r22": {
+        "new_tokens_received": 25,
+        "token_bearing_packets": 25
+      },
+      "session-56-r51": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-56-r52": {
+        "new_tokens_received": 80,
+        "token_bearing_packets": 80
+      },
+      "session-57-r6": {
+        "new_tokens_received": 437,
+        "token_bearing_packets": 437
+      },
+      "session-57-r7": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-58-r21": {
+        "new_tokens_received": 636,
+        "token_bearing_packets": 636
+      },
+      "session-58-r22": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-59-r35": {
+        "new_tokens_received": 1502,
+        "token_bearing_packets": 1502
+      },
+      "session-59-r36": {
+        "new_tokens_received": 312,
+        "token_bearing_packets": 312
+      },
+      "session-60-r156": {
+        "new_tokens_received": 7,
+        "token_bearing_packets": 7
+      },
+      "session-60-r157": {
+        "new_tokens_received": 1834,
+        "token_bearing_packets": 1834
+      },
+      "session-61-r7": {
+        "new_tokens_received": 667,
+        "token_bearing_packets": 667
+      },
+      "session-61-r8": {
+        "new_tokens_received": 1259,
+        "token_bearing_packets": 1259
+      },
+      "session-62-r2": {
+        "new_tokens_received": 283,
+        "token_bearing_packets": 283
+      },
+      "session-62-r3": {
+        "new_tokens_received": 463,
+        "token_bearing_packets": 463
+      },
+      "session-63-r14": {
+        "new_tokens_received": 119,
+        "token_bearing_packets": 119
+      },
+      "session-63-r15": {
+        "new_tokens_received": 120,
+        "token_bearing_packets": 120
+      },
+      "session-64-r15": {
+        "new_tokens_received": 17,
+        "token_bearing_packets": 17
+      },
+      "session-64-r16": {
+        "new_tokens_received": 86,
+        "token_bearing_packets": 86
+      },
+      "session-65-r11": {
+        "new_tokens_received": 1545,
+        "token_bearing_packets": 1545
+      },
+      "session-65-r12": {
+        "new_tokens_received": 128,
+        "token_bearing_packets": 128
+      },
+      "session-66-r3": {
+        "new_tokens_received": 672,
+        "token_bearing_packets": 672
+      },
+      "session-66-r4": {
+        "new_tokens_received": 144,
+        "token_bearing_packets": 144
+      },
+      "session-67-r35": {
+        "new_tokens_received": 22,
+        "token_bearing_packets": 22
+      },
+      "session-67-r36": {
+        "new_tokens_received": 598,
+        "token_bearing_packets": 598
+      },
+      "session-68-r14": {
+        "new_tokens_received": 390,
+        "token_bearing_packets": 390
+      },
+      "session-68-r15": {
+        "new_tokens_received": 145,
+        "token_bearing_packets": 145
+      },
+      "session-69-r142": {
+        "new_tokens_received": 796,
+        "token_bearing_packets": 796
+      },
+      "session-69-r143": {
+        "new_tokens_received": 47,
+        "token_bearing_packets": 47
+      }
+    },
+    "tokens_received": 37544,
+    "intervals_from_first_request_s": [
+      [
+        321.222782203,
+        326.917071107
+      ],
+      [
+        327.281893712,
+        337.197007252
+      ],
+      [
+        338.357858378,
+        546.927709565
+      ],
+      [
+        548.582415282,
+        652.136434071
+      ],
+      [
+        654.461337113,
+        674.264145934
+      ],
+      [
+        674.907845153,
+        675.311722921
+      ],
+      [
+        676.538529815,
+        677.423646124
+      ],
+      [
+        677.888332447,
+        678.87807857
+      ],
+      [
+        679.237446859,
+        691.606465238
+      ],
+      [
+        691.90217416,
+        694.447248188
+      ],
+      [
+        695.593273716,
+        696.572609642
+      ],
+      [
+        697.376361858,
+        699.835214687
+      ],
+      [
+        701.604015463,
+        702.068452292
+      ],
+      [
+        703.575135274,
+        704.653348685
+      ],
+      [
+        704.659138364,
+        707.247646494
+      ],
+      [
+        707.534998734,
+        714.280210754
+      ],
+      [
+        714.889869049,
+        716.638273611
+      ],
+      [
+        718.355640258,
+        718.362440282
+      ],
+      [
+        718.371710523,
+        719.525632724
+      ],
+      [
+        719.576322113,
+        726.034695104
+      ],
+      [
+        729.834465737,
+        731.542129543
+      ],
+      [
+        732.303202337,
+        736.301461367
+      ],
+      [
+        736.713005586,
+        738.226290006
+      ],
+      [
+        739.139389811,
+        743.029228346
+      ]
+    ],
+    "definition": "Ordinary nonfork requests receive new-token SSE packets while at least two requests of the same fork window are in flight. In-flight includes queueing; not proof of concurrent GPU kernels."
+  },
+  "strong-gg": {
+    "ordinary_requests_with_progress": 80,
+    "requests": {
+      "session-3-r9": {
+        "new_tokens_received": 185,
+        "token_bearing_packets": 185
+      },
+      "session-4-r2": {
+        "new_tokens_received": 234,
+        "token_bearing_packets": 234
+      },
+      "session-6-r36": {
+        "new_tokens_received": 660,
+        "token_bearing_packets": 660
+      },
+      "session-9-r4": {
+        "new_tokens_received": 1238,
+        "token_bearing_packets": 1238
+      },
+      "session-10-r21": {
+        "new_tokens_received": 57,
+        "token_bearing_packets": 57
+      },
+      "session-12-r7": {
+        "new_tokens_received": 222,
+        "token_bearing_packets": 222
+      },
+      "session-13-r13": {
+        "new_tokens_received": 114,
+        "token_bearing_packets": 114
+      },
+      "session-15-r5": {
+        "new_tokens_received": 203,
+        "token_bearing_packets": 203
+      },
+      "session-16-r529": {
+        "new_tokens_received": 1140,
+        "token_bearing_packets": 1140
+      },
+      "session-18-r8": {
+        "new_tokens_received": 210,
+        "token_bearing_packets": 210
+      },
+      "session-19-r30": {
+        "new_tokens_received": 181,
+        "token_bearing_packets": 181
+      },
+      "session-21-r10": {
+        "new_tokens_received": 945,
+        "token_bearing_packets": 945
+      },
+      "session-22-r19": {
+        "new_tokens_received": 1340,
+        "token_bearing_packets": 1340
+      },
+      "session-24-r5": {
+        "new_tokens_received": 630,
+        "token_bearing_packets": 630
+      },
+      "session-25-r20": {
+        "new_tokens_received": 77,
+        "token_bearing_packets": 77
+      },
+      "session-27-r24": {
+        "new_tokens_received": 592,
+        "token_bearing_packets": 592
+      },
+      "session-28-r2": {
+        "new_tokens_received": 279,
+        "token_bearing_packets": 279
+      },
+      "session-30-r23": {
+        "new_tokens_received": 664,
+        "token_bearing_packets": 664
+      },
+      "session-31-r20": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-33-r4": {
+        "new_tokens_received": 320,
+        "token_bearing_packets": 320
+      },
+      "session-34-r28": {
+        "new_tokens_received": 1109,
+        "token_bearing_packets": 1109
+      },
+      "session-36-r6": {
+        "new_tokens_received": 1611,
+        "token_bearing_packets": 1611
+      },
+      "session-37-r6": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      },
+      "session-39-r12": {
+        "new_tokens_received": 841,
+        "token_bearing_packets": 841
+      },
+      "session-40-r5": {
+        "new_tokens_received": 765,
+        "token_bearing_packets": 765
+      },
+      "session-41-r15": {
+        "new_tokens_received": 501,
+        "token_bearing_packets": 501
+      },
+      "session-42-r835": {
+        "new_tokens_received": 239,
+        "token_bearing_packets": 239
+      },
+      "session-43-r429": {
+        "new_tokens_received": 112,
+        "token_bearing_packets": 112
+      },
+      "session-44-r22": {
+        "new_tokens_received": 157,
+        "token_bearing_packets": 157
+      },
+      "session-44-r23": {
+        "new_tokens_received": 287,
+        "token_bearing_packets": 287
+      },
+      "session-45-r14": {
+        "new_tokens_received": 789,
+        "token_bearing_packets": 789
+      },
+      "session-45-r15": {
+        "new_tokens_received": 1018,
+        "token_bearing_packets": 1018
+      },
+      "session-46-r7": {
+        "new_tokens_received": 169,
+        "token_bearing_packets": 169
+      },
+      "session-46-r8": {
+        "new_tokens_received": 146,
+        "token_bearing_packets": 146
+      },
+      "session-47-r38": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-47-r39": {
+        "new_tokens_received": 494,
+        "token_bearing_packets": 494
+      },
+      "session-48-r0": {
+        "new_tokens_received": 148,
+        "token_bearing_packets": 148
+      },
+      "session-48-r1": {
+        "new_tokens_received": 178,
+        "token_bearing_packets": 178
+      },
+      "session-49-r26": {
+        "new_tokens_received": 13,
+        "token_bearing_packets": 13
+      },
+      "session-49-r27": {
+        "new_tokens_received": 1102,
+        "token_bearing_packets": 1102
+      },
+      "session-50-r12": {
+        "new_tokens_received": 1188,
+        "token_bearing_packets": 1188
+      },
+      "session-50-r13": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-51-r19": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-51-r20": {
+        "new_tokens_received": 76,
+        "token_bearing_packets": 76
+      },
+      "session-52-r18": {
+        "new_tokens_received": 1591,
+        "token_bearing_packets": 1591
+      },
+      "session-52-r19": {
+        "new_tokens_received": 231,
+        "token_bearing_packets": 231
+      },
+      "session-53-r10": {
+        "new_tokens_received": 164,
+        "token_bearing_packets": 164
+      },
+      "session-53-r11": {
+        "new_tokens_received": 328,
+        "token_bearing_packets": 328
+      },
+      "session-54-r13": {
+        "new_tokens_received": 1012,
+        "token_bearing_packets": 1012
+      },
+      "session-54-r14": {
+        "new_tokens_received": 749,
+        "token_bearing_packets": 749
+      },
+      "session-55-r21": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-55-r22": {
+        "new_tokens_received": 97,
+        "token_bearing_packets": 97
+      },
+      "session-56-r51": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-56-r52": {
+        "new_tokens_received": 80,
+        "token_bearing_packets": 80
+      },
+      "session-57-r6": {
+        "new_tokens_received": 437,
+        "token_bearing_packets": 437
+      },
+      "session-57-r7": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-58-r21": {
+        "new_tokens_received": 636,
+        "token_bearing_packets": 636
+      },
+      "session-58-r22": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-59-r35": {
+        "new_tokens_received": 1502,
+        "token_bearing_packets": 1502
+      },
+      "session-59-r36": {
+        "new_tokens_received": 312,
+        "token_bearing_packets": 312
+      },
+      "session-60-r156": {
+        "new_tokens_received": 7,
+        "token_bearing_packets": 7
+      },
+      "session-60-r157": {
+        "new_tokens_received": 1834,
+        "token_bearing_packets": 1834
+      },
+      "session-61-r7": {
+        "new_tokens_received": 667,
+        "token_bearing_packets": 667
+      },
+      "session-61-r8": {
+        "new_tokens_received": 956,
+        "token_bearing_packets": 956
+      },
+      "session-62-r2": {
+        "new_tokens_received": 283,
+        "token_bearing_packets": 283
+      },
+      "session-62-r3": {
+        "new_tokens_received": 463,
+        "token_bearing_packets": 463
+      },
+      "session-63-r14": {
+        "new_tokens_received": 119,
+        "token_bearing_packets": 119
+      },
+      "session-63-r15": {
+        "new_tokens_received": 120,
+        "token_bearing_packets": 120
+      },
+      "session-64-r15": {
+        "new_tokens_received": 17,
+        "token_bearing_packets": 17
+      },
+      "session-64-r16": {
+        "new_tokens_received": 86,
+        "token_bearing_packets": 86
+      },
+      "session-65-r11": {
+        "new_tokens_received": 1580,
+        "token_bearing_packets": 1580
+      },
+      "session-65-r12": {
+        "new_tokens_received": 128,
+        "token_bearing_packets": 128
+      },
+      "session-66-r3": {
+        "new_tokens_received": 707,
+        "token_bearing_packets": 707
+      },
+      "session-66-r4": {
+        "new_tokens_received": 326,
+        "token_bearing_packets": 326
+      },
+      "session-67-r35": {
+        "new_tokens_received": 22,
+        "token_bearing_packets": 22
+      },
+      "session-67-r36": {
+        "new_tokens_received": 977,
+        "token_bearing_packets": 977
+      },
+      "session-68-r14": {
+        "new_tokens_received": 423,
+        "token_bearing_packets": 423
+      },
+      "session-68-r15": {
+        "new_tokens_received": 145,
+        "token_bearing_packets": 145
+      },
+      "session-69-r142": {
+        "new_tokens_received": 831,
+        "token_bearing_packets": 831
+      },
+      "session-69-r143": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      }
+    },
+    "tokens_received": 37978,
+    "intervals_from_first_request_s": [
+      [
+        321.057903272,
+        327.996978831
+      ],
+      [
+        328.374523897,
+        638.155744335
+      ],
+      [
+        642.489116954,
+        659.366762907
+      ],
+      [
+        659.883387676,
+        660.081884439
+      ],
+      [
+        661.875890652,
+        662.842618546
+      ],
+      [
+        665.869687424,
+        678.733397408
+      ],
+      [
+        679.076950659,
+        680.615906284
+      ],
+      [
+        681.167367057,
+        683.334542374
+      ],
+      [
+        684.479998451,
+        685.702142736
+      ],
+      [
+        685.905040129,
+        692.037498109
+      ],
+      [
+        692.647446469,
+        694.92389715
+      ],
+      [
+        695.038762583,
+        695.962324423
+      ],
+      [
+        695.97112825,
+        696.70916961
+      ],
+      [
+        697.430667192,
+        703.450539854
+      ],
+      [
+        707.250469003,
+        709.11681581
+      ],
+      [
+        709.877552836,
+        716.590664696
+      ],
+      [
+        717.309109274,
+        723.940334793
+      ],
+      [
+        724.458823527,
+        730.725934309
+      ]
+    ],
+    "definition": "Ordinary nonfork requests receive new-token SSE packets while at least two requests of the same fork window are in flight. In-flight includes queueing; not proof of concurrent GPU kernels."
+  },
+  "full": {
+    "ordinary_requests_with_progress": 80,
+    "requests": {
+      "session-3-r9": {
+        "new_tokens_received": 185,
+        "token_bearing_packets": 185
+      },
+      "session-4-r2": {
+        "new_tokens_received": 94,
+        "token_bearing_packets": 94
+      },
+      "session-6-r36": {
+        "new_tokens_received": 660,
+        "token_bearing_packets": 660
+      },
+      "session-9-r4": {
+        "new_tokens_received": 1175,
+        "token_bearing_packets": 1175
+      },
+      "session-10-r21": {
+        "new_tokens_received": 57,
+        "token_bearing_packets": 57
+      },
+      "session-12-r7": {
+        "new_tokens_received": 212,
+        "token_bearing_packets": 212
+      },
+      "session-13-r13": {
+        "new_tokens_received": 114,
+        "token_bearing_packets": 114
+      },
+      "session-15-r5": {
+        "new_tokens_received": 203,
+        "token_bearing_packets": 203
+      },
+      "session-16-r529": {
+        "new_tokens_received": 1140,
+        "token_bearing_packets": 1140
+      },
+      "session-18-r8": {
+        "new_tokens_received": 210,
+        "token_bearing_packets": 210
+      },
+      "session-19-r30": {
+        "new_tokens_received": 181,
+        "token_bearing_packets": 181
+      },
+      "session-21-r10": {
+        "new_tokens_received": 945,
+        "token_bearing_packets": 945
+      },
+      "session-22-r19": {
+        "new_tokens_received": 1340,
+        "token_bearing_packets": 1340
+      },
+      "session-24-r5": {
+        "new_tokens_received": 630,
+        "token_bearing_packets": 630
+      },
+      "session-25-r20": {
+        "new_tokens_received": 77,
+        "token_bearing_packets": 77
+      },
+      "session-27-r24": {
+        "new_tokens_received": 592,
+        "token_bearing_packets": 592
+      },
+      "session-28-r2": {
+        "new_tokens_received": 279,
+        "token_bearing_packets": 279
+      },
+      "session-30-r23": {
+        "new_tokens_received": 664,
+        "token_bearing_packets": 664
+      },
+      "session-31-r20": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-33-r4": {
+        "new_tokens_received": 320,
+        "token_bearing_packets": 320
+      },
+      "session-34-r28": {
+        "new_tokens_received": 1109,
+        "token_bearing_packets": 1109
+      },
+      "session-36-r6": {
+        "new_tokens_received": 1611,
+        "token_bearing_packets": 1611
+      },
+      "session-37-r6": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      },
+      "session-39-r12": {
+        "new_tokens_received": 841,
+        "token_bearing_packets": 841
+      },
+      "session-40-r5": {
+        "new_tokens_received": 765,
+        "token_bearing_packets": 765
+      },
+      "session-41-r14": {
+        "new_tokens_received": 85,
+        "token_bearing_packets": 85
+      },
+      "session-41-r15": {
+        "new_tokens_received": 456,
+        "token_bearing_packets": 456
+      },
+      "session-42-r835": {
+        "new_tokens_received": 239,
+        "token_bearing_packets": 239
+      },
+      "session-43-r429": {
+        "new_tokens_received": 112,
+        "token_bearing_packets": 112
+      },
+      "session-44-r23": {
+        "new_tokens_received": 287,
+        "token_bearing_packets": 287
+      },
+      "session-45-r14": {
+        "new_tokens_received": 752,
+        "token_bearing_packets": 752
+      },
+      "session-45-r15": {
+        "new_tokens_received": 1018,
+        "token_bearing_packets": 1018
+      },
+      "session-46-r7": {
+        "new_tokens_received": 169,
+        "token_bearing_packets": 169
+      },
+      "session-46-r8": {
+        "new_tokens_received": 146,
+        "token_bearing_packets": 146
+      },
+      "session-47-r38": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-47-r39": {
+        "new_tokens_received": 494,
+        "token_bearing_packets": 494
+      },
+      "session-48-r0": {
+        "new_tokens_received": 138,
+        "token_bearing_packets": 138
+      },
+      "session-48-r1": {
+        "new_tokens_received": 178,
+        "token_bearing_packets": 178
+      },
+      "session-49-r26": {
+        "new_tokens_received": 13,
+        "token_bearing_packets": 13
+      },
+      "session-49-r27": {
+        "new_tokens_received": 1102,
+        "token_bearing_packets": 1102
+      },
+      "session-50-r12": {
+        "new_tokens_received": 1188,
+        "token_bearing_packets": 1188
+      },
+      "session-50-r13": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-51-r19": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-51-r20": {
+        "new_tokens_received": 76,
+        "token_bearing_packets": 76
+      },
+      "session-52-r18": {
+        "new_tokens_received": 1591,
+        "token_bearing_packets": 1591
+      },
+      "session-52-r19": {
+        "new_tokens_received": 231,
+        "token_bearing_packets": 231
+      },
+      "session-53-r10": {
+        "new_tokens_received": 164,
+        "token_bearing_packets": 164
+      },
+      "session-53-r11": {
+        "new_tokens_received": 725,
+        "token_bearing_packets": 725
+      },
+      "session-54-r13": {
+        "new_tokens_received": 1012,
+        "token_bearing_packets": 1012
+      },
+      "session-54-r14": {
+        "new_tokens_received": 749,
+        "token_bearing_packets": 749
+      },
+      "session-55-r21": {
+        "new_tokens_received": 16,
+        "token_bearing_packets": 16
+      },
+      "session-55-r22": {
+        "new_tokens_received": 97,
+        "token_bearing_packets": 97
+      },
+      "session-56-r51": {
+        "new_tokens_received": 124,
+        "token_bearing_packets": 124
+      },
+      "session-56-r52": {
+        "new_tokens_received": 80,
+        "token_bearing_packets": 80
+      },
+      "session-57-r6": {
+        "new_tokens_received": 437,
+        "token_bearing_packets": 437
+      },
+      "session-57-r7": {
+        "new_tokens_received": 73,
+        "token_bearing_packets": 73
+      },
+      "session-58-r21": {
+        "new_tokens_received": 636,
+        "token_bearing_packets": 636
+      },
+      "session-58-r22": {
+        "new_tokens_received": 104,
+        "token_bearing_packets": 104
+      },
+      "session-59-r35": {
+        "new_tokens_received": 1502,
+        "token_bearing_packets": 1502
+      },
+      "session-59-r36": {
+        "new_tokens_received": 312,
+        "token_bearing_packets": 312
+      },
+      "session-60-r156": {
+        "new_tokens_received": 7,
+        "token_bearing_packets": 7
+      },
+      "session-60-r157": {
+        "new_tokens_received": 1832,
+        "token_bearing_packets": 1832
+      },
+      "session-61-r7": {
+        "new_tokens_received": 667,
+        "token_bearing_packets": 667
+      },
+      "session-61-r8": {
+        "new_tokens_received": 1353,
+        "token_bearing_packets": 1353
+      },
+      "session-62-r2": {
+        "new_tokens_received": 283,
+        "token_bearing_packets": 283
+      },
+      "session-62-r3": {
+        "new_tokens_received": 463,
+        "token_bearing_packets": 463
+      },
+      "session-63-r14": {
+        "new_tokens_received": 119,
+        "token_bearing_packets": 119
+      },
+      "session-63-r15": {
+        "new_tokens_received": 120,
+        "token_bearing_packets": 120
+      },
+      "session-64-r15": {
+        "new_tokens_received": 17,
+        "token_bearing_packets": 17
+      },
+      "session-64-r16": {
+        "new_tokens_received": 84,
+        "token_bearing_packets": 84
+      },
+      "session-65-r11": {
+        "new_tokens_received": 1580,
+        "token_bearing_packets": 1580
+      },
+      "session-65-r12": {
+        "new_tokens_received": 128,
+        "token_bearing_packets": 128
+      },
+      "session-66-r3": {
+        "new_tokens_received": 707,
+        "token_bearing_packets": 707
+      },
+      "session-66-r4": {
+        "new_tokens_received": 326,
+        "token_bearing_packets": 326
+      },
+      "session-67-r35": {
+        "new_tokens_received": 22,
+        "token_bearing_packets": 22
+      },
+      "session-67-r36": {
+        "new_tokens_received": 702,
+        "token_bearing_packets": 702
+      },
+      "session-68-r14": {
+        "new_tokens_received": 423,
+        "token_bearing_packets": 423
+      },
+      "session-68-r15": {
+        "new_tokens_received": 145,
+        "token_bearing_packets": 145
+      },
+      "session-69-r142": {
+        "new_tokens_received": 831,
+        "token_bearing_packets": 831
+      },
+      "session-69-r143": {
+        "new_tokens_received": 140,
+        "token_bearing_packets": 140
+      }
+    },
+    "tokens_received": 38116,
+    "intervals_from_first_request_s": [
+      [
+        320.3629409,
+        347.765993581
+      ],
+      [
+        348.536826705,
+        359.335963917
+      ],
+      [
+        359.461396752,
+        679.971332328
+      ],
+      [
+        680.152766274,
+        690.914847426
+      ],
+      [
+        691.512266901,
+        691.787747251
+      ],
+      [
+        694.113835203,
+        695.340764444
+      ],
+      [
+        695.924876679,
+        697.289971439
+      ],
+      [
+        698.01135972,
+        699.089615022
+      ],
+      [
+        699.28025142,
+        701.172088943
+      ],
+      [
+        701.710178221,
+        706.85627794
+      ],
+      [
+        709.134721935,
+        719.220215428
+      ],
+      [
+        719.819649604,
+        730.004189907
+      ],
+      [
+        732.405168669,
+        737.526943407
+      ],
+      [
+        741.326735342,
+        742.924430504
+      ],
+      [
+        743.685539315,
+        745.896911694
+      ]
+    ],
+    "definition": "Ordinary nonfork requests receive new-token SSE packets while at least two requests of the same fork window are in flight. In-flight includes queueing; not proof of concurrent GPU kernels."
+  }
+}

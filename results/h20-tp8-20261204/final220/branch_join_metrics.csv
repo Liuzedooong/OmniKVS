@@ -1,0 +1,13 @@
+arm,segment,join_id,common_ancestor_id,span_s,join_ttft_s,join_jct_s,definition
+raw,session-0,session-0-r12,session-0-r8,776.634463205,6.750303412,9.26897757,Latest common request ancestor start to join DONE
+raw,session-1,session-1-r9,session-1-r6,605.70534404,7.026259576,23.189383771,Latest common request ancestor start to join DONE
+raw,session-2,session-2-r8,session-2-r5,322.858855161,3.121206201,20.96525109,Latest common request ancestor start to join DONE
+naive,session-0,session-0-r12,session-0-r8,625.826392891,6.549644714,9.548156166,Latest common request ancestor start to join DONE
+naive,session-1,session-1-r9,session-1-r6,466.175895007,7.392324353,22.685063995,Latest common request ancestor start to join DONE
+naive,session-2,session-2-r8,session-2-r5,243.622630221,1.404619407,19.733823266,Latest common request ancestor start to join DONE
+strong-gg,session-0,session-0-r12,session-0-r8,609.738019421,6.85522739,10.110941495,Latest common request ancestor start to join DONE
+strong-gg,session-1,session-1-r9,session-1-r6,450.409160864,7.401435955,22.391976676,Latest common request ancestor start to join DONE
+strong-gg,session-2,session-2-r8,session-2-r5,232.158734637,1.06465431,18.399719339,Latest common request ancestor start to join DONE
+full,session-0,session-0-r12,session-0-r8,653.703274743,6.427780905,9.051465894,Latest common request ancestor start to join DONE
+full,session-1,session-1-r9,session-1-r6,467.427623226,7.102090654,22.330282948,Latest common request ancestor start to join DONE
+full,session-2,session-2-r8,session-2-r5,278.154622459,1.047934717,18.434062168,Latest common request ancestor start to join DONE

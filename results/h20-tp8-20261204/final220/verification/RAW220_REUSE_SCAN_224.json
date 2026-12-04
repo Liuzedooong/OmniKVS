@@ -1,0 +1,66 @@
+{
+  "epoch": 1796360955.311864,
+  "expected_wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "candidates": [
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/baselines-20261203-cold/raw-replay",
+      "arm": "raw",
+      "workload": {
+        "num_requests": 19,
+        "sha256": "757f511de57982aae10b0ce9a50f6346f4b8b8c0fad165d98713db5d02269c06"
+      },
+      "completed": true,
+      "command_exists": true
+    },
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/baselines-20261203-r10-warm/raw-replay",
+      "arm": "raw",
+      "workload": {
+        "num_requests": 19,
+        "sha256": "757f511de57982aae10b0ce9a50f6346f4b8b8c0fad165d98713db5d02269c06"
+      },
+      "completed": true,
+      "command_exists": true
+    },
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-fi-v05/raw-replay",
+      "arm": "raw",
+      "workload": {
+        "num_requests": 156,
+        "sha256": "f79837311947187c6b5f42bfa801af5c6da28b79a89cb9611ae1765d92ca8b3a"
+      },
+      "completed": true,
+      "command_exists": true
+    },
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-v04/naive-calibration",
+      "arm": "naive",
+      "workload": {
+        "num_requests": 220,
+        "sha256": "407a36bc63b4fec6b9f24a59c2ba317925b0c0cfafd9e8cc05c341beb8edee7e"
+      },
+      "completed": true,
+      "command_exists": true
+    },
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-v05/naive-calibration",
+      "arm": "naive",
+      "workload": {
+        "num_requests": 220,
+        "sha256": "21259e4addf4a1af4900fb70ffa9a82191043ff0e965f84f6488a4bf6acde11b"
+      },
+      "completed": true,
+      "command_exists": true
+    },
+    {
+      "lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-v06/naive-calibration",
+      "arm": "naive",
+      "workload": {
+        "num_requests": 220,
+        "sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076"
+      },
+      "completed": true,
+      "command_exists": true
+    }
+  ]
+}

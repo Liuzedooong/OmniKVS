@@ -1,0 +1,6 @@
+{
+  "full_vs_strong_throughput_pct": -3.2601088736384565,
+  "full_vs_strong_ttft_p50_reduction_pct": 22.23936504583235,
+  "full_vs_strong_ttft_p95_increase_pct": 81.36642504153969,
+  "full_vs_strong_branch_span_increase_pct": 8.278195144874578
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "omnikvs_node230_readonly_availability_v1",
+  "written_utc": "2026-12-04T06:35:35.594888+00:00",
+  "written_beijing": "2026-12-04T14:35:35.594888+08:00",
+  "node": "gpulingjun010013003230.et117",
+  "pod": "coccl-qwen-230-t-mx6foaib340cf9",
+  "gpu_observed_utc": "2026-12-04T06:30:38.131046+00:00",
+  "holder_identity_observed_utc": "2026-12-04T06:32:52.282115+00:00",
+  "lease_observed_utc": "2026-12-04T06:34:31.774990+00:00",
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-504f7e39-1dba-e5ea-875e-1f2db1c274be",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-4f0658b1-e5ea-5100-1db0-c6d7439d4e77",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-2bf8ba7d-6bed-17d9-09b2-0bed873d9cec",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-05084600-adce-dc22-2d57-be586e5461bf",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 4,
+      "uuid": "GPU-dd2cb3b9-2581-cf42-c649-bc93d299b83a",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-e81e059a-c3fb-4386-b5ba-7f45e55b1f2f",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-9586aa58-a505-67f2-ac70-92ea45cc2906",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-fd424cfd-3864-c411-dccc-b2230162bbf4",
+      "name": "NVIDIA H20",
+      "total_mib": 97871,
+      "used_mib": 96990,
+      "gpu_utilization_percent": 0,
+      "pstate": "P0"
+    }
+  ],
+  "gpu_compute_apps": [
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-504f7e39-1dba-e5ea-875e-1f2db1c274be",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-4f0658b1-e5ea-5100-1db0-c6d7439d4e77",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-2bf8ba7d-6bed-17d9-09b2-0bed873d9cec",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-05084600-adce-dc22-2d57-be586e5461bf",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-dd2cb3b9-2581-cf42-c649-bc93d299b83a",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-e81e059a-c3fb-4386-b5ba-7f45e55b1f2f",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-9586aa58-a505-67f2-ac70-92ea45cc2906",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    },
+    {
+      "nvml_pid": 348839,
+      "uuid": "GPU-fd424cfd-3864-c411-dccc-b2230162bbf4",
+      "process_name": "[Not Found]",
+      "used_mib": 96982
+    }
+  ],
+  "holder": {
+    "pod_pid": 401652,
+    "nvml_host_pid": 348839,
+    "state": "S",
+    "start_ticks": 8834681,
+    "argv": [
+      "/opt/conda/bin/python3",
+      "-B",
+      "-u",
+      "/home/local/coccl/task38/gpu_memory_reservations/reserve-230-wave14-1796359582686255400/reserve_memory_224.py"
+    ],
+    "source_sha256": "dd136780ebdaf7538eed00788e4abc6b88133e9aed0c23af4506eed8e69af879",
+    "current_identity_verified": true
+  },
+  "model_service": {
+    "observed_process_matches": [],
+    "omnikvs_port_32970_listening": false,
+    "scope": "Current230 task Pod process inventory plus NVML: GPU consumers are exactly the original holder"
+  },
+  "lease": {
+    "task_id": "t-mx6foaib340cf9",
+    "state": "running",
+    "expires_at_utc": "2026-12-04T12:00:54.311Z",
+    "expires_at_beijing": "2026-12-04T20:00:54.311000+08:00",
+    "remaining_seconds_at_receipt": 19518.716112,
+    "ask": null
+  },
+  "availability": "No active OmniKVS/model service or experiment; original memory reservation remains. Existing holder handoff is still needed before MoE allocates GPU memory.",
+  "actions": {
+    "read_only": true,
+    "new_experiment_started": false,
+    "holder_released": false,
+    "lease_extended": false,
+    "lease_changed": false,
+    "new_background_started": false
+  },
+  "source_receipts": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/agent230-prep/live230/availability/NODE230_CURRENT_1796365838250274000.json",
+      "sha256": "5c33dd06865520900ed73b5fc16e10da25be9f0b0bb728d39510b6c043b9216a"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/agent230-prep/live230/availability/HOLDER_IDENTITY_1796365972557631000.json",
+      "sha256": "d8ef74155c23cf30ae83ffa700d6ed56f716feac3b8e3ff352e32b635abd7823"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/agent230-prep/live230/availability/LEASE_CURRENT_1796366071775986000.json",
+      "sha256": "83d99c75419ae05b345c90b0655e62f7f2a6f42da071f8c1f0ab107a01edfe5e"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "node224_receipt": "NODE224_FINAL_RELEASE_STATE.json",
+  "node230_receipt": "agent230-prep/live230/availability/AVAILABILITY_HANDOFF_1796366135595658000.json",
+  "recipient_thread": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+  "scope": "Experiments complete; original holders restored; isolated environment retained; no GPU follow-up scheduled",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"threadId\":\"01a1962b-0eab-7330-a3e1-2ee9f6d27e7e\"}"
+      }
+    ],
+    "isError": false
+  }
+}
