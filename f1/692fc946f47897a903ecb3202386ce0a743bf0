@@ -1,0 +1,37 @@
+H20_FULL_V3_RESULTS_20261205.md
+  s_4513a7b60443d8::t_e839d3405dbe0f 1-9
+results/h20-tp8-20261205/full-v3-report/ARTIFACT_MANIFEST.json
+  s_4513a7b60443d8::t_97605633c190a9 1-80
+results/h20-tp8-20261205/full-v3-report/CPU_CONTRACT_224.json
+  s_4513a7b60443d8::t_faefcb2e3d04de 1-123
+results/h20-tp8-20261205/full-v3-report/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_40513408da9196 1-1186
+results/h20-tp8-20261205/full-v3-report/FULL_V3.patch
+  s_4513a7b60443d8::t_7ff1b54471137d 1-233
+results/h20-tp8-20261205/full-v3-report/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_522f398bd8d18e 1-1281
+results/h20-tp8-20261205/full-v3-report/REPORT_ACCEPTANCE.json
+  s_4513a7b60443d8::t_07e2f0ca9b34ef 1-45
+results/h20-tp8-20261205/full-v3-report/actual_configurations_full.json
+  s_4513a7b60443d8::t_a09f741a788815 1-27679
+results/h20-tp8-20261205/full-v3-report/build_report.py
+  s_4513a7b60443d8::t_ecc83e31eb77ec 1-180
+results/h20-tp8-20261205/full-v3-report/local_data_index.json
+  s_4513a7b60443d8::t_973338a24728ac 1-31589
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f1692fc946f47897a903ecb3202386ce0a743bf0",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
