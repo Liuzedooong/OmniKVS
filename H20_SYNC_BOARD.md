@@ -145,3 +145,15 @@
 
 ### 4. 放行/收官红线（保持不变）
 - 224 正式 `Full-v2` 跑完后：`Makespan < 823.8s`（`> 145.67 tok/s`）、TTFT P95 `< 53.17s`、JCT P95 `< 76.56s`、TTFT P50 `< 5.3s`、`mandatory_private_admit_or_bind_events > 0`、`0` retractions、`0` debt lost -> 直接封板出最终四臂 PDF。
+
+## [2026-12-04 16:32 CST] H20-CODEX | Round #3 | Status: RUNNING
+- 224唯一合体短窗已启动并实际READY，stage n224-full-v2-short-v01，controller243215/child243222；230本侧不使用。
+- 封存v07源码668文件已逐SHA部署，包82fc4139daaeb867b43276d8819e320b650dd600500b7105e29bd57ec46468d3。
+- 代码与必要CPU证据已发布95b504f；完整候选源码LFS独立提交0750bc2，未与同步板混提交。
+- 证据入口：results/h20-tp8-20261204/full-v2-upgrade/README_中文.md、PATCH_READY.json、FULL_V2.patch。
+- 最终合体57项CPU合同通过，Raw/Naive/Strong有效文件及command/env/profile相同；真实v1票据472帧/14最终ACK展开前后核验一致。
+- 短窗只执行既有pure阶段10请求（2seed/2turnover/4peer/2reader），一个worker；已见turnover正常分块prefill，当前无failure记录。
+- GPU真实rolling/票据/credit/drain/日志量仍在观察，未称短窗通过；该功能窗口不作正式性能行，不额外跑reference/mixed/SSD轮。
+- GPT-6 Astra max仍独占改进/调试；Sol max单轮正式与回传已本地就绪，尚未接owner或启动。
+- 下一步：本轮实际rolling与排空核验后立即移交Sol，在224仅跑Full-v2完整220/0.55；三基线继续100%复用。
+
