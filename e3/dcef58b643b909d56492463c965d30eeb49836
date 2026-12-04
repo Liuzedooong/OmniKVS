@@ -1,0 +1,37 @@
+results/h20-tp8-20261204/full-v2-upgrade/short224/OBSERVABILITY_CONTRACT.json
+  s_4513a7b60443d8::t_ec90be8f116c80 1-115
+results/h20-tp8-20261204/full-v2-upgrade/short224/OWNERSHIP_HANDOFF.json
+  s_4513a7b60443d8::t_13a45f05997d5b 1-63
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_ACK_AUDIT.json
+  s_4513a7b60443d8::t_a3c2423304fe08 1-46674
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_CENSUS.json
+  s_4513a7b60443d8::t_93f3bd01b78dd3 1-6958
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_PROTOCOL.json
+  s_4513a7b60443d8::t_ca7c8757c43c80 1-8
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_ROLLING_LIFETIMES.json
+  s_4513a7b60443d8::t_d36ffc685e72e4 1-181
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_VERIFIED.json
+  s_4513a7b60443d8::t_a2b5d52162ff98 1-361
+results/h20-tp8-20261204/full-v2-upgrade/short224/SHORT_WITNESSES.json
+  s_4513a7b60443d8::t_deaec6cba727e2 1-1921
+results/h20-tp8-20261204/full-v2-upgrade/short224/manifest.json
+  s_4513a7b60443d8::t_f3179ca859a52e 1-692
+results/h20-tp8-20261204/full-v2-upgrade/short224/verified.json
+  s_4513a7b60443d8::t_4aa4dd86e7c742 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "e3dcef58b643b909d56492463c965d30eeb49836",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
