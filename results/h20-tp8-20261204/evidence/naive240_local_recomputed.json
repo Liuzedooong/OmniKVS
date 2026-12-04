@@ -1,0 +1,50 @@
+{
+  "requests": 240,
+  "queue_s": {
+    "samples": 240,
+    "mean": 269.35679672180754,
+    "p50": 168.51579377544113,
+    "p95": 719.5178583582863,
+    "maximum": 741.7420933246613,
+    "sum": 64645.631213233806
+  },
+  "cache_tokens": {
+    "device": 2029568,
+    "host": 6566656,
+    "storage": 0
+  },
+  "retractions": 1,
+  "ssd_peak_bytes": 93232619520,
+  "health_flags": {
+    "zero_retractions": false,
+    "zero_frontier_debt_lost": true
+  },
+  "measurement_limits": [
+    "Nested action/native/insert timings overlap; do not add them as critical-path wall time.",
+    "The eight ranks progress concurrently; per-rank elapsed sums are not global stalls.",
+    "Cache census detects artifact changes, not exact compilation duration; no estimated time subtraction.",
+    "Client gaps refer to token-bearing SSE chunks, not individual GPU token emission.",
+    "This receipt verifies replay integrity and measurement; Full mechanism/attention diagnosis is separate."
+  ],
+  "timings": {
+    "makespan_s": 2669.449363237,
+    "output_tokens_per_makespan_s": 134.8536537001319,
+    "ttft": {
+      "samples": 240,
+      "mean_s": 274.8292257185833,
+      "p50_s": 177.1590830775,
+      "p95_s": 727.8123763138999,
+      "max_s": 753.225137081
+    },
+    "jct": {
+      "samples": 240,
+      "mean_s": 298.485131761375,
+      "p50_s": 192.2639906535,
+      "p95_s": 739.29035217195,
+      "max_s": 849.955621512
+    },
+    "output_tokens": 359985
+  },
+  "formal_inclusion": false,
+  "reason": "overloaded240 calibration"
+}

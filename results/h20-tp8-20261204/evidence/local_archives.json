@@ -1,0 +1,62 @@
+[
+  {
+    "snapshot": "h20-20261204-v01--preflight-v01",
+    "archive_sha256": "baa09da3a499012ef3f3f978de09bfd5d37c37d91248cbea123b2e22b567c2c2",
+    "archive_bytes": 323408,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "h20-20261204-v02--preflight-v02",
+    "archive_sha256": "aa3665ddfe22a913741fce4220ab383127c86300327da57fbb9110435b37a241",
+    "archive_bytes": 322183,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "h20-20261204-v03--naive-calibration-v03",
+    "archive_sha256": "eaa7115ecdad29949abafe02b4399ce4f24f6fa5e539d5d1b8f64be7fdbdbec0",
+    "archive_bytes": 1200504593,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "h20-20261204-v03--preflight-v03",
+    "archive_sha256": "dd82a1f89fadb132890761537b28accc5ec674712eeed7a716156c49eaf382f5",
+    "archive_bytes": 332386,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "h20-20261204-v04--naive-calibration-v04",
+    "archive_sha256": "6e19bd3d6e49aa89a00c1d6b9cd80cdf2c82b82d9e1e6a17545cb0a2177cf36a",
+    "archive_bytes": 719423490,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "node230-h20-20261204-v02-dev230--backend-v01",
+    "archive_sha256": "0dd7c652378d538cb1484375dcdadc0b22e06f454b93173bbee7681044b5a3aa",
+    "archive_bytes": 311670,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "node230-h20-20261204-v03-dev230--backend-v02",
+    "archive_sha256": "1a0aca88195f029d59e457f02b5841b2bd39b80c81f4697be5883db6e628fa55",
+    "archive_bytes": 599025,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "node230-h20-20261204-v03-dev230--full26-v01",
+    "archive_sha256": "2c922fa8ecc64ba2c7d5aac573806f477d8d0f562049171b93487e8cf4971c39",
+    "archive_bytes": 56429653,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "node230-h20-20261204-v03-dev230--naive26-v01",
+    "archive_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131",
+    "archive_bytes": 46663847,
+    "payload_verified": true
+  },
+  {
+    "snapshot": "node230-h20-20261204-v04-dev230--full26-v02",
+    "archive_sha256": "0746479e55cf58547f79dab5b778442d9e493ae3b8b12618f5bec3af5a60953b",
+    "archive_bytes": 53362228,
+    "payload_verified": true
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "status": "converged_observed_facts_no_bug_conclusion",
+  "epoch": 1796352223.4767969,
+  "priority_changed_by_parent": "Full backup latency",
+  "source_receipts": [
+    "work/omnikvs-h20-20261204/diagnostics-naive-v03/COMPLETE_SELECTED_FILES.json",
+    "work/omnikvs-h20-20261204/diagnostics-naive-v03/PRIORITY_FILES_STATUS.json"
+  ],
+  "SSD_read": {
+    "success_batches_all_8_ranks": 56,
+    "physical_bytes_all_8_ranks": 1206779904,
+    "component_bytes": {
+      "k": 570163200,
+      "v": 570163200,
+      "conv": 7962624,
+      "temporal": 58490880
+    },
+    "positive_queries_rank0": {
+      "smoke-session-7-r3-4": {
+        "transfer_line": 70853,
+        "query_tokens": 2304
+      },
+      "smoke-session-21-r170-8": {
+        "transfer_line": 83534,
+        "query_tokens": 40960
+      },
+      "smoke-session-21-r171": {
+        "transfer_line": 85672,
+        "query_tokens": 1280
+      }
+    },
+    "all_query_tokens_rank0": {
+      "0": 1973,
+      "2304": 1,
+      "40960": 1,
+      "1280": 1
+    }
+  },
+  "SSD_token_attribution": {
+    "commits_rank0": [
+      {
+        "server_line": 11103,
+        "text": "[2026-12-04 02:11:16 TP0] HiCache prefetch success req=smoke-session-7-r3-4 completed=2304 matched=2304 loaded=0 occupied=0",
+        "rid": "smoke-session-7-r3-4",
+        "completed_tokens": 2304,
+        "matched_tokens": 2304,
+        "new_KV_loaded": 0,
+        "output_cache": {
+          "device": 0,
+          "host": 100608,
+          "storage": 0,
+          "total": 100608
+        }
+      },
+      {
+        "server_line": 13614,
+        "text": "[2026-12-04 02:20:19 TP0] HiCache prefetch success req=smoke-session-21-r170-8 completed=40960 matched=40960 loaded=0 occupied=0",
+        "rid": "smoke-session-21-r170-8",
+        "completed_tokens": 40960,
+        "matched_tokens": 40960,
+        "new_KV_loaded": 0,
+        "output_cache": {
+          "device": 0,
+          "host": 40960,
+          "storage": 0,
+          "total": 40960
+        }
+      },
+      {
+        "server_line": 14267,
+        "text": "[2026-12-04 02:23:52 TP0] HiCache prefetch success req=smoke-session-21-r171 completed=1280 matched=1280 loaded=0 occupied=0",
+        "rid": "smoke-session-21-r171",
+        "completed_tokens": 1280,
+        "matched_tokens": 1280,
+        "new_KV_loaded": 0,
+        "output_cache": {
+          "device": 0,
+          "host": 1280,
+          "storage": 0,
+          "total": 1280
+        }
+      }
+    ],
+    "source_formula": "loaded_from_storage = completed_tokens - insert_result.prefix_len",
+    "finding": "All three actual prefetches completed, with completed == matched and loaded == 0. Final SSD token attribution is zero under the existing definition; successful SSD I/O still occurred.",
+    "boundary": "Aux-state contribution and the reason each other query missed are not individually established."
+  },
+  "cleaner": {
+    "rounds": 18,
+    "deleted_files": 897248,
+    "deleted_physical_bytes": 421761122304,
+    "peak_allocated_bytes": 93232619520,
+    "peak_GiB": 86.82964324951172,
+    "configured_high_GiB": 80,
+    "low_GiB": 64,
+    "cap_GiB": 96,
+    "cap_breach_samples": 0
+  },
+  "conclusion": "SSD0 is not evidence of absent SSD pressure or disabled lookup. Reads and bounded cleaning are confirmed; no lookup/aux/state/retry bug proved by this evidence.",
+  "not_done": [
+    "No GPU run",
+    "No cache policy, physical budget or environment edits",
+    "No pass over the 3.586 GB rev17 key trace; analyse_existing.py prepared but not executed"
+  ],
+  "next_minimum_if_resumed": "Use already verified rank-0 rev17 key/write/delete provenance for one relevant miss only, before proposing a cache algorithm change; no new GPU experiment justified by SSD0 alone."
+}

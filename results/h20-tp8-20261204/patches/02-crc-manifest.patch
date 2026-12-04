@@ -1,0 +1,4 @@
+--- /dev/null
++++ b/runtime/shared/analysis/osdi-hq-crc-20261123/runtime/crc-libraries.json
+@@ -0,0 +1 @@
++{"libhq_restore_crc.so": "410ff1035e6a3fa401ee527c3897f37be00d6bfe7002169dd656ea39075fd0f2", "libdeflate.so.0": "dce39e00c986632f7d83199f2e5f2b89d7e11c8f311c6e9f204595f899785fa6"}

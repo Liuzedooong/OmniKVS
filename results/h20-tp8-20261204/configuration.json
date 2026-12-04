@@ -1,0 +1,31 @@
+{
+  "model": "Qwen3.5-122B-A10B",
+  "tp": 8,
+  "gpus": 8,
+  "sglang": "0.5.21",
+  "backend_reference": "9b217487fc04cf9a29483b43e504471738a21c23",
+  "profile": {
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "context": 262144,
+    "max_running_requests": 64,
+    "host_pool_arg_gb_per_rank": 8,
+    "host_cap_mib_per_rank": 10240,
+    "ssd_gib": 96,
+    "hbm_headroom_mib_per_rank": 8192,
+    "cpu_threads_per_rank": 4,
+    "shm_gib": 16
+  },
+  "required_settings": {
+    "OSDI_SLAB_ROLLING_MAX_TOKENS": 16384,
+    "OSDI_BACKFILL_NS": 16000000000,
+    "OSDI_HOLD_S": 25,
+    "OSDI_MAX_HOLD_S": 25,
+    "OSDI_ROLLING_MAX_STEP_RATIO": 2.5,
+    "REV15_RAW_POOL_MB": 384,
+    "REV9_RESTORE_MB": 256
+  },
+  "formal_node": "224",
+  "development_node": "230",
+  "training_environment_changed": false
+}

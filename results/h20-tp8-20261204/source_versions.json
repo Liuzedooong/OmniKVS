@@ -1,0 +1,26 @@
+[
+  {
+    "release": "h20-20261204-v03",
+    "archive_sha256": "17b5499e6950c8ef1a58b6da878ad742aa486fa093250f9bd1d53bacf2653020",
+    "h20_commit": "4268c5500775c146ffe688a98ff490e0096bcbfe",
+    "reference_commit": "9b217487fc04cf9a29483b43e504471738a21c23",
+    "parent_archive_sha256": "1bb301e135137f66666b655a7029b1883480a7f8c31c3d6532580d428d84118c",
+    "gpu_validation": "pending corrected complete packaging preflight; v01/v02 failures retained"
+  },
+  {
+    "release": "h20-20261204-v04",
+    "archive_sha256": "47d5fc7862cda22ccb856d8ae7a733ddbb4764059fb0c7772860f51463bfb370",
+    "h20_commit": "4268c5500775c146ffe688a98ff490e0096bcbfe",
+    "reference_commit": "9b217487fc04cf9a29483b43e504471738a21c23",
+    "parent_archive_sha256": "17b5499e6950c8ef1a58b6da878ad742aa486fa093250f9bd1d53bacf2653020",
+    "gpu_validation": "pending actual Full26 v02 on230;backend sources byte-identical to previously GPU-verified v03"
+  },
+  {
+    "release": "h20-20261204-v05",
+    "archive_sha256": "4556494f07d621f59f1fc4cd7b51174cb9582fc1ed3c1e891560c74a4b2f36b8",
+    "h20_commit": "4268c5500775c146ffe688a98ff490e0096bcbfe",
+    "reference_commit": "9b217487fc04cf9a29483b43e504471738a21c23",
+    "parent_archive_sha256": "47d5fc7862cda22ccb856d8ae7a733ddbb4764059fb0c7772860f51463bfb370",
+    "gpu_validation": "pending fixedFull26 v03; no new GPU claim; RawNaive/shared/backend sources byte-identical to validatedv03"
+  }
+]

@@ -1,0 +1,384 @@
+{
+  "status": "offline candidate;pressure and SSD adoption require H20 measurement",
+  "epoch": 1796355432.835767,
+  "requests": 220,
+  "source_sessions": 70,
+  "arrival_scale": 0.65,
+  "source_sha256": "e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef",
+  "scan_sha256": "e0406433785b58efad5e718cc4c3fddfdd4be9b21631db24ff3f2351c42152be",
+  "plan_sha256": "50cc010c0f8d12bf1d525d47845461c5e8d49f4269b26561618c51d5b6d68953",
+  "wire_sha256": "21259e4addf4a1af4900fb70ffa9a82191043ff0e965f84f6488a4bf6acde11b",
+  "nominal_regular_history_count": 4,
+  "regular_max_prompt_tokens": 98304,
+  "shared_prefix_fork_max_prompt_tokens": 131072,
+  "max_actual_prompt_tokens": 127040,
+  "total_input_positions": 14226624,
+  "total_output_tokens": 120009,
+  "planned_arrival_span_s": 748.85005,
+  "roles": {
+    "fork": 3,
+    "return": 45,
+    "peer": 22
+  },
+  "long_revisit_windows": 24,
+  "long_revisit_gap_ms": [
+    240000,
+    420000
+  ],
+  "independent_pair_start_span_unscaled_ms": 900000,
+  "joins": 3,
+  "dependent_requests": 150,
+  "dependencies_and_tool_delays_scaled": false,
+  "all_selected_windows_closed": true,
+  "source_output_limits_unmodified": true,
+  "new_source_cohort": true,
+  "old_overloaded156_not_a_required_fixed_input": true,
+  "native_slots": 393216,
+  "host_cap_mib_per_rank": 10240,
+  "ssd_gib": 96,
+  "physical_budgets_and_baseline_server_policies_unchanged": true,
+  "selection_uses_no_Full_Strong_ranking": true,
+  "source_clock_projection": {
+    "native_slots": 393216,
+    "peak_unique_tokens_with_output_reserve": 487936,
+    "peak_active_requests": 7,
+    "peak_to_native_pool": 1.2408854166666667,
+    "above_pool_s": 5.745,
+    "pair_with_ordinary_s": 5.059,
+    "pair_with_ordinary_above_pool_s": 0.0,
+    "fork_reader_pairs": [
+      [
+        "session-0-r10-1",
+        "session-0-r11-6"
+      ],
+      [
+        "session-1-r7-9",
+        "session-1-r8-15"
+      ],
+      [
+        "session-2-r6-17",
+        "session-2-r7-11"
+      ]
+    ],
+    "return_windows": [
+      {
+        "request": "session-3-r9",
+        "gap_s": 310.346,
+        "reusable_prefix_tokens": 56576,
+        "intervening_unique_tokens_with_output_reserve": 1895936,
+        "intervening_to_native_pool": 4.821614583333333
+      },
+      {
+        "request": "session-4-r2",
+        "gap_s": 284.6,
+        "reusable_prefix_tokens": 43776,
+        "intervening_unique_tokens_with_output_reserve": 1655296,
+        "intervening_to_native_pool": 4.209635416666667
+      },
+      {
+        "request": "session-6-r36",
+        "gap_s": 313.325,
+        "reusable_prefix_tokens": 81664,
+        "intervening_unique_tokens_with_output_reserve": 1936128,
+        "intervening_to_native_pool": 4.923828125
+      },
+      {
+        "request": "session-7-r32",
+        "gap_s": 246.27,
+        "reusable_prefix_tokens": 74496,
+        "intervening_unique_tokens_with_output_reserve": 1376256,
+        "intervening_to_native_pool": 3.5
+      },
+      {
+        "request": "session-9-r4",
+        "gap_s": 287.166,
+        "reusable_prefix_tokens": 52992,
+        "intervening_unique_tokens_with_output_reserve": 1885696,
+        "intervening_to_native_pool": 4.795572916666667
+      },
+      {
+        "request": "session-10-r21",
+        "gap_s": 240.383,
+        "reusable_prefix_tokens": 86528,
+        "intervening_unique_tokens_with_output_reserve": 1658112,
+        "intervening_to_native_pool": 4.216796875
+      },
+      {
+        "request": "session-12-r7",
+        "gap_s": 248.535,
+        "reusable_prefix_tokens": 85504,
+        "intervening_unique_tokens_with_output_reserve": 1746176,
+        "intervening_to_native_pool": 4.440755208333333
+      },
+      {
+        "request": "session-13-r13",
+        "gap_s": 245.952,
+        "reusable_prefix_tokens": 93696,
+        "intervening_unique_tokens_with_output_reserve": 1818368,
+        "intervening_to_native_pool": 4.624348958333333
+      },
+      {
+        "request": "session-15-r5",
+        "gap_s": 265.782,
+        "reusable_prefix_tokens": 57856,
+        "intervening_unique_tokens_with_output_reserve": 2208000,
+        "intervening_to_native_pool": 5.615234375
+      },
+      {
+        "request": "session-16-r529",
+        "gap_s": 278.236,
+        "reusable_prefix_tokens": 84224,
+        "intervening_unique_tokens_with_output_reserve": 2295296,
+        "intervening_to_native_pool": 5.837239583333333
+      },
+      {
+        "request": "session-18-r8",
+        "gap_s": 254.903,
+        "reusable_prefix_tokens": 45056,
+        "intervening_unique_tokens_with_output_reserve": 2158592,
+        "intervening_to_native_pool": 5.489583333333333
+      },
+      {
+        "request": "session-19-r30",
+        "gap_s": 300.149,
+        "reusable_prefix_tokens": 58624,
+        "intervening_unique_tokens_with_output_reserve": 2538240,
+        "intervening_to_native_pool": 6.455078125
+      },
+      {
+        "request": "session-21-r10",
+        "gap_s": 382.593,
+        "reusable_prefix_tokens": 89856,
+        "intervening_unique_tokens_with_output_reserve": 3374592,
+        "intervening_to_native_pool": 8.58203125
+      },
+      {
+        "request": "session-22-r19",
+        "gap_s": 369.295,
+        "reusable_prefix_tokens": 70912,
+        "intervening_unique_tokens_with_output_reserve": 3303168,
+        "intervening_to_native_pool": 8.400390625
+      },
+      {
+        "request": "session-24-r5",
+        "gap_s": 275.305,
+        "reusable_prefix_tokens": 45824,
+        "intervening_unique_tokens_with_output_reserve": 2760192,
+        "intervening_to_native_pool": 7.01953125
+      },
+      {
+        "request": "session-25-r20",
+        "gap_s": 322.896,
+        "reusable_prefix_tokens": 37632,
+        "intervening_unique_tokens_with_output_reserve": 3074304,
+        "intervening_to_native_pool": 7.818359375
+      },
+      {
+        "request": "session-27-r24",
+        "gap_s": 259.104,
+        "reusable_prefix_tokens": 74752,
+        "intervening_unique_tokens_with_output_reserve": 2644992,
+        "intervening_to_native_pool": 6.7265625
+      },
+      {
+        "request": "session-28-r2",
+        "gap_s": 358.489,
+        "reusable_prefix_tokens": 46592,
+        "intervening_unique_tokens_with_output_reserve": 3589376,
+        "intervening_to_native_pool": 9.128255208333334
+      },
+      {
+        "request": "session-30-r23",
+        "gap_s": 359.38,
+        "reusable_prefix_tokens": 81152,
+        "intervening_unique_tokens_with_output_reserve": 3586816,
+        "intervening_to_native_pool": 9.121744791666666
+      },
+      {
+        "request": "session-31-r20",
+        "gap_s": 362.757,
+        "reusable_prefix_tokens": 91648,
+        "intervening_unique_tokens_with_output_reserve": 3214336,
+        "intervening_to_native_pool": 8.174479166666666
+      },
+      {
+        "request": "session-33-r4",
+        "gap_s": 333.485,
+        "reusable_prefix_tokens": 66560,
+        "intervening_unique_tokens_with_output_reserve": 3076608,
+        "intervening_to_native_pool": 7.82421875
+      },
+      {
+        "request": "session-34-r28",
+        "gap_s": 299.229,
+        "reusable_prefix_tokens": 94208,
+        "intervening_unique_tokens_with_output_reserve": 2803456,
+        "intervening_to_native_pool": 7.129557291666667
+      },
+      {
+        "request": "session-36-r6",
+        "gap_s": 251.295,
+        "reusable_prefix_tokens": 86016,
+        "intervening_unique_tokens_with_output_reserve": 2427392,
+        "intervening_to_native_pool": 6.173177083333333
+      },
+      {
+        "request": "session-37-r6",
+        "gap_s": 297.173,
+        "reusable_prefix_tokens": 78592,
+        "intervening_unique_tokens_with_output_reserve": 2981120,
+        "intervening_to_native_pool": 7.581380208333333
+      },
+      {
+        "request": "session-39-r12",
+        "gap_s": 143.81,
+        "reusable_prefix_tokens": 48384,
+        "intervening_unique_tokens_with_output_reserve": 1221888,
+        "intervening_to_native_pool": 3.107421875
+      },
+      {
+        "request": "session-40-r5",
+        "gap_s": 49.577,
+        "reusable_prefix_tokens": 75520,
+        "intervening_unique_tokens_with_output_reserve": 493568,
+        "intervening_to_native_pool": 1.2552083333333333
+      },
+      {
+        "request": "session-42-r835",
+        "gap_s": 99.219,
+        "reusable_prefix_tokens": 82688,
+        "intervening_unique_tokens_with_output_reserve": 1038848,
+        "intervening_to_native_pool": 2.6419270833333335
+      },
+      {
+        "request": "session-43-r429",
+        "gap_s": 96.59,
+        "reusable_prefix_tokens": 83712,
+        "intervening_unique_tokens_with_output_reserve": 861440,
+        "intervening_to_native_pool": 2.1907552083333335
+      },
+      {
+        "request": "session-45-r15",
+        "gap_s": 63.677,
+        "reusable_prefix_tokens": 80640,
+        "intervening_unique_tokens_with_output_reserve": 643072,
+        "intervening_to_native_pool": 1.6354166666666667
+      },
+      {
+        "request": "session-46-r8",
+        "gap_s": 120.378,
+        "reusable_prefix_tokens": 67840,
+        "intervening_unique_tokens_with_output_reserve": 1512192,
+        "intervening_to_native_pool": 3.845703125
+      },
+      {
+        "request": "session-48-r1",
+        "gap_s": 48.191,
+        "reusable_prefix_tokens": 64000,
+        "intervening_unique_tokens_with_output_reserve": 990464,
+        "intervening_to_native_pool": 2.5188802083333335
+      },
+      {
+        "request": "session-49-r27",
+        "gap_s": 56.568,
+        "reusable_prefix_tokens": 76544,
+        "intervening_unique_tokens_with_output_reserve": 1006592,
+        "intervening_to_native_pool": 2.5598958333333335
+      },
+      {
+        "request": "session-51-r20",
+        "gap_s": 61.706,
+        "reusable_prefix_tokens": 89344,
+        "intervening_unique_tokens_with_output_reserve": 1020928,
+        "intervening_to_native_pool": 2.5963541666666665
+      },
+      {
+        "request": "session-52-r19",
+        "gap_s": 54.97,
+        "reusable_prefix_tokens": 79872,
+        "intervening_unique_tokens_with_output_reserve": 761088,
+        "intervening_to_native_pool": 1.935546875
+      },
+      {
+        "request": "session-54-r14",
+        "gap_s": 59.737,
+        "reusable_prefix_tokens": 93952,
+        "intervening_unique_tokens_with_output_reserve": 944384,
+        "intervening_to_native_pool": 2.4016927083333335
+      },
+      {
+        "request": "session-55-r22",
+        "gap_s": 177.108,
+        "reusable_prefix_tokens": 74496,
+        "intervening_unique_tokens_with_output_reserve": 1732864,
+        "intervening_to_native_pool": 4.406901041666667
+      },
+      {
+        "request": "session-57-r7",
+        "gap_s": 121.031,
+        "reusable_prefix_tokens": 42752,
+        "intervening_unique_tokens_with_output_reserve": 1261824,
+        "intervening_to_native_pool": 3.208984375
+      },
+      {
+        "request": "session-58-r22",
+        "gap_s": 121.651,
+        "reusable_prefix_tokens": 84992,
+        "intervening_unique_tokens_with_output_reserve": 1017344,
+        "intervening_to_native_pool": 2.5872395833333335
+      },
+      {
+        "request": "session-60-r157",
+        "gap_s": 46.81,
+        "reusable_prefix_tokens": 37632,
+        "intervening_unique_tokens_with_output_reserve": 300800,
+        "intervening_to_native_pool": 0.7649739583333334
+      },
+      {
+        "request": "session-61-r8",
+        "gap_s": 85.194,
+        "reusable_prefix_tokens": 67584,
+        "intervening_unique_tokens_with_output_reserve": 502016,
+        "intervening_to_native_pool": 1.2766927083333333
+      },
+      {
+        "request": "session-63-r15",
+        "gap_s": 60.129,
+        "reusable_prefix_tokens": 72704,
+        "intervening_unique_tokens_with_output_reserve": 331520,
+        "intervening_to_native_pool": 0.8430989583333334
+      },
+      {
+        "request": "session-64-r16",
+        "gap_s": 177.683,
+        "reusable_prefix_tokens": 51200,
+        "intervening_unique_tokens_with_output_reserve": 954624,
+        "intervening_to_native_pool": 2.427734375
+      },
+      {
+        "request": "session-66-r4",
+        "gap_s": 121.666,
+        "reusable_prefix_tokens": 65536,
+        "intervening_unique_tokens_with_output_reserve": 673536,
+        "intervening_to_native_pool": 1.712890625
+      },
+      {
+        "request": "session-67-r36",
+        "gap_s": 160.177,
+        "reusable_prefix_tokens": 80128,
+        "intervening_unique_tokens_with_output_reserve": 764416,
+        "intervening_to_native_pool": 1.9440104166666667
+      },
+      {
+        "request": "session-69-r143",
+        "gap_s": 53.585,
+        "reusable_prefix_tokens": 92416,
+        "intervening_unique_tokens_with_output_reserve": 132352,
+        "intervening_to_native_pool": 0.3365885416666667
+      }
+    ],
+    "source_clock_projection": true,
+    "source_span_s": 1197.133
+  },
+  "warning": "Original trace API durations and occupancy projections are not measured H20 service times or proven SSD hits."
+}
