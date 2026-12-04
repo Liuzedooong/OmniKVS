@@ -1,0 +1,67 @@
+results/h20-tp8-20261204/full-v2-upgrade/ACTUAL_TICKET_COMPACT_CONTRACT.json
+  s_4513a7b60443d8::t_0643fb5c635179 1-738
+results/h20-tp8-20261204/full-v2-upgrade/BASE_AND_SCOPE.json
+  s_4513a7b60443d8::t_318109a1d33105 1-17
+results/h20-tp8-20261204/full-v2-upgrade/CPU_CONTRACT.json
+  s_4513a7b60443d8::t_4de023a55a7812 1-68
+results/h20-tp8-20261204/full-v2-upgrade/EFFECTIVE_MANIFEST_HASHES.json
+  s_4103aa3040c255::t_e4cded48b9f2ba 1-38
+results/h20-tp8-20261204/full-v2-upgrade/EFFECTIVE_SCOPE.json
+  s_4513a7b60443d8::t_cf670e8b6a40a0 1-34
+results/h20-tp8-20261204/full-v2-upgrade/FULL_V2.patch
+  s_4513a7b60443d8::t_d63b8912a4cf1d 1-650
+results/h20-tp8-20261204/full-v2-upgrade/PATCH_READY.json
+  s_4513a7b60443d8::t_36e050dc06fdcb 1-45
+results/h20-tp8-20261204/full-v2-upgrade/README_中文.md
+  s_4513a7b60443d8::t_782d551730882a 1-18
+results/h20-tp8-20261204/full-v2-upgrade/REQUEST.json
+  s_4513a7b60443d8::t_c1aa31ff51ecd1 1-33
+results/h20-tp8-20261204/full-v2-upgrade/SHORT_PROTOCOL.json
+  s_4513a7b60443d8::t_a865174f5bc2af 1-8
+results/h20-tp8-20261204/full-v2-upgrade/SOURCE_V07_FULL_V2_MANIFEST.json
+  s_4513a7b60443d8::t_2536b69fae8ad4 1-903
+results/h20-tp8-20261204/full-v2-upgrade/V1_LOG_EVENT_INVENTORY.json
+  s_4513a7b60443d8::t_41e1c24d05e773 1-2709
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/ack_witnesses.py
+  s_4103aa3040c255::t_2f3207a4b365c4 1-171
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/assemble.py
+  s_4103aa3040c255::t_ab3f832aa8c926 1-222
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/backend_integration.py
+  s_4103aa3040c255::t_3c452fd71f719f 1-87
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/full_v2_patches.py
+  s_4103aa3040c255::t_c28afd20e57de3 1-227
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/full_v2_trace_format.py
+  s_4103aa3040c255::t_22edcfb0accc40 1-34
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
+  s_4103aa3040c255::t_4e68c2fa322495 1-162
+results/h20-tp8-20261204/full-v2-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
+  s_4103aa3040c255::t_6663b584bc3cd6 1-141
+results/h20-tp8-20261204/full-v2-upgrade/check_cpu_contract.py
+  s_4103aa3040c255::t_0546c6e00b2b20 1-331
+results/h20-tp8-20261204/full-v2-upgrade/check_effective_scope.py
+  s_4103aa3040c255::t_18cc09ef7eadad 1-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "95b504f792f3ac27f8d39a15e94ea934c90876aa",
+  "prompts": {},
+  "sessions": {
+    "s_4103aa3040c255": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    },
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
