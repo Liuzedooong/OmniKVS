@@ -1,0 +1,44 @@
+results/h20-tp8-20261205/full-v3-upgrade/CPU_CONTRACT.json
+  h_949bc2aaaebf3c 1-112
+results/h20-tp8-20261205/full-v3-upgrade/CPU_CONTRACT_224.json
+  h_949bc2aaaebf3c 1-123
+results/h20-tp8-20261205/full-v3-upgrade/FULL_V3.patch
+  h_949bc2aaaebf3c 1-233
+results/h20-tp8-20261205/full-v3-upgrade/OBSERVABILITY_CONTRACT.json
+  h_949bc2aaaebf3c 1-149
+results/h20-tp8-20261205/full-v3-upgrade/PATCH_READY.json
+  h_949bc2aaaebf3c 1-55
+results/h20-tp8-20261205/full-v3-upgrade/PREFETCH_V2_PROFILE.json
+  h_949bc2aaaebf3c 1-340
+results/h20-tp8-20261205/full-v3-upgrade/README_中文.md
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/full-v3-upgrade/REQUEST.json
+  h_949bc2aaaebf3c 1-29
+results/h20-tp8-20261205/full-v3-upgrade/SOURCE_CHANGES.json
+  h_949bc2aaaebf3c 1-26
+results/h20-tp8-20261205/full-v3-upgrade/SOURCE_V08_FULL_V3_MANIFEST.json
+  h_949bc2aaaebf3c 1-944
+results/h20-tp8-20261205/full-v3-upgrade/changed-source/assemble.py
+  h_949bc2aaaebf3c 1-222
+results/h20-tp8-20261205/full-v3-upgrade/changed-source/runtime/arms/full/overlay/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py
+  h_949bc2aaaebf3c 1-775
+results/h20-tp8-20261205/full-v3-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+  h_949bc2aaaebf3c 1-325
+results/h20-tp8-20261205/full-v3-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
+  h_949bc2aaaebf3c 1-162
+results/h20-tp8-20261205/full-v3-upgrade/check_cpu_contract.py
+  h_949bc2aaaebf3c 1-413
+results/h20-tp8-20261205/full-v3-upgrade/变更说明_中文.txt
+  h_949bc2aaaebf3c 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a0cc1d284b1823945964ac21d3d4dbb3e09c18a1",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
