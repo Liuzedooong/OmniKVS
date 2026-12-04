@@ -1,0 +1,51 @@
+{
+  "epoch": 1796358073.8500028,
+  "block_devices": [
+    {
+      "name": "dm-0",
+      "size_512_sectors": "22504415232",
+      "model": null,
+      "dm_name": "vgdata-data",
+      "slaves": [
+        "nvme0n1p1",
+        "nvme1n1p1",
+        "nvme2n1p1"
+      ]
+    },
+    {
+      "name": "nvme0n1",
+      "size_512_sectors": "7501476528",
+      "model": "INTEL SSDPF2KX038TZ",
+      "dm_name": null,
+      "slaves": []
+    },
+    {
+      "name": "nvme1n1",
+      "size_512_sectors": "7501476528",
+      "model": "INTEL SSDPF2KX038TZ",
+      "dm_name": null,
+      "slaves": []
+    },
+    {
+      "name": "nvme2n1",
+      "size_512_sectors": "7501476528",
+      "model": "INTEL SSDPF2KX038TZ",
+      "dm_name": null,
+      "slaves": []
+    },
+    {
+      "name": "nvme3n1",
+      "size_512_sectors": "7501476528",
+      "model": "INTEL SSDPF2KX038TZ",
+      "dm_name": null,
+      "slaves": []
+    }
+  ],
+  "mountinfo": [
+    "5806 5795 259:7 /moyun.zty /home/local rw,noatime,nodiratime - ext4 /dev/nvme3n1p1 rw,prjquota,data=writeback",
+    "5807 5795 252:0 /nas/moyun.zty /home/shared rw,noatime,nodiratime - ext4 /dev/mapper/vgdata-data rw,prjquota,stripe=96,data=writeback"
+  ],
+  "cpu_models": [
+    "Intel(R) Xeon(R) Platinum 8469C"
+  ]
+}

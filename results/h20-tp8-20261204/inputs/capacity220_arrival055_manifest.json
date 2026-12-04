@@ -1,0 +1,24 @@
+{
+  "status": "Arrival-only pressure candidate, not yet measured",
+  "epoch": 1796357571.2289438,
+  "requests": 220,
+  "previous_arrival_scale": 0.65,
+  "arrival_scale": 0.55,
+  "previous_wire_sha256": "21259e4addf4a1af4900fb70ffa9a82191043ff0e965f84f6488a4bf6acde11b",
+  "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "source_selection_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v03/CAPACITY220_MANIFEST.json",
+  "source_selection_manifest_sha256": "f99197e473b6fdc41e99e8bdc8d1962976b14ea211bcf5dfe985054962e93dec",
+  "source_windows_and_token_ids_unchanged": true,
+  "dependencies_and_tool_waits_unchanged": true,
+  "output_limits_unchanged": true,
+  "server_and_physical_budgets_unchanged": true,
+  "planned_arrival_span_s": 633.64235,
+  "preceding_measured_pressure": {
+    "queue_mean_s": 14.460542499860326,
+    "ttft_p95_s": 54.68876931294999,
+    "ssd_fraction": 0.08840917930766239,
+    "analysis": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/analysis-v05/naive-calibration.json"
+  },
+  "selection_uses_only_Naive_pressure": true,
+  "note": "No Full/Strong result or desired arm ordering used for arrival scaling."
+}

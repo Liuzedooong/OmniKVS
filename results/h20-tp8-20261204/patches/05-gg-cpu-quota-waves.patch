@@ -1,0 +1,30 @@
+--- a/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py
++++ b/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py
+@@ -304,8 +304,10 @@
+                 # transient backpressure. Return through the native bypass
+                 # path instead of permanently retrying an impossible job.
+                 class_limit=self.workers.max_bytes-self.workers.backup_reserved_bytes
+-                if nbytes>class_limit and bounded and self.mode=='GG':
+-                    # Complete each CRC batch before submitting the next one.
++                if nbytes>class_limit and self.mode=='GG':
++                    # CPU job quota is independent of GPU-credit oversize.
++                    # Complete each whole-frame CRC batch before the next;
++                    # retain every source until all batches have passed.
+                     # This runs on the existing restore preparation thread.
+                     for cost,frames in _verification_waves(encoded,self.mode,class_limit):
+                         self.workers.submit('restore',cost,_check_sealed,frames,self.mode).result()
+--- a/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py
++++ b/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py
+@@ -304,8 +304,10 @@
+                 # transient backpressure. Return through the native bypass
+                 # path instead of permanently retrying an impossible job.
+                 class_limit=self.workers.max_bytes-self.workers.backup_reserved_bytes
+-                if nbytes>class_limit and bounded and self.mode=='GG':
+-                    # Complete each CRC batch before submitting the next one.
++                if nbytes>class_limit and self.mode=='GG':
++                    # CPU job quota is independent of GPU-credit oversize.
++                    # Complete each whole-frame CRC batch before the next;
++                    # retain every source until all batches have passed.
+                     # This runs on the existing restore preparation thread.
+                     for cost,frames in _verification_waves(encoded,self.mode,class_limit):
+                         self.workers.submit('restore',cost,_check_sealed,frames,self.mode).result()

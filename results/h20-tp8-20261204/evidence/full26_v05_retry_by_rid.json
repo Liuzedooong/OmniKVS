@@ -1,0 +1,3436 @@
+{
+  "node": "230",
+  "run": "h20-20261204-v05-dev230",
+  "events": 128,
+  "unique_rids": 2,
+  "by_rid": {
+    "smoke-session-0-r5-0": {
+      "events": 64,
+      "pids": [
+        394787,
+        394788,
+        394789,
+        394790,
+        394791,
+        394792,
+        394793,
+        394794
+      ],
+      "attempt_transitions": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "raw_events": [
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214301928288,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2628652
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214406805232,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1711755
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214512113800,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1620139
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214617461829,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1908365
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214722598437,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1691527
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214828551019,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1848679
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482214933597591,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1677357
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482215038964684,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1893801
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214301942590,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2119456
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214406779027,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1758285
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214512135039,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1716905
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214617295319,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1775239
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214722560762,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1705674
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214828604718,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1951495
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482214933846357,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1990202
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482215038895800,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1871035
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214301958284,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2720722
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214406804262,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1753481
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214512269378,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1837420
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214617465006,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1945988
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214722579038,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1729280
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214828625542,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1968130
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482214933596685,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1704271
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482215039015555,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1970459
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214302041454,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2764690
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214406883887,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1790005
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214512373548,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1894432
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214617539245,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1992617
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214722909347,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1998102
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214828685292,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1981628
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482214933855847,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1950385
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482215039025090,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1947236
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214302184476,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2874629
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214407007272,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1876031
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214512334330,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1823847
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214617600599,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2031856
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214722787263,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1892745
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214828634604,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1897928
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482214933777296,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1855332
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482215039143292,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2038472
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214302182029,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2843075
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214407058337,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1917089
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214512388656,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1852238
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214617546088,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1948971
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214722848760,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1898662
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214828668405,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1922657
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482214933814268,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1852859
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482215039177066,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2056894
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214302185788,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2117406
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214407012277,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1878215
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214512356869,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1821941
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214617513104,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1912592
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214722804594,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1855791
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214828638467,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1825212
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482214933797197,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1831079
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482215039191433,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2078277
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214302097150,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 0,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2174762
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214407038420,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 1,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1918635
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214512342354,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 2,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1817376
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214617486415,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 3,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1887712
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214722749515,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 4,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1801265
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214828602590,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 5,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1860353
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482214933762150,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 6,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 1803596
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482215039106163,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 7,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-0",
+            "attempts": 8,
+            "last_match_tokens": 13056,
+            "device_match_tokens": 13056,
+            "host_match_tokens": 0,
+            "last_node": "100",
+            "last_host_node": "100"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2011393
+        }
+      ]
+    },
+    "smoke-session-0-r5-4": {
+      "events": 64,
+      "pids": [
+        394787,
+        394788,
+        394789,
+        394790,
+        394791,
+        394792,
+        394793,
+        394794
+      ],
+      "attempt_transitions": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "raw_events": [
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482264689063664,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3740073
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482264831341017,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3461719
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482265014274083,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2639766
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482265401234252,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2060550
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482265641884345,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3048118
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482265869545512,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2050350
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482266106000413,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4472556
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394787,
+          "monotonic_ns": 37482266323596620,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3759217
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482264689057121,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3690683
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482264832038545,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4126518
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482265014525327,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2963699
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482265401637626,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3012580
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482265641672066,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3257669
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482265869570365,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2675840
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482266106258518,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5810178
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394788,
+          "monotonic_ns": 37482266323783898,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4248926
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482264689278534,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3874646
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482264831922723,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3997720
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482265014168067,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2301957
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482265401323075,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2077252
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482265641686438,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2646282
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482265869599278,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2158658
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482266106125891,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5020875
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394789,
+          "monotonic_ns": 37482266324498519,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4633467
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482264690485839,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5119591
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482264831517673,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3194002
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482265014586316,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2962730
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482265401353117,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2631034
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482265641751322,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3230945
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482265869624773,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2485955
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482266106072020,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5419582
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394790,
+          "monotonic_ns": 37482266323862166,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4204915
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482264688908894,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3260673
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482264831327503,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3338691
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482265014518138,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2909490
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482265401642282,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3010028
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482265642383780,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3887436
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482265869599259,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2713856
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482266105742779,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3146055
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394791,
+          "monotonic_ns": 37482266324566813,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4611364
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482264690041730,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4402891
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482264831940633,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3801051
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482265014506995,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2902884
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482265401299962,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2598093
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482265642060336,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3681976
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482265869579385,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2629629
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482266106065287,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5040962
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394792,
+          "monotonic_ns": 37482266323900819,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3829035
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482264689413995,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3952742
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482264831468679,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3496083
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482265014490366,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2909145
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482265401240090,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2636107
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482265641865587,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3467194
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482265869537836,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2564173
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482266106524752,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 5369335
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394793,
+          "monotonic_ns": 37482266324323511,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4284318
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482264689018962,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 0,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3316468
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482264831459084,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 1,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3287878
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482265014503644,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 2,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2911174
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482265401559353,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 3,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2948689
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482265641797258,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 4,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3133851
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482265869588877,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 5,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 2746354
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482266105519252,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 6,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 4386246
+        },
+        {
+          "event": "h20_storage_retry",
+          "pid": 394794,
+          "monotonic_ns": 37482266323837934,
+          "source": "paced_retry_ready",
+          "before": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 7,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "after": {
+            "rid": "smoke-session-0-r5-4",
+            "attempts": 8,
+            "last_match_tokens": 63232,
+            "device_match_tokens": 16896,
+            "host_match_tokens": 46336,
+            "last_node": "102",
+            "last_host_node": "170"
+          },
+          "storage_hit_end": null,
+          "elapsed_ns": 3845400
+        }
+      ]
+    }
+  },
+  "interpretation": "Each concrete triggering state retained; event counts alone do not prove a unique cause.",
+  "source_lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v05-dev230--full26-v03/runs/h20-20261204-v05-dev230/full26"
+}

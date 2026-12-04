@@ -1,0 +1,159 @@
+{
+  "status": "candidate_ready_cpu_contract_passed_actual_runtime_recovery_not_yet_confirmed",
+  "base_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v05",
+  "changed_files": [
+    {
+      "relative_path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/candidate/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "base_sha256": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "candidate_sha256": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+    },
+    {
+      "relative_path": "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/candidate/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "base_sha256": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "candidate_sha256": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+    }
+  ],
+  "patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/CPU_QUOTA_WAVES.patch",
+  "patch_sha256": "05fcc274f649cb416a3120639acf3f38f0ddb0046858cbc3a99f2773d29c0cbb",
+  "deploy_anchor": {
+    "relative_path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/candidate/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+    "base_sha256": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+    "candidate_sha256": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+  },
+  "actual_cause": {
+    "rid": "smoke-session-4-r61",
+    "host_hit_tokens": 120320,
+    "host_loaded_tokens": 0,
+    "actual_v04_extend_tokens": 704,
+    "actual_v05_extend_tokens": 121024,
+    "extra_actual_prefill_tokens": 120320,
+    "logical_admission_bytes": 387792896,
+    "verification_job_bytes": 387461120,
+    "cpu_class_limit_bytes": 352321536,
+    "gpu_credit_bytes": 939524096,
+    "reason": "permanent_worker_oversize",
+    "predicate_problem": "The CPU verification-wave condition required bounded=True, but bounded was set solely by logical_source_bytes > GPU_credit_bytes. This request fit GPU credit, so a splittable verification job exceeding the independent CPU class limit was treated as permanently unavailable.",
+    "source_lines": [
+      "rev15_restore.py:306-318 CPU class gate and existing sequential whole-frame verifier",
+      "rev15_restore.py:513-526 GPU-only oversized flag passed as bounded",
+      "rev15_restore.py:542-549 permanent-worker bypass status2",
+      "rev15_restore.py:566-581 prepare waits full verification",
+      "rev15_restore.py:621-631 unchanged GPU-credit upload path"
+    ]
+  },
+  "causal_log_anchors": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 244008,
+      "event": "rev15_restore_prepare_queued",
+      "logical_admission_bytes": 387792896
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244011,
+      "event": "rev15_restore_bypass",
+      "job_bytes": 387461120,
+      "class_limit_bytes": 352321536
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244020,
+      "event": "rev15_restore_bypass"
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244028,
+      "event": "rev15_ssd_prefetch_admission",
+      "fulfilled_tokens": 0
+    },
+    {
+      "file": "rev16-metrics.jsonl",
+      "line": 6889,
+      "event": "rev16_extend_submitted",
+      "extend_start": 24576,
+      "host_hit_length": 120320,
+      "host_loaded_length": 0
+    },
+    {
+      "file": "residency.jsonl",
+      "line": 1506,
+      "event": "missing_suffix_ceiling_deferred",
+      "missing_tokens": 120320,
+      "cap_tokens": 15360,
+      "physical_exceeds_pool": false
+    }
+  ],
+  "preexisting_proof": {
+    "source_sha_by_version": {
+      "v03": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "v04": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "v05": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06"
+    },
+    "all_identical": true,
+    "receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/R61_CPU_QUOTA_CAUSAL_RECEIPT.json",
+    "boundary": "The guard predates v05. Different causal arrival/cache trajectory exposed a larger Host suffix; no claim that the v05 one-use snapshot introduced a cache state bug."
+  },
+  "fix": "For GG, choose existing sequential whole-frame CPU CRC waves when the actual encoded verification bytes exceed the CPU class quota, independently of GPU oversize. GPU admission/reservation/upload branches and limits remain identical. Every wave waits for completion; no RestorePlan is returned until all required encoded frames pass.",
+  "cpu_contract": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/CPU_RESTORE_QUOTA_CONTRACT.json",
+    "passed": true,
+    "checks_per_arm": {
+      "full": 34,
+      "strong-gg": 34
+    },
+    "candidate_identical_in_both_arms": true,
+    "receipt_compatible_geometry": {
+      "encoded_kv_frames": 940,
+      "encoded_kv_frame_bytes": 409600,
+      "encoded_mamba_frames": 1,
+      "encoded_mamba_frame_bytes": 2437120,
+      "exact_conv_bytes_unchanged": 331776,
+      "modeled_wave_bytes": [
+        352256000,
+        35205120
+      ]
+    },
+    "proved": [
+      "original bounded=False failure reproduces exact actual job/class sizes",
+      "all required encoded frame pointers and lengths checked once; source and output bytes unchanged",
+      "per-wave quota never exceeded; no overlapping CPU waves",
+      "second-wave CRC failure/backpressure returns no plan and unwinds only after workers stop",
+      "no DMA before verification; incomplete H2D retains all leases and guard",
+      "single-frame oversize still fails; CG oversize still fails; normal job remains asynchronous",
+      "original bounded=True implementation unchanged",
+      "only executable AST difference is removal of bounded from GG CPU-wave predicate"
+    ],
+    "not_claimed": "CPU contract does not execute native CRC or GPU kernels; actual integration/performance confirmation belongs to the same already-authorized fixed26."
+  },
+  "baseline_scope": {
+    "modified_arms": [
+      "full",
+      "strong-gg"
+    ],
+    "raw_modified": false,
+    "naive_modified": false,
+    "shared_files_modified": false,
+    "installed_environment_modified": false,
+    "budget_or_threads_or_policy_changed": false,
+    "runtime_binding": "Only the two arm-private effective /work/rev15/backend-a3/experimental/rev15_restore.py files; unused historical launch copies are not imported. assemble.py:153 derives expected SHA from materialized active file; sitecustomize.py:12-22 verifies loaded path and hash."
+  },
+  "performance_status": {
+    "original_backup_action_p50_target_ms": 10,
+    "original_26_request_mean_ttft_target_s": 6.4,
+    "v05_26_mean_ttft_s": 9.617687219576922,
+    "v05_targets_met": false,
+    "endpoint_subtraction_is_not_a_pass": true,
+    "candidate_targets_met": "not measured"
+  },
+  "input_and_budget": "Unchanged fixed26 payload/backend/physical budget. Raw/Naive unchanged. All generations, lease checks, TP votes, CRC semantics, source protections and ACK/DMA order preserved.",
+  "next_confirmation": "Root publishes, Sol uses the already-authorized same fixed26 with latest drained same-arm compilation cache. Inspect actual wave/restore/prefill receipts and full26 targets, health and drain. If that run does not reach the formerly oversized branch, state coverage honestly; do not fabricate it or add a new GPU diagnostic automatically.",
+  "archive": {
+    "verified": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v05-dev230--full26-v03/verified.json",
+    "sha256": "0d4ed0b59a9256f720696d981f216d099a041caae423b0cd271b6032e748d4bd",
+    "payload_verified": true
+  },
+  "remote_gpu_environment_actions": []
+}

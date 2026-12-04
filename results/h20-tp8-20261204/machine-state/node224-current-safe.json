@@ -1,0 +1,676 @@
+{
+  "node": "224",
+  "collected_utc": "2026-12-04T04:17:06.592358+00:00",
+  "read_only": true,
+  "active_plan": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/node224-v06/READY.json",
+  "snapshot": {
+    "snapshot_started": {
+      "utc": "2026-12-04T04:17:07.388234+00:00",
+      "beijing": "2026-12-04T12:17:07.388234+08:00",
+      "epoch": 1796357827.388234
+    },
+    "scope": "Current shell/pod only. Read-only commands; no GPU computation, environment dump, token, kubeconfig or full /proc/environ.",
+    "commands": [
+      {
+        "argv": [
+          "hostname"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:07.388256+00:00",
+          "beijing": "2026-12-04T12:17:07.388256+08:00",
+          "epoch": 1796357827.388256
+        },
+        "duration_s": 0.0007698908448219299,
+        "returncode": 0,
+        "stdout": "gpulingjun010013003224.et117\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "uname",
+          "-a"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:07.389034+00:00",
+          "beijing": "2026-12-04T12:17:07.389034+08:00",
+          "epoch": 1796357827.389034
+        },
+        "duration_s": 0.0015926607884466648,
+        "returncode": 0,
+        "stdout": "Linux gpulingjun010013003224.et117 5.10.134-16.3.al8.x86_64 #1 SMP Tue Mar 26 18:54:05 CST 2024 x86_64 x86_64 x86_64 GNU/Linux\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:07.390638+00:00",
+          "beijing": "2026-12-04T12:17:07.390638+08:00",
+          "epoch": 1796357827.390638
+        },
+        "duration_s": 0.9245470287278295,
+        "returncode": 0,
+        "stdout": "Fri Dec  4 12:17:07 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 550.127.08             Driver Version: 550.127.08     CUDA Version: 12.8     |\n|-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA H20                     On  |   00000000:08:00.0 Off |                    0 |\n| N/A   37C    P0            120W /  500W |   40592MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA H20                     On  |   00000000:7E:00.0 Off |                    0 |\n| N/A   33C    P0            123W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA H20                     On  |   00000000:A2:00.0 Off |                    0 |\n| N/A   38C    P0            124W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA H20                     On  |   00000000:C6:00.0 Off |                    0 |\n| N/A   36C    P0            122W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   4  NVIDIA H20                     On  |   00000001:09:00.0 Off |                    0 |\n| N/A   32C    P0            119W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   5  NVIDIA H20                     On  |   00000001:7F:00.0 Off |                    0 |\n| N/A   35C    P0            124W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   6  NVIDIA H20                     On  |   00000001:A3:00.0 Off |                    0 |\n| N/A   33C    P0            120W /  500W |   40688MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   7  NVIDIA H20                     On  |   00000001:C7:00.0 Off |                    0 |\n| N/A   37C    P0            121W /  500W |   40208MiB /  97871MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n                                                                                         \n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n+-----------------------------------------------------------------------------------------+\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-gpu=index,uuid,name,driver_version,pci.bus_id,memory.total,memory.used,memory.free,utilization.gpu,utilization.memory,pstate,power.draw",
+          "--format=csv"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:08.315203+00:00",
+          "beijing": "2026-12-04T12:17:08.315203+08:00",
+          "epoch": 1796357828.315203
+        },
+        "duration_s": 0.31179053289815784,
+        "returncode": 0,
+        "stdout": "index, uuid, name, driver_version, pci.bus_id, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%], utilization.memory [%], pstate, power.draw [W]\n0, GPU-75597c23-2b45-99a7-3fed-0125e99ce98a, NVIDIA H20, 550.127.08, 00000000:08:00.0, 97871 MiB, 40592 MiB, 56910 MiB, 0 %, 0 %, P0, 120.74 W\n1, GPU-9af063b9-273a-70c9-27f9-58d69512a3b2, NVIDIA H20, 550.127.08, 00000000:7E:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 123.54 W\n2, GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e, NVIDIA H20, 550.127.08, 00000000:A2:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 124.67 W\n3, GPU-be62fe41-1047-eb63-1e04-0242307ac317, NVIDIA H20, 550.127.08, 00000000:C6:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 122.65 W\n4, GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132, NVIDIA H20, 550.127.08, 00000001:09:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 120.06 W\n5, GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe, NVIDIA H20, 550.127.08, 00000001:7F:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 124.36 W\n6, GPU-452d25de-25de-7e97-1c2a-3215ba67900c, NVIDIA H20, 550.127.08, 00000001:A3:00.0, 97871 MiB, 40688 MiB, 56814 MiB, 0 %, 0 %, P0, 120.40 W\n7, GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b, NVIDIA H20, 550.127.08, 00000001:C7:00.0, 97871 MiB, 40208 MiB, 57294 MiB, 0 %, 0 %, P0, 121.49 W\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-compute-apps=gpu_uuid,pid,process_name,used_gpu_memory",
+          "--format=csv"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:08.627032+00:00",
+          "beijing": "2026-12-04T12:17:08.627032+08:00",
+          "epoch": 1796357828.627032
+        },
+        "duration_s": 0.08440173091366887,
+        "returncode": 0,
+        "stdout": "gpu_uuid, pid, process_name, used_gpu_memory [MiB]\nGPU-75597c23-2b45-99a7-3fed-0125e99ce98a, 472107, [Not Found], 40584 MiB\nGPU-9af063b9-273a-70c9-27f9-58d69512a3b2, 472108, [Not Found], 40680 MiB\nGPU-eec5cf65-c787-072c-4a7d-aaf317875e9e, 472109, [Not Found], 40680 MiB\nGPU-be62fe41-1047-eb63-1e04-0242307ac317, 472110, [Not Found], 40680 MiB\nGPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132, 472111, [Not Found], 40680 MiB\nGPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe, 472112, [Not Found], 40680 MiB\nGPU-452d25de-25de-7e97-1c2a-3215ba67900c, 472113, [Not Found], 40680 MiB\nGPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b, 472114, [Not Found], 40200 MiB\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "topo",
+          "-m"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:08.711453+00:00",
+          "beijing": "2026-12-04T12:17:08.711453+08:00",
+          "epoch": 1796357828.711453
+        },
+        "duration_s": 1.5844152770005167,
+        "returncode": 0,
+        "stdout": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tNIC0\tNIC1\tNIC2\tNIC3\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNODE\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tPIX\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNODE\tNODE\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNODE\tPIX\tSYS\tSYS\t0-47,96-143\t0\t\tN/A\nGPU4\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tSYS\tSYS\tPIX\tNODE\t48-95,144-191\t1\t\tN/A\nGPU5\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tSYS\tSYS\tNODE\tNODE\t48-95,144-191\t1\t\tN/A\nGPU6\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tSYS\tSYS\tNODE\tPIX\t48-95,144-191\t1\t\tN/A\nGPU7\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tSYS\tSYS\tNODE\tNODE\t48-95,144-191\t1\t\tN/A\nNIC0\tNODE\tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \tNODE\tSYS\tSYS\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\tPIX\tSYS\tSYS\tSYS\tSYS\tNODE\t X \tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\tPIX\tNODE\tNODE\tNODE\tSYS\tSYS\t X \tNODE\t\t\t\t\nNIC3\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tNODE\tSYS\tSYS\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_bond_0\n  NIC1: mlx5_bond_1\n  NIC2: mlx5_bond_2\n  NIC3: mlx5_bond_3\n\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "lscpu",
+          "--json"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.295887+00:00",
+          "beijing": "2026-12-04T12:17:10.295887+08:00",
+          "epoch": 1796357830.295887
+        },
+        "duration_s": 0.045097460970282555,
+        "returncode": 0,
+        "stdout": "{\n   \"lscpu\": [\n      {\"field\": \"Architecture:\", \"data\": \"x86_64\"},\n      {\"field\": \"CPU op-mode(s):\", \"data\": \"32-bit, 64-bit\"},\n      {\"field\": \"Byte Order:\", \"data\": \"Little Endian\"},\n      {\"field\": \"CPU(s):\", \"data\": \"192\"},\n      {\"field\": \"On-line CPU(s) list:\", \"data\": \"0-191\"},\n      {\"field\": \"Thread(s) per core:\", \"data\": \"2\"},\n      {\"field\": \"Core(s) per socket:\", \"data\": \"48\"},\n      {\"field\": \"Socket(s):\", \"data\": \"2\"},\n      {\"field\": \"NUMA node(s):\", \"data\": \"2\"},\n      {\"field\": \"Vendor ID:\", \"data\": \"GenuineIntel\"},\n      {\"field\": \"BIOS Vendor ID:\", \"data\": \"Intel(R) Corporation\"},\n      {\"field\": \"CPU family:\", \"data\": \"6\"},\n      {\"field\": \"Model:\", \"data\": \"143\"},\n      {\"field\": \"Model name:\", \"data\": \"Intel(R) Xeon(R) Platinum 8469C\"},\n      {\"field\": \"BIOS Model name:\", \"data\": \"Intel(R) Xeon(R) Platinum 8469C\"},\n      {\"field\": \"Stepping:\", \"data\": \"8\"},\n      {\"field\": \"CPU MHz:\", \"data\": \"3100.000\"},\n      {\"field\": \"CPU max MHz:\", \"data\": \"3800.0000\"},\n      {\"field\": \"CPU min MHz:\", \"data\": \"800.0000\"},\n      {\"field\": \"BogoMIPS:\", \"data\": \"5200.00\"},\n      {\"field\": \"Virtualization:\", \"data\": \"VT-x\"},\n      {\"field\": \"L1d cache:\", \"data\": \"48K\"},\n      {\"field\": \"L1i cache:\", \"data\": \"32K\"},\n      {\"field\": \"L2 cache:\", \"data\": \"2048K\"},\n      {\"field\": \"L3 cache:\", \"data\": \"99840K\"},\n      {\"field\": \"NUMA node0 CPU(s):\", \"data\": \"0-47,96-143\"},\n      {\"field\": \"NUMA node1 CPU(s):\", \"data\": \"48-95,144-191\"},\n      {\"field\": \"Flags:\", \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm uintr md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "free",
+          "-b"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.341020+00:00",
+          "beijing": "2026-12-04T12:17:10.341020+08:00",
+          "epoch": 1796357830.34102
+        },
+        "duration_s": 0.002865095157176256,
+        "returncode": 0,
+        "stdout": "              total        used        free      shared  buff/cache   available\nMem:    1288490188800 161325256704 495616417792 77426257920 771330920448 1127164932096\nSwap:             0           0           0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "lsblk",
+          "--json",
+          "-o",
+          "NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.343902+00:00",
+          "beijing": "2026-12-04T12:17:10.343902+08:00",
+          "epoch": 1796357830.343902
+        },
+        "duration_s": 0.002289967145770788,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "lsblk: unknown column: MOUNTPOINTS,MODEL\n"
+      },
+      {
+        "argv": [
+          "findmnt",
+          "--json",
+          "-T",
+          "/home/shared/moccl/omnikvs-h20-20261202",
+          "-o",
+          "SOURCE,TARGET,FSTYPE,MAJ:MIN"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.346204+00:00",
+          "beijing": "2026-12-04T12:17:10.346204+08:00",
+          "epoch": 1796357830.346204
+        },
+        "duration_s": 0.0029379711486399174,
+        "returncode": 0,
+        "stdout": "{\n   \"filesystems\": [\n      {\"source\": \"/dev/mapper/vgdata-data[/nas/moyun.zty]\", \"target\": \"/home/shared\", \"fstype\": \"ext4\", \"maj:min\": \"252:0\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "findmnt",
+          "--json",
+          "-T",
+          "/home/shared/moccl/omnikvs-h20-20261202/ssd",
+          "-o",
+          "SOURCE,TARGET,FSTYPE,MAJ:MIN"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.349153+00:00",
+          "beijing": "2026-12-04T12:17:10.349153+08:00",
+          "epoch": 1796357830.349153
+        },
+        "duration_s": 0.002905848901718855,
+        "returncode": 0,
+        "stdout": "{\n   \"filesystems\": [\n      {\"source\": \"/dev/mapper/vgdata-data[/nas/moyun.zty]\", \"target\": \"/home/shared\", \"fstype\": \"ext4\", \"maj:min\": \"252:0\"}\n   ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "df",
+          "-B1",
+          "--output=source,fstype,size,used,avail,pcent,target",
+          "/home/shared/moccl/omnikvs-h20-20261202",
+          "/home/shared/moccl/omnikvs-h20-20261202/ssd"
+        ],
+        "started": {
+          "utc": "2026-12-04T04:17:10.352069+00:00",
+          "beijing": "2026-12-04T12:17:10.352069+08:00",
+          "epoch": 1796357830.352069
+        },
+        "duration_s": 0.0020501459948718548,
+        "returncode": 0,
+        "stdout": "Filesystem              Type      1B-blocks          Used         Avail Use% Mounted on\n/dev/mapper/vgdata-data ext4 11430264012800 9321332350976 2108914884608  82% /home/shared\n/dev/mapper/vgdata-data ext4 11430264012800 9321332350976 2108914884608  82% /home/shared\n",
+        "stderr": ""
+      }
+    ],
+    "current_shell": {
+      "python_executable": "/opt/conda/bin/python3",
+      "python_version": "3.10.16 (main, Dec 11 2024, 16:24:50) [GCC 11.2.0]",
+      "platform": "Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.32",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ],
+      "versions": {
+        "torch": "2.9.1",
+        "sglang": "0.5.8.post1",
+        "triton": "3.5.1",
+        "flashinfer-python": "0.6.2"
+      },
+      "torch_version_file_constants": {
+        "__version__": "2.9.1+cu128"
+      },
+      "cgroup_files": {
+        "/proc/self/cgroup": "13:name=cgp:/\n12:rdma:/\n11:freezer:/\n10:hugetlb:/\n9:ioasids:/\n8:blkio:/\n7:net_cls,net_prio:/\n6:perf_event:/\n5:pids:/\n4:devices:/\n3:memory:/\n2:cpuset,cpu,cpuacct:/\n1:name=systemd:/\n",
+        "/sys/fs/cgroup/memory/memory.limit_in_bytes": "1288490188800\n"
+      }
+    },
+    "current_safe_process_inventory": [
+      {
+        "pid": 1,
+        "name": "bash",
+        "ppid": "0",
+        "state": "S (sleeping)",
+        "namespace_pids": "1",
+        "executable_basename": "bash",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 211921,
+        "name": "python",
+        "ppid": "1",
+        "state": "S (sleeping)",
+        "namespace_pids": "211921",
+        "executable_basename": "python",
+        "script_basenames": [
+          "node224_driver.py"
+        ],
+        "contains_project_root": true
+      },
+      {
+        "pid": 211922,
+        "name": "python",
+        "ppid": "211921",
+        "state": "S (sleeping)",
+        "namespace_pids": "211922",
+        "executable_basename": "python",
+        "script_basenames": [
+          "gpu_stage_v3.py"
+        ],
+        "contains_project_root": true
+      },
+      {
+        "pid": 211927,
+        "name": "python",
+        "ppid": "211922",
+        "state": "S (sleeping)",
+        "namespace_pids": "211927",
+        "executable_basename": "python",
+        "script_basenames": [
+          "dev_harness.py"
+        ],
+        "contains_project_root": true
+      },
+      {
+        "pid": 211937,
+        "name": "python",
+        "ppid": "211927",
+        "state": "S (sleeping)",
+        "namespace_pids": "211937",
+        "executable_basename": "python",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212005,
+        "name": "python",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212005",
+        "executable_basename": "python",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212006,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212006",
+        "executable_basename": "sglang::scheduler_TP0",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212007,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212007",
+        "executable_basename": "sglang::scheduler_TP1",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212008,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212008",
+        "executable_basename": "sglang::scheduler_TP2",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212009,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212009",
+        "executable_basename": "sglang::scheduler_TP3",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212010,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212010",
+        "executable_basename": "sglang::scheduler_TP4",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212011,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212011",
+        "executable_basename": "sglang::scheduler_TP5",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212012,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212012",
+        "executable_basename": "sglang::scheduler_TP6",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212013,
+        "name": "sglang::schedul",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212013",
+        "executable_basename": "sglang::scheduler_TP7",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 212014,
+        "name": "sglang::detoken",
+        "ppid": "211937",
+        "state": "S (sleeping)",
+        "namespace_pids": "212014",
+        "executable_basename": "sglang::detokenizer",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213426,
+        "name": "ninja",
+        "ppid": "212010",
+        "state": "S (sleeping)",
+        "namespace_pids": "213426",
+        "executable_basename": "ninja",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213428,
+        "name": "sh",
+        "ppid": "213426",
+        "state": "S (sleeping)",
+        "namespace_pids": "213428",
+        "executable_basename": "sh",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213431,
+        "name": "nvcc",
+        "ppid": "213428",
+        "state": "S (sleeping)",
+        "namespace_pids": "213431",
+        "executable_basename": "nvcc",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213544,
+        "name": "sh",
+        "ppid": "213431",
+        "state": "S (sleeping)",
+        "namespace_pids": "213544",
+        "executable_basename": "sh",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213545,
+        "name": "ptxas",
+        "ppid": "213544",
+        "state": "R (running)",
+        "namespace_pids": "213545",
+        "executable_basename": "ptxas",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 213581,
+        "name": "python3",
+        "ppid": "0",
+        "state": "R (running)",
+        "namespace_pids": "213581",
+        "executable_basename": "python3",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 352595,
+        "name": "rsync",
+        "ppid": "1",
+        "state": "S (sleeping)",
+        "namespace_pids": "352595",
+        "executable_basename": "rsync",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 355019,
+        "name": "rsync",
+        "ppid": "1",
+        "state": "S (sleeping)",
+        "namespace_pids": "355019",
+        "executable_basename": "rsync",
+        "script_basenames": [],
+        "contains_project_root": false
+      },
+      {
+        "pid": 368881,
+        "name": "rsync",
+        "ppid": "1",
+        "state": "S (sleeping)",
+        "namespace_pids": "368881",
+        "executable_basename": "rsync",
+        "script_basenames": [],
+        "contains_project_root": false
+      }
+    ],
+    "snapshot_ended": {
+      "utc": "2026-12-04T04:17:10.363595+00:00",
+      "beijing": "2026-12-04T12:17:10.363595+08:00",
+      "epoch": 1796357830.363595
+    }
+  },
+  "scope": "Physical machine and safe current shell only. Actual service runtime identity comes from archived worker preflight/command; current shell package versions are not service versions."
+}
