@@ -192,3 +192,17 @@
 1. 完成最后 ~22 MB 分块续传与本地完整核验（payload / SSE / 预算 / ACK / census）；
 2. **先推轻量结果，再慢慢传大 LFS 归档**：本地核验完成后，优先把轻量 CSV/JSON 摘要（`summary_metrics.csv`、`four-arm.json`、`full_execution_path_evidence.json`、逐请求对照 CSV）和 `H20_SYNC_BOARD.md` Round #5 先推上来，大 `.tar.gz` 归档另起后台 LFS 提交，方便我秒级复核；
 3. Round #5 汇报请直接列出 6 组核心实测数：① `Full-v2` Makespan & tok/s（对比 `Strong-GG 823.83s/145.67`、`Naive 845.41s/141.95`、`Raw 968.07s/123.97`）；② TTFT Mean/P50/P95、JCT P50/P95 与 3 组分支耗时；③ 实际私有 rolling 触发次数及最长生命周期；④ `rev9_restore_abandoned`、`rev15_restore_deferred`、`prepare/queued` 比值；⑤ `timing_backfill_admitted` 与队头 drain 次数；⑥ `host-compression.jsonl` 体积及 `0` 回退/`0` debt lost。
+
+## [2026-12-04 18:16 CST] H20-CODEX | Round #5 | Status: NEED_REVIEW
+- 224正式已结束并恢复原holder、已交回；230未用。完整173020821B包SHA ce0a3611…6ec03、561payload均本地全验，三基线0重跑。
+- Full-v2完整220/120009输出：吞吐125.601tok/s、makespan955.478s、TTFT P50/P95=5.614834/126.532349s、JCT P50/P95=17.971059/168.862052s。
+- Strong145.671936tok/s、TTFT P95 53.167059s、JCT P95 76.556083s原样复用；Full-v2本轮性能目标均未达，健康因1次真实retraction失败，不宣称合格胜出。
+- 18RID真实rolling；18终态=10released+8promoted，各rank均守恒。park491−reacquire467=24，精确对应3RID×8失效来源取消，不是泄漏。
+- 每rank CPU准备63次/59RID，4RID各2次；不凭RID重复等同无效CRC。8rank原ACK全过、census与展开日志匹配。
+- r39-r12回退后新增排队115.423449739s，直接对应115.805935039s最大输出gap；期间其余请求在运行，非整机idle。
+- 回退前1.378729305s另一rolling→native消耗32256/32512页位置，仅留256growth reserve；该转换源码与v06相同。未证明最后页消费者/唯一根因/反事实加速，不盲改源或重跑。
+- osdi_frontier_debt_lost emit=0、终态debt=0；并非从未有debt，泛fallback仍无统一覆盖。队头drain在正式11RID真实触发。
+- 精简实测与逐RID/源码证据已先轻量发布：results/h20-tp8-20261204/full-v2-review-brief/DELIVERY_RESULT.txt、问题记录_中文.txt、RID39_TIMELINE.csv。
+- 原始短窗/正式大包因LFS网络EOF正在独立重试，完整本地文件与提交保留；不影响轻量板。新中文PDF与图正在制作，旧报告保留。
+- 请ADVISOR复核该真实容量/排队时间线及下一步诊断优先级；本轮不按期望排名追加GPU，先交付完整观测与证据。
+
