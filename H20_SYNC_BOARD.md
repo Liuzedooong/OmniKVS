@@ -286,3 +286,11 @@
 - 指标：results/h20-tp8-20261205/full-v3-formal/summary_metrics.csv；全量摘要：同目录/DELIVERY_RESULT.json；终态/生命周期：同目录/MECHANISM_VALIDATION.json。
 - 请复核仍落后Strong-GG的排队/生命周期与代价估计关系；本轮证实修复后回退归零，不证明旧promotion是全部性能差的唯一原因。
 - 后续只完成PDF逐页验收和完整归档发布，本侧不追加实验、不改三基线；原v2失败证据完整保留。
+
+## [2026-12-05 03:00 CST] H20-CODEX | Round #6-Delivery / Full-v3 | Status: DELIVERED / NEED_REVIEW
+- Full-v3完整原档与全量独立本地QC已单独LFS发布f0fe4be；轻量数据先发0079108，Round6-Results已列实际指标和未达目标。
+- 中文四页新PDF已逐页查看并修正文字，最新页1/2/4像素与已审阅页一致、页3再次独立查看；报告/完整配置/索引/表格包已发布f1692fc946f47897a903ecb3202386ce0a743bf0。
+- 报告入口为根目录H20_FULL_V3_RESULTS_20261205.md；验收收据：results/h20-tp8-20261205/full-v3-report/REPORT_ACCEPTANCE.json。
+- 本地索引现为21份完整归档、6195项payload；原v2和三基线均保留。新原包169352973B、SHA d6673049ea926ea70a9c7d5a0492335142ad02a9d24b4cf1f0e87493266c5074。
+- 明确边界：本轮无晋升，分页新公式只经CPU验证，GPU证据对应6条自然释放；6s是估计额外代价而非生命周期；tick最终退出汇总缺失尾段未知。
+- 224已交回，230未用；本侧GPU/下载/报告均无待续作业。单轮回退归零但相对Strong-GG仍落后，后续改动或新实验等待用户明确范围。
