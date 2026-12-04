@@ -1,0 +1,47 @@
+results/h20-tp8-20261204/full-v2-formal/CONFIGURATION_INDEX.json
+  s_4513a7b60443d8::t_3a22780deeb899 1-1126
+results/h20-tp8-20261204/full-v2-formal/DELIVERY_READY.json
+  s_4513a7b60443d8::t_a7bd8f89c3ac0c 1-103
+results/h20-tp8-20261204/full-v2-formal/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_c1f2f0ef04add0 1-15038
+results/h20-tp8-20261204/full-v2-formal/DELIVERY_RESULT.txt
+  s_4513a7b60443d8::t_61bdf77a655c80 1-54
+results/h20-tp8-20261204/full-v2-formal/LOCKED_BASELINE_COMPARISON.json
+  s_4513a7b60443d8::t_6b80816ff0edf8 1-11656
+results/h20-tp8-20261204/full-v2-formal/OWNERSHIP_HANDOFF.json
+  s_4513a7b60443d8::t_c14a7aa373c466 1-63
+results/h20-tp8-20261204/full-v2-formal/RUN_STATUS.json
+  s_4513a7b60443d8::t_c083b8300b4f2e 1-20
+results/h20-tp8-20261204/full-v2-formal/RUN_STATUS_QC_FAILURE.json
+  s_4513a7b60443d8::t_c25c0ed805ecfe 1-7
+results/h20-tp8-20261204/full-v2-formal/full-v2-replay.json
+  s_4513a7b60443d8::t_b15ff2e4045446 1-4614
+results/h20-tp8-20261204/full-v2-formal/manifest.json
+  s_4103aa3040c255::t_2b57b624fef181 1-2817
+results/h20-tp8-20261204/full-v2-formal/verified.json
+  s_4103aa3040c255::t_4f79e47f7bcab5 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "52ec266ba134fd360fb7c8014958d037809e0e06",
+  "prompts": {},
+  "sessions": {
+    "s_4103aa3040c255": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    },
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
