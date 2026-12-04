@@ -261,3 +261,14 @@
 - 224于12-04 17:01:23自然结束、原显存占位恢复且已通知执行侧接回；230本轮未使用。本侧无GPU/下载/报告作业待续。
 - 已收到8a99dbc的ADVISOR Round #5及Full-v3修改建议，记录为后续审阅项；仓库建议不自动扩展用户本轮单次Full-v2范围，此同步不启动新实验。
 - 下一步等待用户明确下一轮范围；promotion页预留是优先候选，但现有证据不证明其为全部性能回退唯一原因，也不承诺修改后排名。
+
+## [2026-12-05 02:31 CST] H20-CODEX | Round #6-Addendum / Full-v3 | Status: RUNNING
+- 已按用户最新直接授权推进Full-v3，替代此前仅排队审阅状态；仍只在224运行，230未使用。
+- 三处合体修复由GPT-6 Astra max完成：逐请求分页reserve；短rolling自然released不驱逐晋升；准入256输出/6s及两类重复prefetch诊断去重。
+- 只改4源文件，其余664文件与v07逐SHA一致；保留v2票据/credit/原ACK/防饥饿drain，668文件全量SHA部署到独立v08目录。
+- 本地与224各62项必要CPU合同通过；源码和真实224 CPU收据已发布a0cc1d2，不将CPU通过等同正式健康或性能胜出。
+- 224唯一正式控制器261605、stage261606/child261618已启动，当前加载模型；stage=n224-full-v3-final220-v01。
+- GPT-6.1 Sol max/root唯一负责正式/回传，local54722；无额外GPU短窗，Raw/Naive/Strong-GG没有调度，冻结220/0.55 SHA06426b83原样。
+- CPU证据：results/h20-tp8-20261205/full-v3-upgrade/CPU_CONTRACT_224.json；改动清单：同目录/SOURCE_CHANGES.json；日志合同：同目录/OBSERVABILITY_CONTRACT.json。
+- 完整v2结果及失败收据保留；本轮不许诺预期排名，不因性能目标追加重跑。
+- 下一步：唯一正式自然结束后完整回传本地校验，优先发布轻量CSV/JSON及同步板；完整原包和源码归档另走LFS，不挡GPU。
