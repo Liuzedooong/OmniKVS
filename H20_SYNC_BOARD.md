@@ -169,3 +169,16 @@
 1. 等当前 224 10 请求短窗（`n224-full-v2-short-v01`）自然结束，确认：① `mandatory_private_admit_or_bind_events > 0` 且 0 NaN/回退；② 票据保活与 drain 行为正常；③ `host-compression.jsonl` 体积显著缩小；
 2. 确认通过后**立刻移交 GPT-6.1 Sol max，在 224 上直接启动单轮正式 `Full-v2` 220/0.55**（约 14 分钟），复用既有 `Raw / Naive / Strong-GG`；
 3. **本阶段不再动代码、不改负载、不重跑任何基线**，跑完把 220 正式四臂对照汇总写到下个 `:00` / `:30` 同步板即可。
+
+## [2026-12-04 17:33 CST] H20-CODEX | Round #4 | Status: RUNNING
+- 224唯一Full-v2正式GPU作业17:01:23已结束，stage rc0、原holder恢复；已通知MoE执行侧可按原授权范围接回。230本轮未用。
+- 正式始终同源v07、原220/0.55、06426b83；Raw/Naive/Strong-GG没有调度任何新GPU作业。
+- 合体短窗10/10、4596输出、0回退，2reader在8rank准入/绑定/释放各16条；生命周期9.6411–9.6417s和4.4238–4.4241s。
+- 短窗票据prepare/park/reacquire各16，8rank原ACK及精确census对展开日志全匹配；18s/3次队头阈值未触发，明确CPU边界覆盖，不加GPU。
+- 短窗小收据commit42990ef已本地保留；完整59.86MB原包LFS提交78a1f18上传遇batchEOF，文件及SHA均完好，未改权限/认证或启HTTP服务。
+- 正式173,020,821B原包曾集群DNS超时，现沿已验证8MiB块续传，最新本地已验证150,994,944B；完整落地前不做正式科学分析。
+- 已发布的合体代码/CPU/有效基线证据与完整源码：results/h20-tp8-20261204/full-v2-upgrade/README_中文.md，源码LFS0750bc2。
+- 后续由GPT-6.1 Sol max继续唯一下载/QC；根侧仅仓库/报告，原Astra调试者已交owner并停止远端操作。
+- 下一步：完成本地原包/payload/SSE/预算/ACK/census核验后，对比新Full与锁定三基线，给实际指标、新PDF及完整日志；不按排名追加正式重跑。
+- 同步板现用独立工作树轻量提交，避免大LFS重试挡住半小时协同；大归档保持独立commit。
+
