@@ -1,0 +1,47 @@
+results/h20-tp8-20261204/full-v2-review-brief/CONFIGURATION_INDEX.json
+  s_4513a7b60443d8::t_863cf1e0ebc422 1-1126
+results/h20-tp8-20261204/full-v2-review-brief/DEBT_AND_NAMED_FALLBACK_SCOPE.json
+  s_4513a7b60443d8::t_193a04d08a7af1 1-418
+results/h20-tp8-20261204/full-v2-review-brief/DELIVERY_READY.json
+  s_4513a7b60443d8::t_2b4fcd0b844b7b 1-103
+results/h20-tp8-20261204/full-v2-review-brief/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_9517c3d8c7f681 1-15038
+results/h20-tp8-20261204/full-v2-review-brief/DELIVERY_RESULT.txt
+  s_4513a7b60443d8::t_bf3a17cbc3c6e2 1-54
+results/h20-tp8-20261204/full-v2-review-brief/DIAGNOSTIC_COMPLETE.json
+  s_4513a7b60443d8::t_ebc7aa77ed77bb 1-82
+results/h20-tp8-20261204/full-v2-review-brief/PROMOTION_SOURCE_COMPARISON.json
+  s_4513a7b60443d8::t_9013aca3069287 1-10
+results/h20-tp8-20261204/full-v2-review-brief/RID39_RETRACTION_CAUSAL_EVIDENCE.json
+  s_4513a7b60443d8::t_98e6abb5627b71 1-504
+results/h20-tp8-20261204/full-v2-review-brief/SOURCE_ANCHORS.json
+  s_4513a7b60443d8::t_20be8ce38e640e 1-141
+results/h20-tp8-20261204/full-v2-review-brief/TERMINAL_CONSERVATION.json
+  s_4513a7b60443d8::t_736d3efffda4f2 1-1075
+results/h20-tp8-20261204/full-v2-review-brief/问题记录_中文.txt
+  s_4103aa3040c255::t_057ba11cf38434 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3241c01660d82e86ec223b1b373913ee40d9d97c",
+  "prompts": {},
+  "sessions": {
+    "s_4103aa3040c255": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    },
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
