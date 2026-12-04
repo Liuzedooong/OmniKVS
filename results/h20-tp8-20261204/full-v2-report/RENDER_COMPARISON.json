@@ -1,0 +1,44 @@
+[
+  {
+    "page": 1,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-1.png",
+    "sha256": "73091eba00d4c3aa5ed40f8eeacfa11db08ab6820a2639410ae5c76b5c27af24",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  },
+  {
+    "page": 2,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-2.png",
+    "sha256": "a4222fd34aaca19cd6f632b435ba5ecccab5007b7db503739ff07efb3246e57e",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  },
+  {
+    "page": 3,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-3.png",
+    "sha256": "9c7c05cec56d9cc272b493121c3a3d0318a991bbdaf1be59b42930db376c6871",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  },
+  {
+    "page": 4,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-4.png",
+    "sha256": "c8aad7a33c6b260cb0c2de6278e40754dac7e67408d36016f89f9e10aa06e3ae",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  },
+  {
+    "page": 5,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-5.png",
+    "sha256": "1044aad98ce2f67961be00ee1e6ee874349d4eb23ccac63ff87345a12a06a387",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  },
+  {
+    "page": 6,
+    "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-6.png",
+    "sha256": "c0bd87b450ab4fe586dc5f4190b0e4f75a83fb3cc712801717590c96c50f8591",
+    "unchanged_since_visual_review": false,
+    "reason": "Neutral final report footer and final page wording updated; re-inspect final renders."
+  }
+]

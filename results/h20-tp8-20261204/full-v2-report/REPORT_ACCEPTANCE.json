@@ -1,0 +1,64 @@
+{
+  "document_review_complete": true,
+  "reviewed_utc": "2026-12-04T10:30:24.416707+00:00",
+  "PDF": "OmniKVS-H20-Full-v2复测报告-20261204.pdf",
+  "PDF_sha256": "33882b9560c4ca542fb9ab805beca4cfdcc3c063078b34d18fcd5399b2964e69",
+  "pages": 6,
+  "root_independently_viewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "no_clipping_or_overlapping_figures": true,
+  "figures_and_tables_match_original_observations": true,
+  "artifact_manifest_files_verified": 56,
+  "local_archives": 20,
+  "payload_files": 5634,
+  "all220requests_retained": true,
+  "per_request_rows_including_history": 1100,
+  "branch_rows": 15,
+  "baseline_GPU_runs_added": 0,
+  "full_v2_formal_runs": 1,
+  "experimental_health_pass": false,
+  "retractions": 1,
+  "performance_targets_met": false,
+  "actual_rolling_unique_requests": 18,
+  "boundaries": [
+    "Document accepted as an accurate failed-health observation; not a qualified performance win.",
+    "Full-v1 is preserved history; three baselines are reused unchanged.",
+    "Retraction-associated115.8s is one request output gap, not whole-machine idle.",
+    "Temporal capacity/promotion association does not establish sole cause or counterfactual speedup.",
+    "Terminal rolling and credit counts reconcile; debt zero has an explicit emitter/final-state scope.",
+    "No generic all-fallback-zero, quality,16GPU,or individual-fix causal claim."
+  ],
+  "renders": [
+    {
+      "file": "page-1.png",
+      "sha256": "73091eba00d4c3aa5ed40f8eeacfa11db08ab6820a2639410ae5c76b5c27af24"
+    },
+    {
+      "file": "page-2.png",
+      "sha256": "a4222fd34aaca19cd6f632b435ba5ecccab5007b7db503739ff07efb3246e57e"
+    },
+    {
+      "file": "page-3.png",
+      "sha256": "9c7c05cec56d9cc272b493121c3a3d0318a991bbdaf1be59b42930db376c6871"
+    },
+    {
+      "file": "page-4.png",
+      "sha256": "c8aad7a33c6b260cb0c2de6278e40754dac7e67408d36016f89f9e10aa06e3ae"
+    },
+    {
+      "file": "page-5.png",
+      "sha256": "1044aad98ce2f67961be00ee1e6ee874349d4eb23ccac63ff87345a12a06a387"
+    },
+    {
+      "file": "page-6.png",
+      "sha256": "c0bd87b450ab4fe586dc5f4190b0e4f75a83fb3cc712801717590c96c50f8591"
+    }
+  ],
+  "bundle_sha256": "5702425e4dc607c2947288810d7636e5961fda103fa7b13a41afd5cf5dfaf6a1"
+}

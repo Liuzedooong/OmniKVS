@@ -1,0 +1,11 @@
+﻿method,file,bytes
+full-v1,host-compression.jsonl,1043570428
+full-v1,residency.jsonl,7374317
+full-v1,prefetch-timing.jsonl,24449676
+full-v1,server.log,2027355
+full-v1,listed_file_total,1077421776
+full-v2,host-compression.jsonl,227208886
+full-v2,residency.jsonl,19426414
+full-v2,prefetch-timing.jsonl,134380266
+full-v2,server.log,2027732
+full-v2,listed_file_total,383043298

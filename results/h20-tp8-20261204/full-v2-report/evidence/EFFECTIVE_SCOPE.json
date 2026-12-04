@@ -1,0 +1,34 @@
+{
+  "arms": {
+    "naive": {
+      "all_effective_file_hashes_equal": true,
+      "command_and_environment_equal": true,
+      "effective_files": 5182,
+      "profile_equal": true
+    },
+    "raw": {
+      "all_effective_file_hashes_equal": true,
+      "command_and_environment_equal": true,
+      "effective_files": 5180,
+      "profile_equal": true
+    },
+    "strong-gg": {
+      "all_effective_file_hashes_equal": true,
+      "command_and_environment_equal": true,
+      "effective_files": 5150,
+      "profile_equal": true
+    }
+  },
+  "epoch": 1796372067.874007,
+  "full_materialized_mounts_sha256": "68b8dbf92311505d688d3ebc1ccb4bc48c5bf4ca884ac2c7909c5c0941822d33",
+  "passed": true,
+  "source_changes": [
+    "ack_witnesses.py",
+    "assemble.py",
+    "backend_integration.py",
+    "full_v2_patches.py",
+    "full_v2_trace_format.py",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py"
+  ]
+}

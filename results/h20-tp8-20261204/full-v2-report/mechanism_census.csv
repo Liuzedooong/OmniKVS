@@ -1,0 +1,14 @@
+﻿mechanism,exact_all_rank_events,exact_coverage,unique_observed_RIDs,events
+rolling_admit,144,True,18,missing_suffix_admitted
+rolling_bind,144,True,18,missing_suffix_bound
+cpu_prepare,504,True,59,rev15_restore_prepare_queued
+restore_queued,336,True,41,tp2_native_restore_queued
+abandoned,24,True,3,rev9_restore_abandoned
+credit_deferred,104,True,13,rev15_restore_deferred
+debt_lost,,False,0,osdi_frontier_debt_lost
+backfill_admitted,344,True,43,full_v2_backfill_counted
+rolling_release,80,True,10,missing_suffix_released
+restore_credit_parked,491,True,58,full_v2_restore_credit_parked
+restore_credit_reacquired,467,True,58,full_v2_restore_credit_reacquired
+CPU_frame_submission,498400,True,0,rev15_cpu_job_submitted
+head_drain,88,True,11,full_v2_drain_for_head

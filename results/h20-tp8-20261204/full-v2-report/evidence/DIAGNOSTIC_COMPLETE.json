@@ -1,0 +1,82 @@
+{
+  "status": "readonly_diagnosis_complete_actual_retraction_unresolved",
+  "epoch": 1796378557.9142668,
+  "source_archive_sha256": "82fc4139daaeb867b43276d8819e320b650dd600500b7105e29bd57ec46468d3",
+  "verified_run_archive_sha256": "ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03",
+  "formal_health_pass": false,
+  "only_failed_health_condition": "one_actual_retraction_session-39-r12",
+  "max_output_gap_s": 115.805935039,
+  "added_queue_after_retraction_s": 115.42344973888248,
+  "rolling_terminal_per_rank": {
+    "admitted": 18,
+    "bound": 18,
+    "released": 10,
+    "promoted": 8
+  },
+  "restore_credit_totals": {
+    "parked": 491,
+    "reacquired": 467,
+    "fresh_identity_cancelled": 24,
+    "per_pid_rid_conservation": true
+  },
+  "ACK_all_8_pass": true,
+  "zero_debt_scope": "zero_osdi_frontier_debt_lost_emissions_and_zero_terminal_debt_not_zero_debt_creation",
+  "generic_fallback_status": "undefined_unknown_not_a_universal_zero_claim",
+  "exact_cause_boundary": "Native decode capacity failed. Prior native promotion left256 token reserve; sole last-page consumer and counterfactual performance impact unproven. Existing v06 promotion implementation unchanged.",
+  "no_remote_actions": true,
+  "no_new_GPU_runs": true,
+  "no_source_or_original_QC_changes": true,
+  "source_code_patch_proposed": false,
+  "files": {
+    "问题记录_中文.txt": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/问题记录_中文.txt",
+      "bytes": 6517,
+      "sha256": "836b9ce8d1f93dd5462ea8516c44f2544af486f5f1d29c63a1035c66b86f5cb7"
+    },
+    "RID39_RETRACTION_CAUSAL_EVIDENCE.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/RID39_RETRACTION_CAUSAL_EVIDENCE.json",
+      "bytes": 13327,
+      "sha256": "e19357df1bab3a3c5f7bae5a8621fca4b0dc40f7962400534a76bf297cbbe8ea"
+    },
+    "RID39_TIMELINE.csv": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/RID39_TIMELINE.csv",
+      "bytes": 7142,
+      "sha256": "fdbc991bb635693a6daf7780d684c82ad0a4d3106eb65f0068d70fe3925bd868"
+    },
+    "TERMINAL_CONSERVATION.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/TERMINAL_CONSERVATION.json",
+      "bytes": 25721,
+      "sha256": "fda909a80437d14dd3064036bbd15ffa4b718bef1151b435ab1c3606f71e0708"
+    },
+    "DEBT_AND_NAMED_FALLBACK_SCOPE.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/DEBT_AND_NAMED_FALLBACK_SCOPE.json",
+      "bytes": 14130,
+      "sha256": "6ac8e03924319096e10a11303b1168bb3d7bd182d01da35341f81d8ffdbdd8f2"
+    },
+    "SOURCE_ANCHORS.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/SOURCE_ANCHORS.json",
+      "bytes": 5556,
+      "sha256": "e817f12fc5a8fa34089af81128c426be69b747d9de4e8c1d25c67c12cc1ca4a7"
+    },
+    "PROMOTION_SOURCE_COMPARISON.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/PROMOTION_SOURCE_COMPARISON.json",
+      "bytes": 705,
+      "sha256": "1bdb087a6e3bff5139ff088d93577b582c75862bc361622ccc802ebd6597f8a3"
+    },
+    "NAMED_FALLBACK_RAW_EVIDENCE.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/NAMED_FALLBACK_RAW_EVIDENCE.json",
+      "bytes": 3279,
+      "sha256": "dd026003cc02ae8dc8fc7b2b9164de38df4e0a84d274ea7ed3e5131953b8367a"
+    },
+    "LIFECYCLE_INVENTORY.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/LIFECYCLE_INVENTORY.json",
+      "bytes": 60940,
+      "sha256": "107043502278e3e12c64c199a5df940d68f7f0911dccb164cac7bf0e28ed32d6"
+    },
+    "LIFECYCLE_WITNESSES.json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/formal-diagnosis/LIFECYCLE_WITNESSES.json",
+      "bytes": 349154,
+      "sha256": "52f0ab0acd77dfd6acd52fb76558125016fcadc9bf07b82d82a70703ebd6cf1b"
+    }
+  }
+}

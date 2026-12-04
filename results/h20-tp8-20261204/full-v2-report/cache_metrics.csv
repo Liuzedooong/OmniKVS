@@ -1,0 +1,6 @@
+﻿method,role,device,host,storage,SSD_fraction_of_adopted_tokens,SSD_peak_bytes,retractions
+raw,locked_current_baseline_reused_c23e9dd,3551744,8704,45824,0.0127067509050898,101523894272,0
+naive,locked_current_baseline_reused_c23e9dd,3425280,2384640,711168,0.10905664821575786,88001302528,0
+strong-gg,locked_current_baseline_reused_c23e9dd,3399168,2449664,784128,0.11821690467001157,90099646464,0
+full-v2,current_full_v2_complete_observation_health_failed,3411968,2692096,597760,0.08919362848084342,91175927808,1
+full-v1,historical_full_v1_not_current_main_row,3259904,2520320,922368,0.1376136276831411,91107401728,0

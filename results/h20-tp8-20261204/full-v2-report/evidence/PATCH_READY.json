@@ -1,0 +1,45 @@
+{
+  "phase": "local_patch_ready_pending_actual224_short",
+  "epoch": 1796372282.351858,
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V07_FULL_V2_MANIFEST.json",
+  "source_archive_sha256": "82fc4139daaeb867b43276d8819e320b650dd600500b7105e29bd57ec46468d3",
+  "source_changes": {
+    "ack_witnesses.py": "f9e05291732f2cc736c37a4132c33bbad00fbe8163d71922a57697b0b469c696",
+    "assemble.py": "f92777f92bb9f7d22be732457407a686f012e0873690ee98a622523f807e30f7",
+    "backend_integration.py": "ed73115e5d0af4f7fd9f7c69a729a80071d0e57378857131c2c9e72391e2b26e",
+    "full_v2_patches.py": "4a688624f00cf128030e82260f26778b497bf5541f3b4b1827d4a02df8866205",
+    "full_v2_trace_format.py": "52e8040614d91f7a97c63ef90f0af0d6a6d45e30690386b06679449072d90fc6",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py": "821f5b3a716c68552f072a7ae0ceecb50483af5eab1fc0fbdfbd398fa4f0778d",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py": "e4ad31d91c88c0fccc3061fa9c62fbf46da3d9f80c04e0672f691978e3071d6a"
+  },
+  "CPU_contract": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/CPU_CONTRACT.json",
+  "CPU_checks": 57,
+  "effective_scope": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/EFFECTIVE_SCOPE.json",
+  "compact_ACK_contract": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/ACTUAL_TICKET_COMPACT_CONTRACT.json",
+  "short": "Existing pure half:2seed+2turnover+4peer+2reader;one worker;no formal comparison",
+  "GPU_validation": false,
+  "baseline_replay": false,
+  "policy": {
+    "patch_sha256": "c29f9254d72e592051c33ce3c6c938b6e8dc47e2f0c499dd497dc6144bdd0820",
+    "scope_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/EFFECTIVE_SCOPE.json",
+    "cpu_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/CPU_CONTRACT.json",
+    "only_full": true,
+    "three_baselines_effective_unchanged": true,
+    "source_changes": [
+      "ack_witnesses.py",
+      "assemble.py",
+      "backend_integration.py",
+      "full_v2_patches.py",
+      "full_v2_trace_format.py",
+      "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py",
+      "runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py"
+    ],
+    "no_R4_candidate": true,
+    "hold_s": 12,
+    "head_wait_s": 18,
+    "head_bypasses": 3,
+    "physical_cap_tokens": 88064,
+    "max_remaining": 384,
+    "max_extra_s": 10
+  }
+}

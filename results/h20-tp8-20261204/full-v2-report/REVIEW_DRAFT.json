@@ -1,0 +1,87 @@
+{
+  "status": "稿件完成，待根侧独立审阅",
+  "created_epoch": 1796379733.290194,
+  "PDF": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/OmniKVS-H20-Full-v2复测报告-20261204.pdf",
+  "PDF_sha256": "33882b9560c4ca542fb9ab805beca4cfdcc3c063078b34d18fcd5399b2964e69",
+  "PDF_bytes": 530159,
+  "pages": 6,
+  "visual_review_complete": true,
+  "visual_reviewed_pages": [
+    {
+      "page": 1,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-1.png",
+      "sha256": "73091eba00d4c3aa5ed40f8eeacfa11db08ab6820a2639410ae5c76b5c27af24",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    },
+    {
+      "page": 2,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-2.png",
+      "sha256": "a4222fd34aaca19cd6f632b435ba5ecccab5007b7db503739ff07efb3246e57e",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    },
+    {
+      "page": 3,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-3.png",
+      "sha256": "9c7c05cec56d9cc272b493121c3a3d0318a991bbdaf1be59b42930db376c6871",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    },
+    {
+      "page": 4,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-4.png",
+      "sha256": "c8aad7a33c6b260cb0c2de6278e40754dac7e67408d36016f89f9e10aa06e3ae",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    },
+    {
+      "page": 5,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-5.png",
+      "sha256": "1044aad98ce2f67961be00ee1e6ee874349d4eb23ccac63ff87345a12a06a387",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    },
+    {
+      "page": 6,
+      "render": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v2-review-20261204/renders/page-6.png",
+      "sha256": "c0bd87b450ab4fe586dc5f4190b0e4f75a83fb3cc712801717590c96c50f8591",
+      "unchanged_since_visual_review": false,
+      "reason": "Neutral final report footer and final page wording updated; re-inspect final renders.",
+      "visual_reviewed": true,
+      "visual_findings": "Readable Chinese; no clipped content or overlapping table/chart/legend; units and role labels visible."
+    }
+  ],
+  "root_independent_acceptance": false,
+  "health_pass": false,
+  "retractions": 1,
+  "baseline_GPU_reruns": 0,
+  "Full_v2_formal_GPU_runs": 1,
+  "table_rows": {
+    "summary_metrics.csv": 5,
+    "per_request_metrics.csv": 1100,
+    "branch_join_metrics.csv": 15,
+    "cache_metrics.csv": 5
+  },
+  "local_archives": 20,
+  "payload_files": 5634,
+  "actual_data_checks": {
+    "all_current_220_preserved": true,
+    "all_120009_outputs_preserved": true,
+    "current_Full_v2_health_failure_preserved": true,
+    "Full_v1_history_separate": true
+  },
+  "scope": "Local report only; no GPU, source changes, algorithm changes or root-cause experiment",
+  "original_archive_sha256": "ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03",
+  "source_archive_sha256": "82fc4139daaeb867b43276d8819e320b650dd600500b7105e29bd57ec46468d3"
+}

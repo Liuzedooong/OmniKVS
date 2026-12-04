@@ -1,0 +1,418 @@
+{
+  "ranks": [
+    {
+      "rank": 0,
+      "pid": 246752,
+      "census_file": "full-v2-summary-246752.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147859639,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "96ce9b3affed40ba93684a7fa5d798d6",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 1,
+      "pid": 246753,
+      "census_file": "full-v2-summary-246753.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147979915,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "548923a7ab324d2695b7fa76482e7ff2",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 2,
+      "pid": 246754,
+      "census_file": "full-v2-summary-246754.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413148050094,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "e212258d09e24d3e968d67cead3d9220",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 3,
+      "pid": 246755,
+      "census_file": "full-v2-summary-246755.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147933002,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "df3a85a40cdc43f0bcd53c46deaebaaa",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 4,
+      "pid": 246756,
+      "census_file": "full-v2-summary-246756.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147948662,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "8f02ac92473c4dd7b27066bd8f8b62ba",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 5,
+      "pid": 246757,
+      "census_file": "full-v2-summary-246757.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147882152,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "9336954d6c98414b90490f6485f80c70",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 6,
+      "pid": 246758,
+      "census_file": "full-v2-summary-246758.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147867001,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "ce67be06a6e24fd088493a4c36c1e935",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    },
+    {
+      "rank": 7,
+      "pid": 246759,
+      "census_file": "full-v2-summary-246759.json",
+      "writer_scope": [
+        "rev15_observability",
+        "rev3_host_compressed_pool"
+      ],
+      "census_time_ns": 3182413147845475,
+      "compact_pending": 0,
+      "compact_write_errors": 0,
+      "debt_lost_emissions": 0,
+      "debt_capacity_suffix": 11,
+      "debt_empty": 4,
+      "cpu_route_fallback_emissions": 0,
+      "dma_mapped_fallback_recorded": 0,
+      "terminal_serial_debt": {
+        "applicable": true,
+        "count": 0,
+        "known": true
+      },
+      "terminal_restore_memory": {
+        "outstanding_restore_plans": 0,
+        "source_pool_view_bytes": 0,
+        "source_pool_view_bytes_note": "views only; physical source pool accounted by capture registry",
+        "temporary_host_active_bytes": 0,
+        "temporary_host_cap_bytes": 268435456,
+        "temporary_host_peak_bytes": 0
+      },
+      "terminal_gpu_slab": {
+        "active_leases": 0,
+        "active_references": 0,
+        "alignment": 4096,
+        "capacity_bytes": 402653184,
+        "free_blocks": 1,
+        "free_bytes": 402653184,
+        "largest_free_block": 402653184,
+        "peak_used_bytes": 305311744,
+        "persistent_bytes": 0,
+        "persistent_lease_ids": [],
+        "poisoned": false,
+        "pool_id": "564c56c6e6fd4703b3f15c6ee8a4e8c1",
+        "quarantined_bytes": 0,
+        "quarantined_leases": 0,
+        "reservation_rejections": 0,
+        "transient_active_leases": 0,
+        "transient_reserved_bytes": 0,
+        "used_bytes": 0
+      }
+    }
+  ],
+  "debt_definition": "Zero calls of osdi_frontier_debt_lost through rev15_observability to REV15_TRACE=/run/osdi/host-compression.jsonl; terminal serial_publication_debt also zero. This is not zero debt creation.",
+  "named_fallback_definitions": {
+    "osdi_placement_cpu_route_fallback": "Preferred CPU backup route's atomic Host reservation was declined, followed by GPU route; Host census covers this event.",
+    "missing_suffix_dma_mapped_fallback": "Optional layered DMA falls back to mapped access because source_storage/shared_slab/host_pointer_slab was unavailable; residency.jsonl, outside Host census. Zero recorded events, not an all-backend fallback proof.",
+    "rev15_backup_installed.transport": "All 8 actual rank installations report native, with exact raw witnesses in NAMED_FALLBACK_RAW_EVIDENCE.json.",
+    "pack_fallback": "A per-frame metric, not a generic event counter. Full-v2 compact successful phase records do not retain every transport metric; no complete per-frame zero assertion is made."
+  },
+  "generic_fallback": "undefined/unknown: no universal event covering every cache/codec/backend/heuristic fallback",
+  "excluded_from_failure_fallback": [
+    "legal native route",
+    "completed rolling-to-native promotion",
+    "normal FlashInfer CP-to-non-CP state-checkpointing heuristic warning"
+  ],
+  "original_QC_unchanged": true
+}
