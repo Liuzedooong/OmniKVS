@@ -1,0 +1,7 @@
+{
+  "phase": "actual_failure",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/full_v2_formal.py\", line 156, in execute\n    qc(ready_path)\n  File \"/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/full_v2_formal.py\", line 166, in qc\n    subprocess.run([sys.executable, \"-B\", str(HERE / \"qc_full_v2.py\"),\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', '-B', '/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/qc_full_v2.py', '--ready', '/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/bound-v01/READY.json']' returned non-zero exit status 1.\n",
+  "epoch": 1796376770.561195,
+  "owner_for_repair": "GPT-6 Astra max",
+  "automatic_GPU_retry": false
+}

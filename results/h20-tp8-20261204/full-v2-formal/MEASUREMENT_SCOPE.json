@@ -1,0 +1,10 @@
+{
+  "complete_observation": true,
+  "healthy_zero_retraction_run": false,
+  "meets_requested_performance_goals": false,
+  "all_220_requests_retained": true,
+  "no_time_subtraction": true,
+  "baseline_GPU_runs_added": 0,
+  "new_formal_GPU_runs": 1,
+  "automatic_GPU_retry": false
+}

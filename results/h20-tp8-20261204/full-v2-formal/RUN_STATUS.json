@@ -1,0 +1,20 @@
+{
+  "phase": "complete_archived_health_qc_failed",
+  "epoch": 1796378157.4782841,
+  "runtime_complete": true,
+  "runtime_returncode": 0,
+  "holder_restored": true,
+  "archive_payloads_verified": true,
+  "archive_sha256": "ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03",
+  "background_pid": 37545,
+  "background_process_alive": false,
+  "process_observation": "ps -p 37545 returned no process; exit 1",
+  "original_QC_failure_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/RUN_STATUS_QC_FAILURE.json",
+  "health_pass": false,
+  "retractions": 1,
+  "formal_runs_added": 1,
+  "baseline_runs_added": 0,
+  "automatic_GPU_retry": false,
+  "diagnosis_owner": "/root/fix_230_astra_max; local-only",
+  "delivery_result": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/DELIVERY_RESULT.json"
+}

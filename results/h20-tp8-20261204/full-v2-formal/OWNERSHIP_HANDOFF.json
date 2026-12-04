@@ -1,0 +1,63 @@
+{
+  "authority": "/root/fix_230_astra_max by explicit parent authorization",
+  "node": "224",
+  "ownership_transferred": true,
+  "epoch": 1796373451.44416,
+  "from_owner": "/root/fix_230_astra_max",
+  "to_owner": "/root/omnikvs_230_sol_max_20261204",
+  "combined_short_passed": true,
+  "combined_short_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/SHORT_VERIFIED.json",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V07_FULL_V2_MANIFEST.json",
+  "source_local_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v07-full-v2",
+  "source_remote_path": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v07-full-v2",
+  "source_deployment_receipt": "SOURCE_H20_20261204_V07_FULL_V2.json",
+  "local_source_deployment_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/H20_20261204_V07_FULL_V2_DEPLOYED_224.json",
+  "patch_ready_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/PATCH_READY.json",
+  "compiler_seed_lane": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-full-v2-short-v01/pure-short",
+  "observability_contract": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/OBSERVABILITY_CONTRACT.json",
+  "short_command_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-short-v01--full-v2-short-v01/runs/h20-20261204-full-v2-short-v01/pure-short/command.json",
+  "actual_short_host_context": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-short-v01--full-v2-short-v01/runs/h20-20261204-full-v2-short-v01/preflight/preflight.json",
+  "policy_env_keys": [
+    "OSDI_FULL_V2",
+    "OSDI_HOLD_S",
+    "OSDI_MAX_HOLD_S",
+    "OSDI_ROLLING_MAX_EXTRA_S",
+    "OSDI_ROLLING_MAX_OUTPUT_TOKENS",
+    "OSDI_HEAD_MAX_WAIT_S",
+    "OSDI_HEAD_MAX_BYPASSES",
+    "OSDI_TP2_ONE_BLOCKED_HEAD_BYPASS"
+  ],
+  "logical_event_reader": {
+    "module": "full_v2_trace_format",
+    "function": "expand_events",
+    "input_kind": "decoded_json_rows",
+    "files": [
+      "host-compression.jsonl"
+    ],
+    "ack_module": "ack_witnesses",
+    "ack_function": "ack_witnesses"
+  },
+  "compact_log_compatibility_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/ACTUAL_TICKET_COMPACT_CONTRACT.json",
+  "actual_GPU_compact_log_compatibility_receipts": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/SHORT_ACK_AUDIT.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/SHORT_CENSUS.json"
+  ],
+  "short_stage": "n224-full-v2-short-v01",
+  "short_stage_returncode": 0,
+  "holder_restored": true,
+  "baseline_reuse_only": [
+    "raw",
+    "naive",
+    "strong-gg"
+  ],
+  "new_formal_runs": 1,
+  "remaining_actual_faults": [],
+  "short_head_drain_coverage": "not_triggered_in_this_window_CPU_contract_only",
+  "limitations": [
+    "Short is functionality only, not a throughput row.",
+    "18s/3-bypass drain threshold not reached; CPU boundary contract passed; no extra GPU window.",
+    "Short original controller saved no per-PID OS exit query; actual five no-GPU-context samples and restored holder preserved. Formal controller has its own real exit receipt."
+  ],
+  "next": "Sol binds actual sealed source and starts exactly one full220 formal job on224; no more short windows or baseline reruns",
+  "previous_debug_owner_stops_remote_actions": true
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "LOCAL_QC.json.gz",
+    "uncompressed_file": "LOCAL_QC.json",
+    "uncompressed_sha256": "a06c74722cabcafa0c8f37d71918ab864c4d27a396d8db191dd4143f589e6cd7",
+    "sha256": "f0890ff6b76211c23cdef4ddcc8a14550ffef8f8a27cdbe69417c430b393c643",
+    "bytes": 463318
+  },
+  {
+    "file": "logical-four-component-ACK.json.gz",
+    "uncompressed_file": "logical-four-component-ACK.json",
+    "uncompressed_sha256": "12608c9da728038414ce0f47a3e89727383eeef4cd0dda71898c1b34da69166b",
+    "sha256": "cce32436bf9237d46c019d6cf10e6b42fa863f66eb4c5bf721aa37aea2f65936",
+    "bytes": 170681
+  },
+  {
+    "file": "mechanism-and-log-counters.json.gz",
+    "uncompressed_file": "mechanism-and-log-counters.json",
+    "uncompressed_sha256": "30f1e04e4e747fcddae36073625aed7f2547e6a5d3ed2a6c4ba9cb696260b00e",
+    "sha256": "3148668c37e114bb2a964568549ce2d6f7d7a960bd4a2d76398039fff162e55d",
+    "bytes": 3392709
+  }
+]

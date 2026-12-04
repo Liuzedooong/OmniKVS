@@ -1,0 +1,103 @@
+{
+  "phase": "completed_archived_local_health_fault",
+  "generated_epoch": 1796378242.174297,
+  "local_data_complete": true,
+  "runtime_complete": true,
+  "health_pass": false,
+  "retractions": 1,
+  "no_additional_GPU_scheduled": true,
+  "raw_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-final220-v01--full-v2-final220-v01",
+  "raw_archive_sha256": "ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03",
+  "artifact_manifest": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/DELIVERY_RESULT.json",
+      "bytes": 555522,
+      "sha256": "fa6c3457925eef535930cef0bf2f9ec88907ded500d788f45108817c5ee0e744"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/DELIVERY_RESULT.txt",
+      "bytes": 3622,
+      "sha256": "77eceac7bdc7516bda578d3308d19f816640de2ac0da8d76afa9af0e91b322a7"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/LOCAL_QC.json",
+      "bytes": 8268143,
+      "sha256": "a06c74722cabcafa0c8f37d71918ab864c4d27a396d8db191dd4143f589e6cd7"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/full-v2-replay.json",
+      "bytes": 157782,
+      "sha256": "3edcf72794cee724a91c0eddb71ca05cbb9fd78a6cf32789f6225c61e1ca635c"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/mechanism-and-log-counters.json",
+      "bytes": 91050421,
+      "sha256": "30f1e04e4e747fcddae36073625aed7f2547e6a5d3ed2a6c4ba9cb696260b00e"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/logical-four-component-ACK.json",
+      "bytes": 6480005,
+      "sha256": "12608c9da728038414ce0f47a3e89727383eeef4cd0dda71898c1b34da69166b"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/LOCKED_BASELINE_COMPARISON.json",
+      "bytes": 356844,
+      "sha256": "55ba8dd79275b260f7313a0fac0cd654b8f81418902155e1629056551c3aafcd"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/bound-v01/READY.json",
+      "bytes": 3235,
+      "sha256": "de8b37010d33dfc4a2e3c096e978fd26f6db25338e6508f3ed093ef076d531db"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/bound-v01/DELIVERY_STATUS.json",
+      "bytes": 1294,
+      "sha256": "38534f63ae1a058f0c0a207b559aed6cff1bb511c6e6d69c2f0b0045a959b051"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/bound-v01/RANK_EXIT_OBSERVATION.json",
+      "bytes": 1124,
+      "sha256": "b9cc4eaa8ee18f0601470d627792c696033abac9564e59d15284809d7be36267"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/RUN_STATUS.json",
+      "bytes": 921,
+      "sha256": "637520c9fb9c65e72d3c9e9ff30ab26d59870f16e6e0ac7c889791b1d07f1865"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/FULL_V2_RUN.log",
+      "bytes": 3418,
+      "sha256": "234fc5bf86a6161f721a31d80ed7bce3b8eee2a8f2bf4d99eeaaf84ec58bffe7"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/LOCKED_INPUTS_AND_BASELINES.json",
+      "bytes": 27080,
+      "sha256": "52319f5b64e825038dedfc699fec4193c63df236efcecee037818e775905569f"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/RUN_STATUS_QC_FAILURE.json",
+      "bytes": 1155,
+      "sha256": "891f1ae234a262bc9f8d1f79eaa89a039721627f67fa9229e15f4c01a35dce66"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/RUNBOOK.txt",
+      "bytes": 5231,
+      "sha256": "5a886b39c9bd626d8462583ef712727e36d866f64332faac9fe856ad683d6f35"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/build_delivery_report.py",
+      "bytes": 15463,
+      "sha256": "8c278d6ca03acaa73d856118e5d0f8a04362e6bb28ae76b1d183e70cd0c534e7"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/CPU_PREPARE_OBSERVATIONS.json",
+      "bytes": 490804,
+      "sha256": "2b0ca1aa45d7c2a987c4757108356c4770438ca692103a4c73157674383bfac4"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/CONFIGURATION_INDEX.json",
+      "bytes": 56926,
+      "sha256": "78e91b6dc4d786e1875c0e2efc6ed61bc865ee00965d1bf40b6871eb70b32c7f"
+    }
+  ]
+}
