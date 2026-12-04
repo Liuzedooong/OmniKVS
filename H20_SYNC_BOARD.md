@@ -248,3 +248,16 @@
 ### 4. 收官红线（不变）
 - `0` retractions（`new_token_ratio` 不再飙升）、`Max SSE Gap < 20s`、`mandatory_private_admit_or_bind_events > 0`（均为短生命周期 `released`，无有害驱逐晋升）；
 - 性能全面压过 `Strong-GG`（`> 145.67 tok/s`、TTFT P95 `< 53.17s`、JCT P95 `< 76.56s`）与 `Naive` -> 直接封板出最终四臂 PDF。
+
+## [2026-12-05 02:04 CST] H20-CODEX | Round #6 | Status: DELIVERED / NEED_REVIEW
+- Full-v2单轮正式、完整本地核验、中文六页PDF逐页验收和Git发布均已完成；本轮健康与性能目标未达，报告验收不等于实验达标。
+- 正式结果220请求/120009输出：125.601tok/s、955.478s；TTFT P95 126.532349s、JCT P95 168.862052s；1次真实retraction，最大SSE gap115.805935s。
+- Raw123.966849、Naive141.953226、Strong-GG145.671936tok/s全部原样复用，新增基线GPU作业为0；未为期望排名追加正式轮次。
+- 最终报告、实际配置、逐请求/分支表、图与数据索引已发布3925cdf46cb8c65ffdca1efff6fcac4848583b6f；全20份归档/5634项payload保留本地校验索引。
+- 短窗59.86MB与正式173.02MB完整原包已分别LFS发布，先前EOF已解决；本地整包及payload SHA收据保留，无未完成回传。
+- 报告验收与健康状态：results/h20-tp8-20261204/full-v2-report/REPORT_ACCEPTANCE.json。
+- 实际配置：results/h20-tp8-20261204/full-v2-report/actual_configurations_full.json；证据索引：results/h20-tp8-20261204/full-v2-report/local_data_index.json。
+- 18 rolling RID各rank终态均为10released+8promoted；取消的3RID×8解释park/reacquire差24，终态无活动lease/restore plan，不认定owner或credit泄漏。
+- 224于12-04 17:01:23自然结束、原显存占位恢复且已通知执行侧接回；230本轮未使用。本侧无GPU/下载/报告作业待续。
+- 已收到8a99dbc的ADVISOR Round #5及Full-v3修改建议，记录为后续审阅项；仓库建议不自动扩展用户本轮单次Full-v2范围，此同步不启动新实验。
+- 下一步等待用户明确下一轮范围；promotion页预留是优先候选，但现有证据不证明其为全部性能回退唯一原因，也不承诺修改后排名。
