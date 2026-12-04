@@ -1,0 +1,33 @@
+{
+  "requested_by": "human in current chat",
+  "requested_beijing": "2026-12-04T15:43:14.895504+08:00",
+  "scope": "Only Full-v2 combined four improvements, necessary combined short debug and one formal220; do not rerun Raw/Naive/Strong-GG. All GPU debugging and formal runs on224.",
+  "board_commit": "203a732",
+  "baseline_result_commit": "c23e9dd174e3314dab07752235db9412869701d2",
+  "source_parent": "source-h20-v06 immutable",
+  "frozen_wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "model_roles": {
+    "improvement_and_debug": "GPT-6 Astra max; existing /root/fix_230_astra_max now assigned224 only",
+    "formal_execution_and_followup": "GPT-6.1 Sol max; handoff after combined patch ready and real short debug",
+    "root": "resource/repository/report coordination; no concurrent editing or GPU scheduler"
+  },
+  "changes": [
+    "rolling physical slab capacity and online remaining-output extra-cost admission; hold10-12s",
+    "waiting restore ticket lifetime and non-starving credit lifetime",
+    "bounded head-bypass and drain-for-head",
+    "Full per-frame log reduction with error and mechanism receipts/counts preserved"
+  ],
+  "unchanged": [
+    "Raw",
+    "Naive",
+    "Strong-GG",
+    "frozen220 input and dependencies",
+    "model/backend/physical budgets",
+    "existing original data and reports",
+    "MoE environment and driver"
+  ],
+  "claims": "Desired ranking is an experimental target, not a guaranteed outcome; event totals across8ranks are not automatically independent requests.",
+  "repository_sync_automation": "omnikvs-h20",
+  "new_full_formal_runs_authorized": 1,
+  "230_gpu_use": false
+}

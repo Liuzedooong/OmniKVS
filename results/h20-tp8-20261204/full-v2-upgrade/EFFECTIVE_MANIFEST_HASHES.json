@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "base": {
+      "file": "raw-base-effective.json",
+      "sha256": "9145c990359b1a6b8021f67b7c090ca3e1e98fe158692ca260672ae02e6bccdb",
+      "bytes": 924784
+    },
+    "candidate": {
+      "file": "raw-candidate-effective.json",
+      "sha256": "9145c990359b1a6b8021f67b7c090ca3e1e98fe158692ca260672ae02e6bccdb",
+      "bytes": 924784
+    }
+  },
+  "naive": {
+    "base": {
+      "file": "naive-base-effective.json",
+      "sha256": "e45a4573b008dd96fdf41e4e4955a259762cfac2adf54b533452fdea2435adf5",
+      "bytes": 925120
+    },
+    "candidate": {
+      "file": "naive-candidate-effective.json",
+      "sha256": "e45a4573b008dd96fdf41e4e4955a259762cfac2adf54b533452fdea2435adf5",
+      "bytes": 925120
+    }
+  },
+  "strong-gg": {
+    "base": {
+      "file": "strong-gg-base-effective.json",
+      "sha256": "3cbcd5266948ce172a53a1dd98cb0143ddf75a83cdc8686d788800af2e5494f2",
+      "bytes": 924420
+    },
+    "candidate": {
+      "file": "strong-gg-candidate-effective.json",
+      "sha256": "3cbcd5266948ce172a53a1dd98cb0143ddf75a83cdc8686d788800af2e5494f2",
+      "bytes": 924420
+    }
+  }
+}

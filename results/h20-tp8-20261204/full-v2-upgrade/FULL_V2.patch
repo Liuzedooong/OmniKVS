@@ -1,0 +1,650 @@
+--- a/ack_witnesses.py
++++ b/ack_witnesses.py
+@@ -5,6 +5,7 @@
+ """
+ from collections import Counter, defaultdict
+ from math import isfinite
++from full_v2_trace_format import expand_events
+ 
+ FRAME_PHASES = ('rev15_frame_enqueued', 'rev15_frame_captured', 'rev15_frame_sealed')
+ BOUNDARIES = ('rev9_backup_submitted', 'osdi_placement_ticket_owners',
+@@ -32,7 +33,7 @@
+     def owner_key(row):
+         return (row['action_attempt_id'], row['intent_id'], row['node_id'], row['route'])
+ 
+-    for row in events:
++    for row in expand_events(events):
+         event = row.get('event')
+         if event not in (*FRAME_PHASES, *BOUNDARIES, 'rev15_native_write_ack', 'rev15_tp2_final_ready_registration'):
+             continue
+--- a/assemble.py
++++ b/assemble.py
+@@ -109,8 +109,12 @@
+                        OSDI_STRICT_PARTIAL_NATIVE_PAGES="0", OSDI_ONLINE_COHORT_RULE="off",
+                        OSDI_TP8_INDEPENDENT_REFERENCE="1")
+     if arm == "full":
+-        env.update(OSDI_SLAB_ROLLING_MAX_TOKENS="16384", OSDI_BACKFILL_NS="16000000000",
+-                   OSDI_HOLD_S="25", OSDI_MAX_HOLD_S="25", OSDI_ROLLING_MAX_STEP_RATIO="2.5")
++        env.pop("OSDI_SLAB_ROLLING_MAX_TOKENS", None)
++        env.pop("OSDI_ROLLING_MAX_STEP_RATIO", None)
++        env.update(OSDI_FULL_V2="1", OSDI_BACKFILL_NS="16000000000",
++                   OSDI_HOLD_S="12", OSDI_MAX_HOLD_S="12",
++                   OSDI_ROLLING_MAX_EXTRA_S="10", OSDI_ROLLING_MAX_OUTPUT_TOKENS="384",
++                   OSDI_HEAD_MAX_WAIT_S="18", OSDI_HEAD_MAX_BYPASSES="3")
+     if arm in {"full", "strong-gg"}:
+         env.update(OSDI_PLACEMENT_OBSERVATION="timing", OSDI_H20_TIMING_DIR=RUN,
+                    OSDI_H20_STORAGE_DIAGNOSTIC="1")
+--- a/backend_integration.py
++++ b/backend_integration.py
+@@ -43,6 +43,19 @@
+     ]
+     if arm in {"full", "strong-gg"}:
+         edits.append((launch / "bench/observability/sitecustomize.py", h20_tuning.patch_observer_entrypoint))
++    if arm == "full":
++        import full_v2_patches as v2
++        edits += [
++            (launch / "ceiling_guard.py", v2.patch_ceiling),
++            (site / "managers/scheduler.py", v2.patch_scheduler),
++            (work / "rev15/backend-a3/experimental/rev9_async_host.py", v2.patch_rev9_restore),
++            (launch / "tp2-storage/rev9_async_host.py", v2.patch_rev9_restore),
++            (work / "rev15/backend-a3/experimental/rev15_restore.py", v2.patch_rev15_restore),
++            (launch / "tp2-storage/rev15_restore.py", v2.patch_rev15_restore),
++            (work / "rev15/backend-a3/experimental/rev3_host_compressed_pool.py", v2.patch_host_trace),
++            (work / "rev15/backend-a3/experimental/rev15_observability.py", v2.patch_observability_trace),
++            (launch / "tp2-storage/rev15_observability.py", v2.patch_observability_trace),
++        ]
+     hashes = []
+     for path, patcher in edits:
+         old = path.read_text()
+@@ -58,6 +71,15 @@
+         shutil.copyfile(REF / name, target / name)
+     for name in ("h20_rolling_policy.py", "h20_timing.py"):
+         shutil.copyfile(HERE / name, target / name)
++    if arm == "full":
++        path = target / "h20_rolling_policy.py"
++        old = path.read_text()
++        new = v2.patch_price_receipt(old)
++        compile(new, str(path), "exec")
++        path.write_text(new)
++        hashes.append(dict(path=str(path.relative_to(work)), patcher="full_v2_patches.patch_price_receipt",
++                           before_sha256=hashlib.sha256(old.encode()).hexdigest(),
++                           after_sha256=hashlib.sha256(new.encode()).hexdigest()))
+     record = dict(reference="9b217487fc04cf9a29483b43e504471738a21c23", arm=arm,
+                   patches=hashes, helpers={f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+                                           for f in target.iterdir()},
+--- a/full_v2_patches.py
++++ b/full_v2_patches.py
+@@ -0,0 +1,227 @@
++"""Full-only materialization edits after the frozen FA3/reference transforms."""
++import ast
++
++
++def replace(source, old, new):
++    if source.count(old) != 1:
++        raise ValueError("Full-v2 source anchor mismatch: " + repr(old[:100]))
++    return source.replace(old, new)
++
++
++def function(source, name, replacement):
++    matches = [node for node in ast.parse(source).body
++               if isinstance(node, ast.FunctionDef) and node.name == name]
++    if len(matches) != 1:
++        raise ValueError("Full-v2 function anchor mismatch: " + name)
++    node = matches[0]
++    lines = source.splitlines(keepends=True)
++    lines[node.lineno-1:node.end_lineno] = [replacement.rstrip() + "\n"]
++    return "".join(lines)
++
++
++def patch_ceiling(source):
++    source = function(source, "slab_rolling_max_tokens", '''def slab_rolling_max_tokens():
++    """Physical Q4 frame bound; the actual allocator still proves scratch fit."""
++    from missing_suffix.geometry import FRAME_BYTES, GG_SLAB_BYTES, PAGE
++    from full_v2_runtime import physical_slab_cap
++    return physical_slab_cap(GG_SLAB_BYTES, FRAME_BYTES, PAGE)
++''')
++    source = function(source, "allow_rolling_shape", '''def allow_rolling_shape(adder, req, shape, emit):
++    """Use only the online output allowance and the actually loaded prices."""
++    import full_tp
++    from full_v2_runtime import rolling_fit
++    cap = slab_rolling_max_tokens()
++    allowed, detail = rolling_fit(req, shape, cap, WAIT_PRICES)
++    if full_tp.unanimous("ceiling_slab_rolling_fit", full_tp.request(req), allowed):
++        stamp = (req.cache_request_handle, shape.head, shape.missing,
++                 detail["remaining_output_tokens"])
++        if getattr(req, "_full_v2_rolling_fit_receipt", None) != stamp:
++            req._full_v2_rolling_fit_receipt = stamp
++            emit("full_v2_rolling_shape_eligible", rid=req.rid,
++                 head_tokens=shape.head, missing_tokens=shape.missing,
++                 cap_tokens=cap, **detail)
++        return True
++    reason = detail.pop("reason")
++    reject_once(req, "full_v2_" + reason, emit, head_tokens=shape.head,
++                missing_tokens=shape.missing, cap_tokens=cap, **detail)
++    return False
++''')
++    # The old measured-cadence extension could extend HOLD to 90 s. The new
++    # user-requested 12 s bound applies to that same live forecast as well.
++    return replace(source, "    maximum_ns = opened + 90_000_000_000\n",
++                   "    maximum_ns = deadline_ns\n")
++
++
++def patch_price_receipt(source):
++    return function(source, "live_receipt", '''def live_receipt():
++    import ceiling_guard
++    import rolling_capacity_cost as cost
++    from missing_suffix.geometry import FRAME_BYTES, GG_SLAB_BYTES, PAGE
++    prices = cost._prices
++    path = Path(cost._path) if cost._path else None
++    raw = path.read_bytes() if path is not None else None
++    if raw is not None and json.loads(raw) != prices:
++        raise ValueError("loaded wait price object differs from its current file")
++    cap = ceiling_guard.slab_rolling_max_tokens()
++    return dict(source_path=str(path) if path else None,
++                sha256=sha256(raw).hexdigest() if raw is not None else None,
++                loaded=prices is not None, coefficients=prices,
++                rolling_policy="full_v2_physical_slab_online_remaining_cost",
++                rolling_cap_tokens=cap, hard_cap_tokens=None,
++                extra_step_ratio_limit=None, extra_step_ratio_at_cap=None,
++                slab_bytes=GG_SLAB_BYTES, resident_fraction_numerator=7,
++                resident_fraction_denominator=10, q4_frame_bytes=FRAME_BYTES,
++                page_tokens=PAGE,
++                max_remaining_output_tokens=int(os.environ["OSDI_ROLLING_MAX_OUTPUT_TOKENS"]),
++                max_extra_s=float(os.environ["OSDI_ROLLING_MAX_EXTRA_S"]),
++                backfill_ns=ceiling_guard.BACKFILL_NS,
++                head_max_wait_s=float(os.environ["OSDI_HEAD_MAX_WAIT_S"]),
++                head_max_admitted_bypasses=int(os.environ["OSDI_HEAD_MAX_BYPASSES"]),
++                hold_s=ceiling_guard.HOLD_S, max_hold_s=cost.MAX_HOLD_S)
++''')
++
++
++def patch_scheduler(source):
++    source = replace(source, "            self.tree_cache.check_hicache_events()\n",
++        '''            from full_v2_runtime import sync_waiters
++            sync_waiters(self)
++            self.tree_cache.check_hicache_events()
++            from full_v2_trace import flush as flush_full_v2_trace
++            flush_full_v2_trace()
++''')
++    source = replace(source,
++        '''        tp2_head_before_deadline = True
++        tp2_shadow_steps = 0
++''',
++        '''        from full_v2_runtime import head_state, head_allows_backfill, record_head_drain, record_backfill
++        state = head_state(self, tp2_head, now)
++        if enable_tp2_bypass and tp2_head is not None:
++            fair = tp2_unanimous(self.tree_cache, "full_v2_head_scan_budget",
++                (tp2_head.rid, tp2_head_handle.attempt_id, state["bypasses"]),
++                head_allows_backfill(self, tp2_head, now))
++            if not fair:
++                timing = self._osdi_prefetch_timing
++                record_head_drain(self, tp2_head, timing.emit if timing is not None else None, now)
++        tp2_head_before_deadline = True
++        tp2_shadow_steps = 0
++''')
++    source = replace(source,
++        '''        for timing_position, req in enumerate(self.waiting_queue):
++            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
++''',
++        '''        for timing_position, req in enumerate(self.waiting_queue):
++            if enable_tp2_bypass and timing_position >= 1 and tp2_head not in adder.can_run_list:
++                state = head_state(self, tp2_head, now)
++                fair = tp2_unanimous(self.tree_cache, "full_v2_head_backfill_budget",
++                    (tp2_head.rid, tp2_head_handle.attempt_id, state["bypasses"]),
++                    head_allows_backfill(self, tp2_head, time.monotonic_ns()))
++                if not fair:
++                    timing = self._osdi_prefetch_timing
++                    record_head_drain(self, tp2_head, timing.emit if timing is not None else None)
++                    break
++            if enable_tp2_bypass and timing_position == 1 and tp2_head not in adder.can_run_list:
++''')
++    source = replace(source,
++        "                can_try = (timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active\n",
++        "                can_try = (head_allows_backfill(self, tp2_head, time.monotonic_ns())\n"
++        "                           and timing_position + 1 < len(self.waiting_queue) and not _osdi_chunked_active\n")
++    source = replace(source,
++        '''            if tp2_bypass and req in adder.can_run_list and self._osdi_prefetch_timing is not None:
++''',
++        '''            if (enable_tp2_bypass and timing_position > 0
++                    and tp2_head not in adder.can_run_list and req in adder.can_run_list):
++                timing = self._osdi_prefetch_timing
++                record_backfill(self, tp2_head, req, timing.emit if timing is not None else None)
++            if tp2_bypass and req in adder.can_run_list and self._osdi_prefetch_timing is not None:
++''')
++    # Keep head wake-ups on real native capacity/write ACK progress when the
++    # fairness budget ends. New follower arrivals alone cannot reopen a drain.
++    source = replace(source,
++        '''                    before_deadline = (
++                        time.monotonic_ns() - self._osdi_tp2_backfill_head_since < ceiling_guard.BACKFILL_NS
++                        or ceiling_guard.head_shadow_steps(
++                            head, running_batch, self.token_to_kv_pool_allocator,
++                            self.new_token_ratio_tracker.current) > 0
++                    )
++''',
++        '''                    from full_v2_runtime import head_allows_backfill
++                    before_deadline = head_allows_backfill(self, head)
++''')
++    return replace(source,
++        "                if (tp2_active(self.tree_cache) and not enable_tp2_bypass\n",
++        "                if (tp2_active(self.tree_cache) and (not enable_tp2_bypass or\n"
++        "                        not head_allows_backfill(self, tp2_head, time.monotonic_ns()))\n")
++
++
++def patch_rev9_restore(source):
++    return replace(source,
++        '''        for key, ticket in tuple(self.pending.items()):
++            if now - ticket.touched_at > 1.0 and ticket.future.done():
++                del self.pending[key]
++                self.release(tree, ticket)
++                trace(event="rev9_restore_abandoned", rid=key[0],
++                      cancelled=ticket.touched_at == float("-inf"))
++''',
++        '''        from full_v2_runtime import pending_release_reason, park_completed
++        for key, ticket in tuple(self.pending.items()):
++            reason = pending_release_reason(self, ticket)
++            if reason is None:
++                park_completed(self, ticket, trace)
++                continue
++            if ticket.future.done():
++                del self.pending[key]
++                self.release(tree, ticket)
++                trace(event="rev9_restore_abandoned", rid=key[0], reason=reason,
++                      cancelled=ticket.touched_at == float("-inf"),
++                      attempt_id=key[3].attempt_id)
++''')
++
++
++def patch_rev15_restore(source):
++    source = replace(source,
++        "            frames=self.collect(tree,anchor);key=(req.rid,anchor,tuple(frames),handle)\n",
++        '''            frames=self.collect(tree,anchor);key=(req.rid,anchor,tuple(frames),handle)
++            from full_v2_runtime import retire_changed_prefix, charged_tickets, match_signature, reacquire_credit
++            retire_changed_prefix(self, tree, handle, key, v9.trace)
++''')
++    source = replace(source,
++        "                live=len(self.pending)+len(self.active)+sum(len(tickets) for _,_,tickets,_ in self.inflight)\n",
++        "                live=charged_tickets(self)\n")
++    source = replace(source,
++        "                ticket.osdi_oversized=oversized\n",
++        "                ticket.osdi_oversized=oversized\n"
++        "                ticket.full_v2_charge=charge\n")
++    return replace(source,
++        "            ticket.touched_at=time.monotonic()\n",
++        '''            ticket.full_v2_match=match_signature(req)
++            if not reacquire_credit(self,ticket,gpu_credit_bytes,v9.RESTORE_CREDITS,v9.trace):
++                return ticket,1
++            ticket.touched_at=time.monotonic()
++''')
++
++
++def patch_host_trace(source):
++    return replace(source, "    if not _TRACE:\n        return\n",
++        '''    if not _TRACE:
++        return
++    from full_v2_trace import record
++    if not record(row.get("event"), row, "rev3_host_compressed_pool"):
++        return
++''')
++
++
++def patch_observability_trace(source):
++    source = replace(source,
++        "    if not path:return\n    from tp2_storage import rank\n",
++        '''    if not path:return
++    from full_v2_trace import record
++    if not record(event, kwargs, "rev15_observability"):
++        return
++    from tp2_storage import rank
++''')
++    return replace(source,
++        "        row=snapshot(tree,mode)\n",
++        '''        row=snapshot(tree,mode)
++        from full_v2_trace import flush
++        flush(force=True, reason="quiescence_snapshot")
++''')
+--- a/full_v2_trace_format.py
++++ b/full_v2_trace_format.py
+@@ -0,0 +1,34 @@
++"""Compact storage of the exact fields consumed by the unchanged ACK audit."""
++EVENT = "full_v2_frame_phase_batch"
++SCHEMA = 1
++PHASES = ("rev15_frame_enqueued", "rev15_frame_captured", "rev15_frame_sealed")
++OWNER_FIELDS = ("action_attempt_id", "intent_id", "node_id", "route", "component",
++                "raw_bytes", "staging_bytes")
++
++
++def expand_events(events):
++    for row in events:
++        if row.get("event") != EVENT:
++            yield row
++            continue
++        if row.get("schema") != SCHEMA:
++            raise ValueError("unknown Full-v2 frame phase schema")
++        count = 0
++        for key, generation, phases in row["frames"]:
++            for phase, owner, stamp in phases:
++                if type(phase) is not int or not 0 <= phase < len(PHASES):
++                    raise ValueError("invalid compact frame phase")
++                if type(owner) is not int or not 0 <= owner < len(row["owners"]):
++                    raise ValueError("invalid compact frame owner")
++                values = row["owners"][owner]
++                if len(values) != len(OWNER_FIELDS):
++                    raise ValueError("invalid compact frame identity width")
++                result = dict(event=PHASES[phase], pid=row["pid"], time_unix=stamp,
++                              sequence=row["sequence"], frame_key=key,
++                              frame_generation=generation, **dict(zip(OWNER_FIELDS, values)))
++                if "tp_rank" in row:
++                    result["tp_rank"] = row["tp_rank"]
++                yield result
++                count += 1
++        if count != row["phase_records"]:
++            raise ValueError("compact frame phase count mismatch")
+--- a/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
+@@ -0,0 +1,162 @@
++"""Full-only online limits and completed restore-ticket lifecycle.
++
++No CUDA call or tree mutation is introduced here. A parked ticket retains its
++verified Host plan/pin; it must reacquire the original GPU credit before use.
++"""
++from math import isfinite
++import os
++import time
++
++
++def physical_slab_cap(slab_bytes, frame_bytes, page):
++    if min(slab_bytes, frame_bytes, page) <= 0:
++        raise ValueError("invalid resident frame geometry")
++    return ((slab_bytes * 7 // 10) // (2 * frame_bytes)) * page
++
++
++def rolling_fit(req, shape, cap, prices):
++    remaining = max(0, req.sampling_params.max_new_tokens - len(req.output_ids))
++    max_output = int(os.environ.get("OSDI_ROLLING_MAX_OUTPUT_TOKENS", "384"))
++    max_extra = float(os.environ.get("OSDI_ROLLING_MAX_EXTRA_S", "10"))
++    if max_output <= 0 or not isfinite(max_extra) or max_extra <= 0:
++        raise ValueError("invalid Full-v2 online rolling limits")
++    price = None if prices is None else prices["mapped_extra_s_per_token"]
++    known = price is not None and isfinite(price) and price > 0
++    extra = remaining * shape.missing * price if known else None
++    allowed = bool(known and shape.missing <= cap and remaining <= max_output and extra <= max_extra)
++    reason = ("eligible" if allowed else "missing_loaded_price" if not known else
++              "physical_slab_capacity" if shape.missing > cap else
++              "remaining_output_limit" if remaining > max_output else "extra_decode_time_limit")
++    return allowed, dict(reason=reason, remaining_output_tokens=remaining,
++                         max_remaining_output_tokens=max_output,
++                         mapped_extra_s_per_token=price, estimated_extra_s=extra,
++                         max_extra_s=max_extra, physical_slab_cap_tokens=cap)
++
++
++def match_signature(req):
++    return (req.cache_request_handle, req.best_match_node, req.last_node,
++            len(req.prefix_indices), req.host_hit_length)
++
++
++def sync_waiters(scheduler):
++    cc = getattr(scheduler.tree_cache, "cache_controller", None)
++    engine = getattr(cc, "l2_transfer_engine", None)
++    restore = getattr(engine, "rev9_restore", None)
++    if restore is None:
++        return
++    requests = list(scheduler.waiting_queue)
++    chunked = getattr(scheduler, "chunked_req", None)
++    if chunked is not None:
++        requests.append(chunked)
++    restore._full_v2_waiters = {
++        req.cache_request_handle: req for req in requests
++        if req.cache_request_handle is not None and not req.finished()
++    }
++
++
++def pending_release_reason(restore, ticket):
++    if ticket.touched_at == float("-inf"):
++        return getattr(ticket, "full_v2_cancel_reason", "cancelled")
++    waiters = getattr(restore, "_full_v2_waiters", None)
++    if waiters is None:
++        raise RuntimeError("Full-v2 restore lacks current scheduler waiting ownership")
++    handle = ticket.key[3]
++    req = waiters.get(handle)
++    if req is None or req.finished():
++        return "left_waiting_queue"
++    if match_signature(req) != ticket.full_v2_match:
++        return "request_prefix_changed"
++    return None
++
++
++def charged_tickets(restore):
++    return (sum(ticket.bytes > 0 for ticket in restore.pending.values())
++            + len(restore.active)
++            + sum(len(tickets) for _, _, tickets, _ in restore.inflight))
++
++
++def park_completed(restore, ticket, emit):
++    if not ticket.future.done() or ticket.bytes == 0:
++        return
++    # future.done proves the preparation worker no longer uses its transient
++    # GPU admission reservation. Host pins and CRC-bound leases stay owned.
++    charge = ticket.bytes
++    if charge != ticket.full_v2_charge or restore.used < charge:
++        raise RuntimeError("Full-v2 restore credit accounting mismatch")
++    ticket.bytes = 0
++    restore.used -= charge
++    emit(event="full_v2_restore_credit_parked", rid=ticket.key[0],
++         attempt_id=ticket.key[3].attempt_id, anchor=ticket.anchor,
++         released_credit_bytes=charge, used_credit_bytes=restore.used,
++         host_pin_retained=True, preparation_future_retained=True)
++
++
++def reacquire_credit(restore, ticket, credit_limit, ticket_limit, emit):
++    if ticket.bytes:
++        return True
++    charge = ticket.full_v2_charge
++    if charged_tickets(restore) >= ticket_limit or restore.used + charge > credit_limit:
++        emit(event="rev15_restore_deferred", rid=ticket.key[0],
++             reason="parked_ticket_gpu_credit", bytes=charge)
++        return False
++    ticket.bytes = charge
++    restore.used += charge
++    restore.peak = max(restore.peak, restore.used)
++    emit(event="full_v2_restore_credit_reacquired", rid=ticket.key[0],
++         attempt_id=ticket.key[3].attempt_id, anchor=ticket.anchor,
++         reserved_credit_bytes=charge, used_credit_bytes=restore.used,
++         credit_cap_bytes=credit_limit, ticket_cap=ticket_limit)
++    return True
++
++
++def retire_changed_prefix(restore, tree, handle, current_key, emit):
++    # A fresh native collection has proven a new source identity. The old job
++    # may still read Host memory, so its pin is released only after completion.
++    for key, ticket in tuple(restore.pending.items()):
++        if key[3] == handle and key != current_key:
++            ticket.touched_at = float("-inf")
++            ticket.full_v2_cancel_reason = "fresh_source_identity_changed"
++            if ticket.future.done():
++                del restore.pending[key]
++                restore.release(tree, ticket)
++                emit(event="rev9_restore_abandoned", rid=key[0], cancelled=True,
++                     reason=ticket.full_v2_cancel_reason, attempt_id=handle.attempt_id)
++
++
++def head_state(scheduler, head, now=None):
++    now = time.monotonic_ns() if now is None else now
++    handle = None if head is None else head.cache_request_handle
++    state = getattr(scheduler, "_full_v2_head_state", None)
++    if state is None or state["handle"] != handle:
++        state = {"handle": handle, "since_ns": now, "bypasses": 0, "draining": False}
++        scheduler._full_v2_head_state = state
++    return state
++
++
++def head_allows_backfill(scheduler, head, now=None):
++    now = time.monotonic_ns() if now is None else now
++    state = head_state(scheduler, head, now)
++    wait_s = float(os.environ.get("OSDI_HEAD_MAX_WAIT_S", "18"))
++    bypasses = int(os.environ.get("OSDI_HEAD_MAX_BYPASSES", "3"))
++    if not 15 <= wait_s <= 20 or not 2 <= bypasses <= 3:
++        raise ValueError("Full-v2 head fairness configuration outside requested bounds")
++    return (not state["draining"] and now - state["since_ns"] < wait_s * 1e9
++            and state["bypasses"] < bypasses)
++
++
++def record_head_drain(scheduler, head, emit, now=None):
++    now = time.monotonic_ns() if now is None else now
++    state = head_state(scheduler, head, now)
++    if not state["draining"]:
++        state["draining"] = True
++        if emit is not None:
++            emit(head, "full_v2_drain_for_head", waited_s=(now-state["since_ns"])/1e9,
++                 admitted_bypasses=state["bypasses"])
++
++
++def record_backfill(scheduler, head, req, emit, now=None):
++    state = head_state(scheduler, head, now)
++    state["bypasses"] += 1
++    if emit is not None:
++        emit(req, "full_v2_backfill_counted", queue_head=head.rid,
++             admitted_bypasses=state["bypasses"])
+--- a/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
+@@ -0,0 +1,141 @@
++"""Full-only exact event census; aggregate four successful per-frame records.
++
++Error, restore, credit, Host/SSD and rolling records are never filtered.
++Counts describe calls to the two named Host trace writers, not residency logs.
++"""
++import atexit
++from collections import Counter
++import json
++import os
++from pathlib import Path
++from threading import Lock
++import time
++from full_v2_trace_format import EVENT, SCHEMA, PHASES, OWNER_FIELDS
++
++AGGREGATED = frozenset(("rev15_frame_enqueued", "rev15_frame_captured",
++                       "rev15_cpu_job_submitted", "rev15_frame_sealed"))
++NUMERIC = ("raw_bytes", "staging_bytes", "raw_freed_bytes", "codec_s", "crc_s", "verify_crc_s")
++_LOCK = Lock()
++_COUNTS = Counter()
++_PHASES = {}
++_SOURCES = set()
++_LAST = 0
++_LAST_EVENT = None
++_WRITES = 0
++_WRITE_ERRORS = 0
++_FRAME_BATCHES = {}
++_COMPACT_WRITTEN = 0
++
++
++def _write_frame_batches_locked(path, sequences=None):
++    global _WRITE_ERRORS, _COMPACT_WRITTEN
++    selected = tuple(_FRAME_BATCHES) if sequences is None else sequences
++    for sequence in selected:
++        batch = _FRAME_BATCHES.get(sequence)
++        if not batch:
++            continue
++        row = dict(event=EVENT, schema=SCHEMA, pid=batch["pid"], time_unix=time.time(),
++                   sequence=sequence, owners=batch["owners"],
++                   phase_records=batch["count"],
++                   frames=[[list(key), generation, phases]
++                           for (key, generation), phases in batch["frames"].items()])
++        data = (json.dumps(row, separators=(",", ":"), allow_nan=False)+"\n").encode()
++        try:
++            fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY | os.O_CLOEXEC, 0o644)
++            try:
++                if os.write(fd, data) != len(data):
++                    raise OSError("incomplete Full-v2 frame phase append")
++            finally:
++                os.close(fd)
++        except OSError:
++            _WRITE_ERRORS += 1
++            continue
++        _COMPACT_WRITTEN += batch["count"]
++        del _FRAME_BATCHES[sequence]
++
++
++def record(event, fields, source):
++    global _LAST_EVENT
++    aggregate = event in AGGREGATED
++    # A failure must remain a raw record even if a caller mistakenly uses a
++    # normally successful phase name. Its occurrence still enters the census.
++    if fields.get("error") is not None or fields.get("failed"):
++        aggregate = False
++    if event in PHASES and not all(name in fields for name in
++            (*OWNER_FIELDS, "sequence", "frame_key", "frame_generation")):
++        aggregate = False
++    now = time.monotonic_ns()
++    wall = fields.get("time_unix", time.time())
++    with _LOCK:
++        _COUNTS[event] += 1
++        _SOURCES.add(source)
++        _LAST_EVENT = now
++        if aggregate:
++            key = (event, str(fields.get("component")), str(fields.get("representation")))
++            item = _PHASES.setdefault(key, {"count": 0, "first_ns": now, "last_ns": now,
++                                           "first_sequence": fields.get("sequence"),
++                                           "last_sequence": fields.get("sequence"),
++                                           "sums": {}, "numeric_samples": {}})
++            item["count"] += 1
++            item["last_ns"] = now
++            item["last_sequence"] = fields.get("sequence")
++            for name in NUMERIC:
++                value = fields.get(name)
++                if type(value) in (int, float):
++                    item["sums"][name] = item["sums"].get(name, 0) + value
++                    item["numeric_samples"][name] = item["numeric_samples"].get(name, 0) + 1
++            if event in PHASES:
++                batch = _FRAME_BATCHES.setdefault(fields["sequence"],
++                    {"owners": [], "owner_index": {}, "frames": {}, "count": 0,
++                     "pid": fields.get("pid", os.getpid())})
++                identity = tuple(fields[name] for name in OWNER_FIELDS)
++                if identity not in batch["owner_index"]:
++                    batch["owner_index"][identity] = len(batch["owners"])
++                    batch["owners"].append(identity)
++                key = (tuple(fields["frame_key"]), fields["frame_generation"])
++                batch["frames"].setdefault(key, []).append(
++                    (PHASES.index(event), batch["owner_index"][identity], wall))
++                batch["count"] += 1
++        if event == "rev15_ticket_seal_complete":
++            _write_frame_batches_locked(os.environ["REV15_TRACE"], (fields["sequence"],))
++    return not aggregate
++
++
++def flush(*, force=False, reason="scheduler_tick", final_exit=False):
++    global _LAST, _WRITES, _WRITE_ERRORS
++    path = os.environ.get("REV15_TRACE")
++    if not path:
++        return
++    now = time.monotonic_ns()
++    if not force and now - _LAST < 5_000_000_000:
++        return
++    with _LOCK:
++        if not _COUNTS:
++            return
++        _write_frame_batches_locked(path)
++        row = {"schema": "full_v2_host_trace_census_v1", "pid": os.getpid(),
++               "monotonic_ns": now, "last_event_monotonic_ns": _LAST_EVENT,
++               "reason": reason, "final_exit": final_exit,
++               "scope": sorted(_SOURCES), "event_counts": dict(_COUNTS),
++               "aggregated_event_names": sorted(AGGREGATED),
++               "aggregated_record_count": sum(item["count"] for item in _PHASES.values()),
++               "phases": [{"event": key[0], "component": key[1], "representation": key[2], **value}
++                          for key, value in sorted(_PHASES.items())],
++               "successful_snapshot_writes_before_this": _WRITES}
++        row.update(compact_phase_records_written=_COMPACT_WRITTEN,
++                   compact_phase_records_pending=sum(batch["count"] for batch in _FRAME_BATCHES.values()),
++                   write_errors=_WRITE_ERRORS,
++                   compact_ack_phase_fields_preserved=True)
++    target = Path(path).parent / f"full-v2-summary-{os.getpid()}.json"
++    temporary = target.with_suffix(".json.tmp")
++    try:
++        temporary.write_text(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
++        temporary.replace(target)
++    except OSError:
++        _WRITE_ERRORS += 1
++        return
++    _WRITES += 1
++    _LAST = now
++
++
++atexit.register(lambda: flush(force=True, reason="python_exit", final_exit=True))

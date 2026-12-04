@@ -1,0 +1,2709 @@
+{
+  "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-final220-v01--full-final220-v01/runs/h20-20261204-final220-v01/full-replay/host-compression.jsonl",
+  "sha256": "2b5d0f3252c2a199281754a23635602c878d50326b3911455116f52576832224",
+  "bytes": 1043570428,
+  "events": [
+    {
+      "event": "rev15_frame_enqueued",
+      "count": 505680,
+      "bytes": 318525726
+    },
+    {
+      "event": "rev15_frame_sealed",
+      "count": 505680,
+      "bytes": 211104952
+    },
+    {
+      "event": "rev15_frame_captured",
+      "count": 505680,
+      "bytes": 179375440
+    },
+    {
+      "event": "rev15_cpu_job_submitted",
+      "count": 505680,
+      "bytes": 166491945
+    },
+    {
+      "event": "host_pool_observation",
+      "count": 6500,
+      "bytes": 65563723
+    },
+    {
+      "event": "osdi_placement_route_decision",
+      "count": 16872,
+      "bytes": 26950906
+    },
+    {
+      "event": "osdi_backup_mamba_pressure",
+      "count": 12200,
+      "bytes": 9347216
+    },
+    {
+      "event": "hq_cuda_interval",
+      "count": 15592,
+      "bytes": 6731430
+    },
+    {
+      "event": "osdi_publication_intent",
+      "count": 16920,
+      "bytes": 5969468
+    },
+    {
+      "event": "osdi_frontier_step",
+      "count": 16416,
+      "bytes": 5716668
+    },
+    {
+      "event": "rev15_admission_reserved",
+      "count": 16840,
+      "bytes": 4717912
+    },
+    {
+      "event": "osdi_placement_action_attempt",
+      "count": 16920,
+      "bytes": 4441351
+    },
+    {
+      "event": "rev15_admission_node_bound",
+      "count": 16840,
+      "bytes": 3183985
+    },
+    {
+      "event": "rev15_backup_admission",
+      "count": 16920,
+      "bytes": 2860759
+    },
+    {
+      "event": "rev15_native_backup_submitted",
+      "count": 16840,
+      "bytes": 2561052
+    },
+    {
+      "event": "osdi_placement_ticket_owners",
+      "count": 3144,
+      "bytes": 2463746
+    },
+    {
+      "event": "rev9_backup_published",
+      "count": 16840,
+      "bytes": 2397929
+    },
+    {
+      "event": "rev15_admission_unbound_released",
+      "count": 16840,
+      "bytes": 2361179
+    },
+    {
+      "event": "rev15_ssd_backup_attempt",
+      "count": 16840,
+      "bytes": 2277113
+    },
+    {
+      "event": "rev15_ssd_backup_ack",
+      "count": 16840,
+      "bytes": 2210185
+    },
+    {
+      "event": "rev15_native_write_ack",
+      "count": 16840,
+      "bytes": 1956999
+    },
+    {
+      "event": "rev15_storage_write_deferred",
+      "count": 13752,
+      "bytes": 1941361
+    },
+    {
+      "event": "rev15_ssd_prefetch_removed",
+      "count": 7496,
+      "bytes": 1585223
+    },
+    {
+      "event": "rev15_ssd_prefetch_attempt",
+      "count": 7520,
+      "bytes": 1283071
+    },
+    {
+      "event": "rev15_index_mirror",
+      "count": 6024,
+      "bytes": 1231026
+    },
+    {
+      "event": "rev15_device_receipt_released_after_capture",
+      "count": 6128,
+      "bytes": 1109028
+    },
+    {
+      "event": "osdi_hq_crc_restore_check",
+      "count": 1920,
+      "bytes": 919877
+    },
+    {
+      "event": "rev13_host_receipts_released_after_final_ack",
+      "count": 6128,
+      "bytes": 870985
+    },
+    {
+      "event": "rev15_restore_verification_submitted",
+      "count": 1920,
+      "bytes": 752919
+    },
+    {
+      "event": "osdi_frontier_insert_end",
+      "count": 2888,
+      "bytes": 592095
+    },
+    {
+      "event": "rev15_ticket_capture_complete",
+      "count": 3144,
+      "bytes": 532182
+    },
+    {
+      "event": "osdi_placement_capture_started",
+      "count": 3144,
+      "bytes": 444205
+    },
+    {
+      "event": "rev9_backup_submitted",
+      "count": 3144,
+      "bytes": 403839
+    },
+    {
+      "event": "rev15_admission_claimed",
+      "count": 3144,
+      "bytes": 401942
+    },
+    {
+      "event": "tp2_native_restore_attempt",
+      "count": 1784,
+      "bytes": 396393
+    },
+    {
+      "event": "rev15_ssd_prefetch_admission",
+      "count": 1768,
+      "bytes": 388841
+    },
+    {
+      "event": "rev15_ticket_seal_complete",
+      "count": 3144,
+      "bytes": 372011
+    },
+    {
+      "event": "rev15_restore_prepare_queued",
+      "count": 1920,
+      "bytes": 304475
+    },
+    {
+      "event": "osdi_placement_restore_source_view",
+      "count": 512,
+      "bytes": 261216
+    },
+    {
+      "event": "hq_restore_component_identity",
+      "count": 512,
+      "bytes": 220221
+    },
+    {
+      "event": "rev15_restore_representation",
+      "count": 512,
+      "bytes": 211563
+    },
+    {
+      "event": "rev9_restore_abandoned",
+      "count": 1408,
+      "bytes": 189811
+    },
+    {
+      "event": "osdi_native_batch_kv_group",
+      "count": 960,
+      "bytes": 175577
+    },
+    {
+      "event": "rev9_restore_ready",
+      "count": 488,
+      "bytes": 143419
+    },
+    {
+      "event": "tp2_native_restore_queued",
+      "count": 512,
+      "bytes": 136365
+    },
+    {
+      "event": "rev15_restore_deferred",
+      "count": 848,
+      "bytes": 131957
+    },
+    {
+      "event": "osdi_ready_hold_verified",
+      "count": 35,
+      "bytes": 112410
+    },
+    {
+      "event": "rev9_restore_submitted",
+      "count": 488,
+      "bytes": 108394
+    },
+    {
+      "event": "osdi_natural_native_idle",
+      "count": 416,
+      "bytes": 102113
+    },
+    {
+      "event": "rev9_restore_admitted",
+      "count": 512,
+      "bytes": 95810
+    },
+    {
+      "event": "tp2_native_restore_h2d_ack",
+      "count": 512,
+      "bytes": 91912
+    },
+    {
+      "event": "tp2_ssd_native_host_commit",
+      "count": 104,
+      "bytes": 91165
+    },
+    {
+      "event": "rev15_native_host_load",
+      "count": 512,
+      "bytes": 81665
+    },
+    {
+      "event": "rev15_restore_h2d_complete",
+      "count": 512,
+      "bytes": 77582
+    },
+    {
+      "event": "rev15_native_load_ack",
+      "count": 512,
+      "bytes": 67867
+    },
+    {
+      "event": "rev15_admission_partial_native_commit",
+      "count": 288,
+      "bytes": 53665
+    },
+    {
+      "event": "osdi_placement_policy_module_verified",
+      "count": 175,
+      "bytes": 49105
+    },
+    {
+      "event": "osdi_pool_observer_verified",
+      "count": 35,
+      "bytes": 38140
+    },
+    {
+      "event": "rev15_mode_installed",
+      "count": 35,
+      "bytes": 35135
+    },
+    {
+      "event": "osdi_prefetch_ordinary_mamba_victim",
+      "count": 40,
+      "bytes": 30727
+    },
+    {
+      "event": "osdi_prefetch_timing_verified",
+      "count": 35,
+      "bytes": 30158
+    },
+    {
+      "event": "osdi_spill_source_retained",
+      "count": 128,
+      "bytes": 26554
+    },
+    {
+      "event": "osdi_spill_source_released",
+      "count": 128,
+      "bytes": 24897
+    },
+    {
+      "event": "tp2_ssd_native_span_taken",
+      "count": 104,
+      "bytes": 22942
+    },
+    {
+      "event": "rev15_ssd_prefetch_result",
+      "count": 104,
+      "bytes": 18781
+    },
+    {
+      "event": "rev15_admission_declined",
+      "count": 80,
+      "bytes": 17562
+    },
+    {
+      "event": "osdi_cpu_codec_verified",
+      "count": 32,
+      "bytes": 15769
+    },
+    {
+      "event": "osdi_frontier_debt_capacity_suffix",
+      "count": 88,
+      "bytes": 15380
+    },
+    {
+      "event": "rev15_native_binding_loaded",
+      "count": 35,
+      "bytes": 10419
+    },
+    {
+      "event": "osdi_restore_module_verified",
+      "count": 35,
+      "bytes": 8916
+    },
+    {
+      "event": "osdi_cpu_affinity_module_verified",
+      "count": 35,
+      "bytes": 8421
+    },
+    {
+      "event": "osdi_cpu_restore_worker_verified",
+      "count": 35,
+      "bytes": 8314
+    },
+    {
+      "event": "rev15_restore_gpu_credit_policy",
+      "count": 35,
+      "bytes": 7132
+    },
+    {
+      "event": "rev15_storage_worker_affinity",
+      "count": 32,
+      "bytes": 6383
+    },
+    {
+      "event": "osdi_restore_waves_ready",
+      "count": 35,
+      "bytes": 6220
+    },
+    {
+      "event": "rev15_cpu_restore_parallel_policy",
+      "count": 35,
+      "bytes": 5939
+    },
+    {
+      "event": "rev4_patch_installed",
+      "count": 35,
+      "bytes": 5904
+    },
+    {
+      "event": "osdi_hq_service_verified",
+      "count": 8,
+      "bytes": 4941
+    },
+    {
+      "event": "osdi_frontier_debt_empty",
+      "count": 40,
+      "bytes": 4828
+    },
+    {
+      "event": "host_pool_setup",
+      "count": 16,
+      "bytes": 4632
+    },
+    {
+      "event": "rev15_lifecycle_hooks_installed",
+      "count": 35,
+      "bytes": 4614
+    },
+    {
+      "event": "rev15_cache_budget_verified",
+      "count": 8,
+      "bytes": 4613
+    },
+    {
+      "event": "rev15_admission_installed",
+      "count": 35,
+      "bytes": 4296
+    },
+    {
+      "event": "osdi_tp_storage_ssd_verified",
+      "count": 8,
+      "bytes": 3909
+    },
+    {
+      "event": "full_tp2_online_cohort_installed",
+      "count": 35,
+      "bytes": 3842
+    },
+    {
+      "event": "rev15_observability_installed",
+      "count": 35,
+      "bytes": 3839
+    },
+    {
+      "event": "osdi_hq_crc_worker_ready",
+      "count": 8,
+      "bytes": 3758
+    },
+    {
+      "event": "osdi_publication_installed",
+      "count": 35,
+      "bytes": 3488
+    },
+    {
+      "event": "osdi_frontier_installed",
+      "count": 35,
+      "bytes": 3352
+    },
+    {
+      "event": "osdi_finish_checkpoint_backup_installed",
+      "count": 35,
+      "bytes": 3352
+    },
+    {
+      "event": "host_execution_setup",
+      "count": 16,
+      "bytes": 2781
+    },
+    {
+      "event": "osdi_tp_storage_capacity",
+      "count": 8,
+      "bytes": 2608
+    },
+    {
+      "event": "osdi_async_admission_start",
+      "count": 8,
+      "bytes": 2319
+    },
+    {
+      "event": "rev15_runtime_verified",
+      "count": 8,
+      "bytes": 2306
+    },
+    {
+      "event": "osdi_placement_policy_installed",
+      "count": 8,
+      "bytes": 2292
+    },
+    {
+      "event": "rev15_prefetch_tracker_installed",
+      "count": 8,
+      "bytes": 1998
+    },
+    {
+      "event": "rev15_backup_installed",
+      "count": 8,
+      "bytes": 1749
+    },
+    {
+      "event": "osdi_host_split_applied",
+      "count": 8,
+      "bytes": 1741
+    },
+    {
+      "event": "hq_cuda_clock",
+      "count": 8,
+      "bytes": 1736
+    },
+    {
+      "event": "osdi_state_credit_ready",
+      "count": 8,
+      "bytes": 1723
+    },
+    {
+      "event": "osdi_finish_checkpoint_backup",
+      "count": 8,
+      "bytes": 1719
+    },
+    {
+      "event": "osdi_native_mamba_victim_observer_ready",
+      "count": 8,
+      "bytes": 1678
+    },
+    {
+      "event": "rev9_pipeline_installed",
+      "count": 8,
+      "bytes": 1574
+    },
+    {
+      "event": "rev15_encode_placement_installed",
+      "count": 8,
+      "bytes": 1455
+    },
+    {
+      "event": "rev15_backup_tracker_installed",
+      "count": 8,
+      "bytes": 1408
+    },
+    {
+      "event": "osdi_state_ring_ready",
+      "count": 8,
+      "bytes": 1270
+    },
+    {
+      "event": "osdi_tp2_grouped_capture_bitwise",
+      "count": 8,
+      "bytes": 1136
+    },
+    {
+      "event": "rev15_lifecycle_installed",
+      "count": 8,
+      "bytes": 804
+    }
+  ],
+  "selected_restore_events": [
+    {
+      "line": 1752893,
+      "time_unix": 1796362154.247992,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752894,
+      "time_unix": 1796362154.2480538,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752895,
+      "time_unix": 1796362154.2480779,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752896,
+      "time_unix": 1796362154.2480824,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752897,
+      "time_unix": 1796362154.2480962,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752898,
+      "time_unix": 1796362154.2481165,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752899,
+      "time_unix": 1796362154.2497573,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1752900,
+      "time_unix": 1796362154.249801,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773509,
+      "time_unix": 1796362159.3263931,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773510,
+      "time_unix": 1796362159.3264139,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773511,
+      "time_unix": 1796362159.3264246,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773512,
+      "time_unix": 1796362159.3264287,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773513,
+      "time_unix": 1796362159.3264499,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773514,
+      "time_unix": 1796362159.3264728,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773515,
+      "time_unix": 1796362159.3265362,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773516,
+      "time_unix": 1796362159.326679,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1773541,
+      "time_unix": 1796362159.347671,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773542,
+      "time_unix": 1796362159.3476744,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773543,
+      "time_unix": 1796362159.3476925,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773544,
+      "time_unix": 1796362159.3477566,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773545,
+      "time_unix": 1796362159.347762,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773546,
+      "time_unix": 1796362159.3477912,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773547,
+      "time_unix": 1796362159.347852,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1773548,
+      "time_unix": 1796362159.3478796,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774269,
+      "time_unix": 1796362163.734109,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774270,
+      "time_unix": 1796362163.7341225,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774271,
+      "time_unix": 1796362163.734134,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774272,
+      "time_unix": 1796362163.7341797,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774273,
+      "time_unix": 1796362163.7342663,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774274,
+      "time_unix": 1796362163.7343023,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774275,
+      "time_unix": 1796362163.7343864,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774276,
+      "time_unix": 1796362163.734447,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1774301,
+      "time_unix": 1796362163.755394,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774302,
+      "time_unix": 1796362163.7553992,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774303,
+      "time_unix": 1796362163.7554307,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774304,
+      "time_unix": 1796362163.7554352,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774305,
+      "time_unix": 1796362163.7554457,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774306,
+      "time_unix": 1796362163.7554588,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774307,
+      "time_unix": 1796362163.7556,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1774308,
+      "time_unix": 1796362163.7556093,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798517,
+      "time_unix": 1796362168.6461976,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798518,
+      "time_unix": 1796362168.6462002,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798519,
+      "time_unix": 1796362168.6462672,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798520,
+      "time_unix": 1796362168.6462982,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798521,
+      "time_unix": 1796362168.646853,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798522,
+      "time_unix": 1796362168.6469262,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798523,
+      "time_unix": 1796362168.6470659,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798524,
+      "time_unix": 1796362168.6471531,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-56-r52",
+      "reason": "credits",
+      "bytes": 287031296
+    },
+    {
+      "line": 1798549,
+      "time_unix": 1796362168.6694953,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798550,
+      "time_unix": 1796362168.6695085,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798551,
+      "time_unix": 1796362168.6695178,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798552,
+      "time_unix": 1796362168.669572,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798553,
+      "time_unix": 1796362168.6695764,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798554,
+      "time_unix": 1796362168.6695828,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798555,
+      "time_unix": 1796362168.6695862,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1798556,
+      "time_unix": 1796362168.6696627,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896023,
+      "time_unix": 1796362196.8512652,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896024,
+      "time_unix": 1796362196.851271,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896025,
+      "time_unix": 1796362196.8512702,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896026,
+      "time_unix": 1796362196.8513987,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896027,
+      "time_unix": 1796362196.851447,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896029,
+      "time_unix": 1796362196.8513565,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896031,
+      "time_unix": 1796362196.8519855,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896032,
+      "time_unix": 1796362196.8531044,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1896049,
+      "time_unix": 1796362196.8814006,
+      "pid": 222309,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896050,
+      "time_unix": 1796362196.8814435,
+      "pid": 222308,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896051,
+      "time_unix": 1796362196.8815007,
+      "pid": 222307,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896052,
+      "time_unix": 1796362196.8815007,
+      "pid": 222304,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896053,
+      "time_unix": 1796362196.8815186,
+      "pid": 222306,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896054,
+      "time_unix": 1796362196.881543,
+      "pid": 222303,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896055,
+      "time_unix": 1796362196.8816152,
+      "pid": 222305,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896056,
+      "time_unix": 1796362196.8817902,
+      "pid": 222302,
+      "event": "rev15_restore_deferred",
+      "rid": "smoke-session-51-r20",
+      "reason": "credits",
+      "bytes": 278020096
+    },
+    {
+      "line": 1896179,
+      "time_unix": 1796362197.981366,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896183,
+      "time_unix": 1796362197.9815686,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896184,
+      "time_unix": 1796362197.9816103,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896190,
+      "time_unix": 1796362197.9818926,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896192,
+      "time_unix": 1796362197.9820333,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896193,
+      "time_unix": 1796362197.9820707,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896194,
+      "time_unix": 1796362197.9821353,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1896196,
+      "time_unix": 1796362197.9823549,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971509,
+      "time_unix": 1796362219.7653873,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971510,
+      "time_unix": 1796362219.765417,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971511,
+      "time_unix": 1796362219.7654648,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971512,
+      "time_unix": 1796362219.7654827,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971513,
+      "time_unix": 1796362219.7655358,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971514,
+      "time_unix": 1796362219.7655454,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971519,
+      "time_unix": 1796362219.7701313,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971520,
+      "time_unix": 1796362219.7683635,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 1971534,
+      "time_unix": 1796362219.7933593,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971535,
+      "time_unix": 1796362219.793436,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971536,
+      "time_unix": 1796362219.7934496,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971537,
+      "time_unix": 1796362219.7934859,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971539,
+      "time_unix": 1796362219.7942092,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971541,
+      "time_unix": 1796362219.795746,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971543,
+      "time_unix": 1796362219.7973456,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971544,
+      "time_unix": 1796362219.7951453,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 1971669,
+      "time_unix": 1796362220.877336,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971670,
+      "time_unix": 1796362220.87737,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971671,
+      "time_unix": 1796362220.8775146,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971672,
+      "time_unix": 1796362220.8775437,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971673,
+      "time_unix": 1796362220.8775723,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971674,
+      "time_unix": 1796362220.8776057,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971675,
+      "time_unix": 1796362220.8776546,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971676,
+      "time_unix": 1796362220.877777,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971677,
+      "time_unix": 1796362220.8778145,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971678,
+      "time_unix": 1796362220.877821,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971679,
+      "time_unix": 1796362220.8778331,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971680,
+      "time_unix": 1796362220.8778598,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971681,
+      "time_unix": 1796362220.8779044,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 1971682,
+      "time_unix": 1796362220.87803,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971683,
+      "time_unix": 1796362220.878057,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 1971684,
+      "time_unix": 1796362220.878119,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001749,
+      "time_unix": 1796362241.2652075,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001750,
+      "time_unix": 1796362241.2651925,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001751,
+      "time_unix": 1796362241.2652953,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001752,
+      "time_unix": 1796362241.2652805,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001753,
+      "time_unix": 1796362241.265301,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001754,
+      "time_unix": 1796362241.2652643,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001755,
+      "time_unix": 1796362241.2652886,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001756,
+      "time_unix": 1796362241.2655566,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2001768,
+      "time_unix": 1796362241.2933178,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001769,
+      "time_unix": 1796362241.293356,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001770,
+      "time_unix": 1796362241.293373,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001771,
+      "time_unix": 1796362241.2934012,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001772,
+      "time_unix": 1796362241.2935166,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001773,
+      "time_unix": 1796362241.293243,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001775,
+      "time_unix": 1796362241.2932372,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001779,
+      "time_unix": 1796362241.2956154,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2001957,
+      "time_unix": 1796362242.2852924,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001958,
+      "time_unix": 1796362242.2853239,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001959,
+      "time_unix": 1796362242.2856336,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001960,
+      "time_unix": 1796362242.2857282,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001961,
+      "time_unix": 1796362242.2857604,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001962,
+      "time_unix": 1796362242.2858489,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001963,
+      "time_unix": 1796362242.2859747,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001964,
+      "time_unix": 1796362242.2864852,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-56-r52",
+      "cancelled": false
+    },
+    {
+      "line": 2001973,
+      "time_unix": 1796362242.4521234,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001974,
+      "time_unix": 1796362242.4521585,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001975,
+      "time_unix": 1796362242.4521844,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001976,
+      "time_unix": 1796362242.4522035,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001981,
+      "time_unix": 1796362242.4525793,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001982,
+      "time_unix": 1796362242.4526143,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001983,
+      "time_unix": 1796362242.452616,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2001984,
+      "time_unix": 1796362242.452645,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2029797,
+      "time_unix": 1796362249.4252534,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029798,
+      "time_unix": 1796362249.4242353,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029799,
+      "time_unix": 1796362249.424142,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029800,
+      "time_unix": 1796362249.4241624,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029801,
+      "time_unix": 1796362249.424271,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029802,
+      "time_unix": 1796362249.424183,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029803,
+      "time_unix": 1796362249.42411,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029804,
+      "time_unix": 1796362249.424058,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-56-r52",
+      "logical_admission_bytes": 287031296
+    },
+    {
+      "line": 2029877,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5811858,
+      "pid": 222303,
+      "tp_rank": 1,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961662460,
+      "node": 1349,
+      "receipt_id": 140154853341632,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029879,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5812287,
+      "pid": 222309,
+      "tp_rank": 7,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961705460,
+      "node": 1349,
+      "receipt_id": 139846295890624,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029880,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5812323,
+      "pid": 222304,
+      "tp_rank": 2,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961709520,
+      "node": 1349,
+      "receipt_id": 139944273303312,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029883,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5812745,
+      "pid": 222308,
+      "tp_rank": 6,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961750969,
+      "node": 1349,
+      "receipt_id": 140536436821744,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029884,
+      "time_unix": 1796362249.5813143,
+      "pid": 222303,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029885,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5813072,
+      "pid": 222305,
+      "tp_rank": 3,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961783724,
+      "node": 1349,
+      "receipt_id": 139701941270336,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029887,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5813124,
+      "pid": 222302,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961788807,
+      "node": 1349,
+      "receipt_id": 140102915408656,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029888,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5813174,
+      "pid": 222307,
+      "tp_rank": 5,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961794100,
+      "node": 1349,
+      "receipt_id": 140501277916304,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029889,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362249.5813346,
+      "pid": 222306,
+      "tp_rank": 4,
+      "tp_size": 8,
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "monotonic_ns": 3169813961811138,
+      "node": 1349,
+      "receipt_id": 139648464706976,
+      "kv_tokens": 88832,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2029891,
+      "time_unix": 1796362249.5813487,
+      "pid": 222304,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029892,
+      "time_unix": 1796362249.5813484,
+      "pid": 222309,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029896,
+      "time_unix": 1796362249.5813913,
+      "pid": 222308,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029897,
+      "time_unix": 1796362249.5814304,
+      "pid": 222305,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029898,
+      "time_unix": 1796362249.5814319,
+      "pid": 222302,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029899,
+      "time_unix": 1796362249.5814342,
+      "pid": 222307,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029900,
+      "time_unix": 1796362249.5814505,
+      "pid": 222306,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-56-r52",
+      "node": 1349,
+      "kv_tokens": 88832,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2029973,
+      "time_unix": 1796362249.8476648,
+      "pid": 222306,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029974,
+      "time_unix": 1796362249.8476677,
+      "pid": 222302,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029975,
+      "time_unix": 1796362249.847669,
+      "pid": 222304,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029976,
+      "time_unix": 1796362249.847691,
+      "pid": 222308,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029977,
+      "time_unix": 1796362249.848036,
+      "pid": 222307,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029979,
+      "time_unix": 1796362249.848247,
+      "pid": 222303,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029980,
+      "time_unix": 1796362249.848258,
+      "pid": 222305,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2029981,
+      "time_unix": 1796362249.848281,
+      "pid": 222309,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-56-r52",
+      "attempt_id": 0,
+      "anchor": 1349
+    },
+    {
+      "line": 2030669,
+      "time_unix": 1796362250.879704,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030670,
+      "time_unix": 1796362250.879645,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030671,
+      "time_unix": 1796362250.8796115,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030672,
+      "time_unix": 1796362250.8796148,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030673,
+      "time_unix": 1796362250.879621,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030674,
+      "time_unix": 1796362250.8795803,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030675,
+      "time_unix": 1796362250.8796937,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030676,
+      "time_unix": 1796362250.879663,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2030853,
+      "time_unix": 1796362251.9068484,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030854,
+      "time_unix": 1796362251.9069202,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030855,
+      "time_unix": 1796362251.9069433,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030856,
+      "time_unix": 1796362251.9069576,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030857,
+      "time_unix": 1796362251.9070468,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030858,
+      "time_unix": 1796362251.907051,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030859,
+      "time_unix": 1796362251.9070592,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2030860,
+      "time_unix": 1796362251.9073193,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061085,
+      "time_unix": 1796362263.80169,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061086,
+      "time_unix": 1796362263.8017204,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061087,
+      "time_unix": 1796362263.8018,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061088,
+      "time_unix": 1796362263.8016841,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061089,
+      "time_unix": 1796362263.8017287,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061090,
+      "time_unix": 1796362263.8017755,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061091,
+      "time_unix": 1796362263.8019698,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061092,
+      "time_unix": 1796362263.8018034,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2061269,
+      "time_unix": 1796362264.8446436,
+      "pid": 222303,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061270,
+      "time_unix": 1796362264.845028,
+      "pid": 222306,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061271,
+      "time_unix": 1796362264.8450825,
+      "pid": 222307,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061272,
+      "time_unix": 1796362264.8451269,
+      "pid": 222309,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061273,
+      "time_unix": 1796362264.845145,
+      "pid": 222304,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061274,
+      "time_unix": 1796362264.8451648,
+      "pid": 222305,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061275,
+      "time_unix": 1796362264.8451807,
+      "pid": 222302,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2061279,
+      "time_unix": 1796362264.845324,
+      "pid": 222308,
+      "event": "rev9_restore_abandoned",
+      "rid": "smoke-session-51-r20",
+      "cancelled": false
+    },
+    {
+      "line": 2083589,
+      "time_unix": 1796362271.0077403,
+      "pid": 222308,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083590,
+      "time_unix": 1796362271.00778,
+      "pid": 222303,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083591,
+      "time_unix": 1796362271.0077972,
+      "pid": 222307,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083592,
+      "time_unix": 1796362271.0078142,
+      "pid": 222305,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083593,
+      "time_unix": 1796362271.0078254,
+      "pid": 222306,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083594,
+      "time_unix": 1796362271.0077035,
+      "pid": 222309,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083595,
+      "time_unix": 1796362271.0076556,
+      "pid": 222302,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083597,
+      "time_unix": 1796362271.0084455,
+      "pid": 222304,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-51-r20",
+      "logical_admission_bytes": 278020096
+    },
+    {
+      "line": 2083661,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0777273,
+      "pid": 222302,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458202579,
+      "node": 1204,
+      "receipt_id": 140102265245744,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083663,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0777786,
+      "pid": 222309,
+      "tp_rank": 7,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458255219,
+      "node": 1204,
+      "receipt_id": 139846575256768,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083664,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0777895,
+      "pid": 222303,
+      "tp_rank": 1,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458265683,
+      "node": 1204,
+      "receipt_id": 140154855149616,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083665,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0778058,
+      "pid": 222308,
+      "tp_rank": 6,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458282266,
+      "node": 1204,
+      "receipt_id": 140537505712544,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083666,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.077809,
+      "pid": 222304,
+      "tp_rank": 2,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458286444,
+      "node": 1204,
+      "receipt_id": 139944732195264,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083669,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0778346,
+      "pid": 222307,
+      "tp_rank": 5,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458311635,
+      "node": 1204,
+      "receipt_id": 140504285606144,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083671,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0778406,
+      "pid": 222306,
+      "tp_rank": 4,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458317150,
+      "node": 1204,
+      "receipt_id": 139648725880880,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083673,
+      "time_unix": 1796362271.0778599,
+      "pid": 222302,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083674,
+      "event": "tp2_native_restore_queued",
+      "time_unix": 1796362271.0778546,
+      "pid": 222305,
+      "tp_rank": 3,
+      "tp_size": 8,
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "monotonic_ns": 3169835458331155,
+      "node": 1204,
+      "receipt_id": 139701944196512,
+      "kv_tokens": 86016,
+      "recurrent_source_refs": 2
+    },
+    {
+      "line": 2083677,
+      "time_unix": 1796362271.077889,
+      "pid": 222309,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083679,
+      "time_unix": 1796362271.077901,
+      "pid": 222303,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083680,
+      "time_unix": 1796362271.077917,
+      "pid": 222308,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083681,
+      "time_unix": 1796362271.0779219,
+      "pid": 222304,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083682,
+      "time_unix": 1796362271.0779438,
+      "pid": 222307,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083683,
+      "time_unix": 1796362271.077951,
+      "pid": 222306,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083684,
+      "time_unix": 1796362271.0779753,
+      "pid": 222305,
+      "event": "rev9_restore_admitted",
+      "rid": "smoke-session-51-r20",
+      "node": 1204,
+      "kv_tokens": 86016,
+      "mamba": true,
+      "prefetched_tokens": 0
+    },
+    {
+      "line": 2083901,
+      "time_unix": 1796362271.4289713,
+      "pid": 222306,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083902,
+      "time_unix": 1796362271.4289918,
+      "pid": 222308,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083903,
+      "time_unix": 1796362271.4289944,
+      "pid": 222307,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083904,
+      "time_unix": 1796362271.429033,
+      "pid": 222309,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083905,
+      "time_unix": 1796362271.4290307,
+      "pid": 222302,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083906,
+      "time_unix": 1796362271.4290571,
+      "pid": 222303,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083907,
+      "time_unix": 1796362271.429065,
+      "pid": 222304,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    },
+    {
+      "line": 2083908,
+      "time_unix": 1796362271.4290764,
+      "pid": 222305,
+      "event": "rev15_restore_h2d_complete",
+      "rid": "smoke-session-51-r20",
+      "attempt_id": 0,
+      "anchor": 1204
+    }
+  ]
+}
