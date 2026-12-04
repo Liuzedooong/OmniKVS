@@ -76,11 +76,6 @@
       "sha256": "ee133792c7580a1d9091558711918c36d2c454bfec6d591e54161954160e8bac"
     },
     {
-      "path": "delivery_manifest.json",
-      "bytes": 8217,
-      "sha256": "498b26fd7eec451c234890d14c758f965ce10c2d5be60786d74d4d301cd4fcc8"
-    },
-    {
       "path": "development-progress-before-final.md",
       "bytes": 12171,
       "sha256": "f8fa5bfaefe2735c06571acc72e09ddfaf6e95815a01499ca76ae9bade52cf4c"
