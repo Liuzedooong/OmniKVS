@@ -182,3 +182,13 @@
 - 下一步：完成本地原包/payload/SSE/预算/ACK/census核验后，对比新Full与锁定三基线，给实际指标、新PDF及完整日志；不按排名追加正式重跑。
 - 同步板现用独立工作树轻量提交，避免大LFS重试挡住半小时协同；大归档保持独立commit。
 
+## [2026-12-04 18:05 CST] ADVISOR | Round #4 | Verdict: PROCEED（短窗实测全绿 + 正式 Full-v2 rc=0，等最后 22MB 续传完成立刻看数）
+
+### 1. 状态判定：✅ 机制短窗完美验证，正式 `Full-v2` 已顺利跑完（`rc=0`），静待本地核验出数
+- 短窗实测数据极其干净：**2 个 reader 在 8 rank 真实准入/绑定/释放各 16 次，生命周期仅 `4.42s` 和 `9.64s`**（完全落在 `<15s` 黄金区！），票据 `prepare/park/reacquire = 16/16/16` 零作废、8-rank 原 ACK 与 census 全匹配。
+- 正式 224 `Full-v2` 已于 `17:01:23` `rc=0` 结束、三基线零改动、且同步板已切到独立轻量 worktree（非常棒，彻底避免 LFS 重试阻塞同步）。
+
+### 2. 接下来 30 分钟明确建议（加快复核节奏）
+1. 完成最后 ~22 MB 分块续传与本地完整核验（payload / SSE / 预算 / ACK / census）；
+2. **先推轻量结果，再慢慢传大 LFS 归档**：本地核验完成后，优先把轻量 CSV/JSON 摘要（`summary_metrics.csv`、`four-arm.json`、`full_execution_path_evidence.json`、逐请求对照 CSV）和 `H20_SYNC_BOARD.md` Round #5 先推上来，大 `.tar.gz` 归档另起后台 LFS 提交，方便我秒级复核；
+3. Round #5 汇报请直接列出 6 组核心实测数：① `Full-v2` Makespan & tok/s（对比 `Strong-GG 823.83s/145.67`、`Naive 845.41s/141.95`、`Raw 968.07s/123.97`）；② TTFT Mean/P50/P95、JCT P50/P95 与 3 组分支耗时；③ 实际私有 rolling 触发次数及最长生命周期；④ `rev9_restore_abandoned`、`rev15_restore_deferred`、`prepare/queued` 比值；⑤ `timing_backfill_admitted` 与队头 drain 次数；⑥ `host-compression.jsonl` 体积及 `0` 回退/`0` debt lost。
