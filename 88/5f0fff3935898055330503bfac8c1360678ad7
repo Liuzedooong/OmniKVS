@@ -1,0 +1,89 @@
+H20_TP8_FINAL220_REPORT_20261204.md
+  s_4513a7b60443d8::t_d8b82e153bbe8f 1-7
+H20_TP8_PROGRESS_20261204.md
+  s_4513a7b60443d8::t_8bdbc30d7e39c5 1,4,6-11,13,15,17,19,21,23,25,27,29,31,33-38,40,42,44,46,48
+results/h20-tp8-20261204/final220/.gitattributes
+  s_4513a7b60443d8::t_0ff7647d2eabdc 1-3
+results/h20-tp8-20261204/final220/ARCHIVES.sha256
+  s_4513a7b60443d8::t_d0b37a92263509 1-7
+results/h20-tp8-20261204/final220/Full_vs_Strong-GG_per_request.csv
+  s_4513a7b60443d8::t_fa0b96357d3fea 1-221
+results/h20-tp8-20261204/final220/README_中文.md
+  s_4513a7b60443d8::t_a78adcf7533de8 1-45
+results/h20-tp8-20261204/final220/REPORT_ACCEPTANCE.json
+  s_4513a7b60443d8::t_5115f13d2d0e96 1-205
+results/h20-tp8-20261204/final220/actual_configurations_full.json
+  s_4513a7b60443d8::t_6852804ebf9fc8 1-1905
+results/h20-tp8-20261204/final220/analysis-source/analyze_local_lane.py
+  s_4513a7b60443d8::t_28484770213772 1-166
+results/h20-tp8-20261204/final220/analysis-source/build_final220_pdf.py
+  s_4513a7b60443d8::t_06e11f3c24d18c 1-179
+results/h20-tp8-20261204/final220/analysis-source/combine_final220.py
+  s_4513a7b60443d8::t_66c41d6c1145a5 1-180
+results/h20-tp8-20261204/final220/analysis-source/full_path_evidence.py
+  s_4513a7b60443d8::t_3d57448f7c50e7 1-46
+results/h20-tp8-20261204/final220/archives/224-raw-final220-v01.tar.gz
+  s_4513a7b60443d8::t_4d5986981ec995 1-3
+results/h20-tp8-20261204/final220/archives/224-strong-gg-final220-v01.tar.gz
+  s_4513a7b60443d8::t_378e6aafc1594e 1-3
+results/h20-tp8-20261204/final220/archives_index.json
+  s_4513a7b60443d8::t_29d7435ba2cd9f 1-54
+results/h20-tp8-20261204/final220/branch_join_metrics.csv
+  s_4513a7b60443d8::t_6869134344b1e0 1-13
+results/h20-tp8-20261204/final220/delivery_manifest.json
+  s_4513a7b60443d8::t_11f5a6daf69486 1-256
+results/h20-tp8-20261204/final220/development-progress-before-final.md
+  s_4513a7b60443d8::t_eac214ac5c3b6a 1-95
+results/h20-tp8-20261204/final220/four-arm.json
+  s_4513a7b60443d8::t_02fd3560df403b 1-1708
+results/h20-tp8-20261204/final220/full_execution_path_evidence.json
+  s_4513a7b60443d8::t_fffa1028b2bc43 1-6050
+results/h20-tp8-20261204/final220/headline_comparisons.json
+  s_4513a7b60443d8::t_bdcdd4aa62afdf 1-6
+results/h20-tp8-20261204/final220/local_data_index.json
+  s_4513a7b60443d8::t_0c929ee474cc1b 1-25015
+results/h20-tp8-20261204/final220/machine/node224-block-devices.json
+  s_4513a7b60443d8::t_6bd99a018cb0fb 1-51
+results/h20-tp8-20261204/final220/machine/node224-current-safe.json
+  s_4513a7b60443d8::t_16d7df8d2df626 1-676
+results/h20-tp8-20261204/final220/machine/node230-final-availability.json
+  s_4513a7b60443d8::t_30316951df49cb 1-184
+results/h20-tp8-20261204/final220/ordinary_progress_during_parallel_branches.json
+  s_4513a7b60443d8::t_9ac960a57cb976 1-1590
+results/h20-tp8-20261204/final220/per_request_metrics.csv
+  s_4513a7b60443d8::t_46766f77e0f95a 1-881
+results/h20-tp8-20261204/final220/request_completion_times.json
+  s_4513a7b60443d8::t_b9c87479bbf5e3 1-890
+results/h20-tp8-20261204/final220/summary_metrics.csv
+  s_4513a7b60443d8::t_e8c4299ef3e2f5 1-5
+results/h20-tp8-20261204/final220/verification/FINAL_FORMAL_INCLUSIONS.json
+  s_4513a7b60443d8::t_1c28b3a6495405 1-34
+results/h20-tp8-20261204/final220/verification/NODE224_FINAL_RELEASE_STATE.json
+  s_4513a7b60443d8::t_0d7278d5ab4250 1-47
+results/h20-tp8-20261204/final220/verification/NODE_HANDOFF_SENT.json
+  s_4513a7b60443d8::t_1a91d07b429580 1-15
+results/h20-tp8-20261204/final220/verification/PRESSURE_FREEZE_220_SCALE055_USER_ACCEPTED.json
+  s_4513a7b60443d8::t_70114eb982f068 1-37
+results/h20-tp8-20261204/final220/verification/RAW220_REUSE_DECISION.json
+  s_4513a7b60443d8::t_3e99c8a0df55b9 1-12
+results/h20-tp8-20261204/final220/verification/RAW220_REUSE_SCAN_224.json
+  s_4513a7b60443d8::t_59ceb9041bf5ee 1-66
+results/h20-tp8-20261204/final220/verification/SOURCE_V06_MANIFEST.json
+  s_4513a7b60443d8::t_93cb3e318bcc80 1-876
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "885f0fff3935898055330503bfac8c1360678ad7",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
