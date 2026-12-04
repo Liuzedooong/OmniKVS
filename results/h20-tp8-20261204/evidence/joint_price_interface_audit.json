@@ -1,0 +1,40 @@
+{
+  "status": "local_source_and_verified_log_audit_complete_no_runtime_change",
+  "reviewed_source": "9b21748 + source-h20-v06",
+  "runtime_evidence": "v03/v04/v05 verified fixed26 only",
+  "findings": {
+    "separate_paired_prices_configured": false,
+    "four_coefficient_wait_prices_actually_used": true,
+    "work_incumbent_replaces_all_price_interfaces": false,
+    "work_incumbent_scope": "cohort legal work-based default only; independent admission interface unchanged",
+    "current_paired_schema_compatible_with_tp8": false,
+    "tp8_incompatibility": "validate requires 2 device UUIDs while snapshot gathers 8 and same_boundary requires exact equality; calibration also restricts SIZE=2",
+    "joint_plan_executed_in_reviewed_fixed26": false,
+    "missing_paired_price_proven_cause_of_fixed26_slowdown": false
+  },
+  "minimal_future_work": "Only if paired-time joint optimization is required: adapt actual TP8 platform/schema and sealed input bindings, then supply real same-progress paired endpoint/batch measurements. Four scalar costs and unpaired fixed26 runs cannot be relabeled as those measurements. No calibration or new gate authorized/executed by this audit.",
+  "source_mutations": [],
+  "remote_gpu_environment_actions": [],
+  "files": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/joint-price-path-audit-v06/EXACT_DECISION_EXCERPTS.json",
+      "sha256": "e5b5c94d9d4c912b34761c80ade739275532ee8b34882fec63f85aab400b6512",
+      "bytes": 137608
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/joint-price-path-audit-v06/SOURCE_AND_RUNTIME_EVIDENCE.json",
+      "sha256": "a5a7d97f1de425a8faa282f875aedfea422f1b8e55c52277342119fc121eb5c7",
+      "bytes": 65548
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/joint-price-path-audit-v06/collect_local_evidence.py",
+      "sha256": "52b614953553105cdbc40e4bacac6b15d385b96a50699b790e552a669a918edd",
+      "bytes": 5444
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/joint-price-path-audit-v06/联合价格接口核对_中文.txt",
+      "sha256": "7c9c0fbaa9ec020fe702b5c0759ea3dd5da0a8b1b45b976b57e3755dea81e7bc",
+      "bytes": 6435
+    }
+  ]
+}

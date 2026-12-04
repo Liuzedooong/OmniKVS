@@ -1,0 +1,29 @@
+9b21748 + H20 source v06 联合价格接口核对
+
+结论：两套价格仍未合并。四系数确实服务于 H20 等待/rolling 成本模型；联合 admission/cohort 的配对时间价格没有配置，且现有 Source 接口还保留 TP2 的身份约束。work_incumbent 是有意保留的 cohort 工作量后备，不是把四系数转换成配对时间价格，也不替代 admission。这个接口缺口不能解释 v03～v05 固定 26 请求短窗的慢：三轮都没有走到联合 quote。不能因此给当前短窗追加标定或 GPU 门槛。
+
+1. 两条入口的实际绑定
+source-h20-v06/run.py:403–405 把 --prices 复制为 /run/osdi/prices.json，仅设置 OSDI_H20_WAIT_PRICES。rolling_capacity_cost.py:8–14 读取 native_step_s、mapped_extra_s_per_token、restore_fixed_s、restore_s_per_token。
+三个已完整验证的 v03/v04/v05 command.json 均只设置这个价格变量，均未设置 OSDI_ORDINARY_PRIVATE_PRICE、OSDI_HISTORY_PLAN_PRICE 及各自 SHA，也没有 PRICE_GEOMETRY/PRICE_SEED 或配对标定控制。
+progress_runtime.py:19–24 在 TP=8 仍实例化 admission/cohort 两个 tp2_prices.Source；tp2_prices.py:16–17 定义上述两个独立变量和不同完成窗口，167–199 在缺文件时返回 no_tp2_price。文件中的 TP2 名称不意味着 TP8 会绕过这段代码。
+
+2. work_incumbent 的准确作用
+assemble.py:103 显式启用 OSDI_TP2_USE_WORK_INCUMBENT=1。progress_runtime.py:265–269 只在 cohort 缺价格时把默认选择保留为 plan.action，标记 work_incumbent；270–279 的配对时间路径仍保留。
+plan.action 来自 cohort_views.py:106–116 调用 joint_history_choice.classify。后者在无时间证据时按 new_pages、restore_pages、prefill_tokens、host_pages、expansions 和 pipeline_boundaries 的实际工作量比较（82–92）；不可比较的取舍保留原选择。外层 history_plan.py:52–123 仍核共同进度、容量及可比较工作量，没有虚构时间。
+admission 没有该替代：ordinary_private_choice.py:23–37 的无价 auto 默认 native；progress_runtime.py:139–174 在两条合法路径之间仍要求独立配对价格，否则保留原生默认。只有 rolling 一条合法路径时的选择也不能叫时间优化。
+9b21748 docs/H20.md:124 明确首轮可沿工作量策略；evidence.py:341–344 还把 work_incumbent/no_tp2_price 的计划生命周期作为机制证据。因此这是“工作量后备设计仍有效，时间配对接口未接通”，不是 R3 引入的回归。progress_runtime、tp2_prices、cohort_views、cohort_execution、joint_history_choice、history_plan、ordinary_private_choice 在 9b21748、v05、v06 中逐字节相同；运行 mounts.json 的实际指纹也对应这些文件。
+
+3. 不能仅补一个 TP8 价格路径
+tp2_prices.py:134–136 只接受恰好两个不同 GPU UUID；snapshot:283 收集真实 TP 组全部 UUID；same_boundary:269–273 要求列表完全相等。真实 8 rank 的平台与任何通过当前“两 UUID”校验的表不能同时匹配。
+此外该文件第 20 行仍使用固定 SHARD=[16,12,2,256,256]；23–25 的受控配对标定只允许 SIZE=2。当前运行也未绑定实际 worker_geometry_sha256/kernel_seed_sha256。因此不是已有正确 TP8 表漏设一个环境变量而已，更不能把四系数 JSON 改名充作该表。
+若将来确需启用时间驱动联合选择，最小工作是明确 TP8 实际几何/八 rank 身份的价格 schema、平台绑定和两份入口，再使用与实际候选相同输入、进度、缓存/原生页状态、同行、预算和后端的配对完成窗口。admission 的窗口是锁定 quote 到可见请求全部 SSE 完成；cohort 是同一 decode batch 全部行完成。既有四系数及其原 AB/BA decode/restore 收据可继续用于等待模型，但并未测出这些联合候选的配对差值。现有固定 26 日志没有这些 quote，更没有反事实另一动作，不能从它们补造配对价格。本次只说明缺项，未编写/启动标定，也未改任何运行源。
+
+4. 当前短窗哪些实际生效，哪些没有覆盖
+核对范围仅为已逐 payload 验证的 v03/full26-v01、v04/full26-v02、v05/full26-v03；不把正在运行/回传的 v06 视作已验证结果。
+三轮各 8 rank 的 ready 都确认四系数 SHA ad82673b55df3a2bb4bffc425812fbb31fa039c8487ce413ee39d76257dede4f，实际 rolling_cap_tokens=15360、hard_cap=16384、额外步成本比上限=2.5。该上限由 h20_rolling_policy.py:12–25 从已加载系数计算，并非仅装载文件。
+v05 residency.jsonl:1329–1336，smoke-session-0-r4-4 的八 rank 实际发出 earliest_release 等原生决策：模型预计 wait=3.270387s，native/rolling 全组完成分别为 31.802272/83.415815s，prefer_native=true。这里是决策所用估计，绝不是实测等待或纯 GPU 耗时。v03 同样有 r6-3 的八 rank 等待决策；v04 没有该等待事件。
+v03/v04/v05 的完整 residency 中，history_plan_quote/submit/executed、joint_history_choice/result、online_cohort_scheduled、missing_suffix_admitted/authenticated 都为 0；waiting_queue 的 active_private_rids 也始终为空。三个短窗没有实际滚动读者/联合 cohort 使用证据；启动 graph capture 不能代替生产请求采用证据。
+实际单候选退出是先于价格 quote：v05 r4-4/r5-4 为 session_delayer_or_chunked_prefill（ordinary_private_choice.py:136–148），r61 为 ordinary_preparation_changed（151–155，对应已独立修复的 CPU 配额问题）。v03/v04 也记录 chunked/delayer、准备未就绪或原生目的页需淘汰。不能把这些路径都解释成缺价退回 native。
+因此：等待成本、rolling 容量限制和原生恢复路径在短窗中真实执行；联合时间选择未启用，工作量 cohort 虽有有效源码但本短窗未触发。已存在的独立机制资格证据仍保持自己的范围，不能由这些零计数反推整个实现永远不可用，也不能将固定 26 的结果写成完整联合优化收益。
+
+完整可复查材料：SOURCE_AND_RUNTIME_EVIDENCE.json 包含源码/实配指纹、三份归档验证收据、全部 residency 事件计数、八 rank ready 与实际环境；EXACT_DECISION_EXCERPTS.json 保留每条相关原事件、原文件绝对路径和一基行号。没有修改 R3、Raw、Naive、物理预算、输入、性能目标、环境或任何远端进程。

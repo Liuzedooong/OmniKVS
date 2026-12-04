@@ -1,0 +1,304 @@
+{
+  "schema": "omnikvs_local_lane_recomputed_v1",
+  "run": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-v06--naive-calibration-v06/runs/h20-20261204-v06/naive-calibration",
+  "receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-v06--naive-calibration-v06",
+  "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "requests": 220,
+  "queue_s": {
+    "samples": 220,
+    "mean": 19.704156298431652,
+    "p50": 1.9721649289131165,
+    "p95": 59.580014264187774,
+    "maximum": 62.29475039895624,
+    "sum": 4334.914385654964
+  },
+  "dispatch_lag_ms": {
+    "samples": 220,
+    "mean": 0.2699312791392047,
+    "p50": 0.2853585377167178,
+    "p95": 0.41008155145618724,
+    "maximum": 0.5355897843628554,
+    "sum": 59.384881410625034
+  },
+  "cache_tokens": {
+    "device": 3425280,
+    "host": 2384640,
+    "storage": 711168
+  },
+  "ssd_fraction_of_adopted_cache_tokens": 0.10905664821575786,
+  "retractions": 0,
+  "ssd_peak_bytes": 88001302528,
+  "ssd_errors": [],
+  "hbm_by_rank": {
+    "0": {
+      "free_bytes": 56226873344,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    },
+    "1": {
+      "free_bytes": 56478203904,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    },
+    "2": {
+      "free_bytes": 56478203904,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    },
+    "3": {
+      "free_bytes": 56478203904,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    },
+    "4": {
+      "free_bytes": 56478203904,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    },
+    "5": {
+      "free_bytes": 56480301056,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41265659904,
+      "total_bytes": 102237995008
+    },
+    "6": {
+      "free_bytes": 56480301056,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41265659904,
+      "total_bytes": 102237995008
+    },
+    "7": {
+      "free_bytes": 57233178624,
+      "peak_allocated_bytes": 40199790080,
+      "peak_reserved_bytes": 41267757056,
+      "total_bytes": 102237995008
+    }
+  },
+  "frontier_debt_lost": [],
+  "nested_control_timing_ms_by_pid": {},
+  "storage_retry_sources": {},
+  "mechanism_event_counts": {
+    "backend_study_gdn_decode_enqueued": 72,
+    "backend_study_fa3_decode_enqueued": 72,
+    "backend_study_gdn_prefill_enqueued": 2408,
+    "backend_study_fa3_prefill_enqueued": 1728,
+    "backend_study_fa3_native_graph_replay": 2184,
+    "backend_study_gdn_decode_graph_replay": 3680,
+    "rev19_observer_installed": 35,
+    "rev19_scheduler_snapshot": 6241,
+    "timing_startup": 8,
+    "timing_enqueue": 1768,
+    "timing_issue": 1768,
+    "timing_first_gate": 1768,
+    "timing_first_progress_clear": 1768,
+    "timing_first_pending": 952,
+    "timing_adder_break": 2312,
+    "timing_scan_suppressed": 1160,
+    "rev15_native_binding_loaded": 35,
+    "rev15_observability_installed": 35,
+    "rev15_mode_installed": 35,
+    "osdi_restore_module_not_applicable": 35,
+    "osdi_cpu_affinity_module_verified": 35,
+    "osdi_cpu_codec_not_applicable": 35,
+    "osdi_pool_observer_verified": 35,
+    "osdi_ready_hold_verified": 35,
+    "osdi_prefetch_timing_verified": 35,
+    "rev4_patch_installed": 35,
+    "plain_native_hichq4_codec": 35,
+    "osdi_host_split_applied": 8,
+    "host_pool_setup": 16,
+    "host_execution_setup": 16,
+    "rev15_storage_worker_affinity": 32,
+    "rev15_cache_budget_verified": 8,
+    "rev15_runtime_verified": 8,
+    "rev15_prefetch_tracker_installed": 8,
+    "rev15_backup_tracker_installed": 8,
+    "osdi_tp_storage_ssd_verified": 8,
+    "osdi_tp_storage_capacity": 8,
+    "hq_cuda_clock": 8,
+    "osdi_native_mamba_victim_observer_ready": 8,
+    "osdi_async_admission_start": 8,
+    "osdi_natural_native_idle": 384,
+    "host_pool_observation": 6221,
+    "rev15_ssd_prefetch_attempt": 7392,
+    "rev15_ssd_prefetch_admission": 1768,
+    "hq_cuda_interval": 15904,
+    "rev15_ssd_prefetch_removed": 7376,
+    "rev15_native_backup_submitted": 17056,
+    "rev15_backup_admission": 17056,
+    "plain_hichq4_encoder": 16,
+    "rev4_l2": 33776,
+    "rev15_ssd_backup_attempt": 17056,
+    "rev15_native_write_ack": 17056,
+    "rev15_ssd_backup_ack": 17056,
+    "tp2_native_restore_attempt": 448,
+    "tp2_native_restore_queued": 448,
+    "rev15_native_host_load": 448,
+    "rev4_layer_skip": 5696,
+    "tp2_native_restore_h2d_ack": 448,
+    "rev15_native_load_ack": 448,
+    "osdi_backup_mamba_pressure": 12952,
+    "osdi_prefetch_ordinary_mamba_victim": 40,
+    "tp2_ssd_native_host_commit": 88,
+    "rev15_ssd_prefetch_result": 88,
+    "tp2_ssd_native_span_taken": 88
+  },
+  "failed_control_calls": [],
+  "triton_census": {
+    "through_response_census": {
+      "added": [],
+      "removed": [],
+      "rewritten": [],
+      "unstable": []
+    },
+    "after_response_census_through_drain": {
+      "added": [],
+      "removed": [],
+      "rewritten": [],
+      "unstable": []
+    },
+    "response_census_lag_ns": 290361,
+    "scope": "On-disk Triton PTX and CUBIN changes. Snapshots take time and do not measure JIT duration."
+  },
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 96
+  },
+  "all_payloads_rehashed": true,
+  "all_requests_SSE_verified": true,
+  "original_arrival_and_dependency_clocks_verified": true,
+  "all_eight_fresh_drains_verified": true,
+  "health_flags": {
+    "zero_retractions": true,
+    "zero_frontier_debt_lost": true
+  },
+  "measurement_limits": [
+    "Nested action/native/insert timings overlap; do not add them as critical-path wall time.",
+    "The eight ranks progress concurrently; per-rank elapsed sums are not global stalls.",
+    "Cache census detects artifact changes, not exact compilation duration; no estimated time subtraction.",
+    "Client gaps refer to token-bearing SSE chunks, not individual GPU token emission.",
+    "This receipt verifies replay integrity and measurement; Full mechanism/attention diagnosis is separate."
+  ],
+  "timings": {
+    "requests": 220,
+    "output_tokens": 120009,
+    "makespan_s": 845.412276812,
+    "output_tokens_per_makespan_s": 141.95322600772596,
+    "ttft": {
+      "samples": 220,
+      "mean_s": 21.699236002913636,
+      "p50_s": 5.2646891655,
+      "p95_s": 61.16062174335,
+      "max_s": 67.6126902
+    },
+    "jct": {
+      "samples": 220,
+      "mean_s": 32.23765324077273,
+      "p50_s": 16.1670969445,
+      "p95_s": 91.91002780419997,
+      "max_s": 133.455424709
+    },
+    "token_bearing_SSE_chunk_gaps": {
+      "samples": 119789,
+      "mean_s": 0.019354475626818825,
+      "p50_s": 0.009016406,
+      "p95_s": 0.011369338,
+      "max_s": 17.075051221
+    },
+    "joins": {
+      "session-0-r12": {
+        "ttft_s": 6.549644714,
+        "jct_s": 9.548156166,
+        "dependencies": [
+          {
+            "id": "session-0-r8",
+            "at": "end",
+            "delay_s": 0.739
+          },
+          {
+            "id": "session-0-r9-0",
+            "at": "end",
+            "delay_s": 0.739
+          },
+          {
+            "id": "session-0-r10-6",
+            "at": "end",
+            "delay_s": 0.739
+          },
+          {
+            "id": "session-0-r11-7",
+            "at": "end",
+            "delay_s": 0.739
+          }
+        ],
+        "last_dependency_ready_to_first_s": 6.562398455,
+        "branch_start_to_join_end_s": 625.826392891
+      },
+      "session-1-r9": {
+        "ttft_s": 7.392324353,
+        "jct_s": 22.685063995,
+        "dependencies": [
+          {
+            "id": "session-1-r6",
+            "at": "end",
+            "delay_s": 1.199
+          },
+          {
+            "id": "session-1-r7-9",
+            "at": "end",
+            "delay_s": 1.199
+          },
+          {
+            "id": "session-1-r8-20",
+            "at": "end",
+            "delay_s": 1.199
+          }
+        ],
+        "last_dependency_ready_to_first_s": 7.406770764,
+        "branch_start_to_join_end_s": 466.175895007
+      },
+      "session-2-r8": {
+        "ttft_s": 1.404619407,
+        "jct_s": 19.733823266,
+        "dependencies": [
+          {
+            "id": "session-2-r5",
+            "at": "end",
+            "delay_s": 5.473
+          },
+          {
+            "id": "session-2-r6-17",
+            "at": "end",
+            "delay_s": 5.473
+          },
+          {
+            "id": "session-2-r7-12",
+            "at": "end",
+            "delay_s": 5.473
+          }
+        ],
+        "last_dependency_ready_to_first_s": 1.412718038,
+        "branch_start_to_join_end_s": 243.622630221
+      }
+    },
+    "definitions": {
+      "gaps": "client receive intervals between successive token-bearing SSE chunks; first-token wait and DONE excluded; not individual token or GPU kernel timing",
+      "makespan": "first actual request start to last successful DONE, including workload and dependency waits",
+      "joins": "ready time includes the original dependency delays; join request service time and full branch-group time are separate"
+    },
+    "formal_qualification": "This timing analysis does not replace rank, cache-state, physical-budget, output, or archive verification."
+  }
+}
