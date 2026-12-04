@@ -1,0 +1,45 @@
+H20_TP8_PROGRESS_20261204.md
+  s_4513a7b60443d8::t_cbedf0aa6c0012 1-66
+results/h20-tp8-20261204/configuration.json
+  s_4513a7b60443d8::t_cbd97cf949a804 1-31
+results/h20-tp8-20261204/evidence/early_stop_pressure_bound.json
+  s_4513a7b60443d8::t_3abd4d65310bfe 1-93
+results/h20-tp8-20261204/evidence/endpoint_cpu_contract.json
+  s_4513a7b60443d8::t_a6507bc0edfcfe 1-255
+results/h20-tp8-20261204/evidence/local_archives.json
+  s_4513a7b60443d8::t_470ab8e3bf4b72 1-62
+results/h20-tp8-20261204/evidence/naive240_local_recomputed.json
+  s_4513a7b60443d8::t_da29a8ce3846fa 1-50
+results/h20-tp8-20261204/evidence/one_use_cpu_contract.json
+  s_4513a7b60443d8::t_0471fec192b865 1-73
+results/h20-tp8-20261204/evidence/ssd_findings.json
+  s_4513a7b60443d8::t_1eb5e1e85288b1 1-106
+results/h20-tp8-20261204/inputs/capacity220_manifest.json
+  s_4513a7b60443d8::t_11f3463828e1f5 1-384
+results/h20-tp8-20261204/patches/01-strong-entry.patch
+  s_4513a7b60443d8::t_4942f872395d79 1-74
+results/h20-tp8-20261204/patches/02-crc-manifest.patch
+  s_4513a7b60443d8::t_fc6b606b52c266 1-4
+results/h20-tp8-20261204/patches/03-full-strong-endpoint.patch
+  s_4513a7b60443d8::t_6336883ad23037 1-110
+results/h20-tp8-20261204/patches/04-one-use-endpoint-plan.patch
+  s_4513a7b60443d8::t_4fa15928abdc35 1-209
+results/h20-tp8-20261204/source_versions.json
+  s_4513a7b60443d8::t_37117291be02ef 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6c7bb7014eb86cd9cdf363f6ee5d116c771300cd",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
