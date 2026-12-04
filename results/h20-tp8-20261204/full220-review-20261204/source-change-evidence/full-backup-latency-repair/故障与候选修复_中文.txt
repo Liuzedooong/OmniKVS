@@ -1,0 +1,31 @@
+Full26 的请求健康检查已通过，但备份主线程耗时目标尚未通过。本目录只交付本地候选修复；没有启动远端/GPU，也未修改 source-h20-v03。真实恢复必须由原定相同 26 请求确认。
+
+已核验的同次调用证据
+
+来源是 node230-h20-20261204-v03-dev230--full26-v01 的完整、逐文件已核验归档。PAIRED_CALL_EVIDENCE.json 保存八个 rank 的分组统计及 rank0 五个具体调用的原始记录、行号。
+
+rank0(pid 387041) 的 231 个 action_id 可将内层 backup_native 与外层 backup_action 配成同一次调用：内层中位 37.369137 ms、外层中位 38.393577 ms；逐对外层减内层的中位为 1.067117 ms。另有 77 个外层调用因 serial frontier 保留债务而未进入 native，中位 1.421405 ms；80 个后台债务补发直接调用内层，中位 89.599784 ms。因此两个全体中位数不能相减，也不能与 writing_check_total 相加。
+
+action 108 / smoke-session-1-r71 / prompt 247168：仅提交 512 token、6 frame，native 143.984134 ms，outer 146.876385 ms。host-compression.jsonl:125304 的 action_attempt 到 route 决策为 48.258 ms，到 node_bound 为 141.337 ms。route 时 raw GPU/Host 池分别空余 402653184 / 394264576 字节，CPU outstanding_jobs=0、capture submitted_not_fully_issued=0。
+action 198 / smoke-session-4-r60 / prompt 145088：仅提交 256 token、4 frame，native 135.558640 ms，outer 138.530846 ms。日志219975起，route 为 48.312 ms，node_bound 为 133.720 ms。
+action 307 / smoke-session-2-r76 / prompt 223040：仅提交 768 token、8 frame，native 131.776956 ms，outer 134.522874 ms。日志346114起，route 为 47.720 ms，node_bound 为 129.013 ms。
+这些 milestone 均以该 action_attempt 的墙钟时间为零点；不是精确 GPU 耗时分解。第一条较短请求的 action1 native 11.532349 ms。较慢调用没有对应更多新增备份字节，不能把其延迟直接解释为大块 CRC 或 CPU 压缩队列积压。
+
+实际源码问题与最小改动
+
+Full 的 rev15_admission.py:470 先建立完整 endpoint 路径，随后 backup_dependency_ready、backup_reserved 将同一长路径重复送入 TP 身份编码；unified_radix_cache.py:1636 及 ACK/load 路径也使用 endpoint。原 tp2_storage.py:69 返回 rev15_lifecycle._node_path 的完整 token tuple；共享 osdi_tp8_collective.py:20–40 又逐 token 递归构建带类型标记的 JSON 并 SHA。这是已确认的同步 CPU 工程开销。现有计时未单独包围 JSON，因此不能声称已精确分离本次运行中每一毫秒的根因。
+
+候选只改 Full 与 Strong-GG 各自私有 helper 的 endpoint 函数和 struct 导入。每次仍通过原 native ABI 新鲜读取完整祖先链，保留 namespace/extra/salt、cycle/深度/bigram 检查；将每条边的 signed-int64 token 编码为固定小端字节，按根到叶顺序计算 SHA256，再携带版本、namespace、总 token 数进入原 TP 身份投票。边的 split/merge 不改变相同逻辑 token 路径的身份。没有 node-id 或跨调用 digest 缓存，因此节点复用、祖先内容或 namespace 改动会重新计算。
+
+原逻辑 TP endpoint 从未纳入本地 pool 指针、frame generation、pending 或物理槽编号；候选保持这个边界。rev15_lifecycle.py:156–183 的 generation/lease 注册检查、280–283 的 stale generation 检查、330–340 的真实前缀冲突比较均未改；所有 TP phase/sequence/collective、serial 债务、持久化、CRC、codec、预算与源码中的其他函数也未改。原来最终投票已使用约126位指纹；候选先做 SHA256 再进入同一外层指纹，不声称无碰撞或新旧摘要字节相同。
+
+Raw、Naive 原私有 helper 也存在同类 endpoint 算法。本轮按分工仅给 Full/Strong-GG 同步卸除这项工程开销，不能把收益写成 Full 方法独有优势。Raw、Naive 以及共享模块一个字节未改。assemble.py:191–192 仅复制选中 arm 的 overlay；BASELINE_SCOPE.json 留下两基线 helper 与共享文件的 SHA。正在运行/已经结束的原 Naive 不因本候选失效。
+
+本地 CPU 合同与边界
+
+两臂分别通过相同19项合同，包括160条随机 signed-int64 路径的拆分等价、namespace/salt/内容/顺序/长度变化、祖先突变、node-id 复用、原错误类型、root 语义，以及非 endpoint AST 完全一致。两臂候选 endpoint AST 相同。
+在本地 CPU、模拟 ABI 返回已有 token 列表、实际原 TP 编码函数的247040-token用例中，Full 身份构建加指纹中位39.829→2.528 ms，Strong 40.304→2.463 ms。此结果仅证明该编码操作的 CPU 开销可降低，未计真实 native getter/Gloo/调度争用，不能冒充 H20 实测收益或承诺备份低于10 ms。
+
+finish_checkpoint_path 在原 Full26 中计数为0，不能将慢调用归因于这个未执行的路径。实际仍有 serial-debt 补发、native 路径/冲突检查、Gloo、后台工作及排队开销；本候选没有关闭它们，也没有宣称本轮已完成性能归因闭环。
+
+发布入口为 PATCH_READY.json 与 FULL_STRONG_ENDPOINT_ENCODING.patch；完整候选在 candidate/。Root 统一封新版本，assemble.py:154 会从生效 helper 派生预期 SHA，无需修改冻结 environment。Sol/root 先按原计划运行同一 fixed26 Full，沿用原输入、持久化、8-rank 排空与数值检查，以现有逐 action/RID 收据比较真实结果；不另增 GPU 诊断轮。Strong 后续按根的已授权顺序执行。

@@ -1,0 +1,29 @@
+{
+  "important": "All four original arm-private endpoint functions use _node_path. The same candidate is applied to Full and Strong-GG, as explicitly directed; this is not a Full-specific algorithmic benefit. Raw and Naive are unchanged.",
+  "arm_selection_anchor": "assemble.py:191-192 copies runtime/shared then runtime/arms/<selected arm>/overlay",
+  "unchanged_arms": {
+    "raw": {
+      "helper_path": "runtime/arms/raw/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "helper_sha256": "d5287de3ddecefcaf657d41a4177730fae6f7bb67b0b4fb7a7bb591bffc00edb",
+      "candidate_replacements_in_arm": [],
+      "effective_code_change": false
+    },
+    "naive": {
+      "helper_path": "runtime/arms/naive/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "helper_sha256": "273273584463ac059b517e8aa884826abceecd65b420bf1618825ade8da3c88d",
+      "candidate_replacements_in_arm": [],
+      "effective_code_change": false
+    }
+  },
+  "unchanged_shared": {
+    "assemble.py": "a2d95fd00540056486f59fdbb8ebbe6bae22236d75c6a53a883e845d88869a93",
+    "osdi_tp8_collective.py": "15d17584459d16bca4315f14045ed2a0e0dff3d9fae3b72ff5890b8dd01235f7",
+    "h20_timing.py": "d62b72be45a9ea5a9723f21c409dca63e624b6921f4ccabcd5f7382d8721b00d",
+    "h20_tuning.py": "5a42faca6830a0c1ae49e910cf63225276a3a522e37301e19f8d1675ef9eccd9"
+  },
+  "changed_files": [
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py"
+  ],
+  "new_release_signature_note": "Package/release identity will change; Raw/Naive selected runtime code and policy do not. Existing Naive measurements are not invalidated by this Full/Strong-only candidate."
+}

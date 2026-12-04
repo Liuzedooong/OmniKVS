@@ -1,0 +1,209 @@
+--- a/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py
++++ b/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py
+@@ -465,7 +465,7 @@
+             nodes=action_target_nodes(tree,action)
+             busy,reason=admission_conflict(tree,nodes)
+         except Exception as exc:busy,reason=True,'dependency_check_error:'+repr(exc)
+-        from tp2_storage import endpoint, unanimous, worst_status
++        from tp2_storage import endpoint, unanimous, worst_status, prepared_backup_endpoints
+         a.round3_capacity_refused=False
+         plan = [endpoint(tree, node) for node in action.node_ids]
+         if not unanimous(tree, "backup_dependency_ready", plan, not busy):
+@@ -484,7 +484,8 @@
+             if intent is not None:a.finish_action(intent)
+             return 0
+         try:
+-            result=old_chain(tree,action,write_back=write_back)
++            with prepared_backup_endpoints(tree, action.node_ids, plan):
++                result=old_chain(tree,action,write_back=write_back)
+             if result==0 and intent['bound_nodes']:
+                 trace('rev15_admission_partial_native_commit',intent_id=intent['id'],
+                       bound_nodes=list(intent['bound_nodes']),reason='later_node_declined')
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -1,6 +1,8 @@
+ """TP2 storage checks at the replicated native cache boundaries."""
+ from __future__ import annotations
+ 
++from contextlib import contextmanager
++from contextvars import ContextVar
+ import hashlib
+ import json
+ import os
+@@ -67,7 +69,57 @@
+     return group
+ 
+ 
++_BACKUP_ENDPOINT_PLAN = ContextVar("tp_backup_endpoint_plan", default=None)
++
++
++@contextmanager
++def prepared_backup_endpoints(tree, nodes, identities):
++    """One-use handoff to the native backup entry's existing identity vote.
++
++    Admission has just read these logical paths. Between that read and the
++    native entry there are only dependency votes, frame planning/reservation,
++    and the Rev9 credit check; none mutates radix ancestry. The native entry
++    consumes the complete list before allocation/eviction/commit can start.
++    Later endpoint calls always reread the tree, even inside this context.
++    """
++    if len(nodes) != len(identities):
++        raise RuntimeError("backup endpoint plan length mismatch")
++    state = [tree, tuple(zip(nodes, identities)), 0]
++    token = _BACKUP_ENDPOINT_PLAN.set(state)
++    try:
++        yield
++    finally:
++        # A credit refusal may consume none. No snapshot survives the action.
++        _BACKUP_ENDPOINT_PLAN.reset(token)
++
++
+ def endpoint(tree, node):
++    start = time.monotonic_ns() if os.environ.get("OSDI_H20_TIMING_DIR") else None
++    reused = False
++    result = None
++    failed = True
++    try:
++        state = _BACKUP_ENDPOINT_PLAN.get()
++        if state is not None and state[0] is tree and state[2] < len(state[1]):
++            expected_node, result = state[1][state[2]]
++            if node != expected_node:
++                raise RuntimeError("backup entry endpoint order changed")
++            state[2] += 1
++            reused = True
++        else:
++            result = _fresh_endpoint(tree, node)
++        failed = False
++        return result
++    finally:
++        if start is not None:
++            elapsed = time.monotonic_ns() - start
++            from h20_timing import emit, _context
++            emit("h20_endpoint_identity", elapsed_ns=elapsed, failed=failed,
++                 mode="action_snapshot" if reused else "fresh",
++                 path_tokens=None if result is None else result[2], **_context())
++
++
++def _fresh_endpoint(tree, node):
+     # This is the same fresh logical path used by _node_path, encoded before
+     # the TP vote to avoid recursively JSON-encoding a long token history.
+     # Never cache it across a radix mutation. Local frame generations and
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py
+@@ -465,7 +465,7 @@
+             nodes=action_target_nodes(tree,action)
+             busy,reason=admission_conflict(tree,nodes)
+         except Exception as exc:busy,reason=True,'dependency_check_error:'+repr(exc)
+-        from tp2_storage import endpoint, unanimous, worst_status
++        from tp2_storage import endpoint, unanimous, worst_status, prepared_backup_endpoints
+         a.round3_capacity_refused=False
+         plan = [endpoint(tree, node) for node in action.node_ids]
+         if not unanimous(tree, "backup_dependency_ready", plan, not busy):
+@@ -484,7 +484,8 @@
+             if intent is not None:a.finish_action(intent)
+             return 0
+         try:
+-            result=old_chain(tree,action,write_back=write_back)
++            with prepared_backup_endpoints(tree, action.node_ids, plan):
++                result=old_chain(tree,action,write_back=write_back)
+             if result==0 and intent['bound_nodes']:
+                 trace('rev15_admission_partial_native_commit',intent_id=intent['id'],
+                       bound_nodes=list(intent['bound_nodes']),reason='later_node_declined')
+--- a/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py
++++ b/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py
+@@ -465,7 +465,7 @@
+             nodes=action_target_nodes(tree,action)
+             busy,reason=admission_conflict(tree,nodes)
+         except Exception as exc:busy,reason=True,'dependency_check_error:'+repr(exc)
+-        from tp2_storage import endpoint, unanimous, worst_status
++        from tp2_storage import endpoint, unanimous, worst_status, prepared_backup_endpoints
+         a.round3_capacity_refused=False
+         plan = [endpoint(tree, node) for node in action.node_ids]
+         if not unanimous(tree, "backup_dependency_ready", plan, not busy):
+@@ -484,7 +484,8 @@
+             if intent is not None:a.finish_action(intent)
+             return 0
+         try:
+-            result=old_chain(tree,action,write_back=write_back)
++            with prepared_backup_endpoints(tree, action.node_ids, plan):
++                result=old_chain(tree,action,write_back=write_back)
+             if result==0 and intent['bound_nodes']:
+                 trace('rev15_admission_partial_native_commit',intent_id=intent['id'],
+                       bound_nodes=list(intent['bound_nodes']),reason='later_node_declined')
+--- a/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -1,6 +1,8 @@
+ """TP2 storage checks at the replicated native cache boundaries."""
+ from __future__ import annotations
+ 
++from contextlib import contextmanager
++from contextvars import ContextVar
+ import hashlib
+ import json
+ import os
+@@ -67,7 +69,57 @@
+     return group
+ 
+ 
++_BACKUP_ENDPOINT_PLAN = ContextVar("tp_backup_endpoint_plan", default=None)
++
++
++@contextmanager
++def prepared_backup_endpoints(tree, nodes, identities):
++    """One-use handoff to the native backup entry's existing identity vote.
++
++    Admission has just read these logical paths. Between that read and the
++    native entry there are only dependency votes, frame planning/reservation,
++    and the Rev9 credit check; none mutates radix ancestry. The native entry
++    consumes the complete list before allocation/eviction/commit can start.
++    Later endpoint calls always reread the tree, even inside this context.
++    """
++    if len(nodes) != len(identities):
++        raise RuntimeError("backup endpoint plan length mismatch")
++    state = [tree, tuple(zip(nodes, identities)), 0]
++    token = _BACKUP_ENDPOINT_PLAN.set(state)
++    try:
++        yield
++    finally:
++        # A credit refusal may consume none. No snapshot survives the action.
++        _BACKUP_ENDPOINT_PLAN.reset(token)
++
++
+ def endpoint(tree, node):
++    start = time.monotonic_ns() if os.environ.get("OSDI_H20_TIMING_DIR") else None
++    reused = False
++    result = None
++    failed = True
++    try:
++        state = _BACKUP_ENDPOINT_PLAN.get()
++        if state is not None and state[0] is tree and state[2] < len(state[1]):
++            expected_node, result = state[1][state[2]]
++            if node != expected_node:
++                raise RuntimeError("backup entry endpoint order changed")
++            state[2] += 1
++            reused = True
++        else:
++            result = _fresh_endpoint(tree, node)
++        failed = False
++        return result
++    finally:
++        if start is not None:
++            elapsed = time.monotonic_ns() - start
++            from h20_timing import emit, _context
++            emit("h20_endpoint_identity", elapsed_ns=elapsed, failed=failed,
++                 mode="action_snapshot" if reused else "fresh",
++                 path_tokens=None if result is None else result[2], **_context())
++
++
++def _fresh_endpoint(tree, node):
+     # This is the same fresh logical path used by _node_path, encoded before
+     # the TP vote to avoid recursively JSON-encoding a long token history.
+     # Never cache it across a radix mutation. Local frame generations and
+@@ -102,6 +154,7 @@
+     for chunk in reversed(reverse):
+         digest.update(chunk)
+     return "token-path-i64le-sha256-v1", namespace, length, digest.hexdigest()
++
+ 
+ 
+ def request_identity(req):

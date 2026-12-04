@@ -1,0 +1,32 @@
+[
+  {
+    "relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r4/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "base_sha256": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671",
+    "candidate_sha256": "e74aa55150492b968c7f6e204c719914283cf54475015dbef8bbaaa476e670ab"
+  },
+  {
+    "relative_path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r4/candidate/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+    "base_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+    "candidate_sha256": "25090edc0f35a238babb86e4f8406c00a6207814125835939bdefa8b79b85fbe"
+  },
+  {
+    "relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r4/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py",
+    "base_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+    "candidate_sha256": "25090edc0f35a238babb86e4f8406c00a6207814125835939bdefa8b79b85fbe"
+  },
+  {
+    "relative_path": "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r4/candidate/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "base_sha256": "8cf8e947f01ac5f9fc235dce6f33e2336df12f1282e339ee117a3ab3c7b719d9",
+    "candidate_sha256": "dc445e00efc0541fa8b58c744c73f5737d3082606caf242382aee1149663f935"
+  },
+  {
+    "relative_path": "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+    "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r4/candidate/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+    "base_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+    "candidate_sha256": "25090edc0f35a238babb86e4f8406c00a6207814125835939bdefa8b79b85fbe"
+  }
+]

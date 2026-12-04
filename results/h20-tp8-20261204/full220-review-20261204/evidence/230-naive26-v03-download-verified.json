@@ -1,0 +1,49 @@
+{
+  "path": "/home/local/coccl/omnikvs-h20-20261202/exports/h20-20261204-v03-dev230--naive26-v01-receipts-v01.tar.gz",
+  "bytes": 46663847,
+  "mtime_ns": 1796351371537027552,
+  "sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131",
+  "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/node230-h20-20261204-v03-dev230--naive26-v01-receipts-v01.tar.gz",
+  "chunks": [
+    {
+      "sha256": "8c273054548dec5924ca731378637dcf9a30dc2ef3b295253069302bbfddcae6",
+      "index": 0,
+      "bytes": 8388608,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    },
+    {
+      "sha256": "b89432dd42d763744c448bf3ce4f6af322e66a70e3ad2f269ea34ea11ba5bdd1",
+      "index": 1,
+      "bytes": 8388608,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    },
+    {
+      "sha256": "53dbd80d425730ccae59fdc5abc296a60858cb0e886540eaa342ae49e32e0a48",
+      "index": 2,
+      "bytes": 8388608,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    },
+    {
+      "sha256": "20e2d5f5940c948f2cd9727016024285bf604a9cc2cf8f0be566505fcfc0073f",
+      "index": 3,
+      "bytes": 8388608,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    },
+    {
+      "sha256": "cbc38a29d9d1ce8fbef94e8aa9c65104398b365784bc3f0436f6e1a6b686b18f",
+      "index": 4,
+      "bytes": 8388608,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    },
+    {
+      "sha256": "0dd74e3b6b24b421287c72640756d05e4347badfb5ac8e5082c16dc9c437fafe",
+      "index": 5,
+      "bytes": 4720807,
+      "whole_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131"
+    }
+  ],
+  "verified": true,
+  "node": "230",
+  "started_epoch": 1796351371.754347,
+  "completed_epoch": 1796351406.023829
+}

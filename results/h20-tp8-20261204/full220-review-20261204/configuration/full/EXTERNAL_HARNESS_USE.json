@@ -1,0 +1,13 @@
+{
+  "purpose": "development",
+  "lane": "full-replay",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v06",
+  "controller": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/dev_harness.py",
+  "controller_sha256": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+  "formal_qualification_performed": false,
+  "preflight_source": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-final220-v01/preflight/preflight.json",
+  "preflight_sha256": "242f7229fe1b16097b8f3a8b681b25dc1ca461153622f78a5bbb59d2e4b2724d",
+  "gpu_worker_lifecycle": "unchanged frozen run.start; unchanged actual REPLAY_ENV for wire replay",
+  "triton_seed": "/home/shared/moccl/omnikvs-h20-20261202/compiler-seeds/node230-v06-full26",
+  "triton_cache_policy": "candidate"
+}

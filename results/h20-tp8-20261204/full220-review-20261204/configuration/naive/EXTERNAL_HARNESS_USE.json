@@ -1,0 +1,13 @@
+{
+  "purpose": "calibration",
+  "lane": "naive-calibration",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v03",
+  "controller": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-v06/dev_harness.py",
+  "controller_sha256": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+  "formal_qualification_performed": false,
+  "preflight_source": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-v03/preflight/preflight.json",
+  "preflight_sha256": "557c6eb773fd0b733d7035808bdbd2986c50ce9ceaaa7956de8f0854d2b45666",
+  "gpu_worker_lifecycle": "unchanged frozen run.start; unchanged actual REPLAY_ENV for wire replay",
+  "triton_seed": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-v05/naive-calibration",
+  "triton_cache_policy": "candidate"
+}

@@ -1,0 +1,1013 @@
+{
+  "after": 1796358782.6083496,
+  "ranks": {
+    "0": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56226873344,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212006,
+      "server_running": true,
+      "time_unix": 1796358782.801722,
+      "tp_rank": 0,
+      "tp_size": 8
+    },
+    "1": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56478203904,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212007,
+      "server_running": true,
+      "time_unix": 1796358782.8017604,
+      "tp_rank": 1,
+      "tp_size": 8
+    },
+    "2": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56478203904,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212008,
+      "server_running": true,
+      "time_unix": 1796358782.8018138,
+      "tp_rank": 2,
+      "tp_size": 8
+    },
+    "3": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56478203904,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212009,
+      "server_running": true,
+      "time_unix": 1796358782.8018842,
+      "tp_rank": 3,
+      "tp_size": 8
+    },
+    "4": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56478203904,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212010,
+      "server_running": true,
+      "time_unix": 1796358782.801892,
+      "tp_rank": 4,
+      "tp_size": 8
+    },
+    "5": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56480301056,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41265659904,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212011,
+      "server_running": true,
+      "time_unix": 1796358782.8018813,
+      "tp_rank": 5,
+      "tp_size": 8
+    },
+    "6": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 56480301056,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41265659904,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212012,
+      "server_running": true,
+      "time_unix": 1796358782.8018696,
+      "tp_rank": 6,
+      "tp_size": 8
+    },
+    "7": {
+      "components": {
+        "cpu_jobs_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "gpu_captures_pending": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "native_ack_count": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "native_ongoing_write": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "raw_leases_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_reserved_bytes": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "raw_waiters": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ready_holds_active": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "serial_publication_debt": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_backup_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_backup_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_cleaner_active": {
+          "applicable": false,
+          "count": null,
+          "known": true
+        },
+        "ssd_prefetch_inflight": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        },
+        "ssd_prefetch_queued": {
+          "applicable": true,
+          "count": 0,
+          "known": true
+        }
+      },
+      "detail": {
+        "ack_backup_queue": 0,
+        "ack_load_queue": 0,
+        "ack_prefetch_queue": 0,
+        "ack_write_queue": 0,
+        "backup_queue": 0,
+        "backup_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true
+        },
+        "extra_host_mem_release_queues": [
+          0
+        ],
+        "host_mem_release_queue": 0,
+        "load_queue": 0,
+        "ongoing_backup": 0,
+        "ongoing_load_back": 0,
+        "ongoing_prefetch": 0,
+        "ongoing_write_through": 0,
+        "prefetch_buffer": 0,
+        "prefetch_hit_queue": 0,
+        "prefetch_queue": 0,
+        "prefetch_sync_queue": 0,
+        "prefetch_tracker": {
+          "active": 0,
+          "known": true,
+          "poisoned": false,
+          "queues_unchanged": true,
+          "stages": {
+            "hit_consumed": 0,
+            "io_completed": 0,
+            "io_submitted": 0,
+            "query": 0
+          }
+        },
+        "write_queue": 0
+      },
+      "event": "rev15_quiescence",
+      "hbm": {
+        "free_bytes": 57233178624,
+        "peak_allocated_bytes": 40199790080,
+        "peak_reserved_bytes": 41267757056,
+        "total_bytes": 102237995008
+      },
+      "mode": "NATIVE_RAW",
+      "pid": 212013,
+      "server_running": true,
+      "time_unix": 1796358782.8017662,
+      "tp_rank": 7,
+      "tp_size": 8
+    }
+  }
+}

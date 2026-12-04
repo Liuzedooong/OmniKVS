@@ -1,0 +1,121 @@
+{
+  "status": "candidate_ready_cpu_contract_passed_runtime_performance_unconfirmed",
+  "base_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v04",
+  "base_runtime_verified_archive": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v04-dev230--full26-v02/verified.json",
+  "verified_archive_sha256": "0746479e55cf58547f79dab5b778442d9e493ae3b8b12618f5bec3af5a60953b",
+  "changed_files": [
+    {
+      "relative_path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+      "base_sha256": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "candidate_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/candidate/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py"
+    },
+    {
+      "relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "base_sha256": "93d4827bafe2f4a69713095791cc4436d1ff2f6159193d27ddb05b58c654d885",
+      "candidate_sha256": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py"
+    },
+    {
+      "relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py",
+      "base_sha256": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "candidate_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py"
+    },
+    {
+      "relative_path": "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+      "base_sha256": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "candidate_sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/candidate/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py"
+    },
+    {
+      "relative_path": "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "base_sha256": "29a1f9c18ef0d646a2df38bdd116f0af7b1e3538120b66704c33d1d26bb74e12",
+      "candidate_sha256": "8cf8e947f01ac5f9fc235dce6f33e2336df12f1282e339ee117a3ab3c7b719d9",
+      "candidate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/candidate/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py"
+    }
+  ],
+  "patch": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/ONE_USE_BACKUP_ENDPOINT_PLAN.patch",
+  "patch_sha256": "dfd2c93b5e18c56d2f085f81a4c4ea8daea96d49917ed1ac2c271fecf97ac9e3",
+  "cpu_contract": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/CPU_CONTRACT.json",
+    "per_arm_checks": {
+      "full": 19,
+      "strong-gg": 18
+    },
+    "passed": true
+  },
+  "change": "Single-use handoff of the already fresh endpoint plan from compressed admission to the unchanged native backup_action identity vote. Original v04 fresh endpoint algorithm is byte/AST-equivalent and is used for all later calls. Add small endpoint-only CPU timing receipts in Full/Strong when the already-set OSDI_H20_TIMING_DIR is present.",
+  "readonly_window": [
+    "rev15_admission.chain constructs plan after all dependency ownership inspection",
+    "reserve_action only builds backup transfer specs and reserves frame leases; supported Qwen KV/Mamba path does not mutate radix token ancestry",
+    "captured old_chain is Rev9 admit_chain, which reads pending count/credit then calls original native entry",
+    "native entry builds the complete backup_action identity list before per-node allocation/eviction/commit",
+    "one-use plan is exhausted by that list; any later endpoint call freshly reads ABI, including calls within the same old_chain execution",
+    "finally resets context on success, credit refusal, or exception"
+  ],
+  "source_anchors": [
+    "rev15_install.py:83-85 v9.install -> install_admission -> install_native, before observe wrappers",
+    "rev15_admission.py:117-207 _node_plan/reserve_action",
+    "rev15_admission.py:452-492 chain/plan/reserve/old_chain",
+    "rev9_async_host.py:507-518 read-only admit_chain credit wrapper",
+    "unified_radix_cache.py:1623-1668 identity list then allocation/commit"
+  ],
+  "preserved": [
+    "every TP group/phase/sequence/vote and identical v04 digest values",
+    "fresh endpoint read at action start and all mutation-capable/later boundaries",
+    "namespace, state generation, stale lease, frame overlap, CRC, persistence, debt and source pin checks",
+    "allocation/commit order and physical budgets",
+    "Raw and Naive and all shared files"
+  ],
+  "raw_naive": {
+    "raw": {
+      "helper_sha256": "d5287de3ddecefcaf657d41a4177730fae6f7bb67b0b4fb7a7bb591bffc00edb",
+      "candidate_paths": []
+    },
+    "naive": {
+      "helper_sha256": "273273584463ac059b517e8aa884826abceecd65b420bf1618825ade8da3c88d",
+      "candidate_paths": []
+    }
+  },
+  "unchanged_shared": {
+    "assemble.py": "a2d95fd00540056486f59fdbb8ebbe6bae22236d75c6a53a883e845d88869a93",
+    "h20_timing.py": "d62b72be45a9ea5a9723f21c409dca63e624b6921f4ccabcd5f7382d8721b00d",
+    "osdi_tp8_collective.py": "15d17584459d16bca4315f14045ed2a0e0dff3d9fae3b72ff5890b8dd01235f7"
+  },
+  "new_timing": {
+    "event": "h20_endpoint_identity",
+    "modes": [
+      "fresh",
+      "action_snapshot"
+    ],
+    "fields": [
+      "pid",
+      "monotonic_ns",
+      "elapsed_ns",
+      "failed",
+      "path_tokens",
+      "existing action context when available"
+    ],
+    "boundary": "Not pure GPU time. Same background calls may have no action context and must be joined by pid/monotonic window. Timing emission is after elapsed capture."
+  },
+  "observed_v04_rank0": {
+    "paired_calls": 229,
+    "paired_native_median_ms": 13.64421,
+    "paired_outer_median_ms": 14.754733,
+    "median_per_pair_outer_minus_inner_ms": 1.013153,
+    "background_calls": 80,
+    "background_native_median_ms": 21.436402,
+    "short_outer_without_native": 77,
+    "short_outer_median_ms": 1.459276
+  },
+  "limitations": [
+    "v03 to v04 included a different compilation/cache condition; do not attribute all improvement to endpoint",
+    "remaining 80ms tails occur at distinct stages; current logs cannot uniquely identify pure CPU/collective/runtime contributors",
+    "CPU contract uses the unchanged actual native entry Python function with fake tensors/collective recorder; no distributed recovery claim",
+    "this candidate removes an evidenced duplicate path read, not all possible remaining overhead"
+  ],
+  "next": "Root publishes to a new source revision. Sol uses the existing authorized same fixed26, original thresholds/health/physical budget, latest same-arm drained compile cache; no extra GPU preflight or new workload. Full+Strong receive the same engineering change.",
+  "remote_gpu_or_environment_actions": [],
+  "issue_record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r2/剩余开销与一次性快照_中文.txt"
+}

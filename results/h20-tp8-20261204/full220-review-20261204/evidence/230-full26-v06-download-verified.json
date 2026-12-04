@@ -1,0 +1,55 @@
+{
+  "path": "/home/local/coccl/omnikvs-h20-20261202/exports/h20-20261204-v06-dev230--full26-v04-receipts-v01.tar.gz",
+  "bytes": 55379429,
+  "mtime_ns": 1796359718042171651,
+  "sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4",
+  "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/node230-h20-20261204-v06-dev230--full26-v04-receipts-v01.tar.gz",
+  "chunks": [
+    {
+      "sha256": "5e947b65d3a3939b2a13b5a7bb58571db4cb77e04dfb86fe71e6c82e83a16bfe",
+      "index": 0,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "a04bb5242790705e2ea19e53dc64c65894f7d4fbbcfbf87e2101af8f40f66cf5",
+      "index": 1,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "695f7de343c5a96f3433a5b9eba7e2137340e82a21c30d33343ec42c6a951984",
+      "index": 2,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "df659cb38cbcd1487bf0bbd8ec363e06695f89838db0e4b6dc2eb9c41bfe84bf",
+      "index": 3,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "b465b26c55fe0accebfa6d7deaf2a2e04e45599ad59e7a0cfb29f45d4f8b2726",
+      "index": 4,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "6684a29652523bed2be18e82943981921e512434192ae989cfe4a800b31dfd8e",
+      "index": 5,
+      "bytes": 8388608,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    },
+    {
+      "sha256": "b62957c25e2c2584de11baae17ba139faa8eefe5e1207e7ce5376ea638113662",
+      "index": 6,
+      "bytes": 5047781,
+      "whole_sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4"
+    }
+  ],
+  "verified": true,
+  "node": "230",
+  "started_epoch": 1796359718.2728808,
+  "completed_epoch": 1796359756.019688
+}

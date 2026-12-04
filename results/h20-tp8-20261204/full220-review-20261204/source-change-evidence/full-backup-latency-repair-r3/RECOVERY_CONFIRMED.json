@@ -1,0 +1,452 @@
+{
+  "status": "actual_r61_CPU_quota_failure_recovered_full26_performance_targets_still_failed",
+  "source_sha256": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7",
+  "source_bound_on_8_ranks": true,
+  "same_fixed_payload": true,
+  "original_gpu_test": "source-v06 fixedFull26 v04; no added test",
+  "verified_archive": {
+    "path": "/home/local/coccl/omnikvs-h20-20261202/exports/h20-20261204-v06-dev230--full26-v04-receipts-v01.tar.gz",
+    "bytes": 55379429,
+    "sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4",
+    "files": 147,
+    "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v06-dev230--full26-v04",
+    "payload_verified": true
+  },
+  "comparison": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/agent230-prep/live230/FULL26_V06_RESTORE_COMPARISON.json",
+  "r61": {
+    "same_request_payload": true,
+    "baseline_ttft_s": 13.911609747,
+    "new_ttft_s": 3.210664175,
+    "ttft_delta_s": -10.700945572,
+    "baseline_queue_s": 2.6574133709073067,
+    "new_queue_s": 2.994501329958439,
+    "baseline_extend_tokens_by_pid": {
+      "394791": 121024,
+      "394792": 121024,
+      "394793": 121024,
+      "394794": 121024,
+      "394788": 121024,
+      "394787": 121024,
+      "394790": 121024,
+      "394789": 121024
+    },
+    "new_extend_tokens_by_pid": {
+      "398701": 704,
+      "398706": 704,
+      "398704": 704,
+      "398703": 704,
+      "398705": 704,
+      "398702": 704,
+      "398708": 704,
+      "398707": 704
+    },
+    "cpu_only_wave_coverage": "observed_complete_on_all_8_ranks",
+    "all_ranks_equal_extend_before": true,
+    "all_ranks_equal_extend_after": true
+  },
+  "r61_restoration": {
+    "398707": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243614,
+            243628
+          ],
+          "plan_source_lines": [
+            243682
+          ],
+          "h2d_complete_source_lines": [
+            243732
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398703": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243606,
+            243622
+          ],
+          "plan_source_lines": [
+            243684
+          ],
+          "h2d_complete_source_lines": [
+            243731
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398706": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243616,
+            243630
+          ],
+          "plan_source_lines": [
+            243685
+          ],
+          "h2d_complete_source_lines": [
+            243724
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398708": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243621,
+            243632
+          ],
+          "plan_source_lines": [
+            243681
+          ],
+          "h2d_complete_source_lines": [
+            243729
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398701": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243608,
+            243626
+          ],
+          "plan_source_lines": [
+            243683
+          ],
+          "h2d_complete_source_lines": [
+            243723
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398704": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243602,
+            243612
+          ],
+          "plan_source_lines": [
+            243687
+          ],
+          "h2d_complete_source_lines": [
+            243728
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398705": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243610,
+            243624
+          ],
+          "plan_source_lines": [
+            243686
+          ],
+          "h2d_complete_source_lines": [
+            243721
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    },
+    "398702": {
+      "event_counts": {
+        "rev15_restore_prepare_queued": 1,
+        "osdi_restore_wave_verified": 2,
+        "rev15_restore_representation": 1,
+        "rev15_restore_h2d_complete": 1
+      },
+      "logical_admission_bytes": [
+        387792896
+      ],
+      "wave_job_bytes": [
+        352256000,
+        35205120
+      ],
+      "wave_frame_counts": [
+        860,
+        81
+      ],
+      "wave_class_limits": [
+        352321536,
+        352321536
+      ],
+      "successful_plan_crc_frame_counts": [
+        941
+      ],
+      "first_host_hit_tokens": 120320,
+      "first_host_loaded_tokens": 120320,
+      "permanent_worker_bypass": false,
+      "cpu_only_waves_observed": true,
+      "complete_wave_restore_observed": true,
+      "attempts": {
+        "0": {
+          "wave_source_lines": [
+            243604,
+            243618
+          ],
+          "plan_source_lines": [
+            243688
+          ],
+          "h2d_complete_source_lines": [
+            243725
+          ],
+          "ordered_wave_crc_h2d_chain": true,
+          "wave_jobs_within_class_limit": true,
+          "single_plan_frame_count_reconciles": true
+        }
+      },
+      "single_plan_wave_frame_reconciliation": true,
+      "counting_note": "Wave totals may include retried preparations. Raw events retained; do not treat mismatched aggregate counts as unique frame coverage or fabricate offsets."
+    }
+  },
+  "new_mean_ttft_s": 8.411124730153846,
+  "original_targets_met": false,
+  "causal_boundary": "The actual failed CPU verification branch now completes. This does not establish either aggregate performance target or explain all queue changes."
+}

@@ -1,0 +1,559 @@
+{
+  "restore_source_sha_by_version": {
+    "v03": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+    "v04": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+    "v05": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06"
+  },
+  "all_equal": true,
+  "r61_all_rank_events": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 244001,
+      "record": {
+        "time_unix": 1796356608.2637146,
+        "pid": 394793,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244002,
+      "record": {
+        "time_unix": 1796356608.2646356,
+        "pid": 394792,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244003,
+      "record": {
+        "time_unix": 1796356608.2635944,
+        "pid": 394790,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244004,
+      "record": {
+        "time_unix": 1796356608.2636077,
+        "pid": 394789,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244005,
+      "record": {
+        "time_unix": 1796356608.2635674,
+        "pid": 394788,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244006,
+      "record": {
+        "time_unix": 1796356608.2637262,
+        "pid": 394791,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244007,
+      "record": {
+        "time_unix": 1796356608.2637599,
+        "pid": 394794,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244008,
+      "record": {
+        "time_unix": 1796356608.2638936,
+        "pid": 394787,
+        "event": "rev15_restore_prepare_queued",
+        "rid": "smoke-session-4-r61",
+        "logical_admission_bytes": 387792896
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244009,
+      "record": {
+        "time_unix": 1796356608.2697613,
+        "pid": 394791,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244010,
+      "record": {
+        "time_unix": 1796356608.269942,
+        "pid": 394794,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244011,
+      "record": {
+        "time_unix": 1796356608.2703214,
+        "pid": 394787,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244012,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.2758825,
+        "pid": 394788,
+        "tp_rank": 1,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501604817,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244013,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.2758868,
+        "pid": 394787,
+        "tp_rank": 0,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501608725,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244014,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.275928,
+        "pid": 394789,
+        "tp_rank": 2,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501650436,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244015,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.275939,
+        "pid": 394794,
+        "tp_rank": 7,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501662163,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244016,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.275967,
+        "pid": 394793,
+        "tp_rank": 6,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501690210,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244017,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.2759929,
+        "pid": 394790,
+        "tp_rank": 3,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501715124,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244018,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.2759957,
+        "pid": 394792,
+        "tp_rank": 5,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501718787,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244019,
+      "record": {
+        "event": "tp2_native_restore_attempt",
+        "time_unix": 1796356608.2760131,
+        "pid": 394791,
+        "tp_rank": 4,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "attempt_id": 0,
+        "monotonic_ns": 37482277501736122,
+        "node": 210,
+        "route": "compressed_prepare"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244020,
+      "record": {
+        "time_unix": 1796356608.2774181,
+        "pid": 394787,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244021,
+      "record": {
+        "time_unix": 1796356608.2774272,
+        "pid": 394788,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244022,
+      "record": {
+        "time_unix": 1796356608.2774665,
+        "pid": 394794,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244023,
+      "record": {
+        "time_unix": 1796356608.2774665,
+        "pid": 394793,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244024,
+      "record": {
+        "time_unix": 1796356608.277484,
+        "pid": 394791,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244025,
+      "record": {
+        "time_unix": 1796356608.2774868,
+        "pid": 394789,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244026,
+      "record": {
+        "time_unix": 1796356608.2775114,
+        "pid": 394792,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244027,
+      "record": {
+        "time_unix": 1796356608.2775567,
+        "pid": 394790,
+        "event": "rev15_restore_bypass",
+        "rid": "smoke-session-4-r61",
+        "reason": "permanent_worker_oversize",
+        "job_bytes": 387461120,
+        "class_limit_bytes": 352321536,
+        "detail": "restore verification bytes=387461120 class_limit=352321536"
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244028,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2871904,
+        "pid": 394787,
+        "tp_rank": 0,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277512911679,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244029,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2872367,
+        "pid": 394794,
+        "tp_rank": 7,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277512960329,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244030,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2873795,
+        "pid": 394789,
+        "tp_rank": 2,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513102448,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244031,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2873638,
+        "pid": 394788,
+        "tp_rank": 1,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513043977,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244032,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2875051,
+        "pid": 394791,
+        "tp_rank": 4,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513227575,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244033,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.287531,
+        "pid": 394793,
+        "tp_rank": 6,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513232448,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244034,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2876234,
+        "pid": 394792,
+        "tp_rank": 5,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513333256,
+        "reason": null
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 244035,
+      "record": {
+        "event": "rev15_ssd_prefetch_admission",
+        "time_unix": 1796356608.2876954,
+        "pid": 394790,
+        "tp_rank": 3,
+        "tp_size": 8,
+        "rid": "smoke-session-4-r61",
+        "fulfilled_tokens": 0,
+        "attempt_id": 0,
+        "monotonic_ns": 37482277513406632,
+        "reason": null
+      }
+    }
+  ],
+  "counts": {
+    "394787": {
+      "rev15_restore_prepare_queued": 1,
+      "rev15_restore_bypass": 2,
+      "tp2_native_restore_attempt": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394788": {
+      "rev15_restore_prepare_queued": 1,
+      "tp2_native_restore_attempt": 1,
+      "rev15_restore_bypass": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394789": {
+      "rev15_restore_prepare_queued": 1,
+      "tp2_native_restore_attempt": 1,
+      "rev15_restore_bypass": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394790": {
+      "rev15_restore_prepare_queued": 1,
+      "tp2_native_restore_attempt": 1,
+      "rev15_restore_bypass": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394791": {
+      "rev15_restore_prepare_queued": 1,
+      "rev15_restore_bypass": 2,
+      "tp2_native_restore_attempt": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394792": {
+      "rev15_restore_prepare_queued": 1,
+      "tp2_native_restore_attempt": 1,
+      "rev15_restore_bypass": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394793": {
+      "rev15_restore_prepare_queued": 1,
+      "tp2_native_restore_attempt": 1,
+      "rev15_restore_bypass": 1,
+      "rev15_ssd_prefetch_admission": 1
+    },
+    "394794": {
+      "rev15_restore_prepare_queued": 1,
+      "rev15_restore_bypass": 2,
+      "tp2_native_restore_attempt": 1,
+      "rev15_ssd_prefetch_admission": 1
+    }
+  },
+  "causality": "The restore quota condition predates v05 and is byte-identical in v03/v04/v05. v05 reaches it with a larger Host suffix; v04 r61 verification138424320 was below class352321536. Changed request/cache trajectory is observed, not proof that the one-use endpoint patch corrupted state."
+}

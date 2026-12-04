@@ -1,0 +1,1334 @@
+{
+  "verified_archive": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/verified.json",
+  "per_rank": {
+    "387041": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387041.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 115
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.369137,
+      "paired_outer_median_ms": 38.393577,
+      "paired_outer_minus_native_median_ms": 1.0671169999999996,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.599784,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.421405
+    },
+    "387042": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387042.jsonl",
+      "stage_counts": {
+        "writing_check_total": 114,
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.251325,
+      "paired_outer_median_ms": 38.409292,
+      "paired_outer_minus_native_median_ms": 1.0817720000000008,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.632834,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.412099
+    },
+    "387043": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387043.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 113
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.275301,
+      "paired_outer_median_ms": 38.415845,
+      "paired_outer_minus_native_median_ms": 1.0819209999999941,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.6659225,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.419058
+    },
+    "387044": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387044.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 112
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.269911,
+      "paired_outer_median_ms": 38.385766,
+      "paired_outer_minus_native_median_ms": 1.0806249999999977,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.613146,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.414881
+    },
+    "387045": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387045.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 108
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.308143,
+      "paired_outer_median_ms": 38.381555,
+      "paired_outer_minus_native_median_ms": 1.0734119999999976,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.71330449999999,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.428377
+    },
+    "387046": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387046.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 107
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.327425,
+      "paired_outer_median_ms": 38.390189,
+      "paired_outer_minus_native_median_ms": 1.068686999999997,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.6796405,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.418249
+    },
+    "387047": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387047.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 109
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.319725,
+      "paired_outer_median_ms": 38.376617,
+      "paired_outer_minus_native_median_ms": 1.0679750000000041,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.6518615,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.410477
+    },
+    "387048": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26/h20-timing-387048.jsonl",
+      "stage_counts": {
+        "insert_req_total": 27,
+        "backup_native": 311,
+        "backup_action": 308,
+        "writing_check_total": 109
+      },
+      "paired_count": 231,
+      "paired_native_median_ms": 37.211101,
+      "paired_outer_median_ms": 38.359588,
+      "paired_outer_minus_native_median_ms": 1.0705739999999935,
+      "background_native_count": 80,
+      "background_native_median_ms": 89.7052915,
+      "outer_without_native_count": 77,
+      "outer_without_native_median_ms": 1.414345
+    }
+  },
+  "rank0_selected_same_calls": [
+    {
+      "pid": 387041,
+      "observer_action_id": 1,
+      "action_attempt_id": 1,
+      "producer_rid": "smoke-session-0-r1",
+      "request_prompt_tokens": 11648,
+      "native": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477354112928720,
+        "stage": "backup_native",
+        "elapsed_ns": 11532349,
+        "failed": false,
+        "returned_tokens": 4096,
+        "observer_action_id": 1,
+        "action_id": 1,
+        "producer_rid": "smoke-session-0-r1",
+        "requested_nodes": [
+          2
+        ],
+        "requested_node_count": 1,
+        "source_line": 5
+      },
+      "outer": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477354113553705,
+        "stage": "backup_action",
+        "elapsed_ns": 12771398,
+        "failed": false,
+        "returned_tokens": 4096,
+        "observer_action_id": 1,
+        "action_id": 1,
+        "producer_rid": "smoke-session-0-r1",
+        "requested_nodes": [
+          2
+        ],
+        "requested_node_count": 1,
+        "source_line": 6
+      },
+      "milestones": [
+        {
+          "source_line": 1283,
+          "record": {
+            "event": "osdi_placement_action_attempt",
+            "time_unix": 1796351684.8756754,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 1,
+            "observer_action_id": 1,
+            "producer_rid": "smoke-session-0-r1",
+            "node_ids": [
+              2
+            ],
+            "policy": "observe",
+            "static_placement": "default"
+          },
+          "ms_after_action_attempt": 0.0
+        },
+        {
+          "source_line": 1291,
+          "record": {
+            "event": "osdi_placement_route_decision",
+            "time_unix": 1796351684.8791714,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 1,
+            "node_ids": [
+              2
+            ],
+            "policy": "observe",
+            "gate_reason": "static_observe",
+            "resources": {
+              "gpu": {
+                "pool_id": "49902a6f21cb44d08ceeacf3fa9b3428",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 0,
+                "free_bytes": 402653184,
+                "peak_used_bytes": 856064,
+                "active_leases": 0,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 0,
+                "transient_reserved_bytes": 0,
+                "active_references": 0,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 402653184,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "host": {
+                "pool_id": "80d911a01d08491bb5d2f3ae47d8fce5",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 8388608,
+                "free_bytes": 394264576,
+                "peak_used_bytes": 10031104,
+                "active_leases": 1,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 1,
+                "transient_reserved_bytes": 8388608,
+                "active_references": 1,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 394264576,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "cpu": {
+                "workers": 2,
+                "queued": {
+                  "kv": 0,
+                  "recurrent": 0,
+                  "restore": 0
+                },
+                "outstanding_jobs": 0,
+                "outstanding_bytes": 0,
+                "class_jobs": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "class_bytes": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "poisoned": false,
+                "accepting": true
+              },
+              "capture": {
+                "submitted_not_fully_issued": 0,
+                "oldest_submit_age_ns": 0
+              },
+              "snapshot_semantics": "individually_locked_non_atomic_advisory"
+            },
+            "reservation_accepted": true,
+            "frames": 34,
+            "requested_bytes": 15876096,
+            "route": "default",
+            "kv_encode": "gpu",
+            "temporal_encode": "gpu"
+          },
+          "ms_after_action_attempt": 3.495931625366211
+        },
+        {
+          "source_line": 1294,
+          "record": {
+            "event": "rev15_admission_reserved",
+            "time_unix": 1796351684.8792553,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 1,
+            "nodes": 1,
+            "frames": 34,
+            "bytes": 15876096,
+            "action_attempt_id": 1,
+            "node_ids": [
+              2
+            ],
+            "route": "default",
+            "node_plans": [
+              {
+                "node_id": 2,
+                "frames": 34,
+                "bytes": 15876096
+              }
+            ]
+          },
+          "ms_after_action_attempt": 3.579854965209961
+        },
+        {
+          "source_line": 1305,
+          "record": {
+            "event": "rev15_admission_node_bound",
+            "time_unix": 1796351684.8862374,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 1,
+            "node": 2,
+            "frames": 34,
+            "action_attempt_id": 1,
+            "route": "default"
+          },
+          "ms_after_action_attempt": 10.561943054199219
+        },
+        {
+          "source_line": 1308,
+          "record": {
+            "event": "rev15_native_backup_submitted",
+            "time_unix": 1796351684.886285,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "node": 2,
+            "submitted": true,
+            "tokens": 4096
+          },
+          "ms_after_action_attempt": 10.609626770019531
+        },
+        {
+          "source_line": 1321,
+          "record": {
+            "event": "rev15_admission_unbound_released",
+            "time_unix": 1796351684.887112,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 1,
+            "leases": 0
+          },
+          "ms_after_action_attempt": 11.43646240234375
+        },
+        {
+          "source_line": 1326,
+          "record": {
+            "event": "rev15_backup_admission",
+            "time_unix": 1796351684.8871708,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "requested_nodes": [
+              2
+            ],
+            "write_back": false,
+            "returned_tokens": 4096
+          },
+          "ms_after_action_attempt": 11.495351791381836
+        }
+      ]
+    },
+    {
+      "pid": 387041,
+      "observer_action_id": 108,
+      "action_attempt_id": 109,
+      "producer_rid": "smoke-session-1-r71",
+      "request_prompt_tokens": 247168,
+      "native": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477412354197295,
+        "stage": "backup_native",
+        "elapsed_ns": 143984134,
+        "failed": false,
+        "returned_tokens": 512,
+        "observer_action_id": 108,
+        "action_id": 108,
+        "producer_rid": "smoke-session-1-r71",
+        "requested_nodes": [
+          108
+        ],
+        "requested_node_count": 1,
+        "source_line": 288
+      },
+      "outer": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477412355701445,
+        "stage": "backup_action",
+        "elapsed_ns": 146876385,
+        "failed": false,
+        "returned_tokens": 512,
+        "observer_action_id": 108,
+        "action_id": 108,
+        "producer_rid": "smoke-session-1-r71",
+        "requested_nodes": [
+          108
+        ],
+        "requested_node_count": 1,
+        "source_line": 289
+      },
+      "milestones": [
+        {
+          "source_line": 125304,
+          "record": {
+            "event": "osdi_placement_action_attempt",
+            "time_unix": 1796351742.984478,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 109,
+            "observer_action_id": 108,
+            "producer_rid": "smoke-session-1-r71",
+            "node_ids": [
+              108
+            ],
+            "policy": "observe",
+            "static_placement": "default"
+          },
+          "ms_after_action_attempt": 0.0
+        },
+        {
+          "source_line": 125329,
+          "record": {
+            "event": "osdi_placement_route_decision",
+            "time_unix": 1796351743.0327356,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 109,
+            "node_ids": [
+              108
+            ],
+            "policy": "observe",
+            "gate_reason": "static_observe",
+            "resources": {
+              "gpu": {
+                "pool_id": "49902a6f21cb44d08ceeacf3fa9b3428",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 0,
+                "free_bytes": 402653184,
+                "peak_used_bytes": 42622976,
+                "active_leases": 0,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 0,
+                "transient_reserved_bytes": 0,
+                "active_references": 0,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 402653184,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "host": {
+                "pool_id": "80d911a01d08491bb5d2f3ae47d8fce5",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 8388608,
+                "free_bytes": 394264576,
+                "peak_used_bytes": 389414912,
+                "active_leases": 1,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 1,
+                "transient_reserved_bytes": 8388608,
+                "active_references": 1,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 394264576,
+                "free_blocks": 1,
+                "reservation_rejections": 1,
+                "poisoned": false
+              },
+              "cpu": {
+                "workers": 2,
+                "queued": {
+                  "kv": 0,
+                  "recurrent": 0,
+                  "restore": 0
+                },
+                "outstanding_jobs": 0,
+                "outstanding_bytes": 0,
+                "class_jobs": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "class_bytes": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "poisoned": false,
+                "accepting": true
+              },
+              "capture": {
+                "submitted_not_fully_issued": 0,
+                "oldest_submit_age_ns": 0
+              },
+              "snapshot_semantics": "individually_locked_non_atomic_advisory"
+            },
+            "reservation_accepted": true,
+            "frames": 6,
+            "requested_bytes": 4407296,
+            "route": "default",
+            "kv_encode": "gpu",
+            "temporal_encode": "gpu"
+          },
+          "ms_after_action_attempt": 48.25758934020996
+        },
+        {
+          "source_line": 125335,
+          "record": {
+            "event": "rev15_admission_reserved",
+            "time_unix": 1796351743.0328646,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 108,
+            "nodes": 1,
+            "frames": 6,
+            "bytes": 4407296,
+            "action_attempt_id": 109,
+            "node_ids": [
+              108
+            ],
+            "route": "default",
+            "node_plans": [
+              {
+                "node_id": 108,
+                "frames": 6,
+                "bytes": 4407296
+              }
+            ]
+          },
+          "ms_after_action_attempt": 48.386573791503906
+        },
+        {
+          "source_line": 125337,
+          "record": {
+            "event": "rev15_admission_node_bound",
+            "time_unix": 1796351743.1258154,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 108,
+            "node": 108,
+            "frames": 6,
+            "action_attempt_id": 109,
+            "route": "default"
+          },
+          "ms_after_action_attempt": 141.33739471435547
+        },
+        {
+          "source_line": 125341,
+          "record": {
+            "event": "rev15_native_backup_submitted",
+            "time_unix": 1796351743.1258736,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "node": 108,
+            "submitted": true,
+            "tokens": 512
+          },
+          "ms_after_action_attempt": 141.39556884765625
+        },
+        {
+          "source_line": 125353,
+          "record": {
+            "event": "rev15_admission_unbound_released",
+            "time_unix": 1796351743.1266572,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 108,
+            "leases": 0
+          },
+          "ms_after_action_attempt": 142.1792507171631
+        },
+        {
+          "source_line": 125360,
+          "record": {
+            "event": "rev15_backup_admission",
+            "time_unix": 1796351743.1284127,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "requested_nodes": [
+              108
+            ],
+            "write_back": false,
+            "returned_tokens": 512
+          },
+          "ms_after_action_attempt": 143.9347267150879
+        }
+      ]
+    },
+    {
+      "pid": 387041,
+      "observer_action_id": 198,
+      "action_attempt_id": 200,
+      "producer_rid": "smoke-session-4-r60",
+      "request_prompt_tokens": 145088,
+      "native": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477459665949239,
+        "stage": "backup_native",
+        "elapsed_ns": 135558640,
+        "failed": false,
+        "returned_tokens": 256,
+        "observer_action_id": 198,
+        "action_id": 198,
+        "producer_rid": "smoke-session-4-r60",
+        "requested_nodes": [
+          198
+        ],
+        "requested_node_count": 1,
+        "source_line": 529
+      },
+      "outer": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477459667585485,
+        "stage": "backup_action",
+        "elapsed_ns": 138530846,
+        "failed": false,
+        "returned_tokens": 256,
+        "observer_action_id": 198,
+        "action_id": 198,
+        "producer_rid": "smoke-session-4-r60",
+        "requested_nodes": [
+          198
+        ],
+        "requested_node_count": 1,
+        "source_line": 530
+      },
+      "milestones": [
+        {
+          "source_line": 219975,
+          "record": {
+            "event": "osdi_placement_action_attempt",
+            "time_unix": 1796351790.304658,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 200,
+            "observer_action_id": 198,
+            "producer_rid": "smoke-session-4-r60",
+            "node_ids": [
+              198
+            ],
+            "policy": "observe",
+            "static_placement": "default"
+          },
+          "ms_after_action_attempt": 0.0
+        },
+        {
+          "source_line": 219979,
+          "record": {
+            "event": "osdi_placement_route_decision",
+            "time_unix": 1796351790.35297,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 200,
+            "node_ids": [
+              198
+            ],
+            "policy": "observe",
+            "gate_reason": "static_observe",
+            "resources": {
+              "gpu": {
+                "pool_id": "49902a6f21cb44d08ceeacf3fa9b3428",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 0,
+                "free_bytes": 402653184,
+                "peak_used_bytes": 54947840,
+                "active_leases": 0,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 0,
+                "transient_reserved_bytes": 0,
+                "active_references": 0,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 402653184,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "host": {
+                "pool_id": "80d911a01d08491bb5d2f3ae47d8fce5",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 8388608,
+                "free_bytes": 394264576,
+                "peak_used_bytes": 389414912,
+                "active_leases": 1,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 1,
+                "transient_reserved_bytes": 8388608,
+                "active_references": 1,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 394264576,
+                "free_blocks": 1,
+                "reservation_rejections": 2,
+                "poisoned": false
+              },
+              "cpu": {
+                "workers": 2,
+                "queued": {
+                  "kv": 0,
+                  "recurrent": 0,
+                  "restore": 0
+                },
+                "outstanding_jobs": 0,
+                "outstanding_bytes": 0,
+                "class_jobs": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "class_bytes": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "poisoned": false,
+                "accepting": true
+              },
+              "capture": {
+                "submitted_not_fully_issued": 0,
+                "oldest_submit_age_ns": 0
+              },
+              "snapshot_semantics": "individually_locked_non_atomic_advisory"
+            },
+            "reservation_accepted": true,
+            "frames": 4,
+            "requested_bytes": 3588096,
+            "route": "default",
+            "kv_encode": "gpu",
+            "temporal_encode": "gpu"
+          },
+          "ms_after_action_attempt": 48.31194877624512
+        },
+        {
+          "source_line": 219987,
+          "record": {
+            "event": "rev15_admission_reserved",
+            "time_unix": 1796351790.3530807,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 198,
+            "nodes": 1,
+            "frames": 4,
+            "bytes": 3588096,
+            "action_attempt_id": 200,
+            "node_ids": [
+              198
+            ],
+            "route": "default",
+            "node_plans": [
+              {
+                "node_id": 198,
+                "frames": 4,
+                "bytes": 3588096
+              }
+            ]
+          },
+          "ms_after_action_attempt": 48.422813415527344
+        },
+        {
+          "source_line": 219993,
+          "record": {
+            "event": "rev15_admission_node_bound",
+            "time_unix": 1796351790.438378,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 198,
+            "node": 198,
+            "frames": 4,
+            "action_attempt_id": 200,
+            "route": "default"
+          },
+          "ms_after_action_attempt": 133.72015953063965
+        },
+        {
+          "source_line": 219997,
+          "record": {
+            "event": "rev15_native_backup_submitted",
+            "time_unix": 1796351790.4384272,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "node": 198,
+            "submitted": true,
+            "tokens": 256
+          },
+          "ms_after_action_attempt": 133.76927375793457
+        },
+        {
+          "source_line": 220008,
+          "record": {
+            "event": "rev15_admission_unbound_released",
+            "time_unix": 1796351790.4392216,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 198,
+            "leases": 0
+          },
+          "ms_after_action_attempt": 134.56368446350098
+        },
+        {
+          "source_line": 220016,
+          "record": {
+            "event": "rev15_backup_admission",
+            "time_unix": 1796351790.4401717,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "requested_nodes": [
+              198
+            ],
+            "write_back": false,
+            "returned_tokens": 256
+          },
+          "ms_after_action_attempt": 135.5137825012207
+        }
+      ]
+    },
+    {
+      "pid": 387041,
+      "observer_action_id": 202,
+      "action_attempt_id": 204,
+      "producer_rid": "smoke-session-0-r4-3",
+      "request_prompt_tokens": 89920,
+      "native": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477462521821825,
+        "stage": "backup_native",
+        "elapsed_ns": 96411353,
+        "failed": false,
+        "returned_tokens": 4096,
+        "observer_action_id": 202,
+        "action_id": 202,
+        "producer_rid": "smoke-session-0-r4-3",
+        "requested_nodes": [
+          202
+        ],
+        "requested_node_count": 1,
+        "source_line": 539
+      },
+      "outer": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477462523371015,
+        "stage": "backup_action",
+        "elapsed_ns": 98260026,
+        "failed": false,
+        "returned_tokens": 4096,
+        "observer_action_id": 202,
+        "action_id": 202,
+        "producer_rid": "smoke-session-0-r4-3",
+        "requested_nodes": [
+          202
+        ],
+        "requested_node_count": 1,
+        "source_line": 540
+      },
+      "milestones": [
+        {
+          "source_line": 220730,
+          "record": {
+            "event": "osdi_placement_action_attempt",
+            "time_unix": 1796351793.1996748,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 204,
+            "observer_action_id": 202,
+            "producer_rid": "smoke-session-0-r4-3",
+            "node_ids": [
+              202
+            ],
+            "policy": "observe",
+            "static_placement": "default"
+          },
+          "ms_after_action_attempt": 0.0
+        },
+        {
+          "source_line": 220752,
+          "record": {
+            "event": "osdi_placement_route_decision",
+            "time_unix": 1796351793.2352495,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 204,
+            "node_ids": [
+              202
+            ],
+            "policy": "observe",
+            "gate_reason": "static_observe",
+            "resources": {
+              "gpu": {
+                "pool_id": "49902a6f21cb44d08ceeacf3fa9b3428",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 0,
+                "free_bytes": 402653184,
+                "peak_used_bytes": 54947840,
+                "active_leases": 0,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 0,
+                "transient_reserved_bytes": 0,
+                "active_references": 0,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 402653184,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "host": {
+                "pool_id": "80d911a01d08491bb5d2f3ae47d8fce5",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 56016896,
+                "free_bytes": 346636288,
+                "peak_used_bytes": 389414912,
+                "active_leases": 103,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 103,
+                "transient_reserved_bytes": 56016896,
+                "active_references": 103,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 346636288,
+                "free_blocks": 1,
+                "reservation_rejections": 2,
+                "poisoned": false
+              },
+              "cpu": {
+                "workers": 2,
+                "queued": {
+                  "kv": 0,
+                  "recurrent": 0,
+                  "restore": 0
+                },
+                "outstanding_jobs": 0,
+                "outstanding_bytes": 0,
+                "class_jobs": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "class_bytes": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "poisoned": false,
+                "accepting": true
+              },
+              "capture": {
+                "submitted_not_fully_issued": 0,
+                "oldest_submit_age_ns": 0
+              },
+              "snapshot_semantics": "individually_locked_non_atomic_advisory"
+            },
+            "reservation_accepted": true,
+            "frames": 34,
+            "requested_bytes": 15876096,
+            "route": "default",
+            "kv_encode": "gpu",
+            "temporal_encode": "gpu"
+          },
+          "ms_after_action_attempt": 35.57467460632324
+        },
+        {
+          "source_line": 220753,
+          "record": {
+            "event": "rev15_admission_reserved",
+            "time_unix": 1796351793.2353303,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 202,
+            "nodes": 1,
+            "frames": 34,
+            "bytes": 15876096,
+            "action_attempt_id": 204,
+            "node_ids": [
+              202
+            ],
+            "route": "default",
+            "node_plans": [
+              {
+                "node_id": 202,
+                "frames": 34,
+                "bytes": 15876096
+              }
+            ]
+          },
+          "ms_after_action_attempt": 35.65549850463867
+        },
+        {
+          "source_line": 220768,
+          "record": {
+            "event": "rev15_admission_node_bound",
+            "time_unix": 1796351793.2907224,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 202,
+            "node": 202,
+            "frames": 34,
+            "action_attempt_id": 204,
+            "route": "default"
+          },
+          "ms_after_action_attempt": 91.04752540588379
+        },
+        {
+          "source_line": 220770,
+          "record": {
+            "event": "rev15_native_backup_submitted",
+            "time_unix": 1796351793.290797,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "node": 202,
+            "submitted": true,
+            "tokens": 4096
+          },
+          "ms_after_action_attempt": 91.12215042114258
+        },
+        {
+          "source_line": 220785,
+          "record": {
+            "event": "rev15_admission_unbound_released",
+            "time_unix": 1796351793.295513,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 202,
+            "leases": 0
+          },
+          "ms_after_action_attempt": 95.83806991577148
+        },
+        {
+          "source_line": 220793,
+          "record": {
+            "event": "rev15_backup_admission",
+            "time_unix": 1796351793.2960513,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "requested_nodes": [
+              202
+            ],
+            "write_back": false,
+            "returned_tokens": 4096
+          },
+          "ms_after_action_attempt": 96.37641906738281
+        }
+      ]
+    },
+    {
+      "pid": 387041,
+      "observer_action_id": 307,
+      "action_attempt_id": 310,
+      "producer_rid": "smoke-session-2-r76",
+      "request_prompt_tokens": 223040,
+      "native": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477595455724526,
+        "stage": "backup_native",
+        "elapsed_ns": 131776956,
+        "failed": false,
+        "returned_tokens": 768,
+        "observer_action_id": 307,
+        "action_id": 307,
+        "producer_rid": "smoke-session-2-r76",
+        "requested_nodes": [
+          307
+        ],
+        "requested_node_count": 1,
+        "source_line": 830
+      },
+      "outer": {
+        "event": "h20_control_timing",
+        "pid": 387041,
+        "monotonic_ns": 37477595457117646,
+        "stage": "backup_action",
+        "elapsed_ns": 134522874,
+        "failed": false,
+        "returned_tokens": 768,
+        "observer_action_id": 307,
+        "action_id": 307,
+        "producer_rid": "smoke-session-2-r76",
+        "requested_nodes": [
+          307
+        ],
+        "requested_node_count": 1,
+        "source_line": 831
+      },
+      "milestones": [
+        {
+          "source_line": 346114,
+          "record": {
+            "event": "osdi_placement_action_attempt",
+            "time_unix": 1796351926.0982149,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 310,
+            "observer_action_id": 307,
+            "producer_rid": "smoke-session-2-r76",
+            "node_ids": [
+              307
+            ],
+            "policy": "observe",
+            "static_placement": "default"
+          },
+          "ms_after_action_attempt": 0.0
+        },
+        {
+          "source_line": 346137,
+          "record": {
+            "event": "osdi_placement_route_decision",
+            "time_unix": 1796351926.1459353,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "action_attempt_id": 310,
+            "node_ids": [
+              307
+            ],
+            "policy": "observe",
+            "gate_reason": "static_observe",
+            "resources": {
+              "gpu": {
+                "pool_id": "49902a6f21cb44d08ceeacf3fa9b3428",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 0,
+                "free_bytes": 402653184,
+                "peak_used_bytes": 54947840,
+                "active_leases": 0,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 0,
+                "transient_reserved_bytes": 0,
+                "active_references": 0,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 402653184,
+                "free_blocks": 1,
+                "reservation_rejections": 0,
+                "poisoned": false
+              },
+              "host": {
+                "pool_id": "80d911a01d08491bb5d2f3ae47d8fce5",
+                "capacity_bytes": 402653184,
+                "alignment": 4096,
+                "used_bytes": 8388608,
+                "free_bytes": 394264576,
+                "peak_used_bytes": 389414912,
+                "active_leases": 1,
+                "persistent_lease_ids": [],
+                "persistent_bytes": 0,
+                "transient_active_leases": 1,
+                "transient_reserved_bytes": 8388608,
+                "active_references": 1,
+                "quarantined_leases": 0,
+                "quarantined_bytes": 0,
+                "largest_free_block": 394264576,
+                "free_blocks": 1,
+                "reservation_rejections": 3,
+                "poisoned": false
+              },
+              "cpu": {
+                "workers": 2,
+                "queued": {
+                  "kv": 0,
+                  "recurrent": 0,
+                  "restore": 0
+                },
+                "outstanding_jobs": 0,
+                "outstanding_bytes": 0,
+                "class_jobs": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "class_bytes": {
+                  "backup": 0,
+                  "restore": 0
+                },
+                "poisoned": false,
+                "accepting": true
+              },
+              "capture": {
+                "submitted_not_fully_issued": 0,
+                "oldest_submit_age_ns": 0
+              },
+              "snapshot_semantics": "individually_locked_non_atomic_advisory"
+            },
+            "reservation_accepted": true,
+            "frames": 8,
+            "requested_bytes": 5226496,
+            "route": "default",
+            "kv_encode": "gpu",
+            "temporal_encode": "gpu"
+          },
+          "ms_after_action_attempt": 47.72043228149414
+        },
+        {
+          "source_line": 346140,
+          "record": {
+            "event": "rev15_admission_reserved",
+            "time_unix": 1796351926.146034,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 307,
+            "nodes": 1,
+            "frames": 8,
+            "bytes": 5226496,
+            "action_attempt_id": 310,
+            "node_ids": [
+              307
+            ],
+            "route": "default",
+            "node_plans": [
+              {
+                "node_id": 307,
+                "frames": 8,
+                "bytes": 5226496
+              }
+            ]
+          },
+          "ms_after_action_attempt": 47.81913757324219
+        },
+        {
+          "source_line": 346153,
+          "record": {
+            "event": "rev15_admission_node_bound",
+            "time_unix": 1796351926.2272274,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 307,
+            "node": 307,
+            "frames": 8,
+            "action_attempt_id": 310,
+            "route": "default"
+          },
+          "ms_after_action_attempt": 129.0125846862793
+        },
+        {
+          "source_line": 346157,
+          "record": {
+            "event": "rev15_native_backup_submitted",
+            "time_unix": 1796351926.2272892,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "node": 307,
+            "submitted": true,
+            "tokens": 768
+          },
+          "ms_after_action_attempt": 129.0743350982666
+        },
+        {
+          "source_line": 346168,
+          "record": {
+            "event": "rev15_admission_unbound_released",
+            "time_unix": 1796351926.2281337,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "intent_id": 307,
+            "leases": 0
+          },
+          "ms_after_action_attempt": 129.91881370544434
+        },
+        {
+          "source_line": 346176,
+          "record": {
+            "event": "rev15_backup_admission",
+            "time_unix": 1796351926.2299469,
+            "pid": 387041,
+            "tp_rank": 0,
+            "tp_size": 8,
+            "requested_nodes": [
+              307
+            ],
+            "write_back": false,
+            "returned_tokens": 768
+          },
+          "ms_after_action_attempt": 131.73198699951172
+        }
+      ]
+    }
+  ],
+  "alignment": "Exact pid + observer_action_id and source action_attempt_id. Admission/native-submit without id is associated only within the same sequential scheduler action interval. Milestone wall-clock deltas start at action_attempt, not native wrapper start. CPU spans are nested, not additive; no pure GPU duration is inferred."
+}

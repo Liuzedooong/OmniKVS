@@ -1,0 +1,64 @@
+{
+  "status": "candidate_ready_cpu_contract_passed_gpu_recovery_not_yet_tested",
+  "scope": "Identical Full and Strong-GG private logical endpoint encoding; local-only preparation",
+  "source_root": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v03",
+  "base_source_sha256": "76fe1413c8d4e0229851efa94bbab5857b00f6906c805e42e81d437a7bc71193",
+  "candidate_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+  "target_relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+  "candidate_sha256": "93d4827bafe2f4a69713095791cc4436d1ff2f6159193d27ddb05b58c654d885",
+  "changed_files": [
+    {
+      "arm": "full",
+      "target_relative_path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "base_source_sha256": "76fe1413c8d4e0229851efa94bbab5857b00f6906c805e42e81d437a7bc71193",
+      "candidate_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/candidate/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "candidate_sha256": "93d4827bafe2f4a69713095791cc4436d1ff2f6159193d27ddb05b58c654d885"
+    },
+    {
+      "arm": "strong-gg",
+      "target_relative_path": "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "base_source_sha256": "e59328246c929a556d3fa199ba45ec249e9e44b39cd3a874d53a6d965fde3049",
+      "candidate_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/candidate/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "candidate_sha256": "29a1f9c18ef0d646a2df38bdd116f0af7b1e3538120b66704c33d1d26bb74e12"
+    }
+  ],
+  "patch_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/FULL_STRONG_ENDPOINT_ENCODING.patch",
+  "patch_sha256": "9d8a1aeca6d8af668082d5da9315e4038559a654743ef041a91639af799d625c",
+  "cpu_contract": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/CPU_CONTRACT.json",
+    "passed": true,
+    "checks": 38
+  },
+  "observed_problem": "Repeated fresh full-prefix materialization followed by recursive typed-JSON serialization on the scheduler path. Paired measured slow backup calls spend the majority inside native submission/admission. No direct subspan timer assigns an exact number of run milliseconds to JSON.",
+  "change": "Keep fresh native ancestry traversal and namespace validation; pack each edge's signed-int64 tokens as canonical little-endian bytes and hash root-to-leaf, independent of radix edge segmentation. Keep namespace, token count, explicit encoding version and SHA256 in the original TP vote.",
+  "unchanged": [
+    "TP group, phases, sequence, vote count and mismatch checks",
+    "all Full and Strong non-endpoint functions",
+    "fresh path/bigram/cycle/depth validation",
+    "native overlap/prefix checks",
+    "generation/lease/ACK/source-protection checks",
+    "serial-frontier debt and persistence",
+    "CRC and codec",
+    "physical budgets",
+    "Raw/Naive and global collective"
+  ],
+  "mutable_state_boundary": "No cached digest or node-id cache. Every call rereads ancestors. Frame generation/pending/slot identities were intentionally absent from the previous cross-rank logical endpoint; their independent lifecycle checks remain byte-identical (rev15_lifecycle.py:156-183,280-283; _node_path313-327 and _paths_conflict330-340 remain intact).",
+  "hash_boundary": "Canonical byte encoding is injective for signed-int64 sequences with length. As before TP equality is cryptographic: new path SHA256 is fed to unchanged approximately126-bit outer TP fingerprint; do not describe it as collision-free or claim old and new fingerprint bytes match.",
+  "publishing": "Root applies the two arm-private files to a new version. assemble.stage_environment line154 derives OSDI_TP_STORAGE_MODULE_SHA256 from materialized file, so no frozen environment file edits are needed. All8 ranks of each arm must use the same revision.",
+  "next_authorized_confirmation": "Sol/root first run only the already requested identical fixed26 Full case; Strong follow-up is coordinated by root. Retain original inputs/backend/budgets/persistence/numerical checks and existing timing receipts. Compare matched action/RID windows and actual backup/TTFT metrics; CPU speedup is not GPU recovery confirmation.",
+  "remote_or_gpu_actions_by_this_repair": [],
+  "baseline_scope_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/BASELINE_SCOPE.json",
+  "runtime_pairing_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/PAIRED_CALL_EVIDENCE.json",
+  "issue_record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/故障与候选修复_中文.txt",
+  "source_evidence": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/source-evidence/adapter.py",
+      "sha256": "25c567c21768b2b5c23b4a9f63705f6cbde73b98b9a2f65323c088bd2deef3d2"
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair/source-evidence/utils.py",
+      "sha256": "0e4a54ae8eb35bf773d0bcb58be85cb029e927e01375f71c6a1947335348cebe"
+    }
+  ],
+  "superseded_single_arm_patch": "FULL_ENDPOINT_ENCODING.patch is the earlier Full-only candidate; deploy FULL_STRONG_ENDPOINT_ENCODING.patch and changed_files only."
+}

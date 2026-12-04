@@ -1,0 +1,22 @@
+{
+  "status": "stopped_unadopted_unvalidated_local_candidate",
+  "date": "2026-12-04",
+  "reason": "User explicitly removed the 230 historical TTFT/backup-action targets as release blockers. Parent instructed immediate stop of optional R4 edits, contracts and instrumentation work; freeze sourcev06 and proceed to 224 formal Full/Strong.",
+  "formal_source": "source-h20-v06",
+  "formal_source_archive_sha256": "5f2753c260346fd9a610935a3a316c36f4113124e5ea9a7d58988f23cd4c6bc7",
+  "r3_actual_recovery_receipt": "../full-backup-latency-repair-r3/RECOVERY_CONFIRMED.json",
+  "candidate_files_manifest": "CANDIDATE_FILES.json",
+  "draft_patch": "ACK_IDENTITY_AND_CPU_PHASES.patch",
+  "draft_builder": "build_candidate.py",
+  "draft_scope": "Full/Strong private ACK owner-identity reuse and small CPU timing spans only; no Raw/Naive changes.",
+  "candidate_generation": "Five files generated locally; generation parsed candidate Python syntax. No behavioral CPU contract was completed and no GPU run was started.",
+  "builder_candidate_consistency": "Not finalized: builder has a subsequent ungenerated start_ns observation-field edit. Existing candidate files and manifest describe the earlier generated draft. Do not deploy either as a reviewed release.",
+  "cpu_contract_passed": false,
+  "gpu_validated": false,
+  "deployed": false,
+  "sourcev06_modified": false,
+  "raw_naive_modified": false,
+  "patch_ready": false,
+  "additional_work_authorized": false,
+  "evidence_boundary": "The verified v06 rank0 reserved-to-bind median of about 7.458 ms remains an inclusive observed interval, without a proven Gloo/CRC/SSD cause. ACK reuse has no measured performance result. These drafts do not qualify aggregate performance or block the formal v06 run."
+}

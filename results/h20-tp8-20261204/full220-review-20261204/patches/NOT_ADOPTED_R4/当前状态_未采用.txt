@@ -1,0 +1,9 @@
+2026-12-04：按用户最新安排停止本轮可选优化。
+
+正式源冻结为 source-h20-v06。R3 已在原 fixed26 的8个 rank上确认 r61 两波完整 CRC 校验、Host恢复和 H2D 完成：Host loaded由0到120320，实际预填充由121024降到704，r61 TTFT由13.911610秒降到3.210664秒。完整恢复证据在 ../full-backup-latency-repair-r3/RECOVERY_CONFIRMED.json。
+
+230 的全26 TTFT 8.411125秒与 backup_action p50约11.7毫秒保留为原始测量；用户已明确不再以历史6.4秒、10毫秒阻塞正式运行。父任务直接安排224的正式Full/Strong，不增加224或230短测。
+
+本目录的R4只保留为本地未采用草稿：ACK同一条记录内部复用owner身份，以及TP投票、Host预留、native write、bind/alias的轻量CPU分段计时。5份候选已生成并在生成时通过Python语法解析，但行为CPU合同尚未完成，没有GPU验证，没有发布，没有修改sourcev06或Raw/Naive。生成器最后增加的start_ns字段尚未重新生成到候选，因此生成器与候选也未最终对齐。没有PATCH_READY；不得将当前草稿当作完成修复部署。
+
+此前对原日志的配对分析保留在V06_PAIRED_TIMING.json、V06_ACTION_PHASES.json与V05_V06_REQUESTS.csv。rank0 reserve成功到frame bind的227条可配对记录中位数约7.458毫秒只是包含多个CPU/投票/分配/检查步骤的区间，现有证据不能将其归因于Gloo、CRC或SSD；ACK优化也没有实测收益。此次不再为该可选问题添加合同、计时或GPU轮次，待父任务出现真实运行故障再接续。

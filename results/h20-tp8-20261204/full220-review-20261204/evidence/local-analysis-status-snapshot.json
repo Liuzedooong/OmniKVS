@@ -1,0 +1,28 @@
+{
+  "phase": "following_and_verifying_complete_local_arms",
+  "completed": {
+    "n224-final220-full-v01": {
+      "analysis": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/analysis-final220-v01/full-replay.json",
+      "receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-final220-v01--full-final220-v01",
+      "run": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-final220-v01--full-final220-v01/runs/h20-20261204-final220-v01/full-replay",
+      "analysis_sha256": "16d562fdcd6300ab2c819d18542f613d30368ca042a5e9ec07de6e87d7a5cc74",
+      "requests": 220,
+      "retractions": 0,
+      "frontier_debt_lost": [],
+      "final_comparison_admission": "Pending cross-arm consistency and scientific review"
+    },
+    "n224-final220-strong-gg-v01": {
+      "analysis": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/analysis-final220-v01/strong-gg-replay.json",
+      "receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-final220-v01--strong-gg-final220-v01",
+      "run": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-final220-v01--strong-gg-final220-v01/runs/h20-20261204-final220-v01/strong-gg-replay",
+      "analysis_sha256": "a7bd50e50a89c4b91654596f6d18636e0c0a3848d4dfed343c6f81167e9bb939",
+      "requests": 220,
+      "retractions": 0,
+      "frontier_debt_lost": [],
+      "final_comparison_admission": "Pending cross-arm consistency and scientific review"
+    }
+  },
+  "pid": 28110,
+  "epoch": 1796364032.917525,
+  "ready": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/node224-final220-v01/READY.json"
+}

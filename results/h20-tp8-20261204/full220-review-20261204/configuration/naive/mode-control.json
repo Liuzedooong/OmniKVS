@@ -1,0 +1,6 @@
+{
+  "active_limit": 64,
+  "epoch": 0,
+  "mode": "NATIVE_RAW",
+  "stage": "naive-calibration"
+}

@@ -1,0 +1,6 @@
+{
+  "active_limit": 64,
+  "epoch": 0,
+  "mode": "GG",
+  "stage": "full-replay"
+}

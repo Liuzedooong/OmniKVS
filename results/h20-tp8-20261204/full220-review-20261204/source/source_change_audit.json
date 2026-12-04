@@ -1,0 +1,42 @@
+{
+  "v03_files": 664,
+  "v06_files": 664,
+  "changed": [
+    {
+      "path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+      "naive_v03": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "full_v06": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+    },
+    {
+      "path": "runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "naive_v03": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "full_v06": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "naive_v03": "76fe1413c8d4e0229851efa94bbab5857b00f6906c805e42e81d437a7bc71193",
+      "full_v06": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py",
+      "naive_v03": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "full_v06": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+    },
+    {
+      "path": "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py",
+      "naive_v03": "806df1fd849d598de04f8b12d8a917ada81c7383904356849eb948d6b6ecd8f6",
+      "full_v06": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+    },
+    {
+      "path": "runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_restore.py",
+      "naive_v03": "80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06",
+      "full_v06": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7"
+    },
+    {
+      "path": "runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "naive_v03": "e59328246c929a556d3fa199ba45ec249e9e44b39cd3a874d53a6d965fde3049",
+      "full_v06": "8cf8e947f01ac5f9fc235dce6f33e2336df12f1282e339ee117a3ab3c7b719d9"
+    }
+  ],
+  "raw_naive_shared_backend_change_paths": []
+}

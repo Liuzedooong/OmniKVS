@@ -1,0 +1,47 @@
+{
+  "status": "local_comparison_script_ready_v06_runtime_evidence_pending",
+  "script": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/compare_verified_restore_run.py",
+  "script_sha256": "ebf417aa21057bff753d53af3a1cb1513139c1444a2649a7fee33347f7717d90",
+  "candidate_restore_sha256": "fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7",
+  "usage": [
+    "python3",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/compare_verified_restore_run.py",
+    "--baseline-archive",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v05-dev230--full26-v03",
+    "--new-archive",
+    "<Sol已逐payload验证的v06归档根目录>",
+    "--output",
+    "<本地对照输出JSON>"
+  ],
+  "archive_contract": "Both archive roots must already have verified.json with payload_verified=true; all files are read locally. The script does not perform downloads, GPU work, mutate source, or replace SSE/numerical/drain/budget checks.",
+  "output": [
+    "same RID payload/profile equality",
+    "full26 mean TTFT and per-rank original backup_action p50",
+    "per-RID per-rank actual extend sum and first Host hit/loaded tokens",
+    "raw restore events with source lines",
+    "attempt-linked wave/CRC/H2D completion chain, job/class bytes and frame-count reconciliation",
+    "all-eight-rank loaded source SHA binding",
+    "former CPU-only wave branch observed complete / observed incomplete / not exercised"
+  ],
+  "parser_check": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-backup-latency-repair-r3/PARSER_CHECK_V04_V05.json",
+    "sha256": "1e80fe034014f9dd63564795d27e6bdb9b8fd6ce5cb4ea85cb84aea8963b0d28",
+    "passed": true,
+    "archives": "already verified v04 and v05 only",
+    "recomputed_v05_mean_ttft_s": 9.617687219576922,
+    "r61_v04_extend_per_rank": 704,
+    "r61_v05_extend_per_rank": 121024,
+    "expected_candidate_source_bound": false,
+    "expected_wave_branch_coverage": "not_exercised",
+    "not_a_v06_recovery_confirmation": true
+  },
+  "limits": [
+    "No claim of v06 recovery before its actual verified logs.",
+    "An otherwise successful run that does not exercise CPU-only waves is recorded as not covered.",
+    "Retry waves retain attempt identifiers and raw source lines; aggregate frame counts do not invent offsets or unique coverage.",
+    "Full26 TTFT <6.4s and all eight rank backup_action p50 <10ms remain the original screen; no first20 substitution or endpoint subtraction.",
+    "Different arrival/cache trajectories remain possible; no claim that one patch explains all TTFT changes."
+  ],
+  "additional_runtime_changes": [],
+  "remote_gpu_environment_actions": []
+}

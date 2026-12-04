@@ -1,0 +1,380 @@
+{
+  "phase": "completed_short_window_locally_verified",
+  "node": "230",
+  "arm": "naive",
+  "epoch": 1796351641.853174,
+  "archive_sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131",
+  "payload_files": 111,
+  "payload_verified": true,
+  "requests": 26,
+  "output_tokens": 38967,
+  "cohorts": {
+    "20": {
+      "requests": 20,
+      "mean_ttft_s": 6.8549245554
+    },
+    "26": {
+      "requests": 26,
+      "mean_ttft_s": 11.342587158192307
+    }
+  },
+  "ttft_p50_s": 2.9596663475,
+  "ttft_p95_s": 57.372043624499995,
+  "queue_mean_s": 6.9752891298670034,
+  "cache_tokens": {
+    "device": 749056,
+    "host": 212736,
+    "storage": 0
+  },
+  "retractions": 0,
+  "all_raw_sse_tokens_cache_metadata_and_hashes_verified": true,
+  "all_clock_raw_offsets_and_monotonic_order_verified": true,
+  "all_rank_fresh_physical_drain": true,
+  "host_and_native_and_ssd_budget_unchanged": true,
+  "maximum_client_output_packet_gap_s": 32.804900788,
+  "output_packet_gap_by_request": {
+    "session-0-r1": {
+      "token_bearing_chunks": 1242,
+      "output_tokens": 1242,
+      "maximum_output_packet_gap_s": 4.29019979,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r2": {
+      "token_bearing_chunks": 3639,
+      "output_tokens": 3639,
+      "maximum_output_packet_gap_s": 32.804900788,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-1-r71": {
+      "token_bearing_chunks": 544,
+      "output_tokens": 544,
+      "maximum_output_packet_gap_s": 9.142581974,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-3-r8": {
+      "token_bearing_chunks": 1019,
+      "output_tokens": 1019,
+      "maximum_output_packet_gap_s": 4.788153223,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-0": {
+      "token_bearing_chunks": 498,
+      "output_tokens": 498,
+      "maximum_output_packet_gap_s": 0.144916941,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-0": {
+      "token_bearing_chunks": 312,
+      "output_tokens": 312,
+      "maximum_output_packet_gap_s": 0.02373622,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-1": {
+      "token_bearing_chunks": 305,
+      "output_tokens": 305,
+      "maximum_output_packet_gap_s": 1.285933402,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-0": {
+      "token_bearing_chunks": 258,
+      "output_tokens": 258,
+      "maximum_output_packet_gap_s": 4.26313751,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-1": {
+      "token_bearing_chunks": 271,
+      "output_tokens": 271,
+      "maximum_output_packet_gap_s": 0.13007096,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-1": {
+      "token_bearing_chunks": 346,
+      "output_tokens": 346,
+      "maximum_output_packet_gap_s": 2.524613466,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-2": {
+      "token_bearing_chunks": 350,
+      "output_tokens": 350,
+      "maximum_output_packet_gap_s": 2.898684295,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-3-r9": {
+      "token_bearing_chunks": 1823,
+      "output_tokens": 1823,
+      "maximum_output_packet_gap_s": 13.972676791,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-2": {
+      "token_bearing_chunks": 360,
+      "output_tokens": 360,
+      "maximum_output_packet_gap_s": 1.300711687,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-3": {
+      "token_bearing_chunks": 5545,
+      "output_tokens": 5545,
+      "maximum_output_packet_gap_s": 13.972788316,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-2": {
+      "token_bearing_chunks": 336,
+      "output_tokens": 336,
+      "maximum_output_packet_gap_s": 0.20240876,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-3": {
+      "token_bearing_chunks": 320,
+      "output_tokens": 320,
+      "maximum_output_packet_gap_s": 0.905570357,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-3": {
+      "token_bearing_chunks": 314,
+      "output_tokens": 314,
+      "maximum_output_packet_gap_s": 0.111936677,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-4-r60": {
+      "token_bearing_chunks": 318,
+      "output_tokens": 318,
+      "maximum_output_packet_gap_s": 1.519345829,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-4": {
+      "token_bearing_chunks": 6399,
+      "output_tokens": 6399,
+      "maximum_output_packet_gap_s": 28.913587046,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-4": {
+      "token_bearing_chunks": 6299,
+      "output_tokens": 6299,
+      "maximum_output_packet_gap_s": 2.422327622,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-4-r61": {
+      "token_bearing_chunks": 80,
+      "output_tokens": 80,
+      "maximum_output_packet_gap_s": 0.068997495,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-0": {
+      "token_bearing_chunks": 544,
+      "output_tokens": 544,
+      "maximum_output_packet_gap_s": 0.023147811,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-1": {
+      "token_bearing_chunks": 491,
+      "output_tokens": 491,
+      "maximum_output_packet_gap_s": 0.248328106,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-2": {
+      "token_bearing_chunks": 469,
+      "output_tokens": 469,
+      "maximum_output_packet_gap_s": 0.321714916,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-3": {
+      "token_bearing_chunks": 6180,
+      "output_tokens": 6180,
+      "maximum_output_packet_gap_s": 0.255788785,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-2-r76": {
+      "token_bearing_chunks": 705,
+      "output_tokens": 705,
+      "maximum_output_packet_gap_s": 3.254673443,
+      "raw_offsets_and_completion_counts_verified": true
+    }
+  },
+  "output_packet_gap_definition": "Between successive received SSE events with new_tokens>0; excludes first-token wait/DONE tail; not per-token GPU emission.",
+  "wire_sha256": "89fe0f8ed8a4640054b0f324c35f6fde3e911409d2607c99fdf7a8704c79e7c6",
+  "actual_arrivals": {
+    "requests": {
+      "session-0-r1": {
+        "offered_s": 5.148351192474365e-06,
+        "planned_s": 0.0
+      },
+      "session-0-r2": {
+        "offered_s": 19.328004106879234,
+        "planned_s": 15.825
+      },
+      "session-0-r3-0": {
+        "offered_s": 44.22028897702694,
+        "planned_s": 40.712
+      },
+      "session-0-r3-1": {
+        "offered_s": 62.44630312919617,
+        "planned_s": 48.914
+      },
+      "session-0-r3-2": {
+        "offered_s": 71.82320339977741,
+        "planned_s": 57.986
+      },
+      "session-0-r3-3": {
+        "offered_s": 82.71871461719275,
+        "planned_s": 69.651
+      },
+      "session-0-r4-0": {
+        "offered_s": 51.36729247868061,
+        "planned_s": 47.859
+      },
+      "session-0-r4-1": {
+        "offered_s": 60.159313805401325,
+        "planned_s": 54.367
+      },
+      "session-0-r4-2": {
+        "offered_s": 72.33215770870447,
+        "planned_s": 66.275
+      },
+      "session-0-r4-3": {
+        "offered_s": 84.06632816791534,
+        "planned_s": 74.409
+      },
+      "session-0-r4-4": {
+        "offered_s": 96.25931252539158,
+        "planned_s": 84.825
+      },
+      "session-0-r5-0": {
+        "offered_s": 58.85932441800833,
+        "planned_s": 55.351
+      },
+      "session-0-r5-1": {
+        "offered_s": 67.80513594299555,
+        "planned_s": 60.302
+      },
+      "session-0-r5-2": {
+        "offered_s": 74.13924521952868,
+        "planned_s": 69.045
+      },
+      "session-0-r5-3": {
+        "offered_s": 87.86915557831526,
+        "planned_s": 87.869
+      },
+      "session-0-r5-4": {
+        "offered_s": 103.71321380883455,
+        "planned_s": 103.713
+      },
+      "session-0-r6-0": {
+        "offered_s": 134.91052424162626,
+        "planned_s": 65.587
+      },
+      "session-0-r6-1": {
+        "offered_s": 142.66857080161572,
+        "planned_s": 73.353
+      },
+      "session-0-r6-2": {
+        "offered_s": 152.6932799294591,
+        "planned_s": 83.636
+      },
+      "session-0-r6-3": {
+        "offered_s": 229.2128974571824,
+        "planned_s": 98.355
+      },
+      "session-1-r71": {
+        "offered_s": 19.792140141129494,
+        "planned_s": 19.792
+      },
+      "session-2-r76": {
+        "offered_s": 144.60420359671116,
+        "planned_s": 144.604
+      },
+      "session-3-r8": {
+        "offered_s": 29.3411485850811,
+        "planned_s": 29.341
+      },
+      "session-3-r9": {
+        "offered_s": 77.68772035837173,
+        "planned_s": 43.713
+      },
+      "session-4-r60": {
+        "offered_s": 90.02115807682276,
+        "planned_s": 90.021
+      },
+      "session-4-r61": {
+        "offered_s": 116.20565409213305,
+        "planned_s": 103.713
+      }
+    },
+    "start_mono_s": 37476512.34663655
+  },
+  "observed_new_or_rewritten_gpu_artifacts": true,
+  "compiler_artifact_overlap": [
+    {
+      "path": "K4CZFGI7KWXVSQBMVQO2R5LQWY2HRWF5QWZ477BH3EJUWYGIQAGQ/_inverse.cubin",
+      "bytes": 21136,
+      "mtime_ns": 1796350906356701795,
+      "sha256": "43e35757e666ede063ba1927c1e25f7396e74cc6498b9a093a530f4a95fd795e",
+      "requests_pending_first_token": [
+        "session-0-r3-1",
+        "session-0-r4-1"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2",
+        "session-0-r5-0",
+        "session-3-r8"
+      ]
+    },
+    {
+      "path": "K4CZFGI7KWXVSQBMVQO2R5LQWY2HRWF5QWZ477BH3EJUWYGIQAGQ/_inverse.ptx",
+      "bytes": 18355,
+      "mtime_ns": 1796350906331701617,
+      "sha256": "69504f396288f6a3e2a94e3f3d8fd6455ffaf749e5afb31f81d45a003d1753a5",
+      "requests_pending_first_token": [
+        "session-0-r3-1",
+        "session-0-r4-1"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2",
+        "session-0-r5-0",
+        "session-3-r8"
+      ]
+    },
+    {
+      "path": "QRJBYMBAYE25MBAYD2WSLFSLTZQV63KGB3HRKHEOWUFZTPDUNEFA/_inverse.cubin",
+      "bytes": 22416,
+      "mtime_ns": 1796350906126700159,
+      "sha256": "dd342ad0948b60195a1ddbee874b0fe8e07ef2409ac4246e92abf3a7ff97636a",
+      "requests_pending_first_token": [
+        "session-0-r3-1",
+        "session-0-r4-1"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2",
+        "session-0-r5-0",
+        "session-3-r8"
+      ]
+    },
+    {
+      "path": "QRJBYMBAYE25MBAYD2WSLFSLTZQV63KGB3HRKHEOWUFZTPDUNEFA/_inverse.ptx",
+      "bytes": 18994,
+      "mtime_ns": 1796350906098699959,
+      "sha256": "5a9fb77dfe689d97623b0ddec07a478576f4e13d39368e37f22941e5bc9154a2",
+      "requests_pending_first_token": [
+        "session-0-r3-1",
+        "session-0-r4-1"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2",
+        "session-0-r5-0",
+        "session-3-r8"
+      ]
+    }
+  ],
+  "compilation_duration_s": null,
+  "stage_status": {
+    "phase": "complete",
+    "pid": 383738,
+    "time": "2026-12-04T02:26:17.140347+00:00",
+    "error": null,
+    "returncode": 0,
+    "holder_restored": true
+  },
+  "local_lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--naive26-v01/runs/h20-20261204-v03-dev230/naive26",
+  "comparison_scope": "Same26 RID development; removed original156 background. Historical6.4s is a screening target, not a cold/warm causal cache-method comparison.",
+  "private_or_ssd_mechanism_coverage_not_established_by_this_short_window": true,
+  "formal_comparison_row": false
+}

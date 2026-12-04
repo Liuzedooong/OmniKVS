@@ -1,0 +1,68 @@
+{
+  "naive": {
+    "health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": true
+    },
+    "all_payloads_rehashed": true,
+    "all_requests_SSE_verified": true,
+    "original_arrival_and_dependency_clocks_verified": true,
+    "all_eight_fresh_drains_verified": true,
+    "measurement_limits": [
+      "Nested action/native/insert timings overlap; do not add them as critical-path wall time.",
+      "The eight ranks progress concurrently; per-rank elapsed sums are not global stalls.",
+      "Cache census detects artifact changes, not exact compilation duration; no estimated time subtraction.",
+      "Client gaps refer to token-bearing SSE chunks, not individual GPU token emission.",
+      "This receipt verifies replay integrity and measurement; Full mechanism/attention diagnosis is separate."
+    ],
+    "triton_census": {
+      "through_response_census": {
+        "added": [],
+        "removed": [],
+        "rewritten": [],
+        "unstable": []
+      },
+      "after_response_census_through_drain": {
+        "added": [],
+        "removed": [],
+        "rewritten": [],
+        "unstable": []
+      },
+      "response_census_lag_ns": 290361,
+      "scope": "On-disk Triton PTX and CUBIN changes. Snapshots take time and do not measure JIT duration."
+    }
+  },
+  "full": {
+    "health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": true
+    },
+    "all_payloads_rehashed": true,
+    "all_requests_SSE_verified": true,
+    "original_arrival_and_dependency_clocks_verified": true,
+    "all_eight_fresh_drains_verified": true,
+    "measurement_limits": [
+      "Nested action/native/insert timings overlap; do not add them as critical-path wall time.",
+      "The eight ranks progress concurrently; per-rank elapsed sums are not global stalls.",
+      "Cache census detects artifact changes, not exact compilation duration; no estimated time subtraction.",
+      "Client gaps refer to token-bearing SSE chunks, not individual GPU token emission.",
+      "This receipt verifies replay integrity and measurement; Full mechanism/attention diagnosis is separate."
+    ],
+    "triton_census": {
+      "through_response_census": {
+        "added": [],
+        "removed": [],
+        "rewritten": [],
+        "unstable": []
+      },
+      "after_response_census_through_drain": {
+        "added": [],
+        "removed": [],
+        "rewritten": [],
+        "unstable": []
+      },
+      "response_census_lag_ns": 241946,
+      "scope": "On-disk Triton PTX and CUBIN changes. Snapshots take time and do not measure JIT duration."
+    }
+  }
+}

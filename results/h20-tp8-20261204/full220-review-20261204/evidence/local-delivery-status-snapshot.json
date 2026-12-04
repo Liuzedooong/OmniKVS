@@ -1,0 +1,69 @@
+{
+  "phase": "following",
+  "completed": {
+    "n224-final220-full-v01": {
+      "stage": {
+        "phase": "complete",
+        "pid": 222205,
+        "time": "2026-12-04T05:35:35.058079+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "payload_and_archive_verified": true
+    },
+    "n224-final220-strong-gg-v01": {
+      "stage": {
+        "phase": "complete",
+        "pid": 226363,
+        "time": "2026-12-04T05:55:08.690628+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "payload_and_archive_verified": true
+    }
+  },
+  "remote": {
+    "stages": {
+      "n224-final220-full-v01": {
+        "phase": "complete",
+        "pid": 222205,
+        "time": "2026-12-04T05:35:35.058079+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "n224-final220-strong-gg-v01": {
+        "phase": "complete",
+        "pid": 226363,
+        "time": "2026-12-04T05:55:08.690628+00:00",
+        "error": null,
+        "returncode": 0,
+        "holder_restored": true
+      },
+      "n224-final220-raw-v01": {
+        "phase": "running",
+        "pid": 230984,
+        "time": "2026-12-04T05:55:18.267977+00:00",
+        "child_pid": 230990,
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/raw-job.json"
+        ]
+      }
+    },
+    "controller": {
+      "phase": "running",
+      "node": "224",
+      "pid": 222204,
+      "epoch": 1796364160.7748432,
+      "stage": "n224-final220-raw-v01",
+      "stage_pid": 230984
+    }
+  },
+  "ready": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/node224-final220-v01/READY.json",
+  "epoch": 1796364164.941076
+}

@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "per_arm": {
+    "full": {
+      "passed": true,
+      "arm": "full",
+      "checks": [
+        "160 signed-int64 paths preserve split/merge and TP-vote equivalence",
+        "fixed little-endian signed-int64 byte contract",
+        "fresh read detects namespace",
+        "fresh read detects salt",
+        "fresh read detects ancestor-token",
+        "fresh read detects length",
+        "fresh read detects order",
+        "fresh split/merge and reused node id preserve logical identity",
+        "node id reuse with changed path is not cached",
+        "same failure for cycle",
+        "same failure for namespace mismatch",
+        "same failure for bigram",
+        "same failure for non-bool bigram",
+        "missing ABI retains NotReady",
+        "root semantics",
+        "empty salt normalization preserved",
+        "all non-endpoint functions and TP votes unchanged for full",
+        "candidate contains exactly two Full/Strong-private files",
+        "Full and Strong endpoint algorithms identical"
+      ],
+      "cpu_benchmark": [
+        {
+          "tokens": 16384,
+          "edge_tokens": 4096,
+          "original_median_ms": 2.573416,
+          "original_samples_ms": [
+            2.613583,
+            2.674625,
+            2.582584,
+            2.573416,
+            2.566166,
+            2.539166,
+            2.538375
+          ],
+          "candidate_median_ms": 0.166875,
+          "candidate_samples_ms": [
+            0.170584,
+            0.1645,
+            0.166875,
+            0.167041,
+            0.165834,
+            0.176125,
+            0.162834
+          ]
+        },
+        {
+          "tokens": 65536,
+          "edge_tokens": 4096,
+          "original_median_ms": 10.749542,
+          "original_samples_ms": [
+            11.135375,
+            10.39275,
+            10.542208,
+            10.869167,
+            10.637958,
+            10.749542,
+            10.786209
+          ],
+          "candidate_median_ms": 0.663292,
+          "candidate_samples_ms": [
+            0.750958,
+            0.663292,
+            0.657417,
+            0.66075,
+            0.6625,
+            0.676709,
+            0.671
+          ]
+        },
+        {
+          "tokens": 247040,
+          "edge_tokens": 4096,
+          "original_median_ms": 39.828791,
+          "original_samples_ms": [
+            41.094958,
+            39.604792,
+            39.625375,
+            39.828791,
+            40.514666,
+            39.500833,
+            39.913709
+          ],
+          "candidate_median_ms": 2.52825,
+          "candidate_samples_ms": [
+            2.566417,
+            2.396375,
+            2.549875,
+            2.6735,
+            2.332167,
+            2.380417,
+            2.52825
+          ]
+        }
+      ],
+      "benchmark_scope": "Local CPU only; mocked ABI returns existing token lists; actual fresh traversal and original TP typed JSON/fingerprint functions. No Torch/GPU/remote execution. Not a claim of measured H20 savings.",
+      "state_boundary": "No identity cache. Every ancestor is read on every call. Local pending/slot/frame generation are absent from original logical TP key; lifecycle/lease/generation and overlap checks are unchanged.",
+      "source_sha256": "76fe1413c8d4e0229851efa94bbab5857b00f6906c805e42e81d437a7bc71193",
+      "original_lifecycle_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v03/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_lifecycle.py",
+      "original_lifecycle_sha256": "87bebfe8152095d2b8f148cbae69b52b2d7411b8f5d7be0df5e7ab6df32278a3",
+      "candidate_sha256": "93d4827bafe2f4a69713095791cc4436d1ff2f6159193d27ddb05b58c654d885"
+    },
+    "strong-gg": {
+      "passed": true,
+      "arm": "strong-gg",
+      "checks": [
+        "160 signed-int64 paths preserve split/merge and TP-vote equivalence",
+        "fixed little-endian signed-int64 byte contract",
+        "fresh read detects namespace",
+        "fresh read detects salt",
+        "fresh read detects ancestor-token",
+        "fresh read detects length",
+        "fresh read detects order",
+        "fresh split/merge and reused node id preserve logical identity",
+        "node id reuse with changed path is not cached",
+        "same failure for cycle",
+        "same failure for namespace mismatch",
+        "same failure for bigram",
+        "same failure for non-bool bigram",
+        "missing ABI retains NotReady",
+        "root semantics",
+        "empty salt normalization preserved",
+        "all non-endpoint functions and TP votes unchanged for strong-gg",
+        "candidate contains exactly two Full/Strong-private files",
+        "Full and Strong endpoint algorithms identical"
+      ],
+      "cpu_benchmark": [
+        {
+          "tokens": 16384,
+          "edge_tokens": 4096,
+          "original_median_ms": 2.546041,
+          "original_samples_ms": [
+            2.767417,
+            2.53825,
+            2.530125,
+            2.714959,
+            2.546041,
+            2.523,
+            2.579792
+          ],
+          "candidate_median_ms": 0.177917,
+          "candidate_samples_ms": [
+            0.198125,
+            0.177917,
+            0.170666,
+            0.198584,
+            0.188709,
+            0.169167,
+            0.170792
+          ]
+        },
+        {
+          "tokens": 65536,
+          "edge_tokens": 4096,
+          "original_median_ms": 10.530291,
+          "original_samples_ms": [
+            10.690667,
+            10.704208,
+            10.829083,
+            10.40775,
+            10.530291,
+            10.504542,
+            10.38175
+          ],
+          "candidate_median_ms": 0.65025,
+          "candidate_samples_ms": [
+            0.655917,
+            0.645833,
+            0.662,
+            0.6395,
+            0.65025,
+            0.648167,
+            0.693083
+          ]
+        },
+        {
+          "tokens": 247040,
+          "edge_tokens": 4096,
+          "original_median_ms": 40.303833,
+          "original_samples_ms": [
+            40.590833,
+            39.637166,
+            39.934416,
+            40.35425,
+            40.4115,
+            39.775458,
+            40.303833
+          ],
+          "candidate_median_ms": 2.463,
+          "candidate_samples_ms": [
+            2.52475,
+            2.463,
+            2.440292,
+            2.397917,
+            2.423833,
+            2.605708,
+            2.518166
+          ]
+        }
+      ],
+      "benchmark_scope": "Local CPU only; mocked ABI returns existing token lists; actual fresh traversal and original TP typed JSON/fingerprint functions. No Torch/GPU/remote execution. Not a claim of measured H20 savings.",
+      "state_boundary": "No identity cache. Every ancestor is read on every call. Local pending/slot/frame generation are absent from original logical TP key; lifecycle/lease/generation and overlap checks are unchanged.",
+      "source_sha256": "e59328246c929a556d3fa199ba45ec249e9e44b39cd3a874d53a6d965fde3049",
+      "original_lifecycle_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v03/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_lifecycle.py",
+      "original_lifecycle_sha256": "b14836b16ab7504bcfdeabccbb2234f5ee8d48ec4929424de3486c82cf7d07af",
+      "candidate_sha256": "29a1f9c18ef0d646a2df38bdd116f0af7b1e3538120b66704c33d1d26bb74e12"
+    }
+  },
+  "checks": [
+    "full: 160 signed-int64 paths preserve split/merge and TP-vote equivalence",
+    "full: fixed little-endian signed-int64 byte contract",
+    "full: fresh read detects namespace",
+    "full: fresh read detects salt",
+    "full: fresh read detects ancestor-token",
+    "full: fresh read detects length",
+    "full: fresh read detects order",
+    "full: fresh split/merge and reused node id preserve logical identity",
+    "full: node id reuse with changed path is not cached",
+    "full: same failure for cycle",
+    "full: same failure for namespace mismatch",
+    "full: same failure for bigram",
+    "full: same failure for non-bool bigram",
+    "full: missing ABI retains NotReady",
+    "full: root semantics",
+    "full: empty salt normalization preserved",
+    "full: all non-endpoint functions and TP votes unchanged for full",
+    "full: candidate contains exactly two Full/Strong-private files",
+    "full: Full and Strong endpoint algorithms identical",
+    "strong-gg: 160 signed-int64 paths preserve split/merge and TP-vote equivalence",
+    "strong-gg: fixed little-endian signed-int64 byte contract",
+    "strong-gg: fresh read detects namespace",
+    "strong-gg: fresh read detects salt",
+    "strong-gg: fresh read detects ancestor-token",
+    "strong-gg: fresh read detects length",
+    "strong-gg: fresh read detects order",
+    "strong-gg: fresh split/merge and reused node id preserve logical identity",
+    "strong-gg: node id reuse with changed path is not cached",
+    "strong-gg: same failure for cycle",
+    "strong-gg: same failure for namespace mismatch",
+    "strong-gg: same failure for bigram",
+    "strong-gg: same failure for non-bool bigram",
+    "strong-gg: missing ABI retains NotReady",
+    "strong-gg: root semantics",
+    "strong-gg: empty salt normalization preserved",
+    "strong-gg: all non-endpoint functions and TP votes unchanged for strong-gg",
+    "strong-gg: candidate contains exactly two Full/Strong-private files",
+    "strong-gg: Full and Strong endpoint algorithms identical"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "native_step_s": 0.004443461225806452,
+  "mapped_extra_s_per_token": 7.141204018307172e-07,
+  "restore_fixed_s": 0.077914807,
+  "restore_s_per_token": 1.6839227469308035e-06,
+  "evidence": "/home/shared/moccl/omnikvs-h20-20261202/runs/fa3-price224-v01-r5/fit/FIT_EVIDENCE.json#sha256=d821abb20008e0931353a70b2a4e1bcb84dd073753838d5c6edb71a76ed8ddfe"
+}

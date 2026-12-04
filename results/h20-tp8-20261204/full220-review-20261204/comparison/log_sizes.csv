@@ -1,0 +1,17 @@
+arm,file,bytes
+naive,host-compression.jsonl,111169450
+naive,rev17-telemetry.jsonl,984388817
+naive,rev18-ssd.jsonl,90515578
+naive,transfers.jsonl,17510226
+naive,residency.jsonl,4319472
+naive,server.log,2031521
+naive,prefetch-timing.jsonl,4014642
+naive,rev19-scheduler.jsonl,4512378
+full,host-compression.jsonl,1043570428
+full,rev17-telemetry.jsonl,982987109
+full,rev18-ssd.jsonl,80617252
+full,transfers.jsonl,17417549
+full,residency.jsonl,7374317
+full,server.log,2027355
+full,prefetch-timing.jsonl,24449676
+full,rev19-scheduler.jsonl,4824252

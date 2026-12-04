@@ -1,0 +1,109 @@
+{
+  "plan": {
+    "node": "224",
+    "root": "/home/shared/moccl/omnikvs-h20-20261202",
+    "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v06",
+    "run": "h20-20261204-final220-v01",
+    "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261204-final220-v01",
+    "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01",
+    "stages_role": "User-directed224 final Full thenStrong-GG thenRaw;Naive220/0.55 reused;no extra calibration/smoke",
+    "steps": [
+      {
+        "label": "n224-final220-full-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/full-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "full-replay",
+        "archive_snapshot": "full-final220-v01"
+      },
+      {
+        "label": "n224-final220-strong-gg-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/strong-gg-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "strong-gg-replay",
+        "archive_snapshot": "strong-gg-final220-v01"
+      },
+      {
+        "label": "n224-final220-raw-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/raw-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "raw-replay",
+        "archive_snapshot": "raw-final220-v01"
+      }
+    ],
+    "freeze_receipt": {
+      "epoch": 1796361177.31321,
+      "node": "224",
+      "requests": 220,
+      "arrival_scale": 0.55,
+      "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+      "local_wire": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v04/capacity220-scale055-candidate.json",
+      "remote_wire": "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261204-v04/capacity220-scale055-candidate.json",
+      "naive_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-v06--naive-calibration-v06",
+      "naive_analysis": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/analysis-v06/naive-calibration.json",
+      "naive_analysis_sha256": "5228acee1824c195190b1c79a5a92538200debbda5138011de8cfecbf503e62f",
+      "profile": {
+        "context": 262144,
+        "cpu_threads_per_rank": 4,
+        "hbm_headroom_mib_per_rank": 8192,
+        "host_cap_mib_per_rank": 10240,
+        "host_pool_arg_gb_per_rank": 8,
+        "max_running_requests": 64,
+        "native_slots": 393216,
+        "recurrent_slots": 197,
+        "shm_gib": 16,
+        "ssd_gib": 96
+      },
+      "naive_queue_mean_s": 19.704156298431652,
+      "naive_ttft_p95_s": 61.16062174335,
+      "naive_ssd_fraction": 0.10905664821575786,
+      "accepted_under_latest_user_criteria": true,
+      "latest_user_criteria": "Freeze existing220/0.55 if usable queue pressure,zero retractions,and realHost+SSD adoption;do not keep230 below224 historical6.4s or action10ms as a gate.",
+      "old_precise_pressure_bands_are_not_admission_gates": true,
+      "additional260_retained_not_final": true,
+      "no_new_Naive_or_crossnode_recheck": true,
+      "raw_reuse_scan": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/RAW220_REUSE_SCAN_224.json",
+      "raw_decision": "Existing224 Raw19/156 do not match frozen220 wire;user explicitly authorized Raw afterFull/Strong when no same220 result exists",
+      "comparison_source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v06",
+      "source_archive_sha256": "5f2753c260346fd9a610935a3a316c36f4113124e5ea9a7d58988f23cd4c6bc7",
+      "formal_admission": "Pending complete local originaldata and independent per-arm QC; no old paired-token audit pass invented"
+    }
+  },
+  "files": {
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "52a3164573d479bf0887d31e01ce8c7914986558ce0a053ee1f9e7fa548994b6",
+    "full-job.json": "913b0983eeea79891ab3aca39432ffebea71ffed5e2239d0ad03eb15fd099628",
+    "strong-gg-job.json": "e3c4ca6a4c4f317fd0aa1d5b141f1de36b35e63b14a699b3934093474f5201a4",
+    "raw-job.json": "a8e4f7354f2cf6e22b1a393665d8862ca70e5f46eeb25f510e25dca4e2cda429",
+    "node224-plan.json": "aeeb09262e01b7c3884507169ee37a4f2b07ec862479c96a3e018d0124e7fa81"
+  },
+  "source_receipt": "SOURCE_H20_20261204_V06.json",
+  "source_archive_sha256": "5f2753c260346fd9a610935a3a316c36f4113124e5ea9a7d58988f23cd4c6bc7",
+  "workload_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v04/capacity220-scale055-candidate.json",
+  "workload_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "formal_requests": 220,
+  "arrival_scale": 0.55,
+  "actual_source_context": "Fresh224 host/source/runtime/model identity captured beforeFull;prior sourcev03 GPU backend receipt retained,not repeated",
+  "public_lifecycle_harness_sha256": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+  "no_training_environment_changes": true,
+  "all_formal_rows_on224": true,
+  "naive_reused": true,
+  "Full230_source_v06_healthy_and_r61_recovery_confirmed": true,
+  "screening_targets_from230_not_used_as224_gate": true
+}

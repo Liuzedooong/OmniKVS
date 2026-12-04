@@ -1,0 +1,853 @@
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -179,33 +179,55 @@
+     return int.from_bytes(hashlib.sha256(encoded).digest()[:8], "big") >> 1
+ 
+ 
++@contextmanager
++def cpu_timing(stage, *, phase=None):
++    """Observe one CPU control interval; never inspect resources or synchronize CUDA."""
++    if not os.environ.get("OSDI_H20_TIMING_DIR"):
++        yield
++        return
++    start = time.monotonic_ns()
++    failed = True
++    try:
++        yield
++        failed = False
++    finally:
++        elapsed = time.monotonic_ns() - start
++        from h20_timing import emit, _context
++        context = _context()
++        emit("h20_storage_cpu_phase", stage=stage, phase=phase,
++             elapsed_ns=elapsed, failed=failed,
++             action_id=context.get("action_id"),
++             producer_rid=context.get("producer_rid"))
++
++
+ def _votes(tree, site, evidence, value):
+-    import torch
+-    import torch.distributed as dist
+-
+-    group = tree.tp_group if getattr(tree, "_osdi_tp_storage_group_verified", False) else verify_group(tree)
+-    # Per-collective sequence catches a rank using a different storage phase.
+-    seq = getattr(tree, "_osdi_tp_storage_sequence", 0)
+-    tree._osdi_tp_storage_sequence = seq + 1
+-    vote_start = time.monotonic_ns() if os.getenv("OSDI_TP_STORAGE_PROFILE_VOTES") == "1" else None
+-    if SIZE == 8:
+-        from osdi_tp8_collective import bounds
+-        least, greatest = bounds(group, "storage", site, (seq, evidence), value)
+-    else:
+-        key = _identity(site, (seq, evidence))
+-        payload = torch.tensor([key, -key, value, -value], dtype=torch.int64, device="cpu")
+-        dist.all_reduce(payload, op=dist.ReduceOp.MIN, group=group)
+-        least_key, negmax_key, least, negmax = map(int, payload.tolist())
+-        if key != least_key or key != -negmax_key:
+-            raise RuntimeError(f"TP2 storage logical identity disagreement at {site} (sequence {seq})")
+-        greatest = -negmax
+-    if vote_start is not None:
+-        votes = getattr(tree, "_osdi_tp_storage_vote_times", None)
+-        if votes is None:
+-            votes = tree._osdi_tp_storage_vote_times = {}
+-        count, total = votes.get(site, (0, 0))
+-        votes[site] = (count + 1, total + time.monotonic_ns() - vote_start)
+-    return least, greatest
++    with cpu_timing("tp_storage_vote", phase=site):
++        import torch
++        import torch.distributed as dist
++
++        group = tree.tp_group if getattr(tree, "_osdi_tp_storage_group_verified", False) else verify_group(tree)
++        # Per-collective sequence catches a rank using a different storage phase.
++        seq = getattr(tree, "_osdi_tp_storage_sequence", 0)
++        tree._osdi_tp_storage_sequence = seq + 1
++        vote_start = time.monotonic_ns() if os.getenv("OSDI_TP_STORAGE_PROFILE_VOTES") == "1" else None
++        if SIZE == 8:
++            from osdi_tp8_collective import bounds
++            least, greatest = bounds(group, "storage", site, (seq, evidence), value)
++        else:
++            key = _identity(site, (seq, evidence))
++            payload = torch.tensor([key, -key, value, -value], dtype=torch.int64, device="cpu")
++            dist.all_reduce(payload, op=dist.ReduceOp.MIN, group=group)
++            least_key, negmax_key, least, negmax = map(int, payload.tolist())
++            if key != least_key or key != -negmax_key:
++                raise RuntimeError(f"TP2 storage logical identity disagreement at {site} (sequence {seq})")
++            greatest = -negmax
++        if vote_start is not None:
++            votes = getattr(tree, "_osdi_tp_storage_vote_times", None)
++            if votes is None:
++                votes = tree._osdi_tp_storage_vote_times = {}
++            count, total = votes.get(site, (0, 0))
++            votes[site] = (count + 1, total + time.monotonic_ns() - vote_start)
++        return least, greatest
+ 
+ 
+ def uniform(tree, site, evidence, value):
+@@ -238,7 +260,12 @@
+     if writing:
+         def owner(ack_id):
+             item = tree.ongoing_write_through[ack_id]
+-            return endpoint(tree, item.node_id), [endpoint(tree, n) for n in item.publish_node_ids]
++            # This scheduler-thread read contains no tree mutation or callback.
++            # Reuse only the owner's exact identity inside this one ACK entry;
++            # a later ACK/poll always reads the current ancestry again.
++            identity = endpoint(tree, item.node_id)
++            return identity, [identity if n == item.node_id else endpoint(tree, n)
++                              for n in item.publish_node_ids]
+     else:
+         def owner(ack_id):
+             return endpoint(tree, tree.ongoing_load_back[ack_id].node_id)
+--- a/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py
++++ b/runtime/arms/full/overlay/rev15/backend-a3/experimental/rev15_admission.py
+@@ -136,67 +136,69 @@
+         return layout
+ 
+     def reserve_action(self,tree,action,attempt_id=None):
+-        self.round3_local_raw_miss=False
+-        ids=list(action.node_ids)
+-        if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
+-        if attempt_id is None:attempt_id=self.new_attempt(action)
+-        with self._lock:
+-            if self._active is not None:raise RuntimeError('nested admission action')
+-            route=self.base_route
+-            per_node={n:self._node_plan(tree,n,route) for n in ids}
+-            planned=[key for n in ids for key in per_node[n]]
+-            if not planned:return None
+-            if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
+-                trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
+-                      action_attempt_id=attempt_id,node_ids=ids)
+-                return None
+-            resources=self.backup.placement_snapshot() if self.backup is not None else None
+-            gate_reason='static_observe'
+-            preferred=False;baseline_per_node=per_node;baseline_planned=planned
+-            if POLICY in ('resource_temporal','opportunistic_temporal'):
+-                if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
+-                candidate=static_route('GG','cpu_temporal')
+-                cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
+-                cpu_planned=[key for n in ids for key in cpu_per_node[n]]
+-                raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
+-                encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
+-                gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
+-                preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
+-                    raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
+-                    cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
+-                    restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
+-                    restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
+-                if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+-            leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            if leases is None and preferred:
+-                trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
+-                      reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
+-                route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
+-                gate_reason='cpu_atomic_host_declined_fallback_gpu'
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_host_reserve"):
++            self.round3_local_raw_miss=False
++            ids=list(action.node_ids)
++            if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
++            if attempt_id is None:attempt_id=self.new_attempt(action)
++            with self._lock:
++                if self._active is not None:raise RuntimeError('nested admission action')
++                route=self.base_route
++                per_node={n:self._node_plan(tree,n,route) for n in ids}
++                planned=[key for n in ids for key in per_node[n]]
++                if not planned:return None
++                if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
++                    trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
++                          action_attempt_id=attempt_id,node_ids=ids)
++                    return None
++                resources=self.backup.placement_snapshot() if self.backup is not None else None
++                gate_reason='static_observe'
++                preferred=False;baseline_per_node=per_node;baseline_planned=planned
++                if POLICY in ('resource_temporal','opportunistic_temporal'):
++                    if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
++                    candidate=static_route('GG','cpu_temporal')
++                    cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
++                    cpu_planned=[key for n in ids for key in cpu_per_node[n]]
++                    raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
++                    encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
++                    gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
++                    preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
++                        raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
++                        cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
++                        restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
++                        restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
++                    if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+                 leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
+-                  policy=POLICY,gate_reason=gate_reason,resources=resources,
+-                  reservation_accepted=leases is not None,frames=len(planned),
+-                  requested_bytes=sum(x[2] for x in planned),**route.fields())
+-            if leases is None:
+-                self.round3_local_raw_miss=True
+-                trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                if leases is None and preferred:
++                    trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
++                          reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
++                    route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
++                    gate_reason='cpu_atomic_host_declined_fallback_gpu'
++                    leases=self.pool.try_reserve_many([key[2] for key in planned])
++                trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
++                      policy=POLICY,gate_reason=gate_reason,resources=resources,
++                      reservation_accepted=leases is not None,frames=len(planned),
++                      requested_bytes=sum(x[2] for x in planned),**route.fields())
++                if leases is None:
++                    self.round3_local_raw_miss=True
++                    trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                          bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
++                          route=route.name)
++                    return None
++                if len(leases)!=len(planned):
++                    self.pool.poison(RuntimeError('non-atomic reservation response'))
++                    raise RuntimeError('invalid atomic reservation result')
++                intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
++                        'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
++                self._next_intent+=1
++                for key,lease in zip(planned,leases):intent['available'][key].append(lease)
++                self._active=intent
++                trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+                       bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                      route=route.name)
+-                return None
+-            if len(leases)!=len(planned):
+-                self.pool.poison(RuntimeError('non-atomic reservation response'))
+-                raise RuntimeError('invalid atomic reservation result')
+-            intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
+-                    'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
+-            self._next_intent+=1
+-            for key,lease in zip(planned,leases):intent['available'][key].append(lease)
+-            self._active=intent
+-            trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+-                  bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                  route=route.name,
+-                  node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
+-            return intent
++                      route=route.name,
++                      node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
++                return intent
+ 
+     def finish_action(self,intent):
+         with self._lock:
+@@ -376,39 +378,44 @@
+             raise LocalDefer('unknown pending backup Host frames') from exc
+ 
+     def bind_node(self,tree,node,device_value,before_count,dest):
++        from tp2_storage import cpu_timing
+         with self._lock:
+-            intent=self._active
+-            if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
+-                raise RuntimeError('node has no active unique reservation')
+-            cc=tree.cache_controller;queue=cc.write_queue
+-            if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
+-            op=queue[-1]
+-            if list(op.node_ids)!=[node] or op.device_indices is not device_value:
+-                raise RuntimeError('queued native operation identity mismatch')
+-            if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
+-            transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
+-            frames=[]
+-            for t in transfers:
+-                described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
+-            target=[]
+-            for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
+-            active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
+-            if any(a<d and c<b for a,b in target for c,d in active):
+-                raise LocalDefer('allocated Host frame aliases active I/O')
+-            wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
+-            if actual!=wanted or len({key for key,_ in frames})!=len(frames):
+-                raise RuntimeError('native destination frames do not match reserved node specification')
+-            if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
+-            staged=[]
+-            for key,shape in frames:
+-                leases=intent['available'][shape]
+-                if not leases:raise RuntimeError('reserved frame lease missing')
+-                staged.append((key,shape,leases.pop()))
+-            for key,shape,lease in staged:
+-                self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
+-                    intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
+-                    intent['route'].name,intent['action_attempt_id'])
+-            intent['bound_nodes'].add(node)
++            with cpu_timing("backup_bind_describe"):
++                intent=self._active
++                if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
++                    raise RuntimeError('node has no active unique reservation')
++                cc=tree.cache_controller;queue=cc.write_queue
++                if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
++                op=queue[-1]
++                if list(op.node_ids)!=[node] or op.device_indices is not device_value:
++                    raise RuntimeError('queued native operation identity mismatch')
++                if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
++                transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
++                frames=[]
++                for t in transfers:
++                    described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
++                target=[]
++                for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
++            with cpu_timing("backup_bind_active_io"):
++                active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
++            with cpu_timing("backup_bind_alias_check"):
++                if any(a<d and c<b for a,b in target for c,d in active):
++                    raise LocalDefer('allocated Host frame aliases active I/O')
++            with cpu_timing("backup_bind_claims"):
++                wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
++                if actual!=wanted or len({key for key,_ in frames})!=len(frames):
++                    raise RuntimeError('native destination frames do not match reserved node specification')
++                if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
++                staged=[]
++                for key,shape in frames:
++                    leases=intent['available'][shape]
++                    if not leases:raise RuntimeError('reserved frame lease missing')
++                    staged.append((key,shape,leases.pop()))
++                for key,shape,lease in staged:
++                    self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
++                        intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
++                        intent['route'].name,intent['action_attempt_id'])
++                intent['bound_nodes'].add(node)
+             trace('rev15_admission_node_bound',intent_id=intent['id'],node=node,frames=len(frames),
+                   action_attempt_id=intent['action_attempt_id'],route=intent['route'].name)
+ 
+@@ -500,7 +507,9 @@
+                                 getattr(t,'host_indices',None) is not None for t in transfers):
+             trace('rev15_admission_declined',reason='preallocated_or_derived_component',node=node)
+             return None
+-        dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_native_write"):
++            dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
+         if dest is not None:
+             try:a.bind_node(tree,node,device_value,before,dest)
+             except LocalDefer as exc:
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/rev15_admission.py
+@@ -136,67 +136,69 @@
+         return layout
+ 
+     def reserve_action(self,tree,action,attempt_id=None):
+-        self.round3_local_raw_miss=False
+-        ids=list(action.node_ids)
+-        if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
+-        if attempt_id is None:attempt_id=self.new_attempt(action)
+-        with self._lock:
+-            if self._active is not None:raise RuntimeError('nested admission action')
+-            route=self.base_route
+-            per_node={n:self._node_plan(tree,n,route) for n in ids}
+-            planned=[key for n in ids for key in per_node[n]]
+-            if not planned:return None
+-            if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
+-                trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
+-                      action_attempt_id=attempt_id,node_ids=ids)
+-                return None
+-            resources=self.backup.placement_snapshot() if self.backup is not None else None
+-            gate_reason='static_observe'
+-            preferred=False;baseline_per_node=per_node;baseline_planned=planned
+-            if POLICY in ('resource_temporal','opportunistic_temporal'):
+-                if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
+-                candidate=static_route('GG','cpu_temporal')
+-                cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
+-                cpu_planned=[key for n in ids for key in cpu_per_node[n]]
+-                raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
+-                encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
+-                gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
+-                preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
+-                    raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
+-                    cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
+-                    restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
+-                    restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
+-                if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+-            leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            if leases is None and preferred:
+-                trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
+-                      reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
+-                route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
+-                gate_reason='cpu_atomic_host_declined_fallback_gpu'
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_host_reserve"):
++            self.round3_local_raw_miss=False
++            ids=list(action.node_ids)
++            if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
++            if attempt_id is None:attempt_id=self.new_attempt(action)
++            with self._lock:
++                if self._active is not None:raise RuntimeError('nested admission action')
++                route=self.base_route
++                per_node={n:self._node_plan(tree,n,route) for n in ids}
++                planned=[key for n in ids for key in per_node[n]]
++                if not planned:return None
++                if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
++                    trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
++                          action_attempt_id=attempt_id,node_ids=ids)
++                    return None
++                resources=self.backup.placement_snapshot() if self.backup is not None else None
++                gate_reason='static_observe'
++                preferred=False;baseline_per_node=per_node;baseline_planned=planned
++                if POLICY in ('resource_temporal','opportunistic_temporal'):
++                    if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
++                    candidate=static_route('GG','cpu_temporal')
++                    cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
++                    cpu_planned=[key for n in ids for key in cpu_per_node[n]]
++                    raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
++                    encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
++                    gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
++                    preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
++                        raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
++                        cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
++                        restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
++                        restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
++                    if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+                 leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
+-                  policy=POLICY,gate_reason=gate_reason,resources=resources,
+-                  reservation_accepted=leases is not None,frames=len(planned),
+-                  requested_bytes=sum(x[2] for x in planned),**route.fields())
+-            if leases is None:
+-                self.round3_local_raw_miss=True
+-                trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                if leases is None and preferred:
++                    trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
++                          reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
++                    route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
++                    gate_reason='cpu_atomic_host_declined_fallback_gpu'
++                    leases=self.pool.try_reserve_many([key[2] for key in planned])
++                trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
++                      policy=POLICY,gate_reason=gate_reason,resources=resources,
++                      reservation_accepted=leases is not None,frames=len(planned),
++                      requested_bytes=sum(x[2] for x in planned),**route.fields())
++                if leases is None:
++                    self.round3_local_raw_miss=True
++                    trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                          bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
++                          route=route.name)
++                    return None
++                if len(leases)!=len(planned):
++                    self.pool.poison(RuntimeError('non-atomic reservation response'))
++                    raise RuntimeError('invalid atomic reservation result')
++                intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
++                        'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
++                self._next_intent+=1
++                for key,lease in zip(planned,leases):intent['available'][key].append(lease)
++                self._active=intent
++                trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+                       bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                      route=route.name)
+-                return None
+-            if len(leases)!=len(planned):
+-                self.pool.poison(RuntimeError('non-atomic reservation response'))
+-                raise RuntimeError('invalid atomic reservation result')
+-            intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
+-                    'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
+-            self._next_intent+=1
+-            for key,lease in zip(planned,leases):intent['available'][key].append(lease)
+-            self._active=intent
+-            trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+-                  bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                  route=route.name,
+-                  node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
+-            return intent
++                      route=route.name,
++                      node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
++                return intent
+ 
+     def finish_action(self,intent):
+         with self._lock:
+@@ -376,39 +378,44 @@
+             raise LocalDefer('unknown pending backup Host frames') from exc
+ 
+     def bind_node(self,tree,node,device_value,before_count,dest):
++        from tp2_storage import cpu_timing
+         with self._lock:
+-            intent=self._active
+-            if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
+-                raise RuntimeError('node has no active unique reservation')
+-            cc=tree.cache_controller;queue=cc.write_queue
+-            if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
+-            op=queue[-1]
+-            if list(op.node_ids)!=[node] or op.device_indices is not device_value:
+-                raise RuntimeError('queued native operation identity mismatch')
+-            if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
+-            transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
+-            frames=[]
+-            for t in transfers:
+-                described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
+-            target=[]
+-            for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
+-            active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
+-            if any(a<d and c<b for a,b in target for c,d in active):
+-                raise LocalDefer('allocated Host frame aliases active I/O')
+-            wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
+-            if actual!=wanted or len({key for key,_ in frames})!=len(frames):
+-                raise RuntimeError('native destination frames do not match reserved node specification')
+-            if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
+-            staged=[]
+-            for key,shape in frames:
+-                leases=intent['available'][shape]
+-                if not leases:raise RuntimeError('reserved frame lease missing')
+-                staged.append((key,shape,leases.pop()))
+-            for key,shape,lease in staged:
+-                self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
+-                    intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
+-                    intent['route'].name,intent['action_attempt_id'])
+-            intent['bound_nodes'].add(node)
++            with cpu_timing("backup_bind_describe"):
++                intent=self._active
++                if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
++                    raise RuntimeError('node has no active unique reservation')
++                cc=tree.cache_controller;queue=cc.write_queue
++                if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
++                op=queue[-1]
++                if list(op.node_ids)!=[node] or op.device_indices is not device_value:
++                    raise RuntimeError('queued native operation identity mismatch')
++                if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
++                transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
++                frames=[]
++                for t in transfers:
++                    described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
++                target=[]
++                for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
++            with cpu_timing("backup_bind_active_io"):
++                active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
++            with cpu_timing("backup_bind_alias_check"):
++                if any(a<d and c<b for a,b in target for c,d in active):
++                    raise LocalDefer('allocated Host frame aliases active I/O')
++            with cpu_timing("backup_bind_claims"):
++                wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
++                if actual!=wanted or len({key for key,_ in frames})!=len(frames):
++                    raise RuntimeError('native destination frames do not match reserved node specification')
++                if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
++                staged=[]
++                for key,shape in frames:
++                    leases=intent['available'][shape]
++                    if not leases:raise RuntimeError('reserved frame lease missing')
++                    staged.append((key,shape,leases.pop()))
++                for key,shape,lease in staged:
++                    self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
++                        intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
++                        intent['route'].name,intent['action_attempt_id'])
++                intent['bound_nodes'].add(node)
+             trace('rev15_admission_node_bound',intent_id=intent['id'],node=node,frames=len(frames),
+                   action_attempt_id=intent['action_attempt_id'],route=intent['route'].name)
+ 
+@@ -500,7 +507,9 @@
+                                 getattr(t,'host_indices',None) is not None for t in transfers):
+             trace('rev15_admission_declined',reason='preallocated_or_derived_component',node=node)
+             return None
+-        dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_native_write"):
++            dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
+         if dest is not None:
+             try:a.bind_node(tree,node,device_value,before,dest)
+             except LocalDefer as exc:
+--- a/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -180,33 +180,55 @@
+     return int.from_bytes(hashlib.sha256(encoded).digest()[:8], "big") >> 1
+ 
+ 
++@contextmanager
++def cpu_timing(stage, *, phase=None):
++    """Observe one CPU control interval; never inspect resources or synchronize CUDA."""
++    if not os.environ.get("OSDI_H20_TIMING_DIR"):
++        yield
++        return
++    start = time.monotonic_ns()
++    failed = True
++    try:
++        yield
++        failed = False
++    finally:
++        elapsed = time.monotonic_ns() - start
++        from h20_timing import emit, _context
++        context = _context()
++        emit("h20_storage_cpu_phase", stage=stage, phase=phase,
++             elapsed_ns=elapsed, failed=failed,
++             action_id=context.get("action_id"),
++             producer_rid=context.get("producer_rid"))
++
++
+ def _votes(tree, site, evidence, value):
+-    import torch
+-    import torch.distributed as dist
+-
+-    group = tree.tp_group if getattr(tree, "_osdi_tp_storage_group_verified", False) else verify_group(tree)
+-    # Per-collective sequence catches a rank using a different storage phase.
+-    seq = getattr(tree, "_osdi_tp_storage_sequence", 0)
+-    tree._osdi_tp_storage_sequence = seq + 1
+-    vote_start = time.monotonic_ns() if os.getenv("OSDI_TP_STORAGE_PROFILE_VOTES") == "1" else None
+-    if SIZE == 8:
+-        from osdi_tp8_collective import bounds
+-        least, greatest = bounds(group, "storage", site, (seq, evidence), value)
+-    else:
+-        key = _identity(site, (seq, evidence))
+-        payload = torch.tensor([key, -key, value, -value], dtype=torch.int64, device="cpu")
+-        dist.all_reduce(payload, op=dist.ReduceOp.MIN, group=group)
+-        least_key, negmax_key, least, negmax = map(int, payload.tolist())
+-        if key != least_key or key != -negmax_key:
+-            raise RuntimeError(f"TP2 storage logical identity disagreement at {site} (sequence {seq})")
+-        greatest = -negmax
+-    if vote_start is not None:
+-        votes = getattr(tree, "_osdi_tp_storage_vote_times", None)
+-        if votes is None:
+-            votes = tree._osdi_tp_storage_vote_times = {}
+-        count, total = votes.get(site, (0, 0))
+-        votes[site] = (count + 1, total + time.monotonic_ns() - vote_start)
+-    return least, greatest
++    with cpu_timing("tp_storage_vote", phase=site):
++        import torch
++        import torch.distributed as dist
++
++        group = tree.tp_group if getattr(tree, "_osdi_tp_storage_group_verified", False) else verify_group(tree)
++        # Per-collective sequence catches a rank using a different storage phase.
++        seq = getattr(tree, "_osdi_tp_storage_sequence", 0)
++        tree._osdi_tp_storage_sequence = seq + 1
++        vote_start = time.monotonic_ns() if os.getenv("OSDI_TP_STORAGE_PROFILE_VOTES") == "1" else None
++        if SIZE == 8:
++            from osdi_tp8_collective import bounds
++            least, greatest = bounds(group, "storage", site, (seq, evidence), value)
++        else:
++            key = _identity(site, (seq, evidence))
++            payload = torch.tensor([key, -key, value, -value], dtype=torch.int64, device="cpu")
++            dist.all_reduce(payload, op=dist.ReduceOp.MIN, group=group)
++            least_key, negmax_key, least, negmax = map(int, payload.tolist())
++            if key != least_key or key != -negmax_key:
++                raise RuntimeError(f"TP2 storage logical identity disagreement at {site} (sequence {seq})")
++            greatest = -negmax
++        if vote_start is not None:
++            votes = getattr(tree, "_osdi_tp_storage_vote_times", None)
++            if votes is None:
++                votes = tree._osdi_tp_storage_vote_times = {}
++            count, total = votes.get(site, (0, 0))
++            votes[site] = (count + 1, total + time.monotonic_ns() - vote_start)
++        return least, greatest
+ 
+ 
+ def uniform(tree, site, evidence, value):
+@@ -239,7 +261,12 @@
+     if writing:
+         def owner(ack_id):
+             item = tree.ongoing_write_through[ack_id]
+-            return endpoint(tree, item.node_id), [endpoint(tree, n) for n in item.publish_node_ids]
++            # This scheduler-thread read contains no tree mutation or callback.
++            # Reuse only the owner's exact identity inside this one ACK entry;
++            # a later ACK/poll always reads the current ancestry again.
++            identity = endpoint(tree, item.node_id)
++            return identity, [identity if n == item.node_id else endpoint(tree, n)
++                              for n in item.publish_node_ids]
+     else:
+         def owner(ack_id):
+             return endpoint(tree, tree.ongoing_load_back[ack_id].node_id)
+--- a/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py
++++ b/runtime/arms/strong-gg/overlay/rev15/backend-a3/experimental/rev15_admission.py
+@@ -136,67 +136,69 @@
+         return layout
+ 
+     def reserve_action(self,tree,action,attempt_id=None):
+-        self.round3_local_raw_miss=False
+-        ids=list(action.node_ids)
+-        if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
+-        if attempt_id is None:attempt_id=self.new_attempt(action)
+-        with self._lock:
+-            if self._active is not None:raise RuntimeError('nested admission action')
+-            route=self.base_route
+-            per_node={n:self._node_plan(tree,n,route) for n in ids}
+-            planned=[key for n in ids for key in per_node[n]]
+-            if not planned:return None
+-            if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
+-                trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
+-                      action_attempt_id=attempt_id,node_ids=ids)
+-                return None
+-            resources=self.backup.placement_snapshot() if self.backup is not None else None
+-            gate_reason='static_observe'
+-            preferred=False;baseline_per_node=per_node;baseline_planned=planned
+-            if POLICY in ('resource_temporal','opportunistic_temporal'):
+-                if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
+-                candidate=static_route('GG','cpu_temporal')
+-                cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
+-                cpu_planned=[key for n in ids for key in cpu_per_node[n]]
+-                raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
+-                encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
+-                gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
+-                preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
+-                    raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
+-                    cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
+-                    restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
+-                    restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
+-                if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+-            leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            if leases is None and preferred:
+-                trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
+-                      reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
+-                route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
+-                gate_reason='cpu_atomic_host_declined_fallback_gpu'
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_host_reserve"):
++            self.round3_local_raw_miss=False
++            ids=list(action.node_ids)
++            if len(ids)!=len(set(ids)):raise ValueError('duplicate node in action')
++            if attempt_id is None:attempt_id=self.new_attempt(action)
++            with self._lock:
++                if self._active is not None:raise RuntimeError('nested admission action')
++                route=self.base_route
++                per_node={n:self._node_plan(tree,n,route) for n in ids}
++                planned=[key for n in ids for key in per_node[n]]
++                if not planned:return None
++                if len(planned)>MAX_ACTION_FRAMES or self.pool.snapshot()['active_leases']+len(planned)>MAX_POOL_LEASES:
++                    trace('rev15_admission_declined',reason='frame_metadata_cap',nodes=len(ids),frames=len(planned),
++                          action_attempt_id=attempt_id,node_ids=ids)
++                    return None
++                resources=self.backup.placement_snapshot() if self.backup is not None else None
++                gate_reason='static_observe'
++                preferred=False;baseline_per_node=per_node;baseline_planned=planned
++                if POLICY in ('resource_temporal','opportunistic_temporal'):
++                    if resources is None:raise RuntimeError('dynamic placement requires live backup resources')
++                    candidate=static_route('GG','cpu_temporal')
++                    cpu_per_node={n:self._node_plan(tree,n,candidate) for n in ids}
++                    cpu_planned=[key for n in ids for key in cpu_per_node[n]]
++                    raw=max((x[2] for x in cpu_planned if x[1]=='MAMBA'),default=0)
++                    encoded=max((x[2] for x in planned if x[1]=='MAMBA'),default=0)
++                    gate=temporal_gate if POLICY=='resource_temporal' else opportunistic_temporal_gate
++                    preferred,gate_reason=gate(resources['gpu'],resources['host'],resources['cpu'],
++                        raw_bytes=raw,encoded_bytes=encoded,cpu_action_sizes=[x[2] for x in cpu_planned],
++                        cpu_max_jobs=self.backup.workers.max_jobs,cpu_max_bytes=self.backup.workers.max_bytes,
++                        restore_reserved_jobs=self.backup.workers.restore_reserved_jobs,
++                        restore_reserved_bytes=self.backup.workers.restore_reserved_bytes)
++                    if preferred:route=candidate;per_node=cpu_per_node;planned=cpu_planned
+                 leases=self.pool.try_reserve_many([key[2] for key in planned])
+-            trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
+-                  policy=POLICY,gate_reason=gate_reason,resources=resources,
+-                  reservation_accepted=leases is not None,frames=len(planned),
+-                  requested_bytes=sum(x[2] for x in planned),**route.fields())
+-            if leases is None:
+-                self.round3_local_raw_miss=True
+-                trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                if leases is None and preferred:
++                    trace('osdi_placement_cpu_route_fallback',action_attempt_id=attempt_id,node_ids=ids,
++                          reason='atomic_host_reservation_declined',requested_bytes=sum(x[2] for x in planned))
++                    route=self.base_route;per_node=baseline_per_node;planned=baseline_planned
++                    gate_reason='cpu_atomic_host_declined_fallback_gpu'
++                    leases=self.pool.try_reserve_many([key[2] for key in planned])
++                trace('osdi_placement_route_decision',action_attempt_id=attempt_id,node_ids=ids,
++                      policy=POLICY,gate_reason=gate_reason,resources=resources,
++                      reservation_accepted=leases is not None,frames=len(planned),
++                      requested_bytes=sum(x[2] for x in planned),**route.fields())
++                if leases is None:
++                    self.round3_local_raw_miss=True
++                    trace('rev15_admission_declined',reason='raw_pool_capacity',nodes=len(ids),frames=len(planned),
++                          bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
++                          route=route.name)
++                    return None
++                if len(leases)!=len(planned):
++                    self.pool.poison(RuntimeError('non-atomic reservation response'))
++                    raise RuntimeError('invalid atomic reservation result')
++                intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
++                        'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
++                self._next_intent+=1
++                for key,lease in zip(planned,leases):intent['available'][key].append(lease)
++                self._active=intent
++                trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+                       bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                      route=route.name)
+-                return None
+-            if len(leases)!=len(planned):
+-                self.pool.poison(RuntimeError('non-atomic reservation response'))
+-                raise RuntimeError('invalid atomic reservation result')
+-            intent={'id':self._next_intent,'per_node':per_node,'available':defaultdict(list),
+-                    'bound_nodes':set(),'route':route,'action_attempt_id':attempt_id}
+-            self._next_intent+=1
+-            for key,lease in zip(planned,leases):intent['available'][key].append(lease)
+-            self._active=intent
+-            trace('rev15_admission_reserved',intent_id=intent['id'],nodes=len(ids),frames=len(planned),
+-                  bytes=sum(x[2] for x in planned),action_attempt_id=attempt_id,node_ids=ids,
+-                  route=route.name,
+-                  node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
+-            return intent
++                      route=route.name,
++                      node_plans=[{'node_id':n,'frames':len(per_node[n]),'bytes':sum(x[2] for x in per_node[n])} for n in ids])
++                return intent
+ 
+     def finish_action(self,intent):
+         with self._lock:
+@@ -376,39 +378,44 @@
+             raise LocalDefer('unknown pending backup Host frames') from exc
+ 
+     def bind_node(self,tree,node,device_value,before_count,dest):
++        from tp2_storage import cpu_timing
+         with self._lock:
+-            intent=self._active
+-            if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
+-                raise RuntimeError('node has no active unique reservation')
+-            cc=tree.cache_controller;queue=cc.write_queue
+-            if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
+-            op=queue[-1]
+-            if list(op.node_ids)!=[node] or op.device_indices is not device_value:
+-                raise RuntimeError('queued native operation identity mismatch')
+-            if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
+-            transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
+-            frames=[]
+-            for t in transfers:
+-                described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
+-            target=[]
+-            for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
+-            active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
+-            if any(a<d and c<b for a,b in target for c,d in active):
+-                raise LocalDefer('allocated Host frame aliases active I/O')
+-            wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
+-            if actual!=wanted or len({key for key,_ in frames})!=len(frames):
+-                raise RuntimeError('native destination frames do not match reserved node specification')
+-            if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
+-            staged=[]
+-            for key,shape in frames:
+-                leases=intent['available'][shape]
+-                if not leases:raise RuntimeError('reserved frame lease missing')
+-                staged.append((key,shape,leases.pop()))
+-            for key,shape,lease in staged:
+-                self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
+-                    intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
+-                    intent['route'].name,intent['action_attempt_id'])
+-            intent['bound_nodes'].add(node)
++            with cpu_timing("backup_bind_describe"):
++                intent=self._active
++                if intent is None or node not in intent['per_node'] or node in intent['bound_nodes']:
++                    raise RuntimeError('node has no active unique reservation')
++                cc=tree.cache_controller;queue=cc.write_queue
++                if len(queue)!=before_count+1:raise RuntimeError('native write queue changed unexpectedly')
++                op=queue[-1]
++                if list(op.node_ids)!=[node] or op.device_indices is not device_value:
++                    raise RuntimeError('queued native operation identity mismatch')
++                if op.host_indices.tolist()!=dest.tolist():raise RuntimeError('queued native destination mismatch')
++                transfers=cc._l2_transfers(op.host_indices,op.device_indices,op.pool_transfers)
++                frames=[]
++                for t in transfers:
++                    described,_,_=self._describe_transfer(t,intent['route']);frames.extend(described)
++                target=[]
++                for t in transfers:target+=self._host_intervals(t.host_pool,t.host_indices)
++            with cpu_timing("backup_bind_active_io"):
++                active=self._active_io_intervals(tree)+self._pending_backup_intervals(tree)
++            with cpu_timing("backup_bind_alias_check"):
++                if any(a<d and c<b for a,b in target for c,d in active):
++                    raise LocalDefer('allocated Host frame aliases active I/O')
++            with cpu_timing("backup_bind_claims"):
++                wanted=Counter(intent['per_node'][node]);actual=Counter(shape for _,shape in frames)
++                if actual!=wanted or len({key for key,_ in frames})!=len(frames):
++                    raise RuntimeError('native destination frames do not match reserved node specification')
++                if any(key in self._bound for key,_ in frames):raise RuntimeError('duplicate outstanding destination')
++                staged=[]
++                for key,shape in frames:
++                    leases=intent['available'][shape]
++                    if not leases:raise RuntimeError('reserved frame lease missing')
++                    staged.append((key,shape,leases.pop()))
++                for key,shape,lease in staged:
++                    self._bound[key]=FrameClaim(lease,shape[1],node,intent['id'],shape[2],
++                        intent['route'].gpu_encode({'K':1,'V':1,'MAMBA':2,'CONV':0}[shape[1]]),
++                        intent['route'].name,intent['action_attempt_id'])
++                intent['bound_nodes'].add(node)
+             trace('rev15_admission_node_bound',intent_id=intent['id'],node=node,frames=len(frames),
+                   action_attempt_id=intent['action_attempt_id'],route=intent['route'].name)
+ 
+@@ -500,7 +507,9 @@
+                                 getattr(t,'host_indices',None) is not None for t in transfers):
+             trace('rev15_admission_declined',reason='preallocated_or_derived_component',node=node)
+             return None
+-        dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
++        from tp2_storage import cpu_timing
++        with cpu_timing("backup_native_write"):
++            dest=old_write(tree,node,device_value,comp_xfers,sidecar_xfers)
+         if dest is not None:
+             try:a.bind_node(tree,node,device_value,before,dest)
+             except LocalDefer as exc:

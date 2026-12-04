@@ -1,0 +1,368 @@
+{
+  "phase": "completed_short_window_locally_verified",
+  "node": "230",
+  "arm": "full",
+  "epoch": 1796352355.9670908,
+  "archive_sha256": "2c922fa8ecc64ba2c7d5aac573806f477d8d0f562049171b93487e8cf4971c39",
+  "payload_files": 149,
+  "payload_verified": true,
+  "requests": 26,
+  "output_tokens": 38967,
+  "cohorts": {
+    "20": {
+      "requests": 20,
+      "mean_ttft_s": 9.0173636067
+    },
+    "26": {
+      "requests": 26,
+      "mean_ttft_s": 13.359356014076923
+    }
+  },
+  "ttft_p50_s": 4.1498346564999995,
+  "ttft_p95_s": 59.3007504525,
+  "queue_mean_s": 9.082442428916693,
+  "cache_tokens": {
+    "device": 679168,
+    "host": 278528,
+    "storage": 0
+  },
+  "retractions": 0,
+  "all_raw_sse_tokens_cache_metadata_and_hashes_verified": true,
+  "all_clock_raw_offsets_and_monotonic_order_verified": true,
+  "all_rank_fresh_physical_drain": true,
+  "host_and_native_and_ssd_budget_unchanged": true,
+  "maximum_client_output_packet_gap_s": 31.660672004,
+  "output_packet_gap_by_request": {
+    "session-0-r1": {
+      "token_bearing_chunks": 1242,
+      "output_tokens": 1242,
+      "maximum_output_packet_gap_s": 0.059292781,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r2": {
+      "token_bearing_chunks": 3639,
+      "output_tokens": 3639,
+      "maximum_output_packet_gap_s": 31.660672004,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-1-r71": {
+      "token_bearing_chunks": 544,
+      "output_tokens": 544,
+      "maximum_output_packet_gap_s": 8.620599927,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-3-r8": {
+      "token_bearing_chunks": 1019,
+      "output_tokens": 1019,
+      "maximum_output_packet_gap_s": 2.871483053,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-0": {
+      "token_bearing_chunks": 498,
+      "output_tokens": 498,
+      "maximum_output_packet_gap_s": 0.347622362,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-0": {
+      "token_bearing_chunks": 312,
+      "output_tokens": 312,
+      "maximum_output_packet_gap_s": 2.419648859,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-1": {
+      "token_bearing_chunks": 305,
+      "output_tokens": 305,
+      "maximum_output_packet_gap_s": 0.31012177,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-0": {
+      "token_bearing_chunks": 258,
+      "output_tokens": 258,
+      "maximum_output_packet_gap_s": 2.419687469,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-1": {
+      "token_bearing_chunks": 271,
+      "output_tokens": 271,
+      "maximum_output_packet_gap_s": 2.87145789,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-1": {
+      "token_bearing_chunks": 346,
+      "output_tokens": 346,
+      "maximum_output_packet_gap_s": 1.555643681,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-2": {
+      "token_bearing_chunks": 350,
+      "output_tokens": 350,
+      "maximum_output_packet_gap_s": 0.320053092,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-3-r9": {
+      "token_bearing_chunks": 1823,
+      "output_tokens": 1823,
+      "maximum_output_packet_gap_s": 13.204497057,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-2": {
+      "token_bearing_chunks": 360,
+      "output_tokens": 360,
+      "maximum_output_packet_gap_s": 3.262977788,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r3-3": {
+      "token_bearing_chunks": 5545,
+      "output_tokens": 5545,
+      "maximum_output_packet_gap_s": 13.204644666,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-2": {
+      "token_bearing_chunks": 336,
+      "output_tokens": 336,
+      "maximum_output_packet_gap_s": 1.431206004,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-3": {
+      "token_bearing_chunks": 320,
+      "output_tokens": 320,
+      "maximum_output_packet_gap_s": 1.138814354,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-3": {
+      "token_bearing_chunks": 314,
+      "output_tokens": 314,
+      "maximum_output_packet_gap_s": 0.139477419,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-4-r60": {
+      "token_bearing_chunks": 318,
+      "output_tokens": 318,
+      "maximum_output_packet_gap_s": 1.037599384,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r4-4": {
+      "token_bearing_chunks": 6399,
+      "output_tokens": 6399,
+      "maximum_output_packet_gap_s": 25.455186085,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r5-4": {
+      "token_bearing_chunks": 6299,
+      "output_tokens": 6299,
+      "maximum_output_packet_gap_s": 2.982390732,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-4-r61": {
+      "token_bearing_chunks": 80,
+      "output_tokens": 80,
+      "maximum_output_packet_gap_s": 0.110010338,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-0": {
+      "token_bearing_chunks": 544,
+      "output_tokens": 544,
+      "maximum_output_packet_gap_s": 0.032017806,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-1": {
+      "token_bearing_chunks": 491,
+      "output_tokens": 491,
+      "maximum_output_packet_gap_s": 0.371102363,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-2": {
+      "token_bearing_chunks": 469,
+      "output_tokens": 469,
+      "maximum_output_packet_gap_s": 0.418280591,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-0-r6-3": {
+      "token_bearing_chunks": 6180,
+      "output_tokens": 6180,
+      "maximum_output_packet_gap_s": 0.350104349,
+      "raw_offsets_and_completion_counts_verified": true
+    },
+    "session-2-r76": {
+      "token_bearing_chunks": 705,
+      "output_tokens": 705,
+      "maximum_output_packet_gap_s": 1.427905833,
+      "raw_offsets_and_completion_counts_verified": true
+    }
+  },
+  "output_packet_gap_definition": "Between successive received SSE events with new_tokens>0; excludes first-token wait/DONE tail; not per-token GPU emission.",
+  "wire_sha256": "89fe0f8ed8a4640054b0f324c35f6fde3e911409d2607c99fdf7a8704c79e7c6",
+  "actual_arrivals": {
+    "requests": {
+      "session-0-r1": {
+        "offered_s": 5.751848220825195e-06,
+        "planned_s": 0.0
+      },
+      "session-0-r2": {
+        "offered_s": 15.825093440711498,
+        "planned_s": 15.825
+      },
+      "session-0-r3-0": {
+        "offered_s": 40.71683959662914,
+        "planned_s": 40.712
+      },
+      "session-0-r3-1": {
+        "offered_s": 67.50401598215103,
+        "planned_s": 48.914
+      },
+      "session-0-r3-2": {
+        "offered_s": 74.91896796226501,
+        "planned_s": 57.986
+      },
+      "session-0-r3-3": {
+        "offered_s": 84.14670940488577,
+        "planned_s": 69.651
+      },
+      "session-0-r4-0": {
+        "offered_s": 47.86384867876768,
+        "planned_s": 47.859
+      },
+      "session-0-r4-1": {
+        "offered_s": 74.91391716897488,
+        "planned_s": 54.367
+      },
+      "session-0-r4-2": {
+        "offered_s": 84.02613455057144,
+        "planned_s": 66.275
+      },
+      "session-0-r4-3": {
+        "offered_s": 96.86115239560604,
+        "planned_s": 74.409
+      },
+      "session-0-r4-4": {
+        "offered_s": 128.22784853726625,
+        "planned_s": 84.825
+      },
+      "session-0-r5-0": {
+        "offered_s": 55.35585566610098,
+        "planned_s": 55.351
+      },
+      "session-0-r5-1": {
+        "offered_s": 73.73332786560059,
+        "planned_s": 60.302
+      },
+      "session-0-r5-2": {
+        "offered_s": 84.07124278694391,
+        "planned_s": 69.045
+      },
+      "session-0-r5-3": {
+        "offered_s": 97.0063089132309,
+        "planned_s": 87.869
+      },
+      "session-0-r5-4": {
+        "offered_s": 125.50018588453531,
+        "planned_s": 103.713
+      },
+      "session-0-r6-0": {
+        "offered_s": 142.71802125126123,
+        "planned_s": 65.587
+      },
+      "session-0-r6-1": {
+        "offered_s": 150.1728701144457,
+        "planned_s": 73.353
+      },
+      "session-0-r6-2": {
+        "offered_s": 160.62907757610083,
+        "planned_s": 83.636
+      },
+      "session-0-r6-3": {
+        "offered_s": 173.29857418686152,
+        "planned_s": 98.355
+      },
+      "session-1-r71": {
+        "offered_s": 19.79212037473917,
+        "planned_s": 19.792
+      },
+      "session-2-r76": {
+        "offered_s": 144.60416313260794,
+        "planned_s": 144.604
+      },
+      "session-3-r8": {
+        "offered_s": 29.341147661209106,
+        "planned_s": 29.341
+      },
+      "session-3-r9": {
+        "offered_s": 80.7263251170516,
+        "planned_s": 43.713
+      },
+      "session-4-r60": {
+        "offered_s": 90.02112922817469,
+        "planned_s": 90.021
+      },
+      "session-4-r61": {
+        "offered_s": 120.33380270004272,
+        "planned_s": 103.713
+      }
+    },
+    "start_mono_s": 37477344.8378053
+  },
+  "observed_new_or_rewritten_gpu_artifacts": true,
+  "compiler_artifact_overlap": [
+    {
+      "path": "35TUTJPUKAYAGNVTTJLTJSJZKH2K2HKHMHYQ4LHRVXGDHKVVYAJQ/_fused_metadata_kernel_general.cubin",
+      "bytes": 9304,
+      "mtime_ns": 1796351684713266585,
+      "sha256": "f6a656a69178b4ff2c35ac6291cfa3761be7975219182cdbb3ecf94fab7e213a",
+      "requests_pending_first_token": [
+        "session-0-r1"
+      ],
+      "requests_after_first_token": []
+    },
+    {
+      "path": "35TUTJPUKAYAGNVTTJLTJSJZKH2K2HKHMHYQ4LHRVXGDHKVVYAJQ/_fused_metadata_kernel_general.ptx",
+      "bytes": 8629,
+      "mtime_ns": 1796351684698266478,
+      "sha256": "5054981f74894cb4751a0ba726a2d78f3d339e3edb8646c56d2f7e76dd6ade14",
+      "requests_pending_first_token": [
+        "session-0-r1"
+      ],
+      "requests_after_first_token": []
+    },
+    {
+      "path": "REUK43RAVA2XIWSTGRVKJST67RQYIR4YTKU45KEMTSHNKSPI7KAQ/_fused_metadata_kernel_general.cubin",
+      "bytes": 12640,
+      "mtime_ns": 1796351717083498014,
+      "sha256": "31b30f36847640d6c6ef31b20918fe6d5d2c2762649baafb1f35b536a3f8cdc6",
+      "requests_pending_first_token": [
+        "session-0-r3-0",
+        "session-1-r71",
+        "session-3-r8"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2"
+      ]
+    },
+    {
+      "path": "REUK43RAVA2XIWSTGRVKJST67RQYIR4YTKU45KEMTSHNKSPI7KAQ/_fused_metadata_kernel_general.ptx",
+      "bytes": 9615,
+      "mtime_ns": 1796351717060497850,
+      "sha256": "0577b7d0571d908caaccaa0799905786c6e8ea6e719d1395c43bfd8ab38cfcaa",
+      "requests_pending_first_token": [
+        "session-0-r3-0",
+        "session-1-r71",
+        "session-3-r8"
+      ],
+      "requests_after_first_token": [
+        "session-0-r2"
+      ]
+    }
+  ],
+  "compilation_duration_s": null,
+  "stage_status": {
+    "phase": "failed",
+    "pid": 386901,
+    "time": "2026-12-04T02:40:36.448923+00:00",
+    "error": "RuntimeError('stage command exited 2')",
+    "returncode": 2,
+    "holder_restored": true
+  },
+  "local_lane": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/node230-h20-20261204-v03-dev230--full26-v01/runs/h20-20261204-v03-dev230/full26",
+  "comparison_scope": "Same26 RID development; removed original156 background. Historical6.4s is a screening target, not a cold/warm causal cache-method comparison.",
+  "private_or_ssd_mechanism_coverage_not_established_by_this_short_window": true,
+  "formal_comparison_row": false
+}

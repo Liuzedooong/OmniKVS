@@ -1,0 +1,2502 @@
+[
+  {
+    "path": "manifest.json",
+    "bytes": 100695,
+    "sha256": "c8643a3d2f9910f2b86c1f5ae49dc1076452833b9fe2d5cd41a4f7f0ed506a45"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/DEVELOPMENT_RESULT.json",
+    "bytes": 651,
+    "sha256": "a426f5eb30f18f914ee639c4050b0971828507f79b7537f4332c37eff7a004fd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/EXTERNAL_HARNESS_USE.json",
+    "bytes": 817,
+    "sha256": "bad53c6dcc699b972926653a873de93ceed071e1e87bcd826a60be19339dbee3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/backend-patches.json",
+    "bytes": 2490,
+    "sha256": "f23239910a849d1903584293331678d107ccf3c3e2f7be7ed9ce2748ec75cc69"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/command.json",
+    "bytes": 17258,
+    "sha256": "011bf315232e47df56e3d09fef1dbc715fb75913a703165a7adf9e32c164f694"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/compiler-cache-import.json",
+    "bytes": 297766,
+    "sha256": "6ca4bd4ef03b0f74745f0cf969d0d5ef66a32ac06816bed167db62a185792a97"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/endpoint-guard.jsonl",
+    "bytes": 32224,
+    "sha256": "8584a7990502b1cc37e3a586f65153f1e694bf785c31dc0e37650957a79b6f55"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/host-compression.jsonl",
+    "bytes": 111169450,
+    "sha256": "84788a73cc2a820b345d132234703df58d673d96330e3696c03ace00e1d3c24d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/isolated-launch.json",
+    "bytes": 16404,
+    "sha256": "e3c35eb03ac8db50d06b93d1d180302b2b54f805f7fd983e08f1bfd245afec68"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/launch.json",
+    "bytes": 2495,
+    "sha256": "9c7bd2d0646c0b1cd5d7c7ae70cb3f41460ef40f56adcfbd55fd342e03ef35b5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/metrics/sglang-request-metrics-20261204_04.log",
+    "bytes": 331993,
+    "sha256": "2675f9f4faba1826e375e56d2504861cf490a169a15b3958f533c21e9abdd052"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/mode-control.json",
+    "bytes": 95,
+    "sha256": "eab28732a0f12017f3243e195189f1ef356f59399efdf6525eb44bf7374ca2bb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/mounts.json",
+    "bytes": 896735,
+    "sha256": "a02d7ba22b9d38ced85e69a8f92d390a3747db444dd94a1baff018642e25fce3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/outputs.json",
+    "bytes": 1652537,
+    "sha256": "24d38b26ae9c2d60a10877e2ecb172906203740d37391fe617bca4c7818b2fe8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/physical-drain.json",
+    "bytes": 25309,
+    "sha256": "55c399c950fc000f04dac605fce6292619acf0210808e739c9be8824eecfa1a1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/prefetch-timing.jsonl",
+    "bytes": 4014642,
+    "sha256": "04e0803e810957daf4d9211ff7254038cf5aadcb1890926d8aeb9cf13e58df88"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/profile.json",
+    "bytes": 274,
+    "sha256": "b6b95cd3d312a98d89f4f918284db768f55e88a55f4613499fdb1653e82a3b20"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/quiescence.jsonl",
+    "bytes": 21147116,
+    "sha256": "920e71c038a038f6609ca9135c418810fc40cc6959a78b75a30855f2e30f888c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-0-ready.json",
+    "bytes": 7669,
+    "sha256": "727bcf3c0783594bf72ec5d02bf8c687cd7074116917ae4034e69966a0b808dc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-0-snapshot.json",
+    "bytes": 7672,
+    "sha256": "fee8a0e1763f2eeb201f319ceefd901949aa357eeedb8f1388f3b269ecf5d199"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-1-ready.json",
+    "bytes": 7669,
+    "sha256": "03e3825a57074ed48134b90e0374b525f7561e8a71a01538fd7ff05244ad100d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-1-snapshot.json",
+    "bytes": 7672,
+    "sha256": "f792ff2623759227cf9811ff0d6a8c3757def084785dd9ed395e3d2df2498beb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-2-ready.json",
+    "bytes": 7671,
+    "sha256": "bedc02818caab14fa26bbed1e9bdbc7c6d8030eb0d11532040f756a690eca6c4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-2-snapshot.json",
+    "bytes": 7674,
+    "sha256": "9f93c499d38fcd65e5c77d9e8dc106212b82c52cd48d030502382f42f9d66b59"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-3-ready.json",
+    "bytes": 7673,
+    "sha256": "3d8fb3be5d5355cc8ae3d8779ba373aba2fd1aaf1ad2a6f5b2865ce335a81da9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-3-snapshot.json",
+    "bytes": 7676,
+    "sha256": "812a4ba9c5136ea0fe9b281bcf7ae5bc38f7b91ec9036b13d3c3ad4d27473c98"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-4-ready.json",
+    "bytes": 7673,
+    "sha256": "f9b3d5fbc55ecbb0a62ba5dcda9fa8324e1985ab9d7c0d3dbea84d6a5f19081a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-4-snapshot.json",
+    "bytes": 7676,
+    "sha256": "12fbecc654e7a088fd95c8d681be0b92ff13b2f22cb89c49ef72767a76890293"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-5-ready.json",
+    "bytes": 7673,
+    "sha256": "3806d095cf26faa7ccdf1480bf08b914c8f39879b430b27fa6589ec549921e1e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-5-snapshot.json",
+    "bytes": 7676,
+    "sha256": "830fb6c36d011124ffed2f8d0d9cc5c5cae40522a50ac617c2dd86e6489029b9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-6-ready.json",
+    "bytes": 7673,
+    "sha256": "0f36cf923f8bb0740d97c45e8adf0f6d9d50cc1660b0b90f6f55c92df9b6e40a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-6-snapshot.json",
+    "bytes": 7676,
+    "sha256": "8777aeaa88a49cb0a13901d2036cc7603e0edb41dd4b8be07a42728fb2f4a157"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-7-ready.json",
+    "bytes": 7673,
+    "sha256": "bbc8efb3a81ec29225fe7646c7d400c61ca0bd761cee14ab729cf7e08c3565c9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rank-7-snapshot.json",
+    "bytes": 7676,
+    "sha256": "7c46d3ce6e02874fd96ceb1e22ed7d6e02a1492ab8473c3b5aefbd03e33a7410"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/ready-hold.jsonl",
+    "bytes": 41104,
+    "sha256": "bb2882c31e01530d94972b3eba5e979205280a07057501095a8e0aaf1f214e3d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/ready.json",
+    "bytes": 131212,
+    "sha256": "bcb71b89f19ee3138c37b41c7e4f6aaa4b19cbad88806fa6a0a1b52add166e54"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/replay-arrivals.json",
+    "bytes": 21469,
+    "sha256": "57495742501c3bcf9af874b3ae2fc5db2dd6b103b293f7d35caf4f67f09fea0f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/requests.json",
+    "bytes": 50460,
+    "sha256": "8007e0a9d485f19ff930709663f6678a2f3bd0bdb87baa5be8e943ddc9640e6a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/residency.jsonl",
+    "bytes": 4319472,
+    "sha256": "bb957e2bfac84d779fb3bfaae04f03df44a9ee4952df162428577945d89b8cf9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rev16-metrics.jsonl",
+    "bytes": 18964652,
+    "sha256": "ac40aa1a765e0cccc967ad37490ed2ea07b9df94cdd4bd463fd7de77a241fa99"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rev17-telemetry.jsonl",
+    "bytes": 984388817,
+    "sha256": "d8db24fef59eb03ead61673417ad410f67c9ec111e4fb76dfbfb22e1f1156146"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rev18-ssd.jsonl",
+    "bytes": 90515578,
+    "sha256": "b31ac649b3502afc7378058630ecaffe80b5fb6e14206fe6b5d85730e3314a32"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/rev19-scheduler.jsonl",
+    "bytes": 4512378,
+    "sha256": "0129b007183c6b27fe46ecc5c18dbe7c5cf25289af34be78c732fcd5c648d455"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/server.log",
+    "bytes": 2031521,
+    "sha256": "33c0070d0fc92696fdbdc81382a1dce17b56919bd630360bb3d981230368cd79"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-0.sse",
+    "bytes": 109877,
+    "sha256": "711e2f5d92a38aaca23bddc2c9c0c33e9f6d990c49a91857ca8f6ae873531556"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-1.sse",
+    "bytes": 285935,
+    "sha256": "9e87ec0822f8e7a2c1ed76ad891e4b30c27dbe15c7b893037cc01c814270a406"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-2.sse",
+    "bytes": 466624,
+    "sha256": "3dee485b111b9d21306b5453302bcd6685f126cf1ce2386866d24ef40b278859"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-3.sse",
+    "bytes": 563897,
+    "sha256": "39e4c26378838a6f55775ae2818c07ef3c4a629fe4cc473a507998edd0dfb00a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-4.sse",
+    "bytes": 620479,
+    "sha256": "6bf901317e8ffdfd2b27315dac1563d7b7f470e9b70f7edc1375795a7acdea0e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-5.sse",
+    "bytes": 778567,
+    "sha256": "e1ec45906e12202d288f6069a24998cd8dcf6efeb16a7f0b65aefeebac78c2ed"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r10-6.sse",
+    "bytes": 1364,
+    "sha256": "4fb7d1fbe1e81d794f74b5cf488cd44971bc84f302773f4a1a91b2cd59b92152"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-0.sse",
+    "bytes": 97609,
+    "sha256": "790e0dfa4320e12ccad3c6526cf65e6215e99b9d53662d0a4e75e1534b34a26e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-1.sse",
+    "bytes": 96483,
+    "sha256": "5978f9a73b0055190d83a0c86b4cfec050f27c274f874ce8857ee5eea99ce2d8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-2.sse",
+    "bytes": 40444,
+    "sha256": "2d25a7702bf4aebe0e1b3f7eca8dcfc4f5940ee665896c26c20eacad33374af0"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-3.sse",
+    "bytes": 92100,
+    "sha256": "509b03a95ff9444aec0e28eb3be01edc3396393dd6c1e6a259deaa165662817a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-4.sse",
+    "bytes": 48871,
+    "sha256": "8bc513015d8afdc6efdc6180ccae516058279071cc1bdfc5286af703259c3ea4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-5.sse",
+    "bytes": 1263698,
+    "sha256": "f0110abbd403660301f00a5c633a994160818abb94f474e5230f74d51a1aaf42"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-6.sse",
+    "bytes": 1237193,
+    "sha256": "d821797ad2004d702e46a7094efee20180812d635fabd45413099524d523ceef"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r11-7.sse",
+    "bytes": 1360,
+    "sha256": "464fce49b8d0f3760eb8799a9d0824519d4c1a1f05794f03cf7af35a438ea393"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r12.sse",
+    "bytes": 74371,
+    "sha256": "deb187c65982872f63c8c15c81ca2e678053919ab91546de4d28afbd4e334199"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r8.sse",
+    "bytes": 74685,
+    "sha256": "194581c9ade4e109ae80f728210ab0febec66f9440737e78fa25d84d13a11d37"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-0-r9-0.sse",
+    "bytes": 306606,
+    "sha256": "11738535e33994238d161ea6b7d3af3519a07e0815b936a70f2430092d36806c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r5.sse",
+    "bytes": 415338,
+    "sha256": "e3c475b88ba798f595a86732a4792cbbe094088c75c49d409913417282dc837f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r6.sse",
+    "bytes": 1104767,
+    "sha256": "0306678e62ad887a8f53d78f46846ce45ac48f8ad2c7ee4284ff331952923173"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-0.sse",
+    "bytes": 58071,
+    "sha256": "5c91e9e27fc2a3f724c5910e34e3fde54fdf8823c29db73c5d16b1ba185d9eea"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-1.sse",
+    "bytes": 88407,
+    "sha256": "b8a0467031d400343e1036c2cc2637a0331cd02bcf78a8a5ed4add517aba85fa"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-2.sse",
+    "bytes": 119599,
+    "sha256": "7b311893679ad54c34f0928e3fe9026491ab77bfa950c705ce770d8a7cd0a46d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-3.sse",
+    "bytes": 116899,
+    "sha256": "6166c6840ead71188d6c1e7c5ef0dc48392e4f137b5efd585a4843bf1124a52a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-4.sse",
+    "bytes": 108444,
+    "sha256": "c812983c16baee0ea1036997551247a1131692e0e4fe8a949a7e4412d731021f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-5.sse",
+    "bytes": 106714,
+    "sha256": "b3351e8f9ed9a501cfd1ef4d19e8101f99bb89f138b551c06cf7cb38d8d0ead6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-6.sse",
+    "bytes": 154624,
+    "sha256": "739dd89859b6e6f2c72d07718fa1855cd7d2133011848d4be3c34e7b55fe9016"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-7.sse",
+    "bytes": 174797,
+    "sha256": "bc5a53136f5a1f335e575fbc375bfb89f37b04b9764c0ef20b9363a9d79dd6f4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-8.sse",
+    "bytes": 219777,
+    "sha256": "7a588753f15adec89c57a24e6d873290e0b977eedbad0df080a2b3552d4c88e3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r7-9.sse",
+    "bytes": 2326306,
+    "sha256": "3f7636e0ac4fd15cb511570449a9712b967bce78ca8cad4de2b42f582c9bb99a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-0.sse",
+    "bytes": 81997,
+    "sha256": "63678c306408665bb776c5a5d89259e37ccf507f9f5678b41b5469b386aa17b2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-1.sse",
+    "bytes": 153949,
+    "sha256": "c6a92aaa9e9b771ea7dd2fa00abea2609ad33b81dd2aa606d5fcfbe0aa379536"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-10.sse",
+    "bytes": 101887,
+    "sha256": "9ccfd6ff78e75672e43ad076a314c92ac86ead2a24eeb7bff0ca1aac12be4a3b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-11.sse",
+    "bytes": 349240,
+    "sha256": "43ebe5b0a46e11178e5f6d600af7e145222cbb8b72c103c9ff615a8008af6b53"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-12.sse",
+    "bytes": 97127,
+    "sha256": "e8549c392fe3d85d3c9a4ff60faab74a8f92265b4795acf15b3d09a97cff8fb4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-13.sse",
+    "bytes": 345536,
+    "sha256": "565081630512a2e82a7093fc69ec8de19859ab2fe34b01b4b6eff27174b03f9c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-14.sse",
+    "bytes": 65688,
+    "sha256": "5dda1388fd17db6f20ff5c067ca4128b4f38aa6da4aff1bb8308b91d5ddb3d60"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-15.sse",
+    "bytes": 199105,
+    "sha256": "f9e58f8484e8a4e00ecd3c88bb3bee095895af6c982654f2e486feaf41f1eb1e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-16.sse",
+    "bytes": 74351,
+    "sha256": "0fb2d43d6842045ed4f4e6c6e1ec5ca924b6e4a638f8428d9526a747b52ac52e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-17.sse",
+    "bytes": 251286,
+    "sha256": "6473857e2b046b9fc473c521bf7aa69950ccf084b9859525a958c84beee84153"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-18.sse",
+    "bytes": 105851,
+    "sha256": "7f1ed85781b42a455466b90a1fcd3c15f6e331a405f097ea8c334cd1d6c2b35a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-19.sse",
+    "bytes": 256582,
+    "sha256": "a4a2191e48df915a24c3f559acabb7ea3160d8c75a937525a3404dc394481471"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-2.sse",
+    "bytes": 187633,
+    "sha256": "cc3bd19022218d13e9a99693c23daa2d0ca390088a9ab47900f44047671e67b9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-20.sse",
+    "bytes": 2283196,
+    "sha256": "30ef85b6563bd9579ecde0411b433ac0289ac4a60e4c195b884986baa4853804"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-3.sse",
+    "bytes": 123928,
+    "sha256": "3a486e00852411d91d8d9015e0da3253ee8ec2eee0c2b565c39487d2c7440eb5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-4.sse",
+    "bytes": 185227,
+    "sha256": "a68349b96820e618288ca6d555a100229612640cfccd38a08005e5e504beb047"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-5.sse",
+    "bytes": 236187,
+    "sha256": "78826b35e8460916ad99d7cfdb77e8a2ce44d2f9ad15ea4deffa261139b1ae3a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-6.sse",
+    "bytes": 223703,
+    "sha256": "af0ad63b11b25f025416a49f7a34462abb822238ff4c7e057e91ea57bd21e2bd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-7.sse",
+    "bytes": 205259,
+    "sha256": "0365bc8385387efda439d68b91701798cef1f25044ad89a7dc8d324a5414f70b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-8.sse",
+    "bytes": 161573,
+    "sha256": "116028a80b17bd1a9313056dcb2729ab48a9e5e7a852f62b773c78269f934e59"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r8-9.sse",
+    "bytes": 263491,
+    "sha256": "f0db4c935d55a1cef436cfab5f4be80d865f87ac2a49e4a4500652147b14694d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-1-r9.sse",
+    "bytes": 797412,
+    "sha256": "2bb92209fcd798e8625c6b79cd2420d88b62d834bd634cb4ea118c5d610bdc43"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-10-r20.sse",
+    "bytes": 502891,
+    "sha256": "c46568bc9658b050d5e5b8bf7d897a8d9b148c0efdc74fecf5304ceff33a403b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-10-r21.sse",
+    "bytes": 22804,
+    "sha256": "30a94fa3088b504aac5c94e67259a2fa353166425a43de69817257c56577002f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-11-r108.sse",
+    "bytes": 4790,
+    "sha256": "6bdf47041f1eed570433865f9956d981fc7841bd6f53831b7b42ba274a91f44d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-11-r109.sse",
+    "bytes": 142451,
+    "sha256": "d7c2be7431aa44924c3bf657d5edf4e8fec47091299d94a616df4bc9d620292b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-12-r6.sse",
+    "bytes": 4719,
+    "sha256": "58e1d06b54a39c3649d079a61e07a1425e47dcba7609970c2f7b5215ef5e5559"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-12-r7.sse",
+    "bytes": 87435,
+    "sha256": "520fb44cb5525e569156cd1bf8afa0e631eeec65a3e09104313003eca3cdf134"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-13-r12.sse",
+    "bytes": 5900,
+    "sha256": "319709bcb4b2fadf872db692b36d78a609fef692956b5018e1d5c3ea1291aa34"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-13-r13.sse",
+    "bytes": 45262,
+    "sha256": "883bf509d268aeb38644e3407b20e53d21a40f0adc344ce2868a8c8effbc4671"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-14-r115.sse",
+    "bytes": 303319,
+    "sha256": "57ecb08d4b74ea12c0d678d578aaecb7f8b39b0bf35b9682a0a143e0e3fc580c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-14-r116.sse",
+    "bytes": 331586,
+    "sha256": "d4cb1edb3ae473833833dd385daa32400510d778d4e358e7af35823ec75b4faf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-15-r4.sse",
+    "bytes": 62449,
+    "sha256": "6b98d5adddd508a0dc9fbdce317e2b185f768abf49bffc0a83fac1595961c843"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-15-r5.sse",
+    "bytes": 79543,
+    "sha256": "706ff6d517030e9f546ede94262fc3fbaae92521b7c22693a217003380159731"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-16-r528.sse",
+    "bytes": 5173,
+    "sha256": "a37e996ab2746b013423e26586c58a4f84a2c50746b159ce3213f183a2402a34"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-16-r529.sse",
+    "bytes": 450022,
+    "sha256": "7f9dd102eb4bc7d515860caade7cb5d5f1cb71bdc4a0836c5b42b6df7fe34842"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-17-r18.sse",
+    "bytes": 152307,
+    "sha256": "1460e527e13c2bec6f58e6e86b9a491581f7cf21589d884d60230f962434906d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-17-r19.sse",
+    "bytes": 251082,
+    "sha256": "96f12c75d907934d0f999201679ce478f62b1ede13d18840a314f4b5db589af0"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-18-r7.sse",
+    "bytes": 68628,
+    "sha256": "e13f8d2b0ebc33da8877a57a068ea999b95724efa75789461728f651f14365f7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-18-r8.sse",
+    "bytes": 82734,
+    "sha256": "7e6a4f47abffc14bec05c03e6831209fcbadeebe7e75a07d339f43739a19cc62"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-19-r29.sse",
+    "bytes": 78543,
+    "sha256": "233baef3fa5e3390ac25d3948a5bda2cc6fee23fd7897a88a6206924cf21baa7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-19-r30.sse",
+    "bytes": 71474,
+    "sha256": "bdffca97eccff48055a3f100b34e843591100776ee6cbefead6c6bef6fd7cdaf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r4.sse",
+    "bytes": 451413,
+    "sha256": "b533245bd394074fcb6f6585abecc7f647309cc5a3f7436bd995ab912440892d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r5.sse",
+    "bytes": 2755053,
+    "sha256": "8272629d4c0ee333939f49886ecae92115f3c7cfa7c5cb63830a949f79ae9a8a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-0.sse",
+    "bytes": 43719,
+    "sha256": "7d2c60e91839379161f61576df464c07f3d4405aad52a12cde9d0d89ba163d14"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-1.sse",
+    "bytes": 42513,
+    "sha256": "61b0cd45e86e18fdde8b599d1ed4139f4c12c1a8b716d17482e3fe4f8d4a8676"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-10.sse",
+    "bytes": 52787,
+    "sha256": "f819654e40255458b1e392d3af19a72982797a0b98004febeabc2f5a6dd87be1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-11.sse",
+    "bytes": 53641,
+    "sha256": "d386b6237e4cece0bf752331e878e89fb161cf356ad7c8478336f338a6cbd59d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-12.sse",
+    "bytes": 62169,
+    "sha256": "922e25c8f351a84fb040f26abac7c71cb349834bb6aa834d27eaf079c0b5e346"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-13.sse",
+    "bytes": 54674,
+    "sha256": "4c8ed74f9cd3571c4e9ee09fe105fa288f1b9d11a78e7cbd91e2ece23331f8cf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-14.sse",
+    "bytes": 45237,
+    "sha256": "0f3fa757759df515ffddbd53175160e47f8ff0d390cc6e7306fc6fac7aa122c6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-15.sse",
+    "bytes": 60145,
+    "sha256": "b7b786260a2356664675a752d4029e3f143623503ff7c3b7c5e061eb165c5643"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-16.sse",
+    "bytes": 43965,
+    "sha256": "f601a646119e166996e4be59b95a557df7a87f0f84768de01bdd9b33ba3316de"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-17.sse",
+    "bytes": 753204,
+    "sha256": "6aa95729759f837d7d79b405fba7125921a92195dd4750bb47e4b9e6e99ead12"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-2.sse",
+    "bytes": 42814,
+    "sha256": "98f5b3debc4a8ec5a72e09ad2f0681d71fd1a41ea2d1b2b0cec0cab4d3e26460"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-3.sse",
+    "bytes": 49268,
+    "sha256": "4a2679bb70985a5a01dfa51ac37298068e60724a088e2e28208a03899e4a0a6a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-4.sse",
+    "bytes": 112498,
+    "sha256": "367fe49d223a498a433591f3573e0fddc767010a9891beff751779c26be56c13"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-5.sse",
+    "bytes": 74170,
+    "sha256": "7cdc7a328db611e4136b556ed6f33e27d384e746a6226e0cb8a205eff4dba7e2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-6.sse",
+    "bytes": 130093,
+    "sha256": "c46fe5784b0977b2991f0071540a90448229b61ebdb5b1297c428759f6c05ac8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-7.sse",
+    "bytes": 42320,
+    "sha256": "bd8f180eb48cf92c8adb216e14551934d1f8bb8bdbacb8e868184a82b42003fc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-8.sse",
+    "bytes": 118509,
+    "sha256": "430d3de45f6a6d0c28d153af3499bdbf203349256f6f6f139c322da03760d589"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r6-9.sse",
+    "bytes": 47273,
+    "sha256": "e8ca26d34f4e168cc9fd28f962fa2e1b9813e422db91330d17344565ea6101d5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-0.sse",
+    "bytes": 207027,
+    "sha256": "dab81c64760f23f6a148c003a17501d01530b90eee691ff3b28467532d7df32f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-1.sse",
+    "bytes": 221441,
+    "sha256": "32570a2e89dc96e66ddfa6042e1d11aebd544d059647e3ba54740fd685d75b02"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-10.sse",
+    "bytes": 54035,
+    "sha256": "3b7791f75f65ed4f4c83f6a6b2b575613777071229490d9236d55d3d4759228e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-11.sse",
+    "bytes": 89059,
+    "sha256": "fc3f3c41941610aeb035c6d2f4bf25a342378269ed84f2099ee4a64eb2cde6e1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-12.sse",
+    "bytes": 1610145,
+    "sha256": "d890db2042263cbfbe4c3d564f3fcfaad6bdf1e31a039fa3db718756e5b61e8a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-2.sse",
+    "bytes": 134340,
+    "sha256": "ece2c7756c866c738af2a1ddf63873d90d021c45660395769688c5e8e6f77b95"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-3.sse",
+    "bytes": 51114,
+    "sha256": "ec672057ba9cb837660f48492c4971e9e74bd614fcdd3ea7c86f8d6044d856d7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-4.sse",
+    "bytes": 127987,
+    "sha256": "36f2344e2dfde64737a93e950ac48ff6ca0d3c05d188ce3c97fc839541a100cf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-5.sse",
+    "bytes": 102142,
+    "sha256": "8554b610295c691eee9aa78bcdd1127cb4864a705455db057ef101e379b9497f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-6.sse",
+    "bytes": 129979,
+    "sha256": "2654795c761e35e9bf9f9339d4f9a6f86ef7e82e4fd24bc8a4ba0f02a804e143"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-7.sse",
+    "bytes": 82557,
+    "sha256": "b26d73a2edb74dba4c9e81d600094687f950c4de816e92480428b6d2968306b9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-8.sse",
+    "bytes": 65830,
+    "sha256": "fd5cf684585c33d470a3fb99a1a1ec506bdb7cac1cfae6c43bce557771cf637a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r7-9.sse",
+    "bytes": 123894,
+    "sha256": "c31c3ae1586eb4dc7818e1d8198bdb3b2785b5a5bb870a9953889e71f914ede9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-2-r8.sse",
+    "bytes": 1574826,
+    "sha256": "5f8160bf324186aafab08b5bf78ef2d4326f006ba3614942c79046670fda42d1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-20-r45.sse",
+    "bytes": 110909,
+    "sha256": "2cd1cad77078f1d1f32ae4f432c4e79798cd5a1089c084f28e8fa657e299d27e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-20-r46.sse",
+    "bytes": 62161,
+    "sha256": "beed22187d981c1062f8decffb59c891d462bd28543328cb2e5881844b91a032"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-21-r10.sse",
+    "bytes": 374563,
+    "sha256": "622ef15506094e80fd3ef428e2562f00661d3275d7e200ec72bb14d5284f1bca"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-21-r9.sse",
+    "bytes": 44240,
+    "sha256": "52818c1e0065b9ad2f88e1624e1d2389a23d56e1b061570910da417273705542"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-22-r18.sse",
+    "bytes": 21678,
+    "sha256": "efe311648785e3070d3a228f8cf125d5b7df5eb534dc2c54c2f351c476096f47"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-22-r19.sse",
+    "bytes": 525608,
+    "sha256": "5b02ff293dc3287ac551f86111c0bb8f767959ea184775c192959602c30d9f9c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-23-r2.sse",
+    "bytes": 237935,
+    "sha256": "265008c228b64cd247146c3ad2a46cedeebac69d166a3717b52b6c83249e6a93"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-23-r3.sse",
+    "bytes": 514960,
+    "sha256": "7477b94033a0e89323b06ae7e12317177f0f5de532ff230b0a1b9db2955260ed"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-24-r4.sse",
+    "bytes": 221651,
+    "sha256": "f148303027b5fbacc7b8681f76ea51201944d9622d3b6dd2502f8c42b0947d2b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-24-r5.sse",
+    "bytes": 248924,
+    "sha256": "85e524efcfbeecf15a733c898241d3846a71550e4256d983cdeb58321874b287"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-25-r19.sse",
+    "bytes": 378880,
+    "sha256": "2734449202d2e05f590b5e2aad31906db6b61aee3a71dcb3b0fc70310cadfd84"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-25-r20.sse",
+    "bytes": 30668,
+    "sha256": "d9b63383e633d706307ca4477b203c8487f611cdf1f32308c59905f5aebdc2ce"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-26-r11.sse",
+    "bytes": 341543,
+    "sha256": "4a7e3eebfcd029ad291ef7c2f4130660a067bec9890944fd271ecddfe0f6f946"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-26-r12.sse",
+    "bytes": 9651,
+    "sha256": "e7e7b2a83906952f231197e10b3598210fc757b4796e608dca64bc056da76e38"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-27-r23.sse",
+    "bytes": 72142,
+    "sha256": "64c114383a5d12201d79b6057412fbfed024bb88f28b85e3e21f226ac5dabc34"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-27-r24.sse",
+    "bytes": 234620,
+    "sha256": "1356eb23b28e20d3dd1a98479d81e63dfa7760d6f41a8d6c028a28b1bbcf39e1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-28-r1.sse",
+    "bytes": 323226,
+    "sha256": "9eb0acff8dc6b1d94faa78e17e053dc1adc87d4c0bdd88d64e918c3996cc5c37"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-28-r2.sse",
+    "bytes": 110516,
+    "sha256": "800fcc6a07e21080333e7613954a13d9403c8de2a67e42e7b90c1cfdefd3c7b5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-29-r6.sse",
+    "bytes": 82390,
+    "sha256": "0b53928450702b01062b7166e2c352c834b6d2a57611a842715f8c8ac8367965"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-29-r7.sse",
+    "bytes": 167540,
+    "sha256": "427ac76555989dee7496e86b2cf40fdda4a5cf24483b911e7c6f2a87ea5740a9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-3-r8.sse",
+    "bytes": 546649,
+    "sha256": "4d2aea8a1f3946d7641c6a9ad1f82c3b00fa74abcfa22836a3efce68e083dc41"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-3-r9.sse",
+    "bytes": 72738,
+    "sha256": "8a570dec1a0066852a198ee59dedf92b455ed6ef28e647d1fcdbeb4093e5ad87"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-30-r22.sse",
+    "bytes": 94460,
+    "sha256": "6ff8c8ac803299f6e439a1bb9d3ccd00b6e45fafb434daf48559b62fcc6a5d39"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-30-r23.sse",
+    "bytes": 262640,
+    "sha256": "840f900fd582f11c2dbe25659e9750da6d35ee2604f9903f1e05c885bf5121b0"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-31-r19.sse",
+    "bytes": 48916,
+    "sha256": "ca068bd9424e3b3705f865d9746fceb55fa29f375243b34cbedc88694c9efe73"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-31-r20.sse",
+    "bytes": 40892,
+    "sha256": "01e00b36ac7a6fc63925781bdb14686508336f86d1960307a2ad00ff02eb5ffc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-32-r10.sse",
+    "bytes": 307481,
+    "sha256": "50f2d57f7c457602dac0211c9a866d02fc19b5591b5662b868ca61e38905cb98"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-32-r11.sse",
+    "bytes": 53753,
+    "sha256": "a8d2b73a695c4757ed89ff9566ce5e89fae2f9dcc91ca1381bb4e5e1e24cf1e5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-33-r3.sse",
+    "bytes": 167014,
+    "sha256": "c6f4740795d4cc4dc19d0018633146a3f9fac2c60b4c45d8620dcd8fc2ee33e9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-33-r4.sse",
+    "bytes": 125149,
+    "sha256": "59187bedddc4128240eb1ed547a29bf697a72bab85284fcacdb4ef290f697910"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-34-r27.sse",
+    "bytes": 128777,
+    "sha256": "bb6ba586b21b4b03af3f9627e1955e091e7e16a0733e7c903fbae57566db17c8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-34-r28.sse",
+    "bytes": 435878,
+    "sha256": "e8521a909cd6ef14354c24b0b75cea9f00cd03b50d4fad974f446a7d2a9e25d8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-35-r15.sse",
+    "bytes": 413032,
+    "sha256": "f11c842465f21d6dd06b0fa4a531d0f6e5af56ab573b105fed83909e3eb7629b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-35-r16.sse",
+    "bytes": 84187,
+    "sha256": "f47fd234b36754f6f720af076b4c65ad77308f2525b6dcdcc3b2c018b89561f3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-36-r5.sse",
+    "bytes": 28067,
+    "sha256": "c453cb20e58d822cfb2aac12e3d8c2d24b0376e901a08c8c96648e805764b7d9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-36-r6.sse",
+    "bytes": 635979,
+    "sha256": "5db5f6eac84600afe6c8f85852f84e8a1261bbcb9e7734bfe5a0546a23b0fee9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-37-r5.sse",
+    "bytes": 20421,
+    "sha256": "c97c5fca3c7e790ddbad1f8a513be8b7582e20848f33d1087858094f52a82e3b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-37-r6.sse",
+    "bytes": 55281,
+    "sha256": "cb16189a1c21dce87cdea698ea0f413181d64dd8bb43125f664dda5aec84e359"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-38-r24.sse",
+    "bytes": 67255,
+    "sha256": "b0c77143038ab441eb82a554cd0bfd51ebbf46b0d0ce0c4d5a1d367110d6e1a5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-38-r25.sse",
+    "bytes": 54334,
+    "sha256": "1481458a67c337c4fa2a872f06c004f9e7d0aa967089647f4263a2a0da0a9352"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-39-r11.sse",
+    "bytes": 77945,
+    "sha256": "08631ec2130097aca60deab62f0b85f127b3a888cb2bcb07a079dbb8703c67a7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-39-r12.sse",
+    "bytes": 387543,
+    "sha256": "04c73a9116fd3415e3ddcd27d0ed0d42e1f288c77247cb1a2948ac4135ad4d2f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-4-r1.sse",
+    "bytes": 352687,
+    "sha256": "9633a26d7dee8604fcd262495c48cc66c3af5faaafb2d42f3b075a65aae77111"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-4-r2.sse",
+    "bytes": 117977,
+    "sha256": "26e9eb2ff94698209b58db6f2156db5a0a75470fc3a737d4ddb1a19dc3c17352"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-40-r4.sse",
+    "bytes": 123969,
+    "sha256": "03850e72f4aec4c7312d16782e7c0b278f3feb813e82bdbb3425a39d438faff3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-40-r5.sse",
+    "bytes": 353884,
+    "sha256": "3feda7f9418b46190cff2fd38152b31ee7026e9e9c0000b6d3cbddc63e79dff4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-41-r14.sse",
+    "bytes": 150426,
+    "sha256": "d2d260d64ec35d22bf04bf7fca1a10b7643a424d68e0755028a35bf4d6ad9488"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-41-r15.sse",
+    "bytes": 241396,
+    "sha256": "bf50798913a86cc21c4688e9b03c7b5c5f9c026428755cc372fbb327b10a75d2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-42-r834.sse",
+    "bytes": 35324,
+    "sha256": "c83e3241518bf8dadbd67bb0a4d0e0b567fd218525050333475d36bc2d0e8140"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-42-r835.sse",
+    "bytes": 110538,
+    "sha256": "706c51eb17231aead89e263d408fe8af8db75915e6ad987945d236794fdc308e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-43-r428.sse",
+    "bytes": 26032,
+    "sha256": "eaefe94572a4feaf54c11b9f9e2dd527435ea8a010b3b9ea6b7635b8306fd0b7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-43-r429.sse",
+    "bytes": 52585,
+    "sha256": "52cadff2f5c3c8548ea5914e7889174118094b7d28029efdb8f695af52976812"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-44-r22.sse",
+    "bytes": 80238,
+    "sha256": "dc935f270fc2d872033ac1d9b2dfa50fdbc989af060e73e8426deee9c375f610"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-44-r23.sse",
+    "bytes": 134208,
+    "sha256": "182a4609364730d7924e7ce4eee2baa1de91ce877844fa1942196c7e053e5a63"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-45-r14.sse",
+    "bytes": 319361,
+    "sha256": "948a80e80846b7100aa52c06538714ff00adb7adf9a3b8f2e9a69d9cd8593130"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-45-r15.sse",
+    "bytes": 469644,
+    "sha256": "6db90d752934deb9e19b5aa1dc3c938cbcffcaf0d3ea9bbdb599feb2d64f6662"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-46-r7.sse",
+    "bytes": 66494,
+    "sha256": "816b1cc0611647644fcd0eb627762a9d5926194f8d843ac7638778ad14b96a33"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-46-r8.sse",
+    "bytes": 67476,
+    "sha256": "fba3dc7fc800f6c741a525f347d4edf9296bdd16a4ac7a5907873b6ec86381f4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-47-r38.sse",
+    "bytes": 6695,
+    "sha256": "f072a6f9d809f69b4e85fa54a123282a5f584daa5d719baad21cb745086c71d1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-47-r39.sse",
+    "bytes": 227781,
+    "sha256": "6f9711191bfb9ca03afe74fee1a251071ccb6d01b7f0330522db75f083a5be3d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-48-r0.sse",
+    "bytes": 58103,
+    "sha256": "4b42cc87933ae0b6cc06883bd75b4067bc15186722d656555c5a054a24f3581c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-48-r1.sse",
+    "bytes": 82279,
+    "sha256": "04d37f07deee8b7d878f56850ace2873159326edaf46be379c9ab4d9a84a70b3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-49-r26.sse",
+    "bytes": 5534,
+    "sha256": "1885f61e7f761b31408f512d58d9605a5cd3253a91972b20cb9bc7bebbc2ac64"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-49-r27.sse",
+    "bytes": 511279,
+    "sha256": "097f722850d82a6b441b6985eb16f1b59452bf210f0b2a002963183d215823ed"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-5-r2.sse",
+    "bytes": 113165,
+    "sha256": "0318678713b95b7d42fb0f26b1f835dfa3ab52b559fabaeef874c75fa4c45ecc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-5-r3.sse",
+    "bytes": 63574,
+    "sha256": "e8e3a7ef52071c86ddfed91efbf86f469b90896ccbc7cd78bde4f4e2f6390144"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-50-r12.sse",
+    "bytes": 469818,
+    "sha256": "d24c54af25ce3b15a76a8d7773e9267e205bb32d30ee1027a8720a7a2d2b8bb2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-50-r13.sse",
+    "bytes": 57122,
+    "sha256": "3e8c110df9631ac2052a06c7a47860a32036549f8489d236e55205fa3c054d31"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-51-r19.sse",
+    "bytes": 29081,
+    "sha256": "466a3bc604acc42bd603032d8bb9b57eb1fc19782a9d368233a139906cf6a428"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-51-r20.sse",
+    "bytes": 35479,
+    "sha256": "8928aad1ab76e391e5c93516a9610381999ce32fb48f25568ff31b5a5d1f1c51"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-52-r18.sse",
+    "bytes": 625976,
+    "sha256": "406581a5231b63fe34adf63e51039fa7983f911a331bfc32fd9850acec4fa8a7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-52-r19.sse",
+    "bytes": 107099,
+    "sha256": "5a01e1c7bcd90715bad3e91063f60084f10f291a729dbe206924beb1c0104d90"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-53-r10.sse",
+    "bytes": 64619,
+    "sha256": "d2ca96346503c60fbe44355b59388b2ba7b17c02a6bee6a49ccb903dde714e50"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-53-r11.sse",
+    "bytes": 334787,
+    "sha256": "f7f0ae5f907296aeb8162dc5a67959c086f0ee457c1d8f2eb9109a365bfe2ba1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-54-r13.sse",
+    "bytes": 399907,
+    "sha256": "5089898dc1c14b8c10d72806fa11b59410e3d068e6483b41295bf6ce62966ba0"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-54-r14.sse",
+    "bytes": 347274,
+    "sha256": "681c5c2b7720657bfeb160b47b3b13ae7051dc153cebdabf1fd2624f0ebd03da"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-55-r21.sse",
+    "bytes": 6645,
+    "sha256": "d3006620bdadbb6af1ae3e37567d7bdf94aeb808bb3efc8e3d24d38d336c90d5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-55-r22.sse",
+    "bytes": 45173,
+    "sha256": "49be65c776045a6bb268107c0af9f509d617234358c88f69452f35cc2761a721"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-56-r51.sse",
+    "bytes": 49126,
+    "sha256": "3bf34144c52bd71a8b54aec9f5974949b3384ac3fe0b8e547951c259c1ad9b9a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-56-r52.sse",
+    "bytes": 37155,
+    "sha256": "055e74134cc8b68e7c34cf0b94b706cb77ad48528e4fb31a0d38ee82997edf1c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-57-r6.sse",
+    "bytes": 172253,
+    "sha256": "be979ab3f57528023d76274f236612fa2ab248eb581c301e84c938f2968f2b9d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-57-r7.sse",
+    "bytes": 33977,
+    "sha256": "68a70005e17acb3eaf4129be008850cb9af2f8f26663c8b29f23075d887e7e4a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-58-r21.sse",
+    "bytes": 250252,
+    "sha256": "ad25babbfcfa010d3537ba4de95a249f9e04819fe96845fd0c187c7a628efcaf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-58-r22.sse",
+    "bytes": 48481,
+    "sha256": "c2c96c0e25454b8fb1dc1108997dec26cf55a87071aadbf223a6839460d133a2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-59-r35.sse",
+    "bytes": 592024,
+    "sha256": "b142d6266177882c88482edbfa978a3ba46ac957b9dcad02ac96ad3070d655dd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-59-r36.sse",
+    "bytes": 144320,
+    "sha256": "5beae052f20d7357ce000c9e060b90cd5936dd5e8652196b16edfc4c6899f79c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-6-r35.sse",
+    "bytes": 214974,
+    "sha256": "49d6d7203ab1fd2495aa5efa3aff13d87c1a27ea7664a1c46c28d46b15b28a3c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-6-r36.sse",
+    "bytes": 259713,
+    "sha256": "dc48fa6fc7fc13af3629dfffea36fc0874005f20bb25f593635b64d62b7bd3f7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-60-r156.sse",
+    "bytes": 3175,
+    "sha256": "446a43ee824c86c618a0f16eb34e725a8ea8db44dbe0c2f5a5dd434464c60c31"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-60-r157.sse",
+    "bytes": 849355,
+    "sha256": "26ad20523979863e18e47e0dad264ef842f480c5b9e615e5c3ab5866e2e157ff"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-61-r7.sse",
+    "bytes": 261921,
+    "sha256": "f711061756642f9616300ce425479f9a13e5012c0307e473121cc6c68fc73159"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-61-r8.sse",
+    "bytes": 625553,
+    "sha256": "fc330a6c63cdb6f743ef0f23ec8248e8d80daa44d74352ca4d9ca5a477e4cf18"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-62-r2.sse",
+    "bytes": 110762,
+    "sha256": "8ffaa8c92f52364d81a3f4f030e12ab010c6da1f7a3dbf23f7887f079a46a571"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-62-r3.sse",
+    "bytes": 212965,
+    "sha256": "239f51fe54fe41fdfaa4a0cac666159364e994e18d087244032733da2b526fb8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-63-r14.sse",
+    "bytes": 47041,
+    "sha256": "76fe1c9faa5beae1d2fb0b36c6bca02143fcf9e9f3abf02e7e7aefa1ef68b06a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-63-r15.sse",
+    "bytes": 55697,
+    "sha256": "597f2f814c26b22905f134f7b19a6616d301b8d74d2377151d6a4f04d23dae22"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-64-r15.sse",
+    "bytes": 7034,
+    "sha256": "aa32f9344855fc9302d6b1c2be0c66b80045a52ec396c942c853fc43520bcf73"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-64-r16.sse",
+    "bytes": 40097,
+    "sha256": "6cef2313e536f8e6f73f93776aaeaeaa30766e24ebd909560805483842e113c7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-65-r11.sse",
+    "bytes": 623668,
+    "sha256": "76c324ff6b744a70cfef89736c68ec412b38f9bb6f7f94ea562fc0450073f900"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-65-r12.sse",
+    "bytes": 59514,
+    "sha256": "2cd7acaa1e548784125bc282676f4e5ab4a8bd0452d797e7544a71ab7bb302c7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-66-r3.sse",
+    "bytes": 277141,
+    "sha256": "b4681159a5a300961e679f56401a8ad40ec001c0ed97ea39638830ae38e8c4e4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-66-r4.sse",
+    "bytes": 150869,
+    "sha256": "0d17da048d29f7f949891e610e7d01b3ee5f19e0f2802fa660132bf86f1916ae"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-67-r35.sse",
+    "bytes": 9069,
+    "sha256": "d4d16e02feccd6cfa64a3a1be1897cf539bf950291a4fc100c2d74be9b94df1b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-67-r36.sse",
+    "bytes": 511359,
+    "sha256": "c668054b588a744102829c77c77aaaca008da87936e1f4957b95d8bb37862c7c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-68-r14.sse",
+    "bytes": 167616,
+    "sha256": "a7f183a33eae26fe34708c25a859680e1b40e87eff521cbbc8c1b3611ca05fd7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-68-r15.sse",
+    "bytes": 66547,
+    "sha256": "ca8f4b03531e61afd31d37e68d46e10c6a40e5f112b55b19659910ac82914ab1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-69-r142.sse",
+    "bytes": 330323,
+    "sha256": "717ca9076b7916f0bc4d50da7a6036c30a1b70c0fcaf5d3d54069985b38bbe39"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-69-r143.sse",
+    "bytes": 64829,
+    "sha256": "706f236fbbd11be0e629642fd8e64019444afd083d301ad7e4558fd07da35d1d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-7-r31.sse",
+    "bytes": 117882,
+    "sha256": "74705f7d4d99beadf40312c3057d2d1ed30538be7bfb7277348248357fea16b3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-7-r32.sse",
+    "bytes": 111906,
+    "sha256": "3d75d761144f6b044feada3c8306c81fcb0a65cb66c8d769502429ae25ebe683"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-8-r7.sse",
+    "bytes": 33197,
+    "sha256": "d288beb197e235370f5f470ec5a4af7f19e1329cebd287a74cf3480d15bcbb00"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-8-r8.sse",
+    "bytes": 341945,
+    "sha256": "b2e7bafc44b190831f680c371a32c5dff72a13078d00e0de3c1641bebd1970c3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-9-r3.sse",
+    "bytes": 197652,
+    "sha256": "0ab21a1661f05d5e1ba792b8b0c76590d2760498a5c4c1f344c4d7564002eb5e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse/session-9-r4.sse",
+    "bytes": 487721,
+    "sha256": "576912d5524cdd3bd35801316a599d3a7252812a0682cb6173720cb7e1e5e460"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-0.jsonl",
+    "bytes": 23464,
+    "sha256": "651287424144948b1f6bfb17f909154305d5c50e358fd926c2a9b4d9dfafdd5e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-1.jsonl",
+    "bytes": 61742,
+    "sha256": "fc921482409935b9e2ef2a1ec8304d853258bf51b9093604da8150e2af19289f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-2.jsonl",
+    "bytes": 101341,
+    "sha256": "18810b03d27e23475ad6946f499bf8f580d21268b6b9aadd7f5cd48797461830"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-3.jsonl",
+    "bytes": 123371,
+    "sha256": "1c166d46deec8be0393820984d8c654dc91b8b41ae4161626de49c0e31ad294d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-4.jsonl",
+    "bytes": 135815,
+    "sha256": "25b3a1b8acd025df714c9fecc542c89e6e6742d1a5075dc00244efb3fe8491eb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-5.jsonl",
+    "bytes": 170088,
+    "sha256": "5562d6cd2ee1beea9ff72d279a9b6b00507ef9eb055badb5cf06f691a8ec3222"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r10-6.jsonl",
+    "bytes": 265,
+    "sha256": "477db2f6ac96548d9ea66d1da523b80e065e3ea4fde9f740212c78441036f5e3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-0.jsonl",
+    "bytes": 21042,
+    "sha256": "2dbe471e2f4b84287d3a91e80a5ec4ae82c6aea6cbc8381f3b8b79af0d708504"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-1.jsonl",
+    "bytes": 20642,
+    "sha256": "b4f5b60dc6a6e07a421c6df4fcdf64e32dc38520a8bcaf7dd7b8fab957985936"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-2.jsonl",
+    "bytes": 8555,
+    "sha256": "6e56d04f4ce122c121d08d11b522429fe8c9cf5ed6c1bec638fab5829a77ee50"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-3.jsonl",
+    "bytes": 19742,
+    "sha256": "880fb3067cca4f575f402585d1414fecfc922773fa23a35eabde661874f6de58"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-4.jsonl",
+    "bytes": 10442,
+    "sha256": "2f704470aa905e7b0865d3254be92c19f4d5f98d9756ed8c3d70e16a68026164"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-5.jsonl",
+    "bytes": 277859,
+    "sha256": "da5cabab73afc1bb767e85aba1034843cc39b669a699bc9f2ce3c2581809bdae"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-6.jsonl",
+    "bytes": 272806,
+    "sha256": "d3bd78f9cc70319eb41d28ec080047b949871032b0cccf11f85c22a092f22ebc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r11-7.jsonl",
+    "bytes": 265,
+    "sha256": "c3a047dca93271d175f7a8cb54864fe0916a772a3a3d24cfa525c33ce6e84665"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r12.jsonl",
+    "bytes": 18538,
+    "sha256": "5fabc986e16b0e10484e592e39b705c05dd080f8062cc506b4d03b7f612f63eb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r8.jsonl",
+    "bytes": 18838,
+    "sha256": "3e57919ed7d151e92ae19d3482602f4300c0a18b6dff2b8b970d6a88dbe8b0d9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-0-r9-0.jsonl",
+    "bytes": 78565,
+    "sha256": "82da38f914a460ba8de773c87efe3dc12236d2e67037e7364fe0c409b4c1fb5d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r5.jsonl",
+    "bytes": 105991,
+    "sha256": "2ad81ce95302ee516716172c29b9dad9e0b0880f7221280cbdebce197fd36cae"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r6.jsonl",
+    "bytes": 241613,
+    "sha256": "692b82d4baeb382f7a503964c48056b7399b12558bd54b7d8a4bb28e5381c9a2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-0.jsonl",
+    "bytes": 14538,
+    "sha256": "fd5e5eff88617c9c0ddfe4bc7093ef39b06324944b3b59c8291a19e0ad1a57f4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-1.jsonl",
+    "bytes": 18842,
+    "sha256": "d26423d2307d31f9109cb8d1946434ca6d6513d3ed258f5c88d55e5f39a2613c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-2.jsonl",
+    "bytes": 25685,
+    "sha256": "eec33a4ed82d2777eb7bbf9a389374b02b485e345f574c958dca711c37f9ef3b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-3.jsonl",
+    "bytes": 25079,
+    "sha256": "9fac629624bbfc177e0072b2a0b5d24d7c681bcefa5f9d15fbd8dce21cc6d307"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-4.jsonl",
+    "bytes": 23361,
+    "sha256": "3b808543281dda0cd4559bde6499bf89936b36b1a33bc1f86fa6494471f40df5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-5.jsonl",
+    "bytes": 23057,
+    "sha256": "aa1f480c68c507f9046aad516115c88b60bd5f95085177b737f1c351e0382728"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-6.jsonl",
+    "bytes": 33260,
+    "sha256": "b75a0cddd338c34be38cc38bb29f2e4dd271ab19fad47841241faa4becd0a9f1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-7.jsonl",
+    "bytes": 37704,
+    "sha256": "96377c46ca756c7c81fce86a9b8222cfa6e231007382a4ac2c285f81a116b92c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-8.jsonl",
+    "bytes": 47601,
+    "sha256": "04cf32ca752e98e8787fcdad09818eb37590a1cd43dbd22f95bebfec1ae622d7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r7-9.jsonl",
+    "bytes": 510865,
+    "sha256": "824155197e3b602f5c77f3d950f4086538ce55ccc8f03c87852ff8b2ae7ff984"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-0.jsonl",
+    "bytes": 17542,
+    "sha256": "038008f61ce9689e78f7d2c76596ac6fa2455fa7ff20cbc91b437bb41f8c23df"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-1.jsonl",
+    "bytes": 33059,
+    "sha256": "c8658d29a79427395fc0f25c418bbd7cdffb8b87a1ee8aa45ff8652a65624c4d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-10.jsonl",
+    "bytes": 21847,
+    "sha256": "20ef97e5bb0ecbf5470ec8cd3356e65f088166561a1535977f14b281c273c6f8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-11.jsonl",
+    "bytes": 75076,
+    "sha256": "6e8b2aed5195649ba100f884886d770962ad715649257a1b2af2230804c29dbf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-12.jsonl",
+    "bytes": 20642,
+    "sha256": "5b464eba79732a563f2ab52f645506b4c60d12e568baf309280f46632b9691ed"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-13.jsonl",
+    "bytes": 74569,
+    "sha256": "6f5cd952832e9c7472fbe98e32063707637911c62d2a1ba1d1b4e6ac56ee394f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-14.jsonl",
+    "bytes": 14042,
+    "sha256": "2ca7dccb0a49e4638691ec1093a619cc1fc5467eba3936010ce7de08e289768b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-15.jsonl",
+    "bytes": 42856,
+    "sha256": "f8969b7f2e2ba1476b9bb0ff9c1cdb8a3ebe43f42feb1b61b21eebb0cfa42ac3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-16.jsonl",
+    "bytes": 15842,
+    "sha256": "3df952e2bd5453d04d88fea78ceb3812795fd339581690abec583d0a1da94245"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-17.jsonl",
+    "bytes": 53966,
+    "sha256": "d8eadd24056e25769bdb6fbc6031ec0134d77e7cd3f552f74509bed06e12938c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-18.jsonl",
+    "bytes": 22555,
+    "sha256": "43d945aff199b41ca37b1a6aa7db9592f1efdddbc8b164ee20f9ea95ea657ff4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-19.jsonl",
+    "bytes": 54977,
+    "sha256": "248ba290749c456f08c11f493a369f4d41c06730c951621d3de84326bbb620d7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-2.jsonl",
+    "bytes": 40631,
+    "sha256": "9330ad183ef408d63daa317429d39799fc73b33d8c2808085793bafee30c82d3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-20.jsonl",
+    "bytes": 500769,
+    "sha256": "05a92e08270c3a04bcd7a9da1e4972987df166edae7371a4504e61d20b6b4bab"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-3.jsonl",
+    "bytes": 26794,
+    "sha256": "8232303aa258fa336ee38fab5212a8b9b57b87fbcfe91bae2169c53d04c20485"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-4.jsonl",
+    "bytes": 39826,
+    "sha256": "43a6ec0873666494d1b2033567d8b323dbeed3b3336f8bf1464de2f8ed17ea84"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-5.jsonl",
+    "bytes": 51137,
+    "sha256": "af2e262ea7487f72c4f3eadd9686b8f659cd6e776c53d49341fc67cb277e7f55"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-6.jsonl",
+    "bytes": 48007,
+    "sha256": "46cdf5643e10dc4fed51841b87c9f62afb358f40a0fb3a81c30b9a86ccf1e732"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-7.jsonl",
+    "bytes": 44269,
+    "sha256": "c94f7d596a2f309eaac46445ccab19e2e375825e7e741b9625018024c8da6a0f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-8.jsonl",
+    "bytes": 34875,
+    "sha256": "6379c6cb3ee149dddf1ca1f18a28ba020d36710c1716fef444de2b47a4868440"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r8-9.jsonl",
+    "bytes": 56794,
+    "sha256": "51a11362f485c24dad4952feeca2834de36f6fe60f00b8abe2a3a14f8878d167"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-1-r9.jsonl",
+    "bytes": 202791,
+    "sha256": "6458e0b3c67f5b316b50a364960aa01dbb284a2952f9403f1cd33fdea659c613"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-10-r20.jsonl",
+    "bytes": 128228,
+    "sha256": "eb22515d475ed061ddf68fa95374f303c7db703d2c8cd0c5a06fbb32fe1f93c4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-10-r21.jsonl",
+    "bytes": 5680,
+    "sha256": "28243f74cc5efe5c0c70783bdaf115a518a6e080951ccc9b5be281ce14498e0a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-11-r108.jsonl",
+    "bytes": 1139,
+    "sha256": "a24b61db5b69b5b7b6f60e949c7996785df682a685d8ebe6a412fa524583f0d1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-11-r109.jsonl",
+    "bytes": 30433,
+    "sha256": "13e984419a1427a8203cade84f1c6b1487280539e695cce9eae85905891aca9e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-12-r6.jsonl",
+    "bytes": 1139,
+    "sha256": "21a13c638b87398948dc36b035ab905b43d3b0da9950f5ac03a72591ae65dc75"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-12-r7.jsonl",
+    "bytes": 22138,
+    "sha256": "e9c57f7904db1d9ac5f919cc9b7efdeb082440845f1f78823da5e2a6838065b2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-13-r12.jsonl",
+    "bytes": 1433,
+    "sha256": "4b989e72f37dd37ddbad049039bf278097a978621e64567a6190645f2c5b8324"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-13-r13.jsonl",
+    "bytes": 11338,
+    "sha256": "a2037e09dd41a7c3d9fea1aa17ded73cc93955ea34ba7ff0a7de6492d3a70de6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-14-r115.jsonl",
+    "bytes": 77053,
+    "sha256": "33b4ce60b5467d2aaba8532d92d5322254a3447394900b15c2d5bbdaf8e62dd4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-14-r116.jsonl",
+    "bytes": 71741,
+    "sha256": "1fb49463e15e52405536b279670de811faed296239fb54f099553d881e8a9408"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-15-r4.jsonl",
+    "bytes": 15638,
+    "sha256": "fe8b114681786034f776dcc025b9e4eccbdd49d30880b2a3c87bdda8f9321c27"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-15-r5.jsonl",
+    "bytes": 20238,
+    "sha256": "3ae35cc780ecfd1b69f1676c2d6eb5b36cd80543909728465afd9f59189e2e87"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-16-r528.jsonl",
+    "bytes": 1237,
+    "sha256": "38ff3cc23eaa4f401a710f162445b1ef8da0141446a8ac1a42a2a8f384da3875"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-16-r529.jsonl",
+    "bytes": 114967,
+    "sha256": "83e9f03b25f5dc85d08f5c730564b9a64694b7d31b2c1a0fde235894b4758222"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-17-r18.jsonl",
+    "bytes": 38470,
+    "sha256": "cb719a010266194487355040695290f0717f44509d6a8b13d101db361f298395"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-17-r19.jsonl",
+    "bytes": 54369,
+    "sha256": "cb92e0bfd96df8b2ecc8bdbab4bd20e3af0c73c6d3a97dc757ce3664995c324f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-18-r7.jsonl",
+    "bytes": 17338,
+    "sha256": "e1e2105c92e077a9db9ac2ce1896b5caecae3d70356894e0c2fa9b47fa4039cf"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-18-r8.jsonl",
+    "bytes": 20938,
+    "sha256": "9e8c6b802fe2f6f94ce28fa32fb8deb84df827743d9856dee014535a0af91f76"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-19-r29.jsonl",
+    "bytes": 19738,
+    "sha256": "9af8cbda0f7ec4339af5a7f5fb9a14b49b6aa4ce21aa2af181617aca0470f104"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-19-r30.jsonl",
+    "bytes": 18038,
+    "sha256": "6d0d7e1b20acc63756a8bca11684d7d388582fa9dba2a9d7f421c27f2ff9a39e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r4.jsonl",
+    "bytes": 115475,
+    "sha256": "1b357824932b6f1bc98a006b5815db0dba0facbfe2f7523676db3abbb27c833e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r5.jsonl",
+    "bytes": 614959,
+    "sha256": "fb6c81d7d7e8a480394b29f9f1446478905a004c5f3b4f3fab91781ea78b9f07"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-0.jsonl",
+    "bytes": 10838,
+    "sha256": "7898f7d552c2ba5c8a2453d809f03cfec26835dbd7462ced02e14a2f1c8c3c19"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-1.jsonl",
+    "bytes": 9050,
+    "sha256": "2d6b5d85dd9936a8702bad39765eeb7185c20888cb0ab9bcf26febc236f1ddea"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-10.jsonl",
+    "bytes": 11242,
+    "sha256": "8d34da305c4b0ba31fca3e4f1dcc0abc3825a3813d31106457b7c4352908ab45"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-11.jsonl",
+    "bytes": 11342,
+    "sha256": "d58058b15621f2d2aa87dc19821eb0d324d5da9d3f5ff9dc6add17fbbb8c7f33"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-12.jsonl",
+    "bytes": 13142,
+    "sha256": "7bf9346d38c229441ed78d002ddd9f352dd5936fa18fdcad6c2ee589c205621a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-13.jsonl",
+    "bytes": 11542,
+    "sha256": "4eaef4a712f04c8472ed3167ab65d36c3457857557c91139a626057cd1f7ac80"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-14.jsonl",
+    "bytes": 9545,
+    "sha256": "1fad78cd56e26b497b4c9f403a32bd512a033b635116d90258d46e91f3dfdc27"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-15.jsonl",
+    "bytes": 12742,
+    "sha256": "ed1c4ae2e071a92b35171ebd42051362df975b049ea0a2661885ac7a68428ca6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-16.jsonl",
+    "bytes": 9347,
+    "sha256": "df95e6e78779d93a5c5e230f82ad3d7a7330efc8ce467a7e683609309667caef"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-17.jsonl",
+    "bytes": 163562,
+    "sha256": "88b2096216debd2ca87327c681cbebd9c3c88669eee7994e5555800a354c6256"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-2.jsonl",
+    "bytes": 9050,
+    "sha256": "1e901f9aab1a556df743f4f8ea3c557180c6f741bdcae187a6b5073ddc6b669a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-3.jsonl",
+    "bytes": 10442,
+    "sha256": "697875261d2b14caf6664d5dfee3b2b31ec752f368062555e38ddfdb81bb125a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-4.jsonl",
+    "bytes": 23969,
+    "sha256": "66b9f76f47e28d20eec9d238e7abeea00f89c49a14fc0525e0888b52dc4ed76d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-5.jsonl",
+    "bytes": 15842,
+    "sha256": "a20151cf890c8a704abedc78a83262dfe3f11f46b6dfd7796960d7fcc90205d5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-6.jsonl",
+    "bytes": 28008,
+    "sha256": "94c9afa37104c5965ac964a4373eec638d661b78483c2e73ba4629cfc13a3264"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-7.jsonl",
+    "bytes": 8951,
+    "sha256": "d09c8a41ecccbf07d7d0a7f9d5794f016ada6719a563b5e13b75362e898fe300"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-8.jsonl",
+    "bytes": 25483,
+    "sha256": "72b2e738916b2cbb47f85c6802d165c74744c94077fb69a6fc5c3c0f3762a2d4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r6-9.jsonl",
+    "bytes": 9942,
+    "sha256": "459d2834d2337a394477fad414205258345da89be19f5ccd75b4961d438ca0c1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-0.jsonl",
+    "bytes": 44472,
+    "sha256": "a720b1c2b3cbef575fa955db2cb64b4d7bc0aecaa96a736d3ecee907af74e34e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-1.jsonl",
+    "bytes": 47803,
+    "sha256": "eea2ac65651fa609551c68ef389c58e13c4459380338ce52b91f34942f4f0755"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-10.jsonl",
+    "bytes": 11442,
+    "sha256": "7cb5d04e479076522f5e23072ba11e3c69bf0988e289f8704e6b33511636376a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-11.jsonl",
+    "bytes": 19042,
+    "sha256": "059db41d57f870e378b5d4a7ddf1ccdc7c3412954b588dc0351489f4802a02ee"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-12.jsonl",
+    "bytes": 350301,
+    "sha256": "fae0840ab4c83cef74087f7415a231e5c1e17b8881d7263a95328eca871ac2dd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-2.jsonl",
+    "bytes": 28716,
+    "sha256": "cb1059813efd16171b31c33dde5853e1dbc1a1f1c2df31e3f6db5278da1856f3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-3.jsonl",
+    "bytes": 10842,
+    "sha256": "f9b4fa7a66370c6116637bb52875a7c589be305942e5afb86e8121e234a9c1e3"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-4.jsonl",
+    "bytes": 27603,
+    "sha256": "54328478af893e073b738dd09497fde564a29e0568d4551e4071459e97be29ec"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-5.jsonl",
+    "bytes": 21747,
+    "sha256": "17601a2c04a3ee44b8bc6eb385e110faca6866cafda214247865033c90d7990c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-6.jsonl",
+    "bytes": 28007,
+    "sha256": "a2e5087edd7c75918101c0386fd51b7ed1598a8eb5bbb500cf1baa0f2cec8c9b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-7.jsonl",
+    "bytes": 17642,
+    "sha256": "0945644945532046537011a3d2759191d28beb7c28c6d0281b5b56c673f2a635"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-8.jsonl",
+    "bytes": 14042,
+    "sha256": "510daa3c9b6d6ce0e8578270154e85dc911ca1bd4992d7017fd945c9f754be81"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r7-9.jsonl",
+    "bytes": 26594,
+    "sha256": "cdedfab1d715af384383bddc38f6a7048f1217b67512f3f386602f1cab008307"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-2-r8.jsonl",
+    "bytes": 346766,
+    "sha256": "9f9435522b7d0a8d34a89c755574d4418cd0f2c7acb456d83bf79171b13af1d5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-20-r45.jsonl",
+    "bytes": 28066,
+    "sha256": "c03888fcccb09f5ee6e8eb90b11331b8230c2e7aa99406f81c2e4e187ff7e5bd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-20-r46.jsonl",
+    "bytes": 13242,
+    "sha256": "867e7304f7adad80fde73193b1089e8325cad6435df7a4b8b0156e701cbc003a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-21-r10.jsonl",
+    "bytes": 95132,
+    "sha256": "9052ec8999273939702e64007dca9b9bf316f1e4ab9406d8d09edfe36888eea0"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-21-r9.jsonl",
+    "bytes": 11038,
+    "sha256": "4f688ebd1021a7b779f2ca3e6679d307242dc82e9baa36b686e64bab6d0279c2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-22-r18.jsonl",
+    "bytes": 5383,
+    "sha256": "26182138d93293d245f7c9f3e071ead4b1a13855815ec763107ad76f711f46af"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-22-r19.jsonl",
+    "bytes": 135365,
+    "sha256": "541ced0672785a3e82d08b9cbb55312b8c464d00a4289ab9142ba058312dd178"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-23-r2.jsonl",
+    "bytes": 60085,
+    "sha256": "0a7a9a28542e47b819c46e18545e41d68da2d0cf8deef2242ee911398b4745b7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-23-r3.jsonl",
+    "bytes": 131695,
+    "sha256": "f181fad493acede41861ad262a4ae329c68bcc47b371ffc28c04fe2d2bd79023"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-24-r4.jsonl",
+    "bytes": 56246,
+    "sha256": "2f77613ab0ece86c6a3e1d6540f918b6bc116ba0e0b27ad9d15efd314142b435"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-24-r5.jsonl",
+    "bytes": 63316,
+    "sha256": "aba3bf01d3d63b075c189da98b70eb316d44a56f691531b13c5051c0e9543d37"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-25-r19.jsonl",
+    "bytes": 95941,
+    "sha256": "5b98c5a0745aa719080e61e77b32b4677f766fd2336629fe8d1d995091814b69"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-25-r20.jsonl",
+    "bytes": 7660,
+    "sha256": "bfca4ce65555782c54932c77bb28bf2495d0c6a38ffba80c43050651555f0f84"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-26-r11.jsonl",
+    "bytes": 86648,
+    "sha256": "2bbe531b5c9b3388af6bf85822682ec94e4b3a2a7aaa051e6285dd8c4aac7b28"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-26-r12.jsonl",
+    "bytes": 2021,
+    "sha256": "c8dcc50b47e3688d54a2fae9b883dd59c9a8bf9cfc2d221a699f137619ee0fc8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-27-r23.jsonl",
+    "bytes": 17938,
+    "sha256": "b663277ddb98c60bc42eda93d4349d9d947785274d334224ea7b049ed1bc505f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-27-r24.jsonl",
+    "bytes": 59479,
+    "sha256": "2752bf4fa1f63505c3df33c6f0887751ca71d7a9a71b30b769f03e9be44e4298"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-28-r1.jsonl",
+    "bytes": 81801,
+    "sha256": "c7558a515f3b738d34f393e96f8fe7e619aaf9fdd01bbabbe4e8763d007cafc1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-28-r2.jsonl",
+    "bytes": 27865,
+    "sha256": "53c9b0047070abc99d8863b3b9dc01343efe9ec6f5dd848952525c66194f3bb2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-29-r6.jsonl",
+    "bytes": 20738,
+    "sha256": "44314b335675b95f3b75aaa3465021d44fe29c17c188eaa665f0bba00f0379dc"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-29-r7.jsonl",
+    "bytes": 36188,
+    "sha256": "efcff3da32348080b42a49a6971d756767e598b621658470442ac10a83cf3317"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-3-r8.jsonl",
+    "bytes": 141281,
+    "sha256": "f834e848f61c8d51db86b0a1f60002b7c4c758afa2163aab7d85044a386cbdf8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-3-r9.jsonl",
+    "bytes": 18438,
+    "sha256": "2dfebc25b19c6d98304a62ee253ff66fc9b1e535cfd09b3a062d92b03fd8e27a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-30-r22.jsonl",
+    "bytes": 23738,
+    "sha256": "e7718fa0f7162871b3c289cb2fe9328b95073f78573cfb48565123af7b381da9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-30-r23.jsonl",
+    "bytes": 66750,
+    "sha256": "7010d480025bf6f8f062ddbf75008839a1c78c7eb46e6d029495e54e6e1e89fe"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-31-r19.jsonl",
+    "bytes": 12238,
+    "sha256": "26767af7425acf2cd2b99bf52bb35c5450c7c33b5e2b47681ad63b933943087c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-31-r20.jsonl",
+    "bytes": 10338,
+    "sha256": "3fc9b28969cb147c9c5c005a9ecacc9ba91c2470618ea1f704755b308600a0ba"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-32-r10.jsonl",
+    "bytes": 77660,
+    "sha256": "57670f013a4dfda530102a68bdc741a049f5da871505321e4a902756a44130f1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-32-r11.jsonl",
+    "bytes": 11442,
+    "sha256": "37514d894153c7663165b34bc0448eb038cdd904473ff250afece8fca2c4e11d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-33-r3.jsonl",
+    "bytes": 42107,
+    "sha256": "d020bf303257dbd519cff7dad6c7f050d57c3b10f48c9958dac836ffb96057d6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-33-r4.jsonl",
+    "bytes": 32003,
+    "sha256": "d3e6d6b3235a141f1a002efd51a7224bdb971ce6ecb1f44481820f56ce184b8e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-34-r27.jsonl",
+    "bytes": 32511,
+    "sha256": "fb502f2ed2f0a8b49ed270058babe8f3537242766ff88acd467bf263c6303db5"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-34-r28.jsonl",
+    "bytes": 111804,
+    "sha256": "479364daacbeac1bfdfda592a06a59c22bd775c37ec9a2b0c1d7dbda4d29de0d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-35-r15.jsonl",
+    "bytes": 105379,
+    "sha256": "a81d87ba580e58a7eb4200c5303d4f26ee80f8473fae52b970ca60e09b475ca2"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-35-r16.jsonl",
+    "bytes": 18042,
+    "sha256": "120341528015f9d4f5624283e8eb63ca35f6552f007b8b8802406f8243f3eed7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-36-r5.jsonl",
+    "bytes": 7066,
+    "sha256": "768f425bee229e699baad96891af3f063037ce04fce44431f0a2380517fe6242"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-36-r6.jsonl",
+    "bytes": 163008,
+    "sha256": "2e4c397b3972bf145260645d373dbecdaea8ede5f6e62c4bd4b69ea1c4053ef1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-37-r5.jsonl",
+    "bytes": 5086,
+    "sha256": "0fd09a1bbac47c91ca50ee00a95bbf7ba374cb9ccda66d688dafd2ca8babbee8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-37-r6.jsonl",
+    "bytes": 13938,
+    "sha256": "fd6feed015f08472f34df79228df60a8336e4b2b1f04b95056cab27172d9a113"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-38-r24.jsonl",
+    "bytes": 16838,
+    "sha256": "6364c8dbf811cfab1014050fd8668a614f7379321fcce09eddb35b0056f9d49a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-38-r25.jsonl",
+    "bytes": 11542,
+    "sha256": "48a3ef42058224919b4eaf68393063f629691ad11a63613643a745a0e831f5bb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-39-r11.jsonl",
+    "bytes": 19438,
+    "sha256": "3ef44df167e3fed3869bf4e1effd81d48e89ff1286f249606677c6c68c62b2c1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-39-r12.jsonl",
+    "bytes": 84667,
+    "sha256": "bb4a7b217f6faceca53c5aa7b72bc4b1b308d979ed6501ff5b55f49c4c8f4624"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-4-r1.jsonl",
+    "bytes": 89778,
+    "sha256": "bd8c8be75cfeea03c0c3c8999e2381122cd76c17013b037cd4574671772ce386"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-4-r2.jsonl",
+    "bytes": 29784,
+    "sha256": "b4c1929dd5289ebcf302cee0101782bf06afa7644654ecd67b1e3118288fb69e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-40-r4.jsonl",
+    "bytes": 31199,
+    "sha256": "7b5ec7f72be8fb24182611f9c5e5c2e6a88e835a247c587dd0ec9c07dd0b84b9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-40-r5.jsonl",
+    "bytes": 76991,
+    "sha256": "48db004f1b47f83674e900b108b7badd429a9949d0195b5a68202ab807f3d5ef"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-41-r14.jsonl",
+    "bytes": 37966,
+    "sha256": "0c3146324deebee092f28c01062320b6e35d39cb97f80e20b99ae10ab727e4ab"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-41-r15.jsonl",
+    "bytes": 52147,
+    "sha256": "481a8666d76e597fd6288dfceef163d6bf3039133751dc5e260a2ab97f732871"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-42-r834.jsonl",
+    "bytes": 8848,
+    "sha256": "b897323ae012346255483511e018cd838db5d3f1e81bcd1669677e91a11f7460"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-42-r835.jsonl",
+    "bytes": 23866,
+    "sha256": "aa0c682e56f41fe9af663e3e333a066fdeb1d7a9ea53783f32bbb6d7a1229a6e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-43-r428.jsonl",
+    "bytes": 6472,
+    "sha256": "3f11ea29a6b3731463de7b49d45501e7afb2ab3b74254c66d36f7baf5f148a6b"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-43-r429.jsonl",
+    "bytes": 11142,
+    "sha256": "b229530b2c97ada5489a1c4be7058229416189bce14bf2d56a85bf6f5dfa02c7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-44-r22.jsonl",
+    "bytes": 20138,
+    "sha256": "78bd1b32331fe15dfc2814941263506d6f5aa2345b5a32710aaf974bb8932ce9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-44-r23.jsonl",
+    "bytes": 28716,
+    "sha256": "9a29be09b7378c2feef1540990aa59613eca083e5c85a6d03f76f8d876ebac42"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-45-r14.jsonl",
+    "bytes": 81093,
+    "sha256": "c97db5b3fdaeff1cb5dc84528bf3df9d34e4d65e48f75c3f3cff6218ff20b216"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-45-r15.jsonl",
+    "bytes": 102563,
+    "sha256": "29944ef7ddba1e495ff8ae99df89d6e905370700befa47b63cf68a1427c4795c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-46-r7.jsonl",
+    "bytes": 16838,
+    "sha256": "dfe677f788d38dcb199d0348cce71351cebeca2cb301911dc7b1e5ad218553f8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-46-r8.jsonl",
+    "bytes": 14542,
+    "sha256": "3f29894072b74db4ab35f09c6070d7a7066afa075f1e06b0e354287419d805af"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-47-r38.jsonl",
+    "bytes": 1629,
+    "sha256": "b4554badf8194db9e8744dc7222f166a8791c1d0fea9f3ed1aec3c1a1ec48d89"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-47-r39.jsonl",
+    "bytes": 49620,
+    "sha256": "93f38ba07df470ae7e50c5750419ef564ff9382f0e3242c627635cee3444c440"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-48-r0.jsonl",
+    "bytes": 14738,
+    "sha256": "a6411dd0430596954657e65856f529ee84bbc020ecf2d40e417afc50f7d42856"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-48-r1.jsonl",
+    "bytes": 17742,
+    "sha256": "dc768dd82a25c5e257d95c9ee9446c79ab99a933ab157cb7339240986484dd6f"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-49-r26.jsonl",
+    "bytes": 1335,
+    "sha256": "7784bc176191f255a720e5c226301f7a8dc68d5e0721d3ff06bb22ac9d3cbec4"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-49-r27.jsonl",
+    "bytes": 111133,
+    "sha256": "3cfbc3a6866f3e690129d5db7f703ac437f9391751ccfc8abbee7789d066128c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-5-r2.jsonl",
+    "bytes": 28872,
+    "sha256": "dfdb9ad66d4c47f57fea65e8a9e4880b9877cadcee12d85f87f56beeb91183fb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-5-r3.jsonl",
+    "bytes": 13742,
+    "sha256": "355ba2815869dba1fe8e6d83d1095b46fb682d26ca34b846048cdd0969b743ac"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-50-r12.jsonl",
+    "bytes": 119863,
+    "sha256": "ac13e751eb153bdc6c945ff8f58012fa52b59526a47749f59b8c6deb96679527"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-50-r13.jsonl",
+    "bytes": 12342,
+    "sha256": "7a73ff522d2253ceb1390d65532def899d87559f6ffc277657212788b0bb443e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-51-r19.jsonl",
+    "bytes": 7264,
+    "sha256": "aecfbcd7486ca32f1665ab84daa9712f6ddd4480e1a2492c167bfaf7fa6727ef"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-51-r20.jsonl",
+    "bytes": 7565,
+    "sha256": "e5eb8cff7856fbf218b39de3cd25212c0cd19c2ac64de5abd94f19d401b8aa14"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-52-r18.jsonl",
+    "bytes": 160967,
+    "sha256": "075c5a469f9ec63acaa4bbe4efbe283d12455b8e9d64545a5adc059ee6b80d5c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-52-r19.jsonl",
+    "bytes": 23058,
+    "sha256": "8b1498760bc97fc4a3f186537846551d1c4208513f8a5bfda2ea280a7df8ea29"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-53-r10.jsonl",
+    "bytes": 16338,
+    "sha256": "c8d5310c8c121e06679b18792ac883af06d11e6de77732bca2158f36877e4ffe"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-53-r11.jsonl",
+    "bytes": 72952,
+    "sha256": "54ff8800e1f640b042d5280c938e7eca659c2d4da38a224015e3b043305fca94"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-54-r13.jsonl",
+    "bytes": 101911,
+    "sha256": "e05c3d969924f5def03e7bc9635c02b4f6a6eb9c908f380e53be9da12a236a64"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-54-r14.jsonl",
+    "bytes": 75376,
+    "sha256": "c2af3693bc4ef9ac47789dece0ddd25b30dee21278655b1686e462aa44518c38"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-55-r21.jsonl",
+    "bytes": 1629,
+    "sha256": "abe7d0c75e91d6a082c1111cacca8624adf31b151f5cd9a228f1b80d77c3d5e6"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-55-r22.jsonl",
+    "bytes": 9644,
+    "sha256": "d00d9ad8a95e8d42d7d0e8d96bd03e2c9de6885d8a6eda8d0b3d0afbf492d4bb"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-56-r51.jsonl",
+    "bytes": 12338,
+    "sha256": "5ad540577574b314ef970d0b553de325ea64291b14fca163374e7adbe9153183"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-56-r52.jsonl",
+    "bytes": 7961,
+    "sha256": "3b059c49289dee9b6d36961a6e59929581e07d24403ce51d5a8eafd197055504"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-57-r6.jsonl",
+    "bytes": 43821,
+    "sha256": "e1cfce0bb1b8129496c92449b3a423b45775e468577a1b1392175fa307c9cb66"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-57-r7.jsonl",
+    "bytes": 7268,
+    "sha256": "54ad594d01ca7f1a08c8746595f5c47fdb8ea91cd5484a020a942fe79d808f6a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-58-r21.jsonl",
+    "bytes": 63920,
+    "sha256": "b38841ee18d39a22f458e4a71c1caf9f1f589ebd613a7c9fcd879506a4dcb8cd"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-58-r22.jsonl",
+    "bytes": 10342,
+    "sha256": "91519ba0b353a7b22f2aaac87c4c2d79c1cdbba5a605ea666faffe9af39551b7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-59-r35.jsonl",
+    "bytes": 151892,
+    "sha256": "8a74511dd8b7f715ebac2fa89ecefeb815d8813c5e97b4e7572297320fe57099"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-59-r36.jsonl",
+    "bytes": 31239,
+    "sha256": "235a38ce75660492d90544a7adcfdbdfc6343b77a8f796426ba9abb01cd44ac7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-6-r35.jsonl",
+    "bytes": 54528,
+    "sha256": "228495362dc304c8df25ff278364921632123578538dc26680287313bbe418d7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-6-r36.jsonl",
+    "bytes": 66345,
+    "sha256": "7d7d6d55c8c6a71a1a4aaef65e69c127fbe52e74a59a6a04887b2c4649563c58"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-60-r156.jsonl",
+    "bytes": 749,
+    "sha256": "becbcf9e3fb3b15ee5f658c43d65fc76f860b1c2d2cc0dbff40a1a9a7d7ea567"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-60-r157.jsonl",
+    "bytes": 185796,
+    "sha256": "a34509a58898ae2bd6d511647c4232dddef2a0ce8bbb9bcc4dcac433d5588da9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-61-r7.jsonl",
+    "bytes": 67051,
+    "sha256": "a6e33d5a55618f1a9158dcbaaa88d93bf6f0d2ce07fdc6939b7f1637478d06ff"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-61-r8.jsonl",
+    "bytes": 136734,
+    "sha256": "eb2bb54ee61171512ac0b2e7feca4056278930f5175c1e62c45c5fe01270bd7e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-62-r2.jsonl",
+    "bytes": 28266,
+    "sha256": "5e2a767afa71dace02b2edae462b97f1b7a6637cada32786aa0c9e74acfea714"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-62-r3.jsonl",
+    "bytes": 46489,
+    "sha256": "9ba0cc8939eb4bfc0406da34875c433f76440ca80ab596694ae60850fc9f0633"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-63-r14.jsonl",
+    "bytes": 11838,
+    "sha256": "9f36440fc8a2f67079191a10cf862ef8976f7391d431306905225021c988f2e1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-63-r15.jsonl",
+    "bytes": 11942,
+    "sha256": "6546bc769c2cb7f43b2930f524922d7a7c62242f5b34d2f05a20253355c78228"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-64-r15.jsonl",
+    "bytes": 1727,
+    "sha256": "4b93feb2d8d124a4dc5288ca758d5d4ddfce2fee3ead2dde967c95708657c310"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-64-r16.jsonl",
+    "bytes": 8555,
+    "sha256": "e720944978333c04e5635d9e4d666458d95cc1618808140c12dd3210af928575"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-65-r11.jsonl",
+    "bytes": 159847,
+    "sha256": "eef6b474d407ea4f8cc9ed97c438eea0d98446aa5b364dab4549e75e2680f2c1"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-65-r12.jsonl",
+    "bytes": 12742,
+    "sha256": "1a6dce2703248c6e63da3aff2933010993dbcf13d9a8afd76fb91d8dfc83afc7"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-66-r3.jsonl",
+    "bytes": 71091,
+    "sha256": "ec30056a08a916b3b9cd33123f40f46879ca1fba257cffd4a0e99dd7b9981def"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-66-r4.jsonl",
+    "bytes": 32653,
+    "sha256": "42a571e550918949e1bae2400f9d403b3d2156cb01983ffbccab05138549790c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-67-r35.jsonl",
+    "bytes": 2217,
+    "sha256": "8d601c24c3d67cc9c035b136eeb15482a04cd6d9ed75145db9d55c03cab700e8"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-67-r36.jsonl",
+    "bytes": 111642,
+    "sha256": "241c1864d5ba2e6b1d322f829ba80f72d7092a9d4acd1ac7590710464c636490"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-68-r14.jsonl",
+    "bytes": 42409,
+    "sha256": "9282a0b3ff08854c17092d21ac262bb0971cfca4ccc36edddbde724be419637d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-68-r15.jsonl",
+    "bytes": 14442,
+    "sha256": "dd980d054de194bbd2a7b92e3c5fd49553b9c08c4aec83b4998ad4d10559cd4e"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-69-r142.jsonl",
+    "bytes": 83618,
+    "sha256": "dddee9a4432138c51428e485cbeaf73baff9d44a86cb890a1751fcadad8f137a"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-69-r143.jsonl",
+    "bytes": 13942,
+    "sha256": "fcdcdb6fe6a31854e7dd43173fef919cec4c2b9c0257fbfc4a11ec6bb4b05051"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-7-r31.jsonl",
+    "bytes": 29584,
+    "sha256": "a332683065f08f2de1dc26a7c5b1e9faff8910165f2996e80621f37d9e67b5de"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-7-r32.jsonl",
+    "bytes": 24068,
+    "sha256": "018686f7d45d5df4aefd95891228636222c7af338aeb76576b442a08e3d55693"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-8-r7.jsonl",
+    "bytes": 8353,
+    "sha256": "708e51dac024bb90e2e38db86fe3f6332fee5581ec558266a7d1ea5fe64f3f25"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-8-r8.jsonl",
+    "bytes": 87555,
+    "sha256": "041d4b99f1dca44c477ffaf956e10092ae04a929a96e3eeba07b4e985dc79da9"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-9-r3.jsonl",
+    "bytes": 50588,
+    "sha256": "15aefc4bf69f599889bb0fb34ba42b7e03441f515dc2bdde8243a9d0bfc02b8c"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/sse-clocks/session-9-r4.jsonl",
+    "bytes": 124962,
+    "sha256": "ff961f6cbd7f5ac45d088d84b7bc666da19c2cca80a9908a20cc0420b6e20fac"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/transfers.jsonl",
+    "bytes": 17510226,
+    "sha256": "7aac895f985bc4b20ca8c8e26e97e73ef330732f8a852dd1cce22fe2f6a3674d"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/triton-replay.json",
+    "bytes": 193095,
+    "sha256": "1911724dfe858da737826f383a77ddbab286213ee41bbbdbfc224f16dcfa3e66"
+  },
+  {
+    "path": "runs/h20-20261204-v06/naive-calibration/workload.json",
+    "bytes": 106,
+    "sha256": "431b76e69507b24d208fb70d207901f5eba029f399de0a072ea3a31da23cc682"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/HOLDER_BEFORE.json",
+    "bytes": 5881,
+    "sha256": "419ef329152c769989e8ce7d7a490c31987ce58ec2f247764b20795c09ab3627"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/HOLDER_RELEASED.json",
+    "bytes": 4708,
+    "sha256": "776806a31c6ae32cfb92c91c208a3a4564c747b7a282e8ec3370bb119871ef01"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/HOLDER_RESTORED.json",
+    "bytes": 5907,
+    "sha256": "1b3123bdcd481b7f673eef658d06d521967d63771d4615ec2469f879ba4ad001"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/HOLDER_RESTORE_IDLE_STABILITY.json",
+    "bytes": 4711,
+    "sha256": "69649f0b411f1dc9e8f739f28eba46bc4d76df98cb446b4e6c02b0dc53405106"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/HOLDER_RESTORE_SPAWN.json",
+    "bytes": 282,
+    "sha256": "c2a124b3e75dbcca0d3e71e2612dcb69fc0d86c5c0862f501e717f9cc6722542"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/STATUS.json",
+    "bytes": 1009,
+    "sha256": "e4e7dc51302721ab003425808cd79a55b2616a75cf2dca2e25e218bd34723d5c"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/child-process.json",
+    "bytes": 1598,
+    "sha256": "901a9b853db35161cbb3db3ad65699c2e1ffc122bddfa1cbae9da7b2e853f69e"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/controller-process.json",
+    "bytes": 393,
+    "sha256": "c5a939d71656281069d5e59a6e8d3f6dce45970617327cb3c00b7462070711b3"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/controller.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/job.json",
+    "bytes": 1615,
+    "sha256": "5e0156bd0cbae32d62efe5639900797a3cafa9dc128d54869a3197e9c9c68707"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/stage-status.json",
+    "bytes": 152,
+    "sha256": "107cad601f8c2a07055958f05d7d59b5b1833f7d175dfe06dcf6ab3fc83b6cfd"
+  },
+  {
+    "path": "stages/n224-h20-20261204-naive-calibration-v06/stage.log",
+    "bytes": 707,
+    "sha256": "574f27b60f95ffa51881a58fed114a00a62c79cdef3c7622ec312b67718fcba1"
+  },
+  {
+    "path": "verified.json",
+    "bytes": 413,
+    "sha256": "3501d9bb56f16351444ab5cd08a3196fdcbbf378fb0c7f17ee562d9d2f5e6541"
+  }
+]

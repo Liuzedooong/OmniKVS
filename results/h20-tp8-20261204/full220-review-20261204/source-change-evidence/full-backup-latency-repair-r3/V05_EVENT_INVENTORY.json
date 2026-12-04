@@ -1,0 +1,359 @@
+{
+  "rev19-scheduler.jsonl": {
+    "counts": {
+      "rev19_observer_installed": 1,
+      "rev19_scheduler_snapshot": 239
+    },
+    "samples": {
+      "rev19_observer_installed": {
+        "line": 4,
+        "record": {
+          "event": "rev19_observer_installed",
+          "pid": 394787,
+          "wall_ns": 1796356211313439705,
+          "monotonic_ns": 37481880539169597,
+          "version": 1,
+          "read_only_full_device_lookup": true
+        }
+      },
+      "rev19_scheduler_snapshot": {
+        "line": 15,
+        "record": {
+          "event": "rev19_scheduler_snapshot",
+          "pid": 394787,
+          "wall_ns": 1796356479848102654,
+          "monotonic_ns": 37482149073832308,
+          "snapshot_kind": "idle",
+          "batch_forward_mode": null,
+          "batch_is_decode": null,
+          "pressure_waiting_rids": [],
+          "pressure_executing_rids": [],
+          "foreground_waiting_rids": [],
+          "foreground_executing_rids": [],
+          "foreground_running_rids": [],
+          "foreground_idle": true,
+          "targets": {},
+          "batch_start_wall_ns": null,
+          "batch_start_monotonic_ns": null,
+          "batch_end_wall_ns": null
+        }
+      }
+    }
+  },
+  "rev16-metrics.jsonl": {
+    "counts": {
+      "rev16_metrics_installed": 1,
+      "rev16_extend_submitted": 305,
+      "rev16_ssd_backup_submitted": 309,
+      "rev16_ssd_write_result": 309,
+      "rev16_ssd_backup_retired": 309
+    },
+    "samples": {
+      "rev16_metrics_installed": {
+        "line": 4,
+        "record": {
+          "event": "rev16_metrics_installed",
+          "time_unix_ns": 1796356211258482851,
+          "pid": 394787,
+          "version": 1,
+          "mode": "GG"
+        }
+      },
+      "rev16_extend_submitted": {
+        "line": 16,
+        "record": {
+          "event": "rev16_extend_submitted",
+          "time_unix_ns": 1796356482645661530,
+          "pid": 394787,
+          "scheduler_dispatch_return_ns": 37482151871381006,
+          "forward_mode": "1",
+          "queue_depth": 0,
+          "running_count": 0,
+          "requests": [
+            {
+              "rid": "5a4077e1e4564e7f9b901f963ccb8b06",
+              "attempt_id": 0,
+              "prompt_tokens": 80,
+              "extend_start": 0,
+              "extend_end": 80,
+              "extend_tokens": 80,
+              "prefix_tokens": 0,
+              "cached_tokens": 0,
+              "cached_device": 0,
+              "cached_host": 0,
+              "cached_storage": 0,
+              "breakdown_computed": true,
+              "retracted_stain": false,
+              "host_hit_length": 0,
+              "host_loaded_length": 0,
+              "storage_hit_start": null,
+              "storage_hit_length": 0,
+              "host_hit_is_storage": false
+            }
+          ],
+          "rank": 0,
+          "scheduler_dispatch_ns": 37482150378925510
+        }
+      },
+      "rev16_ssd_backup_submitted": {
+        "line": 75,
+        "record": {
+          "event": "rev16_ssd_backup_submitted",
+          "time_unix_ns": 1796356499227124240,
+          "pid": 394787,
+          "operation_id": "1",
+          "node": "4"
+        }
+      },
+      "rev16_ssd_write_result": {
+        "line": 95,
+        "record": {
+          "event": "rev16_ssd_write_result",
+          "time_unix_ns": 1796356499264957995,
+          "pid": 394787,
+          "operation_id": "1",
+          "kv_completed_tokens": 3328,
+          "kv_expected_tokens": 3328,
+          "backup_skip": false,
+          "sidecars": [
+            {
+              "name": "mamba",
+              "expected_pages": 1
+            }
+          ],
+          "sidecar_prefix_success_pages": {
+            "mamba": 1
+          }
+        }
+      },
+      "rev16_ssd_backup_retired": {
+        "line": 104,
+        "record": {
+          "event": "rev16_ssd_backup_retired",
+          "time_unix_ns": 1796356499267548160,
+          "pid": 394787,
+          "operation_id": "1",
+          "node": "4"
+        }
+      }
+    }
+  },
+  "prefetch-timing.jsonl": {
+    "counts": {
+      "timing_startup": 1,
+      "timing_enqueue": 27,
+      "timing_issue": 27,
+      "timing_first_gate": 27,
+      "timing_first_progress_clear": 27,
+      "timing_first_pending": 20,
+      "timing_adder_break": 43,
+      "timing_scan_suppressed": 13,
+      "timing_head_bypass_opportunity": 5,
+      "timing_fcfs_head_write_ack_retry": 4,
+      "timing_hard_sweep_reopened": 2,
+      "timing_backfill_admitted": 2
+    },
+    "samples": {
+      "timing_startup": {
+        "line": 1,
+        "record": {
+          "event": "timing_startup",
+          "monotonic_ns": 37482148767880926,
+          "pid": 394787,
+          "policy": "early",
+          "scheduler_pid": 394787,
+          "wall_ns": 1796356479542150371,
+          "window": 2
+        }
+      },
+      "timing_enqueue": {
+        "line": 13,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_enqueue",
+          "inherited_native": false,
+          "is_retracted": false,
+          "monotonic_ns": 37482150351288606,
+          "pid": 394787,
+          "policy": "early",
+          "queue_len_before": 0,
+          "rid": "5a4077e1e4564e7f9b901f963ccb8b06",
+          "wall_ns": 1796356481125558709
+        }
+      },
+      "timing_issue": {
+        "line": 18,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_issue",
+          "monotonic_ns": 37482150352354759,
+          "native_call_end_ns": 37482150352343152,
+          "native_call_start_ns": 37482150351353309,
+          "native_call_wall_s": 0.000989843,
+          "operation_id": null,
+          "pid": 394787,
+          "repeat_enqueue": false,
+          "rid": "5a4077e1e4564e7f9b901f963ccb8b06",
+          "wall_ns": 1796356481126625255,
+          "where": "enqueue"
+        }
+      },
+      "timing_first_gate": {
+        "line": 36,
+        "record": {
+          "allocatable_reqs": 39,
+          "already_admitted": 0,
+          "attempt_id": 0,
+          "chunked_active": false,
+          "enqueue_epoch": 1,
+          "event": "timing_first_gate",
+          "monotonic_ns": 37482150356723178,
+          "operation_id": null,
+          "pid": 394787,
+          "policy": "early",
+          "position": 0,
+          "remaining_chunk_tokens": 4096,
+          "remaining_input_tokens": 16384,
+          "remaining_mamba_slots": null,
+          "rid": "5a4077e1e4564e7f9b901f963ccb8b06",
+          "running_bs": 0,
+          "wall_ns": 1796356481130993603
+        }
+      },
+      "timing_first_progress_clear": {
+        "line": 38,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_first_progress_clear",
+          "monotonic_ns": 37482150356786570,
+          "operation_id_after": null,
+          "operation_id_before": null,
+          "pid": 394787,
+          "rid": "5a4077e1e4564e7f9b901f963ccb8b06",
+          "wall_ns": 1796356481131057039
+        }
+      },
+      "timing_first_pending": {
+        "line": 72,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_first_pending",
+          "monotonic_ns": 37482158840258204,
+          "operation_id_after": 0,
+          "operation_id_before": 0,
+          "pid": 394787,
+          "rid": "smoke-session-0-r1",
+          "wall_ns": 1796356489614528688
+        }
+      },
+      "timing_adder_break": {
+        "line": 81,
+        "record": {
+          "attempt_id": 0,
+          "batch_marked_full": false,
+          "committed": true,
+          "enqueue_epoch": 1,
+          "event": "timing_adder_break",
+          "free_native": 393216,
+          "monotonic_ns": 37482164751092615,
+          "pid": 394787,
+          "position": 0,
+          "queue_head": "smoke-session-0-r1",
+          "remaining_chunk_tokens": 0,
+          "remaining_input_tokens": 12288,
+          "remaining_mamba_slots": null,
+          "remaining_total_tokens": 388864,
+          "request_host_tokens": 0,
+          "rid": "smoke-session-0-r1",
+          "running_bs": 0,
+          "verdict": "OTHER",
+          "wall_ns": 1796356495525363053
+        }
+      },
+      "timing_scan_suppressed": {
+        "line": 339,
+        "record": {
+          "allocatable_reqs": 35,
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_scan_suppressed",
+          "free_native": 512,
+          "monotonic_ns": 37482207215087654,
+          "pid": 394787,
+          "queued": 1,
+          "reason": "running_batch_marked_full",
+          "rid": "smoke-session-0-r4-0",
+          "running_bs": 4,
+          "wall_ns": 1796356537989357905
+        }
+      },
+      "timing_head_bypass_opportunity": {
+        "line": 1036,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_head_bypass_opportunity",
+          "follower": "smoke-session-0-r5-4",
+          "monotonic_ns": 37482269365020199,
+          "pid": 394787,
+          "position": 0,
+          "queue_head": "smoke-session-0-r4-4",
+          "rid": "smoke-session-0-r4-4",
+          "scan": 5064,
+          "verdict": "OTHER",
+          "wall_ns": 1796356600139290761
+        }
+      },
+      "timing_fcfs_head_write_ack_retry": {
+        "line": 1153,
+        "record": {
+          "attempt_id": 0,
+          "capacity": 152064,
+          "enqueue_epoch": 1,
+          "event": "timing_fcfs_head_write_ack_retry",
+          "monotonic_ns": 37482277481637165,
+          "pid": 394787,
+          "previous_capacity": 107008,
+          "rid": "smoke-session-4-r61",
+          "wall_ns": 1796356608255907494,
+          "write_epoch": 89
+        }
+      },
+      "timing_hard_sweep_reopened": {
+        "line": 1353,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_hard_sweep_reopened",
+          "monotonic_ns": 37482306152715028,
+          "peer_departed": false,
+          "pid": 394787,
+          "prior_rows": 3,
+          "rid": "smoke-session-2-r76",
+          "rows": 3,
+          "tail": "smoke-session-0-r6-2",
+          "wall_ns": 1796356636926985321
+        }
+      },
+      "timing_backfill_admitted": {
+        "line": 1401,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_backfill_admitted",
+          "monotonic_ns": 37482306176676580,
+          "pid": 394787,
+          "position": 1,
+          "queue_head": "smoke-session-2-r76",
+          "rid": "smoke-session-0-r6-2",
+          "scan": 5122,
+          "wall_ns": 1796356636950947045
+        }
+      }
+    }
+  }
+}

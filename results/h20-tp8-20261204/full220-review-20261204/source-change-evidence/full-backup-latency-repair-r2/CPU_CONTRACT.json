@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "per_arm": {
+    "full": {
+      "passed": true,
+      "checks": [
+        "full native entry still returns last submitted tokens 0",
+        "full native entry still returns last submitted tokens 1",
+        "full actual native entry preserves every vote and evidence in order",
+        "full allocator/commit callbacks see fresh post-mutation paths",
+        "full one fresh ancestry read per action node removed",
+        "full snapshot read is exact original digest",
+        "full snapshot does not reread ABI",
+        "full consumed scope immediately rereads mutable path",
+        "full next action does not retain snapshot",
+        "full unused/credit-refused snapshot is cleared",
+        "full exception restores empty context",
+        "full wrong entry order is not silently reused",
+        "full mismatch also clears context",
+        "full lightweight timing distinguishes fresh and reused calls",
+        "full timing retains request/action correlation",
+        "full fresh implementation exactly preserves v04 endpoint AST",
+        "full every other original helper function unchanged",
+        "full admission changes only one-use handoff: overlay/rev15/backend-a3/experimental/rev15_admission.py",
+        "full admission changes only one-use handoff: overlay/worker/launch-sources/tp2-storage/rev15_admission.py"
+      ],
+      "native_entry_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v04/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py",
+      "native_entry_source_sha256": "caa4b5488519ffbef376938b01ba96c6e8773e42b13ecb47b86fe4a7d2de1bbf",
+      "base_reads_with_post_commit_callbacks": 15,
+      "candidate_reads_with_post_commit_callbacks": 10,
+      "identical_vote_count": 7,
+      "candidate_helper_sha256": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671",
+      "admission_paths": [
+        "overlay/rev15/backend-a3/experimental/rev15_admission.py",
+        "overlay/worker/launch-sources/tp2-storage/rev15_admission.py"
+      ]
+    },
+    "strong-gg": {
+      "passed": true,
+      "checks": [
+        "strong-gg native entry still returns last submitted tokens 0",
+        "strong-gg native entry still returns last submitted tokens 1",
+        "strong-gg actual native entry preserves every vote and evidence in order",
+        "strong-gg allocator/commit callbacks see fresh post-mutation paths",
+        "strong-gg one fresh ancestry read per action node removed",
+        "strong-gg snapshot read is exact original digest",
+        "strong-gg snapshot does not reread ABI",
+        "strong-gg consumed scope immediately rereads mutable path",
+        "strong-gg next action does not retain snapshot",
+        "strong-gg unused/credit-refused snapshot is cleared",
+        "strong-gg exception restores empty context",
+        "strong-gg wrong entry order is not silently reused",
+        "strong-gg mismatch also clears context",
+        "strong-gg lightweight timing distinguishes fresh and reused calls",
+        "strong-gg timing retains request/action correlation",
+        "strong-gg fresh implementation exactly preserves v04 endpoint AST",
+        "strong-gg every other original helper function unchanged",
+        "strong-gg admission changes only one-use handoff: overlay/rev15/backend-a3/experimental/rev15_admission.py"
+      ],
+      "native_entry_source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v04/runtime/arms/strong-gg/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py",
+      "native_entry_source_sha256": "58cdfa54f4ef880d0fbdf38085ccfb1ac1be43bc20bebdf8a2b4259f25b5a31f",
+      "base_reads_with_post_commit_callbacks": 15,
+      "candidate_reads_with_post_commit_callbacks": 10,
+      "identical_vote_count": 7,
+      "candidate_helper_sha256": "8cf8e947f01ac5f9fc235dce6f33e2336df12f1282e339ee117a3ab3c7b719d9",
+      "admission_paths": [
+        "overlay/rev15/backend-a3/experimental/rev15_admission.py"
+      ]
+    }
+  },
+  "scope": "Actual unchanged native-entry Python function, fake tree/tensors/collective recorder, no Torch/GPU/remote. Checks logical evidence and vote order, not real distributed execution or performance recovery.",
+  "immutable_window": "Plan creation through reserve_action's build_backup_spec/frame reservation and Rev9 credit check is a scheduler-thread ancestry-read-only interval in this frozen source. The native entry consumes all plan entries before allocation, eviction or commit. No cache is kept beyond that interval."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "224-full-final220-v01",
+    "path": "archives/224-full-final220-v01.tar.gz",
+    "bytes": 211288251,
+    "sha256": "ed08399707eaafe394c2e1000273b92bc0ec61d222eddb5ffe4f6aaeba6566d4",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/h20-20261204-final220-v01--full-final220-v01-receipts-v01.tar.gz"
+  },
+  {
+    "name": "224-naive220-scale055-v06",
+    "path": "archives/224-naive220-scale055-v06.tar.gz",
+    "bytes": 147272624,
+    "sha256": "91b0ca85c9f8ccda96fd12eef5dc9d7c9b0b6a80b8b2f392f660196001dd38c3",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/h20-20261204-v06--naive-calibration-v06-receipts-v01.tar.gz"
+  },
+  {
+    "name": "230-naive26-v03",
+    "path": "archives/230-naive26-v03.tar.gz",
+    "bytes": 46663847,
+    "sha256": "8c1578f942071ce7fc1ecff2693d1a2e96f19255a8cbce20055dff6bc7591131",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/node230-h20-20261204-v03-dev230--naive26-v01-receipts-v01.tar.gz"
+  },
+  {
+    "name": "230-full26-v06",
+    "path": "archives/230-full26-v06.tar.gz",
+    "bytes": 55379429,
+    "sha256": "1aa030839b9c960423bbf43508283c378f2326d56cfd29391d5cfa6be8d542a4",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/node230-h20-20261204-v06-dev230--full26-v04-receipts-v01.tar.gz"
+  },
+  {
+    "name": "source-naive-v03",
+    "path": "archives/source-naive-v03.tar.gz",
+    "bytes": 33540329,
+    "sha256": "17b5499e6950c8ef1a58b6da878ad742aa486fa093250f9bd1d53bacf2653020",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v03.tar.gz"
+  },
+  {
+    "name": "source-full-v06",
+    "path": "archives/source-full-v06.tar.gz",
+    "bytes": 33444890,
+    "sha256": "5f2753c260346fd9a610935a3a316c36f4113124e5ea9a7d58988f23cd4c6bc7",
+    "source_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v06.tar.gz"
+  }
+]

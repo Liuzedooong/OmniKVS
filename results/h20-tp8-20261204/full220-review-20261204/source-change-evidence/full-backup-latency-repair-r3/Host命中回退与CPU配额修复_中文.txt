@@ -1,0 +1,25 @@
+v05固定26请求的两项原始性能目标均未通过：全26平均TTFT9.617687秒（目标<6.4秒），8rank backup_action总体p50为11.544～11.670毫秒（目标<10毫秒）。以下局部分解不替代这两个口径。
+
+与v04逐RID比较，首字等待总和增加42.419秒，其中queue合计增加30.632秒、forward→prefill完成窗口增加12.172秒。因工具依赖和缓存轨迹，部分实际到达时间也改变；不能把全部差值归因于本轮身份优化或CPU线程。记录在V04_V05_REQUEST_COMPARISON.csv。
+
+已确认的异常是session-4-r61。v04实际只执行704个extend token；v05实际执行121024个，额外重算120320个。v05第一批仍报告host_hit_length=120320，但host_loaded_length=0，仅复用24576个device token。其TTFT由约0.314秒升到13.912秒。此处并非推测Host数据缺失，原日志给出了具体回退原因。
+
+原始证据在v05完整归档（148文件，SHA0d4ed0b59a9256f720696d981f216d099a041caae423b0cd271b6032e748d4bd）：
+host-compression.jsonl:244008：rev15_restore_prepare_queued，logical_admission_bytes=387792896。
+同文件:244011、244020：rev15_restore_bypass，reason=permanent_worker_oversize，job_bytes=387461120，class_limit_bytes=352321536。
+同文件:244028：fulfilled_tokens=0。
+rev16-metrics.jsonl:6889：实际extend从24576开始，Host命中120320而加载0。
+residency.jsonl:1506：Full私有rolling也因missing120320超过15360上限而交回native/restore；physical_exceeds_pool=false。
+8rank各有一个真实prepare及相同CPU超额回退；少数rank重复记录同一失败future，不能计作多个独立作业。完整逐rank摘录在R61_CPU_QUOTA_CAUSAL_RECEIPT.json。
+
+源码因果链明确：Restore.get以逻辑恢复尺寸是否超过GPU credit来设置bounded，GPU credit为939524096字节。本次387792896字节能放入该配额，所以bounded=False。然而RestoreResolver.prepare的CPU分批条件同时要求nbytes超过CPU class limit、bounded=True和mode=GG；本次CPU验证387461120字节超过352321536字节，却因GPU标记为False跳过已有分批实现，返回永久bypass。CPU作业配额与GPU恢复配额被混为一个开关。
+
+这段实现早于v05。v03、v04、v05的有效rev15_restore.py均为同一SHA：80b5daed46b6d556503c74da07b13ab5d936b9d1cb499928159d32f1991a4a06。v04的r61 Host后缀较小，验证138424320字节未触发缺口。新证据证明原有条件缺口被更大的Host后缀暴露，不证明v05身份快照破坏状态。
+
+候选仅修改Full、Strong-GG两份私有有效rev15_restore.py：GG的CPU验证超过CPU class quota时直接使用原有完整frame串行CRC waves，去掉CPU分批对GPU bounded标记的依赖。GPU admission/credit/upload条件、CPU quota、线程数、Host/显存预算、帧格式、校验函数、生命周期、TP投票和持久化不变。每批等待完成，再提交下一批；所有需校验编码帧通过后才返回RestorePlan，后续仍需真实H2D完成事件才释放原租约。单个完整帧本身超过class quota仍拒绝。
+
+两臂各34项本地CPU合同通过，候选SHA相同：fbb7a726eabbf081d27e4dd855a0509f3312e1de07f0b6911e2e8234b540b2f7。按实际尺寸重建的几何为940个409600字节KV编码帧、1个2437120字节Mamba编码帧，以及原样的331776字节精确Conv；CRC费用387461120字节。模型顺序下两批为352256000和35205120字节，均不超过原352321536配额。合同验证帧指针/长度/顺序及正确输出守恒、第二批CRC失败或队列拒绝不返回plan、不开始DMA、读者停止前不释放，以及原bounded=True和小作业行为不变。它使用真实Python控制实现与fake张量/校验器，不能代替生产CRC/GPU数值确认；实际原生帧地址和批内顺序并未伪造为已观测。
+
+Raw、Naive、共享源码和已安装环境一个字节未改。部署入口为PATCH_READY.json和CPU_QUOTA_WAVES.patch。Root发布、Sol只沿原计划fixed26确认。尚未测得新性能，不宣称达到目标。若新一轮没有触发原来的CPU-only超额路径，必须明确记录未覆盖；不自动增加GPU测例。
+
+备份仍有其他成本：232对native内的fresh身份中位1.666毫秒，逐调用扣除身份后中位9.921毫秒只是内部分析量，绝不等于backup_action通过<10毫秒。两个重试RID的8次尝试也不直接证明TTFT原因。本候选只修已确认的Host回退，不继续猜测或修改其他调度/线程/I/O行为。

@@ -1,0 +1,110 @@
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -4,6 +4,7 @@
+ import hashlib
+ import json
+ import os
++import struct
+ import time
+ 
+ 
+@@ -67,10 +68,40 @@
+ 
+ 
+ def endpoint(tree, node):
+-    # The native ABI validates each ancestor and namespace. Pool slots,
+-    # pointers, frame generation and format metadata are intentionally local.
+-    from rev15_lifecycle import _node_path
+-    return _node_path(tree.tree_core._binding, node)
++    # This is the same fresh logical path used by _node_path, encoded before
++    # the TP vote to avoid recursively JSON-encoding a long token history.
++    # Never cache it across a radix mutation. Local frame generations and
++    # leases remain checked by the lifecycle registry, not by this TP key.
++    from rev15_lifecycle import NotReady
++    getter = getattr(tree.tree_core._binding, "rev15_conflict_node", None)
++    if not callable(getter):
++        raise NotReady("production conflict snapshot ABI unavailable")
++    reverse = []
++    seen = set()
++    cursor = node
++    namespace = None
++    length = 0
++    while cursor is not None:
++        if cursor in seen or len(seen) >= 65536:
++            raise RuntimeError("invalid native ancestry")
++        seen.add(cursor)
++        parent, tokens, extra, salt, bigram, pending = getter(cursor)
++        if type(bigram) is not bool or bigram:
++            raise NotReady("bigram conflict identity not supported")
++        if parent is not None:
++            current = (extra, salt or None)
++            if namespace is not None and namespace != current:
++                raise RuntimeError("native namespace changed in path")
++            namespace = current
++            # The native tree key ABI is a signed-int64 token sequence.
++            # Fixed little-endian encoding is independent of edge splits.
++            reverse.append(struct.pack("<%dq" % len(tokens), *tokens))
++            length += len(tokens)
++        cursor = parent
++    digest = hashlib.sha256()
++    for chunk in reversed(reverse):
++        digest.update(chunk)
++    return "token-path-i64le-sha256-v1", namespace, length, digest.hexdigest()
+ 
+ 
+ def request_identity(req):
+--- a/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/strong-gg/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -4,6 +4,7 @@
+ import hashlib
+ import json
+ import os
++import struct
+ import time
+ 
+ 
+@@ -67,10 +68,40 @@
+ 
+ 
+ def endpoint(tree, node):
+-    # The native ABI validates each ancestor and namespace. Pool slots,
+-    # pointers, frame generation and format metadata are intentionally local.
+-    from rev15_lifecycle import _node_path
+-    return _node_path(tree.tree_core._binding, node)
++    # This is the same fresh logical path used by _node_path, encoded before
++    # the TP vote to avoid recursively JSON-encoding a long token history.
++    # Never cache it across a radix mutation. Local frame generations and
++    # leases remain checked by the lifecycle registry, not by this TP key.
++    from rev15_lifecycle import NotReady
++    getter = getattr(tree.tree_core._binding, "rev15_conflict_node", None)
++    if not callable(getter):
++        raise NotReady("production conflict snapshot ABI unavailable")
++    reverse = []
++    seen = set()
++    cursor = node
++    namespace = None
++    length = 0
++    while cursor is not None:
++        if cursor in seen or len(seen) >= 65536:
++            raise RuntimeError("invalid native ancestry")
++        seen.add(cursor)
++        parent, tokens, extra, salt, bigram, pending = getter(cursor)
++        if type(bigram) is not bool or bigram:
++            raise NotReady("bigram conflict identity not supported")
++        if parent is not None:
++            current = (extra, salt or None)
++            if namespace is not None and namespace != current:
++                raise RuntimeError("native namespace changed in path")
++            namespace = current
++            # The native tree key ABI is a signed-int64 token sequence.
++            # Fixed little-endian encoding is independent of edge splits.
++            reverse.append(struct.pack("<%dq" % len(tokens), *tokens))
++            length += len(tokens)
++        cursor = parent
++    digest = hashlib.sha256()
++    for chunk in reversed(reverse):
++        digest.update(chunk)
++    return "token-path-i64le-sha256-v1", namespace, length, digest.hexdigest()
+ 
+ 
+ def request_identity(req):

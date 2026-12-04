@@ -1,0 +1,1581 @@
+[
+  {
+    "file": "host-compression.jsonl",
+    "line": 242833,
+    "record": {
+      "event": "rev15_ssd_prefetch_attempt",
+      "time_unix": 1796356605.631267,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "rid": "smoke-session-4-r61",
+      "result": null,
+      "ongoing_prefetch": 1
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 242841,
+    "record": {
+      "event": "rev15_ssd_prefetch_removed",
+      "time_unix": 1796356605.6384442,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "identifier": "CacheRequestHandle(rid='smoke-session-4-r61', attempt_id=0)",
+      "rid": "smoke-session-4-r61"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244008,
+    "record": {
+      "time_unix": 1796356608.2638936,
+      "pid": 394787,
+      "event": "rev15_restore_prepare_queued",
+      "rid": "smoke-session-4-r61",
+      "logical_admission_bytes": 387792896
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244011,
+    "record": {
+      "time_unix": 1796356608.2703214,
+      "pid": 394787,
+      "event": "rev15_restore_bypass",
+      "rid": "smoke-session-4-r61",
+      "reason": "permanent_worker_oversize",
+      "job_bytes": 387461120,
+      "class_limit_bytes": 352321536,
+      "detail": "restore verification bytes=387461120 class_limit=352321536"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244013,
+    "record": {
+      "event": "tp2_native_restore_attempt",
+      "time_unix": 1796356608.2758868,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "rid": "smoke-session-4-r61",
+      "attempt_id": 0,
+      "monotonic_ns": 37482277501608725,
+      "node": 210,
+      "route": "compressed_prepare"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244020,
+    "record": {
+      "time_unix": 1796356608.2774181,
+      "pid": 394787,
+      "event": "rev15_restore_bypass",
+      "rid": "smoke-session-4-r61",
+      "reason": "permanent_worker_oversize",
+      "job_bytes": 387461120,
+      "class_limit_bytes": 352321536,
+      "detail": "restore verification bytes=387461120 class_limit=352321536"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244028,
+    "record": {
+      "event": "rev15_ssd_prefetch_admission",
+      "time_unix": 1796356608.2871904,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "rid": "smoke-session-4-r61",
+      "fulfilled_tokens": 0,
+      "attempt_id": 0,
+      "monotonic_ns": 37482277512911679,
+      "reason": null
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244044,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356608.6785352,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 131630.859375,
+      "end_ms": 131859.265625,
+      "start_ns": 37482277519744821,
+      "end_ns": 37482277748151071,
+      "launch_ns": 37482277519737873,
+      "forward_iter": 5089,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244052,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356608.9267712,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 131861.0625,
+      "end_ms": 132105.21875,
+      "start_ns": 37482277749947946,
+      "end_ns": 37482277994104196,
+      "launch_ns": 37482277749942479,
+      "forward_iter": 5090,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244068,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356609.185979,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 132107.09375,
+      "end_ms": 132356.828125,
+      "start_ns": 37482277995979196,
+      "end_ns": 37482278245713571,
+      "launch_ns": 37482277995981732,
+      "forward_iter": 5091,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244076,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356609.4554398,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 132359.015625,
+      "end_ms": 132620.546875,
+      "start_ns": 37482278247901071,
+      "end_ns": 37482278509432321,
+      "launch_ns": 37482278247891531,
+      "forward_iter": 5092,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244084,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356609.7361798,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 132622.4375,
+      "end_ms": 132894.96875,
+      "start_ns": 37482278511322946,
+      "end_ns": 37482278783854196,
+      "launch_ns": 37482278511316444,
+      "forward_iter": 5093,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244092,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356610.023817,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 132897.65625,
+      "end_ms": 133178.5,
+      "start_ns": 37482278786541696,
+      "end_ns": 37482279067385446,
+      "launch_ns": 37482278786533428,
+      "forward_iter": 5094,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244109,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356610.32577,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 133180.40625,
+      "end_ms": 133471.65625,
+      "start_ns": 37482279069291696,
+      "end_ns": 37482279360541696,
+      "launch_ns": 37482279069291330,
+      "forward_iter": 5095,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244116,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356610.6341853,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 133474.140625,
+      "end_ms": 133777.421875,
+      "start_ns": 37482279363026071,
+      "end_ns": 37482279666307321,
+      "launch_ns": 37482279363014365,
+      "forward_iter": 5096,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244124,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356610.9537165,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 133779.578125,
+      "end_ms": 134089.875,
+      "start_ns": 37482279668463571,
+      "end_ns": 37482279978760446,
+      "launch_ns": 37482279668443757,
+      "forward_iter": 5097,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244132,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356611.2858875,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 134091.984375,
+      "end_ms": 134415.328125,
+      "start_ns": 37482279980869821,
+      "end_ns": 37482280304213571,
+      "launch_ns": 37482279980852789,
+      "forward_iter": 5098,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244163,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356611.630061,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 134417.421875,
+      "end_ms": 134750.03125,
+      "start_ns": 37482280306307321,
+      "end_ns": 37482280638916696,
+      "launch_ns": 37482280306297214,
+      "forward_iter": 5099,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244164,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356611.9727771,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 134752.5,
+      "end_ms": 135093.0,
+      "start_ns": 37482280641385446,
+      "end_ns": 37482280981885446,
+      "launch_ns": 37482280641388177,
+      "forward_iter": 5100,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244184,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356612.333487,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 135094.921875,
+      "end_ms": 135445.78125,
+      "start_ns": 37482280983807321,
+      "end_ns": 37482281334666696,
+      "launch_ns": 37482280983801834,
+      "forward_iter": 5101,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244196,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356612.703686,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 135447.875,
+      "end_ms": 135809.0,
+      "start_ns": 37482281336760446,
+      "end_ns": 37482281697885446,
+      "launch_ns": 37482281336757702,
+      "forward_iter": 5102,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244204,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356613.0833745,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 135811.203125,
+      "end_ms": 136184.453125,
+      "start_ns": 37482281700088571,
+      "end_ns": 37482282073338571,
+      "launch_ns": 37482281700082107,
+      "forward_iter": 5103,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244212,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356613.472919,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 136187.0,
+      "end_ms": 136567.734375,
+      "start_ns": 37482282075885446,
+      "end_ns": 37482282456619821,
+      "launch_ns": 37482282075889188,
+      "forward_iter": 5104,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244228,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356613.86975,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 136569.984375,
+      "end_ms": 136961.0,
+      "start_ns": 37482282458869821,
+      "end_ns": 37482282849885446,
+      "launch_ns": 37482282458855201,
+      "forward_iter": 5105,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244236,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356614.2783601,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 136962.984375,
+      "end_ms": 137362.0625,
+      "start_ns": 37482282851869821,
+      "end_ns": 37482283250947946,
+      "launch_ns": 37482282851846084,
+      "forward_iter": 5106,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244244,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356614.694224,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 137364.328125,
+      "end_ms": 137774.765625,
+      "start_ns": 37482283253213571,
+      "end_ns": 37482283663651071,
+      "launch_ns": 37482283253204292,
+      "forward_iter": 5107,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244260,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356615.1268978,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 137776.828125,
+      "end_ms": 138195.921875,
+      "start_ns": 37482283665713571,
+      "end_ns": 37482284084807321,
+      "launch_ns": 37482283665705219,
+      "forward_iter": 5108,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244268,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356615.5634563,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 138199.765625,
+      "end_ms": 138632.4375,
+      "start_ns": 37482284088651071,
+      "end_ns": 37482284521322946,
+      "launch_ns": 37482284088649876,
+      "forward_iter": 5109,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244276,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356616.0101366,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 138634.28125,
+      "end_ms": 139071.203125,
+      "start_ns": 37482284523166696,
+      "end_ns": 37482284960088571,
+      "launch_ns": 37482284523166513,
+      "forward_iter": 5110,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244292,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356616.4684024,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 139073.234375,
+      "end_ms": 139522.390625,
+      "start_ns": 37482284962119821,
+      "end_ns": 37482285411276071,
+      "launch_ns": 37482284962118869,
+      "forward_iter": 5111,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244300,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356616.933125,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 139524.65625,
+      "end_ms": 139983.984375,
+      "start_ns": 37482285413541696,
+      "end_ns": 37482285872869821,
+      "launch_ns": 37482285413542708,
+      "forward_iter": 5112,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244308,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356617.4144735,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 139986.25,
+      "end_ms": 140455.390625,
+      "start_ns": 37482285875135446,
+      "end_ns": 37482286344276071,
+      "launch_ns": 37482285875143522,
+      "forward_iter": 5113,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244324,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356617.9018877,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 140458.078125,
+      "end_ms": 140942.375,
+      "start_ns": 37482286346963571,
+      "end_ns": 37482286831260446,
+      "launch_ns": 37482286346969024,
+      "forward_iter": 5114,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244332,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356618.396439,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 140945.09375,
+      "end_ms": 141429.28125,
+      "start_ns": 37482286833979196,
+      "end_ns": 37482287318166696,
+      "launch_ns": 37482286833976856,
+      "forward_iter": 5115,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244340,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356618.903832,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 141431.5625,
+      "end_ms": 141929.984375,
+      "start_ns": 37482287320447946,
+      "end_ns": 37482287818869821,
+      "launch_ns": 37482287320454677,
+      "forward_iter": 5116,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244366,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356619.3223941,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 141932.28125,
+      "end_ms": 142440.171875,
+      "start_ns": 37482287821166696,
+      "end_ns": 37482288329057321,
+      "launch_ns": 37482287821162251,
+      "forward_iter": 5117,
+      "extend_tokens": 4096,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "extend_lens": [
+        4096
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244382,
+    "record": {
+      "event": "osdi_frontier_step",
+      "time_unix": 1796356619.5029395,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "mode": "serial",
+      "insert_key_tokens": 145408,
+      "action_depths": [
+        145408
+      ],
+      "nodes": [
+        222
+      ],
+      "free_bytes": 394264576,
+      "all_bytes": 4407296,
+      "suffix_and_terminal_bytes": 2768896,
+      "skipped_state_nodes": [],
+      "producer_rid": "smoke-session-4-r61",
+      "observer_action_id": 221
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244386,
+    "record": {
+      "event": "osdi_publication_intent",
+      "time_unix": 1796356619.5030677,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "mode": "observe",
+      "node_ids": [
+        222
+      ],
+      "producer_rid": "smoke-session-4-r61",
+      "observer_action_id": 221,
+      "requested_bytes": 4407296,
+      "kv_and_leaf_state_bytes": 4407296,
+      "pass_through_state_bytes": 0,
+      "free_bytes": 394264576,
+      "node_bytes": [
+        [
+          222,
+          1638400,
+          2768896
+        ]
+      ]
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244387,
+    "record": {
+      "event": "osdi_placement_action_attempt",
+      "time_unix": 1796356619.5031075,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "action_attempt_id": 223,
+      "observer_action_id": 221,
+      "producer_rid": "smoke-session-4-r61",
+      "node_ids": [
+        222
+      ],
+      "policy": "observe",
+      "static_placement": "default"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 244485,
+    "record": {
+      "event": "hq_cuda_interval",
+      "time_unix": 1796356619.5211637,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "operation": "prefill",
+      "start_ms": 142442.546875,
+      "end_ms": 142795.15625,
+      "start_ns": 37482288331432321,
+      "end_ns": 37482288684041696,
+      "launch_ns": 37482288331438026,
+      "forward_iter": 5118,
+      "extend_tokens": 4032,
+      "rids": [
+        "smoke-session-4-r61",
+        "smoke-session-0-r6-0"
+      ],
+      "extend_lens": [
+        2240,
+        1792
+      ],
+      "decoding_rids": [],
+      "used_graph": true,
+      "dense": "TritonAttnBackend",
+      "linear": "GDNAttnBackend"
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 245821,
+    "record": {
+      "event": "osdi_frontier_step",
+      "time_unix": 1796356620.7630796,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "mode": "serial",
+      "insert_key_tokens": 145664,
+      "action_depths": [
+        145664
+      ],
+      "nodes": [
+        224
+      ],
+      "free_bytes": 394264576,
+      "all_bytes": 3588096,
+      "suffix_and_terminal_bytes": 2768896,
+      "skipped_state_nodes": [],
+      "producer_rid": "smoke-session-4-r61",
+      "observer_action_id": 224
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 245824,
+    "record": {
+      "event": "osdi_publication_intent",
+      "time_unix": 1796356620.7631996,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "mode": "observe",
+      "node_ids": [
+        224
+      ],
+      "producer_rid": "smoke-session-4-r61",
+      "observer_action_id": 224,
+      "requested_bytes": 3588096,
+      "kv_and_leaf_state_bytes": 3588096,
+      "pass_through_state_bytes": 0,
+      "free_bytes": 394264576,
+      "node_bytes": [
+        [
+          224,
+          819200,
+          2768896
+        ]
+      ]
+    }
+  },
+  {
+    "file": "host-compression.jsonl",
+    "line": 245827,
+    "record": {
+      "event": "osdi_placement_action_attempt",
+      "time_unix": 1796356620.7632327,
+      "pid": 394787,
+      "tp_rank": 0,
+      "tp_size": 8,
+      "action_attempt_id": 226,
+      "observer_action_id": 224,
+      "producer_rid": "smoke-session-4-r61",
+      "node_ids": [
+        224
+      ],
+      "policy": "observe",
+      "static_placement": "default"
+    }
+  },
+  {
+    "file": "rev17-telemetry.jsonl",
+    "line": 9580,
+    "record": {
+      "event": "rev17_storage_storage_hit_query",
+      "time_unix_ns": 1796356605631669390,
+      "monotonic_ns": 37482274857399206,
+      "pid": 394787,
+      "rid": "smoke-session-4-r61",
+      "attempt_id": 0,
+      "operation_id": 254,
+      "all_hash_digests": [
+        "a593720204ecbb906e7a9c0d006281ef73afccf4822b5ab3698467249908b26c",
+        "7afcd56cb70406f96bdbabc13ca515f7b63796f61453cea63b194fe9748ce956"
+      ],
+      "kv_key_digests": [],
+      "completed_tokens": 0,
+      "query_hit_tokens": 0,
+      "sidecars": [
+        {
+          "component": "mamba",
+          "key_digests": [
+            "7f099ea249ac1ee1de65a60c127918b153f1cf72c0e6c0a4e55ccaa5904baaf5"
+          ],
+          "nodes_to_load": [],
+          "indices_from_pool": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1506,
+    "record": {
+      "event": "missing_suffix_ceiling_deferred",
+      "wall_ns": 1796356605655298893,
+      "rid": "smoke-session-4-r61",
+      "reason": "exceeds_gpu_slab_rolling_cap",
+      "head_tokens": 24576,
+      "missing_tokens": 120320,
+      "cap_tokens": 15360,
+      "physical_exceeds_pool": false,
+      "request_total_tokens": 145680,
+      "native_pool_tokens": 393216,
+      "disposition": "retain_request_for_native_or_restore",
+      "pid": 394787,
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1520,
+    "record": {
+      "event": "missing_suffix_waiting_queue",
+      "wall_ns": 1796356605809831456,
+      "schema": 1,
+      "monotonic_ns": 37482275035467976,
+      "requests": [
+        {
+          "rid": "smoke-session-4-r61",
+          "attempt_id": 0
+        }
+      ],
+      "active_private_rids": [],
+      "scope": "post-batch queue order; no prefix match or admission was performed",
+      "pid": 394787,
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1535,
+    "record": {
+      "event": "ordinary_private_single_candidate",
+      "wall_ns": 1796356608275280717,
+      "rid": "smoke-session-4-r61",
+      "attempt_id": 0,
+      "anchor": 210,
+      "reason": "ordinary_preparation_changed",
+      "host_tokens": 120320,
+      "pid": 394787,
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1540,
+    "record": {
+      "event": "backend_study_gdn_prefill_enqueued",
+      "wall_ns": 1796356608298807551,
+      "pid": 394787,
+      "monotonic_ns": 37482277524443278,
+      "kernel": "FlashInferGDNKernel",
+      "batch_size": 1,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "layer_ids": [
+        0
+      ],
+      "prefix_tokens": [
+        24576
+      ],
+      "new_tokens": [
+        4096
+      ],
+      "state_checkpoints": 0,
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1552,
+    "record": {
+      "event": "backend_study_fa3_prefill_enqueued",
+      "wall_ns": 1796356608429819974,
+      "pid": 394787,
+      "monotonic_ns": 37482277655438554,
+      "batch_size": 1,
+      "rids": [
+        "smoke-session-4-r61"
+      ],
+      "prefix_tokens": [
+        24576
+      ],
+      "new_tokens": [
+        4096
+      ],
+      "layer_ids": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47
+      ],
+      "breakable_graph": true,
+      "geometry": [
+        4,
+        1,
+        256
+      ],
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1576,
+    "record": {
+      "event": "backend_study_gdn_prefill_enqueued",
+      "wall_ns": 1796356619111242902,
+      "pid": 394787,
+      "monotonic_ns": 37482288336855131,
+      "kernel": "FlashInferGDNKernel",
+      "batch_size": 2,
+      "rids": [
+        "smoke-session-4-r61",
+        "smoke-session-0-r6-0"
+      ],
+      "layer_ids": [
+        0
+      ],
+      "prefix_tokens": [
+        143360,
+        16896
+      ],
+      "new_tokens": [
+        2240,
+        1792
+      ],
+      "state_checkpoints": 15,
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1583,
+    "record": {
+      "event": "backend_study_fa3_prefill_enqueued",
+      "wall_ns": 1796356619316632454,
+      "pid": 394787,
+      "monotonic_ns": 37482288542262789,
+      "batch_size": 2,
+      "rids": [
+        "smoke-session-4-r61",
+        "smoke-session-0-r6-0"
+      ],
+      "prefix_tokens": [
+        143360,
+        16896
+      ],
+      "new_tokens": [
+        2240,
+        1792
+      ],
+      "layer_ids": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47
+      ],
+      "breakable_graph": true,
+      "geometry": [
+        4,
+        1,
+        256
+      ],
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1595,
+    "record": {
+      "event": "backend_study_fa3_native_graph_replay",
+      "wall_ns": 1796356619527327463,
+      "pid": 394787,
+      "monotonic_ns": 37482288752976032,
+      "graph": {
+        "size": 8,
+        "stream_idx": null,
+        "variant_label": null,
+        "attention_variant": null
+      },
+      "engine": "FullCudaGraphBackend",
+      "capture_id": 6,
+      "raw_batch_size": 5,
+      "rids": [
+        "smoke-session-0-r3-3",
+        "smoke-session-0-r4-4",
+        "smoke-session-0-r5-4",
+        "smoke-session-4-r61",
+        "smoke-session-0-r6-0"
+      ],
+      "layer_ids": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47
+      ],
+      "tp_rank": 0
+    }
+  },
+  {
+    "file": "residency.jsonl",
+    "line": 1602,
+    "record": {
+      "event": "backend_study_gdn_decode_graph_replay",
+      "wall_ns": 1796356619527455475,
+      "pid": 394787,
+      "tp_rank": 0,
+      "monotonic_ns": 37482288753150400,
+      "graph_key": "ShapeKey(size=8, stream_idx=None, variant_label=None, attention_variant=None)",
+      "graph_bucket": 8,
+      "engine": "FullCudaGraphBackend",
+      "missing_suffix": false,
+      "layers": 36,
+      "expected_layers": 36,
+      "raw_batch_size": 5,
+      "rids": [
+        "smoke-session-0-r3-3",
+        "smoke-session-0-r4-4",
+        "smoke-session-0-r5-4",
+        "smoke-session-4-r61",
+        "smoke-session-0-r6-0"
+      ],
+      "count": 1171,
+      "kernel": "flashinfer.fp32_indexed_pretranspose"
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1097,
+    "record": {
+      "attempt_id": 0,
+      "enqueue_epoch": 1,
+      "event": "timing_enqueue",
+      "inherited_native": false,
+      "is_retracted": false,
+      "monotonic_ns": 37482274852114192,
+      "pid": 394787,
+      "policy": "early",
+      "queue_len_before": 0,
+      "rid": "smoke-session-4-r61",
+      "wall_ns": 1796356605626384643
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1110,
+    "record": {
+      "attempt_id": 0,
+      "enqueue_epoch": 1,
+      "event": "timing_issue",
+      "monotonic_ns": 37482274857470834,
+      "native_call_end_ns": 37482274857456487,
+      "native_call_start_ns": 37482274852185713,
+      "native_call_wall_s": 0.005270774,
+      "operation_id": 254,
+      "pid": 394787,
+      "repeat_enqueue": false,
+      "rid": "smoke-session-4-r61",
+      "wall_ns": 1796356605631741341,
+      "where": "enqueue"
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1114,
+    "record": {
+      "allocatable_reqs": 35,
+      "already_admitted": 0,
+      "attempt_id": 0,
+      "chunked_active": false,
+      "enqueue_epoch": 1,
+      "event": "timing_first_gate",
+      "monotonic_ns": 37482274858943160,
+      "operation_id": 254,
+      "pid": 394787,
+      "policy": "early",
+      "position": 0,
+      "remaining_chunk_tokens": 4096,
+      "remaining_input_tokens": 16384,
+      "remaining_mamba_slots": null,
+      "rid": "smoke-session-4-r61",
+      "running_bs": 4,
+      "wall_ns": 1796356605633213574
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1117,
+    "record": {
+      "attempt_id": 0,
+      "enqueue_epoch": 1,
+      "event": "timing_first_pending",
+      "monotonic_ns": 37482274858999905,
+      "operation_id_after": 254,
+      "operation_id_before": 254,
+      "pid": 394787,
+      "rid": "smoke-session-4-r61",
+      "wall_ns": 1796356605633270438
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1129,
+    "record": {
+      "attempt_id": 0,
+      "enqueue_epoch": 1,
+      "event": "timing_first_progress_clear",
+      "monotonic_ns": 37482274864345024,
+      "operation_id_after": null,
+      "operation_id_before": null,
+      "pid": 394787,
+      "rid": "smoke-session-4-r61",
+      "wall_ns": 1796356605638615520
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1137,
+    "record": {
+      "attempt_id": 0,
+      "batch_marked_full": true,
+      "committed": false,
+      "enqueue_epoch": 1,
+      "event": "timing_adder_break",
+      "free_native": 3584,
+      "monotonic_ns": 37482274882563733,
+      "pid": 394787,
+      "position": 0,
+      "queue_head": "smoke-session-4-r61",
+      "remaining_chunk_tokens": 4096,
+      "remaining_input_tokens": 16384,
+      "remaining_mamba_slots": null,
+      "remaining_total_tokens": 106557.174,
+      "request_host_tokens": 120320,
+      "rid": "smoke-session-4-r61",
+      "running_bs": 4,
+      "verdict": "NO_TOKEN",
+      "wall_ns": 1796356605656833649
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1146,
+    "record": {
+      "allocatable_reqs": 35,
+      "attempt_id": 0,
+      "enqueue_epoch": 1,
+      "event": "timing_scan_suppressed",
+      "free_native": 3584,
+      "monotonic_ns": 37482274887212768,
+      "pid": 394787,
+      "queued": 1,
+      "reason": "running_batch_marked_full",
+      "rid": "smoke-session-4-r61",
+      "running_bs": 4,
+      "wall_ns": 1796356605661483247
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1153,
+    "record": {
+      "attempt_id": 0,
+      "capacity": 152064,
+      "enqueue_epoch": 1,
+      "event": "timing_fcfs_head_write_ack_retry",
+      "monotonic_ns": 37482277481637165,
+      "pid": 394787,
+      "previous_capacity": 107008,
+      "rid": "smoke-session-4-r61",
+      "wall_ns": 1796356608255907494,
+      "write_epoch": 89
+    }
+  },
+  {
+    "file": "prefetch-timing.jsonl",
+    "line": 1162,
+    "record": {
+      "attempt_id": 0,
+      "batch_marked_full": false,
+      "committed": true,
+      "enqueue_epoch": 1,
+      "event": "timing_adder_break",
+      "free_native": 2816,
+      "monotonic_ns": 37482277514772564,
+      "pid": 394787,
+      "position": 0,
+      "queue_head": "smoke-session-4-r61",
+      "remaining_chunk_tokens": 0,
+      "remaining_input_tokens": 12288,
+      "remaining_mamba_slots": null,
+      "remaining_total_tokens": 121961.078,
+      "request_host_tokens": 120320,
+      "rid": "smoke-session-4-r61",
+      "running_bs": 3,
+      "verdict": "OTHER",
+      "wall_ns": 1796356608289042944
+    }
+  }
+]
