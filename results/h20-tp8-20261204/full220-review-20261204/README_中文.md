@@ -55,7 +55,7 @@
 
 `archives/`保存完整224 Full、224 Naive、230 Naive26/Full26以及v03/v06源码归档，采用Git LFS。Full归档包含server.log、transfers.jsonl、host-compression.jsonl、rev17-telemetry.jsonl、rev18-ssd.jsonl、residency.jsonl、rev19-scheduler.jsonl、prefetch-timing.jsonl、h20-timing各pid日志、请求SSE、实际参数、source/context及排空收据；具体成员和逐文件哈希见payload索引。
 
-下载后在本目录执行`git lfs pull --include="results/h20-tp8-20261204/full220-review-20261204/archives/*"`，再运行`shasum -a256 -c ARCHIVES.sha256`。归档可分别解压到独立目录，保持原成员路径。源码归档是现场快照，不自动覆盖当前H20运行代码。
+下载后在本目录执行`git lfs pull --include="results/h20-tp8-20261204/full220-review-20261204/archives/*,results/h20-tp8-20261204/full220-review-20261204/inputs/frozen220.json"`，再依次运行`shasum -a256 -c ARCHIVES.sha256`和`shasum -a256 -c FROZEN_INPUT.sha256`。归档可分别解压到独立目录，保持原成员路径。源码归档是现场快照，不自动覆盖当前H20运行代码。
 
 ## 验收边界与当前状态
 
