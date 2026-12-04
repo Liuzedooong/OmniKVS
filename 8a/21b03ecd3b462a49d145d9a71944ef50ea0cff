@@ -1,0 +1,32 @@
+H20_TP8_PROGRESS_20261204.md
+  h_949bc2aaaebf3c 32,50-52,56-57,66-68,80
+results/h20-tp8-20261204/evidence/full26_v06_local_qc.json
+  h_949bc2aaaebf3c 1-650
+results/h20-tp8-20261204/evidence/full26_v06_restore_comparison.json
+  h_949bc2aaaebf3c 1-18417
+results/h20-tp8-20261204/evidence/joint_price_interface_audit.json
+  h_949bc2aaaebf3c 1-40
+results/h20-tp8-20261204/evidence/joint_price_interface_scope.txt
+  h_949bc2aaaebf3c 1-29
+results/h20-tp8-20261204/evidence/naive_capacity220_scale055_local_qc.json
+  h_949bc2aaaebf3c 1-304
+results/h20-tp8-20261204/evidence/r3_recovery_confirmed.json
+  h_949bc2aaaebf3c 1-452
+results/h20-tp8-20261204/inputs/capacity260_manifest.json
+  h_949bc2aaaebf3c 1-476
+results/h20-tp8-20261204/logs/full26-source-v06-key-logs.tar.gz.json
+  h_949bc2aaaebf3c 1-413
+results/h20-tp8-20261204/source_v06_manifest.json
+  h_949bc2aaaebf3c 1-876
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "8a21b03ecd3b462a49d145d9a71944ef50ea0cff",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
