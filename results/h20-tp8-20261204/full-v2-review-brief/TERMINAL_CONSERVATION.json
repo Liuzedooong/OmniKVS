@@ -1,0 +1,1075 @@
+{
+  "rolling": [
+    {
+      "rank": 0,
+      "pid": 246752,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "pid": 246753,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "pid": 246754,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "pid": 246755,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "pid": 246756,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "pid": 246757,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "pid": 246758,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "pid": 246759,
+      "admitted": 18,
+      "bound": 18,
+      "released": 10,
+      "promoted": 8,
+      "each_rid": [
+        {
+          "rid": "smoke-session-0-r11-2",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-0-r11-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-2",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r7-3",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-1-r8-1",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-12-r7",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-2-r6-1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-43-r429",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-46-r8",
+          "terminal": "promoted"
+        },
+        {
+          "rid": "smoke-session-48-r1",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-51-r20",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-55-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-57-r7",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-58-r22",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-63-r15",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-65-r12",
+          "terminal": "released"
+        },
+        {
+          "rid": "smoke-session-68-r15",
+          "terminal": "promoted"
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "rank": 0,
+      "pid": 246752,
+      "parked": 61,
+      "reacquired": 58,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 1,
+      "pid": 246753,
+      "parked": 61,
+      "reacquired": 58,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 2,
+      "pid": 246754,
+      "parked": 59,
+      "reacquired": 56,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 3,
+      "pid": 246755,
+      "parked": 61,
+      "reacquired": 58,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 4,
+      "pid": 246756,
+      "parked": 61,
+      "reacquired": 58,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 5,
+      "pid": 246757,
+      "parked": 63,
+      "reacquired": 60,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 6,
+      "pid": 246758,
+      "parked": 62,
+      "reacquired": 59,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    },
+    {
+      "rank": 7,
+      "pid": 246759,
+      "parked": 63,
+      "reacquired": 60,
+      "cancelled": 3,
+      "per_rid_difference": {
+        "smoke-session-1-r7-3": 1,
+        "smoke-session-1-r7-4": 1,
+        "smoke-session-1-r8-2": 1
+      }
+    }
+  ],
+  "identity": "For every actual PID/RID: admitted=bound=released+promoted; parked-reacquired=cancelled.",
+  "cancelled_witnesses": [
+    {
+      "file": "host-compression.jsonl",
+      "line": 253119,
+      "row": {
+        "time_unix": 1796374519.3237455,
+        "pid": 246754,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253120,
+      "row": {
+        "time_unix": 1796374519.3237836,
+        "pid": 246759,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253121,
+      "row": {
+        "time_unix": 1796374519.3237898,
+        "pid": 246758,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253122,
+      "row": {
+        "time_unix": 1796374519.3238287,
+        "pid": 246756,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253123,
+      "row": {
+        "time_unix": 1796374519.3238292,
+        "pid": 246757,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253124,
+      "row": {
+        "time_unix": 1796374519.3239193,
+        "pid": 246755,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253127,
+      "row": {
+        "time_unix": 1796374519.3241098,
+        "pid": 246752,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 253128,
+      "row": {
+        "time_unix": 1796374519.3241103,
+        "pid": 246753,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-3",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280901,
+      "row": {
+        "time_unix": 1796374615.1546345,
+        "pid": 246759,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280902,
+      "row": {
+        "time_unix": 1796374615.1546361,
+        "pid": 246752,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280903,
+      "row": {
+        "time_unix": 1796374615.1546502,
+        "pid": 246758,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280904,
+      "row": {
+        "time_unix": 1796374615.154655,
+        "pid": 246756,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280905,
+      "row": {
+        "time_unix": 1796374615.1546674,
+        "pid": 246757,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280906,
+      "row": {
+        "time_unix": 1796374615.1547256,
+        "pid": 246754,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280907,
+      "row": {
+        "time_unix": 1796374615.1547248,
+        "pid": 246753,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 280908,
+      "row": {
+        "time_unix": 1796374615.1547954,
+        "pid": 246755,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r7-4",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290285,
+      "row": {
+        "time_unix": 1796374658.0586717,
+        "pid": 246753,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290286,
+      "row": {
+        "time_unix": 1796374658.058697,
+        "pid": 246754,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290287,
+      "row": {
+        "time_unix": 1796374658.0587316,
+        "pid": 246759,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290288,
+      "row": {
+        "time_unix": 1796374658.0587556,
+        "pid": 246758,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290289,
+      "row": {
+        "time_unix": 1796374658.05876,
+        "pid": 246752,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290290,
+      "row": {
+        "time_unix": 1796374658.0588381,
+        "pid": 246755,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290291,
+      "row": {
+        "time_unix": 1796374658.0588424,
+        "pid": 246757,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    },
+    {
+      "file": "host-compression.jsonl",
+      "line": 290299,
+      "row": {
+        "time_unix": 1796374658.0592263,
+        "pid": 246756,
+        "event": "rev9_restore_abandoned",
+        "rid": "smoke-session-1-r8-2",
+        "cancelled": true,
+        "reason": "fresh_source_identity_changed",
+        "attempt_id": 0
+      }
+    }
+  ],
+  "cancelled_reason": "fresh_source_identity_changed",
+  "limitation": "Counts alone do not prove all scheduler/cache state correct; terminal drain and source ownership semantics are separately cited."
+}

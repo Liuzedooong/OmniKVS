@@ -1,0 +1,54 @@
+Full-v2 唯一正式220交付（224）
+
+实际运行 rc0、占位已恢复；原档完整回传并校验。健康 QC 因1次真实 retraction 未通过，性能目标均未达到。
+三条基线逐字复用，Full-v1保留；没有新增或安排GPU重跑。
+
+方法 | 吞吐 token/s | TTFT p50/p95 s | JCT p50/p95 s | Max SSE输出包间隔 s
+raw | 123.966848 | 6.318526/109.113557 | 23.530982/137.644076 | 15.957694
+naive | 141.953226 | 5.264689/61.160622 | 16.167097/91.910028 | 17.075051
+strong-gg | 145.671936 | 6.583817/53.167059 | 17.365493/76.556083 | 16.529653
+full-v1 | 140.922872 | 5.119618/96.427194 | 14.374976/119.896879 | 16.063665
+full-v2 | 125.601018 | 5.614834/126.532349 | 17.971059/168.862052 | 115.805935
+
+缓存采用（按请求meta累计token，不乘8rank）
+方法 | Device | Host | SSD | SSD占采用token
+raw | 3551744 | 8704 | 45824 | 1.2707%
+naive | 3425280 | 2384640 | 711168 | 10.9057%
+strong-gg | 3399168 | 2449664 | 784128 | 11.8217%
+full-v1 | 3259904 | 2520320 | 922368 | 13.7614%
+full-v2 | 3411968 | 2692096 | 597760 | 8.9194%
+
+分支汇合（包含冻结的依赖delay；不是额外重放）
+方法/汇合RID | 依赖全部ready到首包 s | 分支启动到汇合结束 s | 汇合本身JCT s
+raw/session-0-r12 | 6.763334 | 776.634463 | 9.268978
+raw/session-1-r9 | 7.050331 | 605.705344 | 23.189384
+raw/session-2-r8 | 3.131298 | 322.858855 | 20.965251
+naive/session-0-r12 | 6.562398 | 625.826393 | 9.548156
+naive/session-1-r9 | 7.406771 | 466.175895 | 22.685064
+naive/session-2-r8 | 1.412718 | 243.622630 | 19.733823
+strong-gg/session-0-r12 | 6.869090 | 609.738019 | 10.110941
+strong-gg/session-1-r9 | 7.415660 | 450.409161 | 22.391977
+strong-gg/session-2-r8 | 1.073058 | 232.158735 | 18.399719
+full-v1/session-0-r12 | 6.440821 | 653.703275 | 9.051466
+full-v1/session-1-r9 | 7.118717 | 467.427623 | 22.330283
+full-v1/session-2-r8 | 1.056881 | 278.154622 | 18.434062
+full-v2/session-0-r12 | 6.632973 | 761.038256 | 9.904004
+full-v2/session-1-r9 | 7.073231 | 575.235064 | 22.238462
+full-v2/session-2-r8 | 1.055723 | 282.167299 | 18.482119
+
+日志体积（实际文件字节，路径/事件量也变化，不能单独归因性能）
+方法 | Host trace | residency | prefetch timing | server | 上述4文件合计
+full-v1 | 1043570428 | 7374317 | 24449676 | 2027355 | 1077421776
+full-v2 | 227208886 | 19426414 | 134380266 | 2027732 | 383043298
+
+Full-v2：220/220、120009输出；8rank新鲜预算排空与进程退出均有实际收据。
+原ACK全部通过；逐rank精确Host census与展开日志逐事件匹配。
+rolling准入/绑定各18个RID，释放10个RID；队头drain11个RID、backfill43个RID。
+retraction：session-39-r12；终态差值由Astra只读诊断，不凭计数差直接解释根因。
+CPU prepare每rank 63次/59个RID；4个RID各出现2次（含retraction RID），事件本身无ticket/attempt，不能直接宣称4次无效重复。
+debt/fallback当前明确为unknown；不把事件缺失或正常后端提示当0。
+完整原档：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261204-full-v2-final220-v01--full-v2-final220-v01
+whole SHA256：ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03
+独立QC：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/LOCAL_QC.json
+精简实测：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-formal/analysis/DELIVERY_RESULT.json
+purpose=development为沿用入口字段，未冒充旧formal audit通过；性能差异为同冻结负载的单轮实测。

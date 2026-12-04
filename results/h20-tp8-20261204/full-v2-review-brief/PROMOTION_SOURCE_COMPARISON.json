@@ -1,0 +1,10 @@
+{
+  "v06": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v06/runtime/arms/full/overlay/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py",
+  "v07_effective": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py",
+  "function": "try_promote",
+  "AST_equal": true,
+  "v06_start": 645,
+  "v07_start": 645,
+  "v06_file_sha256": "e8bdaaf0865034d2c23c74c275193b23f5d5a029519b772dabef00458e90f21c",
+  "v07_file_sha256": "e8bdaaf0865034d2c23c74c275193b23f5d5a029519b772dabef00458e90f21c"
+}

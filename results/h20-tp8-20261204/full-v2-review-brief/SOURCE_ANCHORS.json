@@ -1,0 +1,141 @@
+{
+  "promotion": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py",
+    "lines": [
+      583,
+      645,
+      660,
+      718,
+      737,
+      746
+    ],
+    "sha256": "e8bdaaf0865034d2c23c74c275193b23f5d5a029519b772dabef00458e90f21c"
+  },
+  "decode_capacity": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_batch.py",
+    "lines": [
+      3251,
+      3280,
+      3299,
+      3389
+    ],
+    "sha256": "4f09338e0fba6a026ffdbe4b681a057bede4c5f496608a45c1c93a9c484c5411"
+  },
+  "requeue": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+    "lines": [
+      4556,
+      4566,
+      4614,
+      4627
+    ],
+    "sha256": "1e2f733ab436ae484523d49cd88aa7d5b16367c3ecc1e82bb21eeb00f3deb20c"
+  },
+  "allocator": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/allocator/base.py",
+    "lines": [
+      151
+    ],
+    "sha256": "17d6ee303f49117695fe42a069bfe1297fef144ddabf7bcbcc6e768b774a9479"
+  },
+  "ticket": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/full_v2_runtime.py",
+    "lines": [
+      17,
+      56,
+      77,
+      93,
+      110
+    ],
+    "sha256": "821f5b3a716c68552f072a7ae0ceecb50483af5eab1fc0fbdfbd398fa4f0778d"
+  },
+  "release": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/tp2-storage/rev9_async_host.py",
+    "lines": [
+      311,
+      317
+    ],
+    "sha256": "f6de455a73ca3123745fe661c3918e982e9012ccc686002f217125022c22cf1d"
+  },
+  "cancel_crc_plan": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/tp2-storage/rev15_restore.py",
+    "lines": [
+      653
+    ],
+    "sha256": "12899053223dc22437f96d2ad49a2f1f28e1efd98e25c67eb857e180392b463c"
+  },
+  "debt_emit": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+    "lines": [
+      732,
+      736
+    ],
+    "sha256": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671"
+  },
+  "frontier": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/tp2-storage/publish_frontier.py",
+    "lines": [
+      58,
+      119,
+      276
+    ],
+    "sha256": "a4d7afc241b47f9f3cf57696b4bc83bf67a7136c08dbb2734ccbf581562979bd"
+  },
+  "writer_binding": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/bench/observability/sitecustomize.py",
+    "lines": [
+      9,
+      231
+    ],
+    "sha256": "4d1f7ff1a26e58988788e72ab13df4d6131d3d12cbe6a428e0f1325407347e19"
+  },
+  "host_writer": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/tp2-storage/rev15_observability.py",
+    "lines": [
+      16
+    ],
+    "sha256": "93cf9bc7d311848028b8d92227263126b4b91b107ffa9a7662370ac7240c22b8"
+  },
+  "census": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/full_v2_trace.py",
+    "lines": [
+      15,
+      62,
+      80,
+      114
+    ],
+    "sha256": "e4ad31d91c88c0fccc3061fa9c62fbf46da3d9f80c04e0672f691978e3071d6a"
+  },
+  "dma_fallback": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/worker/launch-sources/layer-dma/layer_dma_runtime.py",
+    "lines": [
+      72,
+      128,
+      141
+    ],
+    "sha256": "011f0fd8e7aaa2bda673d3554cb054bf75280c37dd5b1cbaec29abdf767d695f"
+  },
+  "placement_fallback": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/rev15/backend-a3/experimental/rev15_admission.py",
+    "lines": [
+      172
+    ],
+    "sha256": "91aff2638694773e8ac27a65066a1c3762ed8fc2b4057fb917efe42723d7e120"
+  },
+  "transport": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/rev15/backend-a3/experimental/rev15_transport.py",
+    "lines": [
+      208
+    ],
+    "sha256": "b2df97aae4ef861fb8938c079fdc35f2c0c1903e8c018790e24595eeea77d0c9"
+  },
+  "pack_metric": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v2-upgrade/materialized-full/work/rev15/backend-a3/experimental/rev15_pipeline.py",
+    "lines": [
+      413,
+      554,
+      613
+    ],
+    "sha256": "ae17258cb5064f5afb3e5693360b1e2d6afc6f3a17fabd52af8f89923cf13528"
+  }
+}

@@ -1,0 +1,37 @@
+Full-v2 唯一正式 220：回退与终态只读诊断
+
+结论：正式运行完整结束，但 session-39-r12 有一次真实 retraction，原健康 QC 仍失败；不能把 rc0、ACK 全过或排空成功写成整轮健康通过。没有修改源码、原 QC、输入或阈值，也没有远端操作和重跑。
+
+1. 最大输出停顿已直接定位到该请求回退后的再次排队
+
+该 RID 输入 48768、输出 841，首次采用 SSD 48384 token。SSE clock 第 42 条产出第 42 个 token，num_retractions=0；第 43 条没有新 token，回退数变成 1；第 44 条恢复第 43 个 token。两个产 token 记录相隔 115.805935039 秒。前后累计 queue_time 从 92.077481151 秒增为 207.500930890 秒，新增 115.423449739 秒。二者来自同一请求原始收据，足以确定最大输出停顿的主要时间位置是回退后的重新排队，不是 ACK 审计推测。
+
+精确入口：sse-clocks/session-39-r12.jsonl 第 42–44 行；原 SSE 字节 [18817,20190)，以 RID39_RETRACTION_CAUSAL_EVIDENCE.json 中保存的实际 byte_start/byte_end 为准。prefetch-timing.jsonl 第 147797 行：1796374404.033957221（UTC 08:53:24.033957；北京时间 16:53:24.033957）is_retracted=true、enqueue_epoch=2、queue_len_before=26。第二次 native restore 实际于 1796374519.2761455 准入，kv_tokens=48640。
+
+server.log 第 6131–6138 行全部 8 rank 明确记录“KV cache pool is full”，各回退 1 个请求，回收 256 token、3 个 Mamba slot，new_token_ratio 从约 0.0980 调整到 0.6163。这是原生 KV 页池的容量不足，不能称整卡物理 HBM 耗尽。目标 RID 本身没有 rolling admitted/bound；其原始输出上限 841 大于本轮 rolling 的在线 384 限制。
+
+回退前 1.378729305 秒，另一个 rolling 请求 session-1-r7-2 转回 native。residency.jsonl 第 15798 行记录 6 个正在运行请求，原生可用页由 3072 经真实淘汰增至 32512；第 15828 行转换消耗 32256 token，仅保留 256 token 的增长余量。该时刻 6 个请求的在线剩余输出总计 2037。源码 try_promote 用 remaining×当前 new_token_ratio 和下一 decode 步需求取较大值，再按页对齐；它是自适应估计，不是所有剩余解码所需页的担保。此函数及整个 execution.py 与 v06 字节完全一致，不能将此路径说成 v2 新写的算法错误；v2 的准入变化会改变走到既有路径的工作集。
+
+可以确认“转换占用原生页→随后原生容量检查失败→该请求回退→再次排队→输出长停顿”的真实时间线；尚没有同一步精确 demand/free 记录确认最后一个页由谁消耗，也没有反事实证明禁止这次转换能改善多少全局 makespan。不得据此把全部长尾或整轮性能差都归因于 rolling。该请求等待期间 108 个实际调度快照均在执行其他请求，不能把 115.8 秒写成整机 idle。18 秒/3 次 bypass 约束的是当前阻塞队头，而非任意请求的总排队上限；本 RID 重新入队时在第 26 个位置，本轮未对它发出 drain_for_head。
+
+2. 两组终态计数差额均有逐 PID/RID 去向
+
+每 rank 的 18 次 rolling admitted/bound = 10 次 released + 8 次 promoted。promoted 路径也调用 obj['release']()、移除 ACTIVE、清除请求私有 owner，只是使用不同终态事件；不应期待它再发 released。18 个 RID 每个只有一个对应终态，未见这组计数所暗示的悬挂 lease。
+
+全 rank park 491 − reacquire 467 = 24，逐 PID/RID 都与 fresh_source_identity_changed 的 24 条 cancelled=true abandoned 对上：session-1-r7-3、session-1-r7-4、session-1-r8-2，各 8 rank。完成的旧准备任务因新的来源身份被取消，无需重新借 GPU credit 才释放。release 实际取消尚未 DMA 的 CRC plan、清除准备对象、释放 guard 与 Host pin；这不是“把 abandoned 日志删成 0”。24 条仍是实际废弃准备记录，不能宣布未发生额外 CPU 工作。
+
+终态 8 rank 均 outstanding_restore_plans=0、temporary_host_active_bytes=0、GPU slab used_bytes=0、active_leases=0。以上支持本次观察范围内没有终态资源遗留；不证明所有执行期缓存/调度状态必然正确。
+
+3. ACK、debt 和 fallback 的准确口径
+
+原始 ACK 审计独立保持全部 8 rank 通过：每 rank 369 closed tickets、62300 frames、2070 final ACK 与 2070 matched，无审计 problem。ACK 成功不能替代“零 retraction”或性能结论。
+
+可报告“osdi_frontier_debt_lost 发出次数为 0，终态 serial_publication_debt 为 0”。该事件由 publish_frontier/tp2_storage 通过 rev15_observability.trace 写 REV15_TRACE=host-compression.jsonl，实际 Full-v2 census 对这两个 Host writer 的所有事件计数。8 个真实 rank 的 census 均完整，compact pending/write_errors 均 0；缺少这个具体事件键可按已证覆盖解释为零次调用。但不能写“从未产生 debt”：每 rank 有 11 次 debt_capacity_suffix、4 次 debt_empty。
+
+不能笼统报告“所有 fallback=0”，因为没有覆盖所有行为的统一事件。可分别报告：osdi_placement_cpu_route_fallback 的 Host census 为 0；residency 中 missing_suffix_dma_mapped_fallback 记录为 0（范围是 source_storage/shared_slab/host_pointer_slab 三种 layered-DMA 退回 mapped 路径，非所有后端）；8 rank 的 rev15_backup_installed.transport 均为 native。逐帧 pack_fallback 不是统一事件，紧凑成功帧记录不保留每一种 transport 指标，不能据缺字段认定全程为零。正常 native 路由、完成 rolling→native 转换、FlashInfer 在状态 checkpointing 情况下 CP→non-CP heuristic warning 都不能并入缓存/后端故障计数。
+
+交付与边界
+
+RID39_RETRACTION_CAUSAL_EVIDENCE.json 保存 SSE 原记录、精确字节偏移、页池转换原行及排队快照；RID39_TIMELINE.csv 是该请求的精简时间线；TERMINAL_CONSERVATION.json 按 PID/RID 对齐全部终态；DEBT_AND_NAMED_FALLBACK_SCOPE.json 明确计数覆盖范围；SOURCE_ANCHORS.json 给出实际 materialized Full 源文件 SHA 与行号；PROMOTION_SOURCE_COMPARISON.json 证明该转换函数与 v06 一致。数据来源为 ce0a36118e11d26e4b063b3a79ce429951c63d7907254ba612916bc90d46ec03 的已逐文件验证归档。
+
+本轮按原事实保留失败健康标记和性能数字作为诊断观测。没有凭此制定额外实验或修改候选。真正能消除回退的改动及其全局代价尚未被本轮数据验证。
