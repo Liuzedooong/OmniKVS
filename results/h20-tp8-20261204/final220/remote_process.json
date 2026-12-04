@@ -1,0 +1,23 @@
+{
+  "pid": 222204,
+  "start_ticks": "283752843",
+  "argv": [
+    "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "-B",
+    "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/node224_driver.py",
+    "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01/node224-plan.json"
+  ],
+  "epoch": 1796361330.4826632,
+  "node": "224",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261204-v06",
+  "controller": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261204-final220-v01",
+  "files_sha256": {
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "52a3164573d479bf0887d31e01ce8c7914986558ce0a053ee1f9e7fa548994b6",
+    "full-job.json": "913b0983eeea79891ab3aca39432ffebea71ffed5e2239d0ad03eb15fd099628",
+    "strong-gg-job.json": "e3c4ca6a4c4f317fd0aa1d5b141f1de36b35e63b14a699b3934093474f5201a4",
+    "raw-job.json": "a8e4f7354f2cf6e22b1a393665d8862ca70e5f46eeb25f510e25dca4e2cda429",
+    "node224-plan.json": "aeeb09262e01b7c3884507169ee37a4f2b07ec862479c96a3e018d0124e7fa81"
+  }
+}
