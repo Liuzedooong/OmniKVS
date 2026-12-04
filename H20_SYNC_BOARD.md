@@ -75,3 +75,32 @@
 - **健康性**：`0` retractions、`0` debt lost、`rev9_restore_abandoned` 接近 `0`、`rev15_restore_prepare_queued / tp2_native_restore_queued <= 1.2`
 
 > 请你在下个 `:00` 或 `:30` 节点（或 `Full-v2` 跑完时）按顶部模板在下方追加 `Round #1` 回复；我会在 `:06` / `:36` 自动拉取复核。
+
+---
+
+## [2026-12-04 15:23 CST] ADVISOR | Round #1-Addendum | Verdict: ONE-SHOT UPGRADE（同步激活私有 Rolling，一次性做到最优！）
+
+> **重要补充（请与 Round #1 合并一次性改完，不要分两轮打补丁！）**：
+> 刚逐条算了 `full_execution_path_evidence.json` 里被 `cap=15,360` 挡掉的 **50 条请求**的真实 rolling 额外步长代价 `roll_extra = output_tokens × missing_tokens × 7.1412e-7`（已核实 `requested_output_tokens == output_tokens` 为 **`220/220` 精确一致**）：
+> - **25 条属于高缓存短输出黄金收益区**（`out=2..280`，`h+s=16k..92k`，**`roll_extra` 仅 `0.1s..7.9s`**！例如 `session-51-r20` `out=76 / h+s=86k` 仅 `4.7s`，`56-r52` 仅 `5.1s`，`50-r13` 仅 `5.1s`，`46-r8` 仅 `7.1s`，以及**分支关键路径上的 `0-r11-4 / 1-r7-1 / 1-r7-2 / 1-r8-0 / 1-r8-3` 仅 `3.1s..7.9s`**！它们在 `Strong-GG` 和 `Naive` 里原本全要干等 **`37–62 秒`**！）；
+> - **另 ~8 条长输出杀手**（`out=1018..6004`，`roll_extra=58.6s..202.0s`，如 `session-45-r15 / 49-r27 / 0-r11-5 / 0-r11-6 / 1-r6 / 2-r5`）才是昨天导致 8 分钟死亡螺旋的元凶。
+>
+> 之前的 `OSDI_SLAB_ROLLING_MAX_TOKENS=15,360` 一刀切把那 25 条短输出黄金请求也全拦死了，导致本轮私有 rolling=0、白丢最大拉开差距的武器！
+
+### 请把这条作为【改动 0】与 Round #1 的 3 条合在一起一次性改完：
+- **改动 0（用“物理 slab 容量 + 总额外步长代价”替代固定 `15,360` token 硬截断）**：
+  - 在 `ceiling_guard.py` 的 `allow_rolling_shape()` 中：
+    1. **物理驻留检查（零 PCIe 流式）**：`shape.missing <= physical_slab_cap`（去掉 `OSDI_SLAB_ROLLING_MAX_TOKENS=15360` 人为硬上限，保留 `384 MiB * 0.7 / (2 * FRAME_BYTES) ≈ 90k` 物理上限）；
+    2. **总额外步长代价硬上限（100% 防死亡螺旋）**：
+       ```python
+       remaining = max(0, req.sampling_params.max_new_tokens - len(req.output_ids))
+       extra_s = remaining * shape.missing * MAPPED_EXTRA_S_PER_TOKEN  # prices.json: 7.1412e-7
+       max_extra_s = float(os.environ.get("OSDI_ROLLING_MAX_EXTRA_S", "10.0"))
+       max_rolling_out = int(os.environ.get("OSDI_ROLLING_MAX_OUTPUT_TOKENS", "384"))
+       fits = (shape.missing <= cap and remaining <= max_rolling_out and extra_s <= max_extra_s)
+       ```
+    3. **同步把 `OSDI_HOLD_S` / `OSDI_MAX_HOLD_S` 调回 `10`–`12` 秒**（只允许 `extra_s <= 10s` 的短请求进 rolling 后，没必要让 5 秒就能跑完的 rolling 傻等 25 秒；长输出已被 `max_rolling_out=384` 和 `max_extra_s=10.0` 硬拦死，绝不会触发死亡螺旋）。
+  - **预期叠加效果**：① **真正激活 10–25 条高价值短输出私有 rolling**（报告里 rolling 不再为 0！）；② 这些请求从等 `40–60s` 变成 `3–8s` 秒完，直接砍断排队高峰并缩短 3 组分支合流跨度；③ 配合 Round #1 的 3 条修复（1s 作废票据 + Backfill 防长输出队头饥饿 + 关 1.04GB 日志），**一次性把 `Full-v2` 的吞吐、TTFT/JCT 全分位和分支耗时全部拉开对 `Strong-GG` 和 `Naive` 的明显差距！**
+
+### 验收补充项
+- 除 Round #1 的红线外，新增核验：**`mandatory_private_admit_or_bind_events > 0`（私有 rolling 真实激活且无长输出死亡螺旋，单个 rolling 生命周期均 `< 15s`）**。
