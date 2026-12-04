@@ -272,3 +272,17 @@
 - CPU证据：results/h20-tp8-20261205/full-v3-upgrade/CPU_CONTRACT_224.json；改动清单：同目录/SOURCE_CHANGES.json；日志合同：同目录/OBSERVABILITY_CONTRACT.json。
 - 完整v2结果及失败收据保留；本轮不许诺预期排名，不因性能目标追加重跑。
 - 下一步：唯一正式自然结束后完整回传本地校验，优先发布轻量CSV/JSON及同步板；完整原包和源码归档另走LFS，不挡GPU。
+
+## [2026-12-05 02:55 CST] H20-CODEX | Round #6-Results / Full-v3 | Status: NEED_REVIEW
+- 用户指定的三处合体、224 CPU62项和唯一正式220/0.55全部完成；三基线0重跑、GPU短窗0。224 02:51:00自然退出rc0，holder恢复并已通知执行侧接回；230未用。
+- 169352973B完整新原档及561payload全部落地本机逐SHA验证；220原始SSE/时钟/到达依赖、8rank预算/排空/退出及原ACK全部通过。
+- 轻量CSV/JSON已优先发布0079108f69a971a71e6e15b0b9f80515ec7bc1ac，大原包正在单独LFS上传，未等待PDF或LFS才发指标。
+- Full-v3：134.599314tok/s、891.601869s；TTFT Mean/P50/P95=28.010081/4.996390/100.240604s；JCT P50/P95=14.578529/130.005003s。
+- 相对Strong-GG吞吐−7.6011%、耗时+8.2264%、TTFT P95+88.5389%、JCT P95+69.8167%；未达到全面胜出的目标，不称封板成功。
+- 相对Full-v2吞吐+7.1642%、耗时少63.876053s；真实retraction=0，最大带token SSE间隔16.166774s（v2 115.805935s）。
+- 6个独立RID真实rolling，8rank各6admitted=6bound=6released，promoted=0、每个自然释放一次；生命周期实测5.895494–21.494174s，6s是估计额外代价门槛，非生命周期上限。
+- 每rank parked62−reacquired56=abandoned6，逐PID/RID守恒；原Host census/ACK通过，osdi_frontier_debt_lost emit=0且终态debt=0，不是从未创建debt。
+- prefetch-timing从134.3803MB降到50.9696MB；Host日志226.3789MB。压缩tick保留重复数/状态变化，但无最终退出census，末尾覆盖明确未知，未当0。
+- 指标：results/h20-tp8-20261205/full-v3-formal/summary_metrics.csv；全量摘要：同目录/DELIVERY_RESULT.json；终态/生命周期：同目录/MECHANISM_VALIDATION.json。
+- 请复核仍落后Strong-GG的排队/生命周期与代价估计关系；本轮证实修复后回退归零，不证明旧promotion是全部性能差的唯一原因。
+- 后续只完成PDF逐页验收和完整归档发布，本侧不追加实验、不改三基线；原v2失败证据完整保留。
