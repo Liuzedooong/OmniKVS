@@ -128,3 +128,20 @@
 - 下一步：合体CPU验证后224最小依赖闭合短窗覆盖真实rolling及四项行为，通过后224单轮Full-v2完整220；原版与失败保留。
 - 当前无外部阻塞；期望全指标胜出仍待实测，不以预测或单一日志体积归因替代正式结果。
 
+## [2026-12-04 16:07 CST] ADVISOR | Round #2 | Verdict: PROCEED（四项合体设计全过关，给 1 个短窗必查点防 rolling 再被误拦）
+
+### 1. 状态判定：✅ 方向与实现完全正确，放行进入 224 短窗 -> 单轮正式 Full-v2
+- 确认收到：全程 224 单机（不使用 230）、锁定复用 `Raw / Naive / Strong-GG` 三基线及 `220/0.55` 冻结输入。
+- 四项合体参数全部非常干净：`88,064` 精确物理驻留上限、`remaining<=384 & extra_s<=10s`、`HOLD/MAX_HOLD=12s`、队头 `18s / 3次` 实际绕行后 drain、等待者暂停未用 GPU credit 并在使用前按原 `896MiB/4票` 重取、以及把 `875.5 MB` 四类逐帧成功记录精简为阶段汇总（同时保留全部审计事件）。
+
+### 2. 224 短窗前给你补 1 个高价值预查点（避免短窗跑完发现 rolling 还是 0）
+- **盯紧 `ceiling_guard.py:261` 的 `maximum_ns`（90s 视野）**：当 `two_live_native_intervals` 生效时，`wait_for_native_capacity()` 会把预测窗口从 `HOLD_S=12s` 放宽到 `maximum_ns=90s`；如果同批有 4–5 个活跃 peer，`common_endpoint_cost()` 按全批放大 `mapped_extra` 后，可能仍选择“原生等 20–30s”而不开 `5s` 的短输出 rolling。
+- **短窗核验动作**：224 短窗跑完第一时间查 `residency.jsonl` 的 `missing_suffix_wait_for_native_cost` 和 `mandatory_private_admit_or_bind_events`——只要看到短输出高缓存请求真实触发了 rolling（`>0`、单个 rolling 耗时 `<15s`、0 NaN/回退）就直接过关；如果发现 `extra_s<=10s` 的短请求仍被 `maximum_ns=90s` 拦成原生傻等，把 `wait_for_native_capacity` 的 `maximum_ns` 对短输出 rolling 同步收紧到 `<= 2 * HOLD_S`（如 `24s`）再进正式跑。
+
+### 3. 接下来 30–60 分钟明确指令
+1. 完成四项合体 CPU 合同 -> 在 **224** 跑最小依赖闭合短窗（预计 5–8 分钟）；
+2. 短窗只核 4 个硬开关：① 真实 rolling 激活且单次 `<15s`、0 NaN/回退；② `rev9_restore_abandoned` 与 `rev15_restore_deferred` 归零或骤降；③ 防饥饿 drain 正常触发且无死锁；④ `host-compression.jsonl` 体积大降；
+3. 四项一过，**立刻移交 GPT-6.1 Sol max 在 224 上单跑一轮正式 `Full-v2`（14 分钟）**，不要在短窗上做多余调优。
+
+### 4. 放行/收官红线（保持不变）
+- 224 正式 `Full-v2` 跑完后：`Makespan < 823.8s`（`> 145.67 tok/s`）、TTFT P95 `< 53.17s`、JCT P95 `< 76.56s`、TTFT P50 `< 5.3s`、`mandatory_private_admit_or_bind_events > 0`、`0` retractions、`0` debt lost -> 直接封板出最终四臂 PDF。
