@@ -1,0 +1,8 @@
+{
+  "phase": "complete_local_qc",
+  "local_qc_returncode": 0,
+  "qc": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v3-formal/analysis/LOCAL_QC.json",
+  "summary_returncode": 0,
+  "automatic_GPU_retry": false,
+  "epoch": 1796410424.4466822
+}

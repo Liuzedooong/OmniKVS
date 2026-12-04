@@ -1,0 +1,70 @@
+{
+  "schema": "omnikvs_full_v3_formal_local_qc_v1",
+  "archive_sha256": "d6673049ea926ea70a9c7d5a0492335142ad02a9d24b4cf1f0e87493266c5074",
+  "whole_archive_and_payloads_verified": true,
+  "all_220_SSE_and_clock_and_dependency_records_verified": true,
+  "eight_fresh_physical_drains": true,
+  "all_eight_rank_exits_observed": true,
+  "holder_restored": true,
+  "fixed_physical_profile_verified": true,
+  "retractions": 0,
+  "debt_lost_exact": null,
+  "fallback_exact": null,
+  "private_admit_exact": 48,
+  "private_bind_exact": 48,
+  "log_counter_problems": [],
+  "policy_environment_comparison": {
+    "OSDI_ROLLING_MAX_EXTRA_S": {
+      "expected": "6.0",
+      "actual": "6.0",
+      "equal": true
+    },
+    "OSDI_ROLLING_MAX_OUTPUT_TOKENS": {
+      "expected": "256",
+      "actual": "256",
+      "equal": true
+    }
+  },
+  "source_archive_sha256": "82e8bfad4cb402071326ff09b8b456b85b12528e18045bf296d63ea49abac611",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V08_FULL_V3_MANIFEST.json",
+  "baseline_rows_reused_without_GPU": true,
+  "scientific_goals": {
+    "throughput_above_locked_strong": false,
+    "ttft_p95_below_locked_strong": false,
+    "jct_p95_below_locked_strong": false,
+    "ttft_p50_below_5p3": true,
+    "jct_p50_below_15": true
+  },
+  "public_entrypoint_purpose": "development",
+  "old_formal_qualification_pass_invented": false,
+  "original_development_result": {
+    "requests": 220,
+    "output_tokens": 120009,
+    "ttft_mean_s": 28.01008127305909,
+    "ttft_p50_s": 4.9963901884999995,
+    "ttft_p95_s": 100.2406038475,
+    "queue_mean_s": 26.10505472782322,
+    "queue_samples": 220,
+    "cache_tokens": {
+      "device": 3427840,
+      "host": 2474240,
+      "storage": 901632
+    },
+    "ssd_fraction_of_adopted_cache_tokens": 0.13252060051924597,
+    "retractions": 0,
+    "all_sse_verified": true,
+    "all_rank_fresh_physical_drain": true,
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "formal_qualification_performed": false,
+    "quantile_definition": "linear interpolation over ordered samples"
+  },
+  "measurement_boundaries": [
+    "Mechanism counter totals missing a complete source summary remain unknown.",
+    "Purpose=development is an inherited harness field, not a formal qualification pass.",
+    "Client SSE packet gaps are not per-token GPU timings.",
+    "All first-use compiler costs remain included; no compilation-time subtraction.",
+    "Desired ordering is a goal; one actual run is retained regardless of ordering."
+  ],
+  "ACK_pass": true,
+  "complete_QC_saved_locally_and_published_separately_after_lightweight_results": true
+}

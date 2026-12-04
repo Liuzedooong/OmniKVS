@@ -1,0 +1,78 @@
+{
+  "REQUEST.json": {
+    "bytes": 854,
+    "sha256": "14eb71cb6a3064aea25395b1eb6ed6ccdf9f47641182a204f4b30ee395858f27"
+  },
+  "summary_metrics.csv": {
+    "bytes": 1028,
+    "sha256": "d761032769085d10c0a8f054edb65b369bbc2e5cfab1a710a5412339f538b807"
+  },
+  "README_\u4e2d\u6587.md": {
+    "bytes": 839,
+    "sha256": "68399a61e6224dcbc8c03beb4a5dd615a7407e6e51b70179f295342361fabaf8"
+  },
+  "OWNERSHIP_HANDOFF.json": {
+    "bytes": 1239,
+    "sha256": "861ad03f536e267f9844014e7ae2f5abb977921fd267e7999a19ac13c7df6e10"
+  },
+  "MECHANISM_VALIDATION.json": {
+    "bytes": 37770,
+    "sha256": "4a7e07bf7a882050da5ffa4581c03bd64e79da18ec7bc46023b9ce2e1970313c"
+  },
+  "CPU_CONTRACT_224.json": {
+    "bytes": 5976,
+    "sha256": "3a790f32a8d2b393ae5a3faf58cfab1348bff0a64f99a932ff4f1a16f0fdc4ab"
+  },
+  "local_data_index.json": {
+    "bytes": 1418285,
+    "sha256": "504cf3081557d20f0a6d3e24d3edc404405cd6e3379bea6a3cc78c2a9eb6a235"
+  },
+  "per_request_metrics.csv": {
+    "bytes": 130782,
+    "sha256": "d0f09f1a8fcd0768290e7be398c88040d86665110ee81a911b8125d4c7e08454"
+  },
+  "DELIVERY_RESULT.json": {
+    "bytes": 32536,
+    "sha256": "be88ae4deb591a6498f57dad9903e410aad321d0826289cb78086c2eb58b5b78"
+  },
+  "RANK_EXIT_OBSERVATION.json": {
+    "bytes": 1123,
+    "sha256": "f2236a0677a04e3017b4410f0ad564095fe2b4825a5ec60c8c3fc38e99ce9a25"
+  },
+  "actual_configurations_full.json": {
+    "bytes": 1984554,
+    "sha256": "62268e62af52a18371d03f563cf2d516ff25f8857889d36e6aed9f3c02d3193f"
+  },
+  "REMOTE_PROCESS.json": {
+    "bytes": 1137,
+    "sha256": "c72fa824385cd5def416559e8550e0c6a9cce7f124e8e462ab343f22d3464801"
+  },
+  ".gitattributes": {
+    "bytes": 67,
+    "sha256": "0843292c3faa2c9d8f480996a8872ea4ae1c81b6620d659e5e7ff7e0a1899539"
+  },
+  "node224-plan.json": {
+    "bytes": 1175,
+    "sha256": "fb6e14043082ee37df9f51ff52aef7e5def21fd747897852f34d789ad4b4eaec"
+  },
+  "RUN_STATUS.json": {
+    "bytes": 283,
+    "sha256": "37ade259ddb69b046aabfd0ae5d714c9f001de91c945104e6420c625bbc00a76"
+  },
+  "branch_join_metrics.csv": {
+    "bytes": 1164,
+    "sha256": "d6df881cc5d3a4a6b56e7cd7d111121c2e74d187d72517c8d5134230cf1be0fd"
+  },
+  "LOCAL_QC_COMPACT.json": {
+    "bytes": 2699,
+    "sha256": "be6ce2b9b4ebb25ab720ce6c2bf1a79383fcd59ca4cac637435743b2282919cc"
+  },
+  "READY.json": {
+    "bytes": 3001,
+    "sha256": "4157b2d430d1c492bb6b19e1a250d6ad817af60a4956e31402eba90fafeb40e8"
+  },
+  "full-job.json": {
+    "bytes": 2225,
+    "sha256": "5d0743fe389e306f2749f824ddb23bbc6c1b2740f291e6a62a7c1d5aca5fc541"
+  }
+}

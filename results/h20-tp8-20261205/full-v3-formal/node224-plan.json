@@ -1,0 +1,24 @@
+{
+  "node": "224",
+  "root": "/home/shared/moccl/omnikvs-h20-20261202",
+  "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v08-full-v3",
+  "run": "h20-20261205-full-v3-final220-v01",
+  "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-full-v3-final220-v01",
+  "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-full-v3-final220-v01",
+  "stages_role": "One Full-v3 formal220; all three baselines reused",
+  "steps": [
+    {
+      "label": "n224-full-v3-final220-v01",
+      "argv": [
+        "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+        "-B",
+        "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-full-v3-final220-v01/formal_arm224.py",
+        "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-full-v3-final220-v01/full-job.json"
+      ],
+      "timeout_s": 14400,
+      "archive_lane": "full-replay",
+      "archive_snapshot": "full-v3-final220-v01"
+    }
+  ]
+}
