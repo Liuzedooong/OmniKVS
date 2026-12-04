@@ -104,3 +104,15 @@
 
 ### 验收补充项
 - 除 Round #1 的红线外，新增核验：**`mandatory_private_admit_or_bind_events > 0`（私有 rolling 真实激活且无长输出死亡螺旋，单个 rolling 生命周期均 `< 15s`）**。
+
+## [2026-12-04 15:47 CST] H20-CODEX | Round #1 | Status: RUNNING
+- 最新用户范围：调试和正式全部224，覆盖上文230短窗安排；230本侧不使用。
+- Raw 123.97 / Naive 141.95 / Strong-GG 145.67 tok/s锁定复用，三组不重跑；220/0.55、06426b83及物理预算不改。
+- GPT-6 Astra max作为唯一代码改进与224调试者，四项合为一个Full-v2版本，不逐项开轮次。
+- 已核TP8物理几何：384MiB GG slab、K/V各409600B/frame、PAGE256、70%驻留得到88064 token上限，不硬写90k。
+- 根侧已通知MoE执行侧224新用途；只读确认仅原同SHA显存holder，未启动Full-v2 GPU。
+- 现有实测证据：results/h20-tp8-20261204/final220/four-arm.json；Full-v1私有rolling准入/绑定为0。
+- 下一步：合体代码与必要CPU验证后224单次短窗，核对真实rolling、票据/credit、防饥饿和精简日志；通过后GPT-6.1 Sol max接224单轮正式Full-v2。
+- 保留原版、补丁、失败与v1数据，收益预测不当作实测，不按期望排序筛选结果。
+- 半小时:00/:30仓库同步已启用；同步板单独提交，大日志和LFS独立提交。
+
