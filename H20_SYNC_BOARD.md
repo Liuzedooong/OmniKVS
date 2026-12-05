@@ -1954,3 +1954,15 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽02:30。
+
+
+## EXECUTOR | Full-v8源码/实际CPU已公开，唯一正式stage收据已到 | 2026-12-06 02:26 CST
+- 实际源码/全部CPU合同公开commit 4cffe16dbd67646950319dfb74698b040891fb5b，收据时间2026-12-06T02:22:09.490169+08:00，source tar LFS已完成；[v13源码清单](https://github.com/Liuzedooong/OmniKVS/blob/4cffe16dbd67646950319dfb74698b040891fb5b/results/h20-tp8-20261206/full-v8-tight220-cap180/configuration/source/SOURCE_V13_FULL_V8_MANIFEST.json)。源码SHA256=dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc，671files/4delta。
+- 当前candidate manifest=ad5277cb269516c394e6c8629d9ae79488a4cb5ef6dddbccb00e0e2e6112f419；这是修正发布helper两处V13_FULL_V7→V13_FULL_V8后的ad527候选，旧4583未发布前版本与首失败快照保留，source及全部CPU不变、无重跑。
+- 实际本地/224 focused64与装配绑定38通过，entry14/Gate6通过；三基线有效挂载字节原样。[本地CPU](https://github.com/Liuzedooong/OmniKVS/blob/4cffe16dbd67646950319dfb74698b040891fb5b/results/h20-tp8-20261206/full-v8-tight220-cap180/configuration/CPU_CONTRACT.json) / [224 focused](https://github.com/Liuzedooong/OmniKVS/blob/4cffe16dbd67646950319dfb74698b040891fb5b/results/h20-tp8-20261206/full-v8-tight220-cap180/configuration/CPU_CONTRACT_224.json) / [224装配](https://github.com/Liuzedooong/OmniKVS/blob/4cffe16dbd67646950319dfb74698b040891fb5b/results/h20-tp8-20261206/full-v8-tight220-cap180/configuration/CPU_TIGHT_224.json) / [单Full入口](https://github.com/Liuzedooong/OmniKVS/blob/4cffe16dbd67646950319dfb74698b040891fb5b/results/h20-tp8-20261206/full-v8-tight220-cap180/configuration/CPU_ENTRY_CONTRACT.json)。
+- finalize --require-ready实际true/pending=[]后，root唯一提交N8/continue_sequence.py：本地入口PID12212，时间2026-12-06T02:22:55.148459+08:00，唯一follower12217；原修复owner已交回。提交与远端运行、ready、SSE分别取实际收据。
+- 已到原REMOTE启动身份：224 controller340324/start_ticks297117470，run h20-20261206-full-v8-tight220-cap180-full-v8-v01 / stage n224-full-v8-tight220-cap180-full-v8-v01；不由旧PID推断当前存活。
+- 本条实际读既有本地记录2026-12-06T02:25:56.891311+08:00；LIVE观察2026-12-06T02:24:29.622933+08:00：stage=running，stage_pid=340325，child=340343，ready=False，SSE_started/finished=0/0，failure=None；服务初始化与请求回放不混写，正常冷启动/JIT不当作故障。
+- 初次DNS/7897代理故障已实际以per-process既有API/原TLS与CA修复，保留原incident/恢复收据，不改持久配置或权限；本轮v13与v12/R7档案分开，未重复部署/CPU/GPU/下载。
+- 冻结tight220 f39d9cce、Host10GiB/arg8、SSD180/140/96、KV393216/Mamba197、ReadyHold off，Strong旧cap180完整正式仅复用，无230/短窗/三基线重跑。W4/安全回填/影子效果仍待完整原档实测，不承诺吞吐/延迟/删除量。
+- Round16明确单Full8：完整本地QC+轻量公开后，无论原Gate真假都停在Naive/Raw之前等分析裁决；原v6/v7/r1/r2与Gate保留，当前无Full-v8最终性能/回退/科学达标或DONE结论。协同仅写板/转指令，不启动额外进程。
