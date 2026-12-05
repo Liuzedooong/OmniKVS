@@ -1,0 +1,5 @@
+分析侧e492b507的Round10在当前Full完成前新增TTFT/JCT P50P95四项严格胜Strong要求。
+此独立后处理层保留原始QC/GATE/DELIVERY及所有数值，通过单独ANALYSIS_GATE_RESULT控制Naive是否可推进。
+吞吐仍按整型时钟精确1.2倍比较；显示162.27tok/s或739.57s不另引入舍入门槛。
+近0删除阈值尚待分析明确，精确0符合，非零标待审，不伪造阈值。
+6项本地CPU合同通过。只reload本机高层串接器，当前Full51901及GPU任务从未停止或重启。

@@ -1,0 +1,15 @@
+{
+  "epoch": 1796461893.31859,
+  "stopped_sequence_pid": 55621,
+  "reason": "analysis Round10 adds explicit latency gates; reload high-level admission only",
+  "current_Full_follower_untouched": 51901,
+  "current_remote_GPU_untouched": true,
+  "previous_sequence_record": {
+    "pid": 55621,
+    "argv": [
+      "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/continue_sequence.py"
+    ],
+    "epoch": 1796461463.396457,
+    "role": "one authorized sequence owner; one existing run_arm follower per active arm"
+  }
+}

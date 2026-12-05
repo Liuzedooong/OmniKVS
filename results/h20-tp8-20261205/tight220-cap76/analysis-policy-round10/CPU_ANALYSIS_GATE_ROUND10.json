@@ -1,0 +1,37 @@
+{
+  "schema": "analysis_gate_round10_CPU_v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "original_pass_plus_all_strict_latency_and_exact_zero_passes_without_mutating_inputs",
+      "passed": true
+    },
+    {
+      "name": "each_of_four_latency_equalities_is_rejected_strictly",
+      "passed": true
+    },
+    {
+      "name": "original_failure_never_overridden_and_nonFull_has_no_new_conditions",
+      "passed": true
+    },
+    {
+      "name": "peak_comparison_uses_exact76GiB_bytes_without_relaxing_base",
+      "passed": true
+    },
+    {
+      "name": "throughput_boundary_uses_integer_ratio_not_rounded739_57s",
+      "passed": true
+    },
+    {
+      "name": "nonzero_is_review_not_original80percent_equivalence_and_explicit_threshold_can_resolve",
+      "passed": true
+    }
+  ],
+  "checks_total": 6,
+  "actual_Full_result_generated": false,
+  "GPU_runs": 0,
+  "full_QC_runs": 0,
+  "source_commit": "e492b5070af12097ae57c546e305625f248924d3",
+  "module_sha256": "b8ab06473d9412f4bbca9c51714f2ba9cbcd19417cf720752346b247e208bf82",
+  "policy_sha256": "70ef7f9825e64920e9a381cad7ebd41fc7e76377c291fece7ef02eaafda2db24"
+}

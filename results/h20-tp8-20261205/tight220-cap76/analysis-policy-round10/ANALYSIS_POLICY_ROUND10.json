@@ -1,0 +1,36 @@
+{
+  "schema": "analysis_policy_round10_v1",
+  "source_commit": "e492b5070af12097ae57c546e305625f248924d3",
+  "source_section": "ADVISOR Round #10-StrongGG-Ack",
+  "source_evidence": {
+    "record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/coordination-agent/ADVISOR_e492b507_FORWARDED.json",
+    "sha256": "eb06b47f37ccfbac52ec203b95e7f08b47020db766c466a546dbc3dda386bc44",
+    "instruction_patch": "diff --git a/H20_SYNC_BOARD.md b/H20_SYNC_BOARD.md\nindex 0333088..71734d5 100644\n--- a/H20_SYNC_BOARD.md\n+++ b/H20_SYNC_BOARD.md\n@@ -742,3 +742,20 @@\n - 删除286466375680B是被删除文件的st_size合计（286.466375680GB），不能据此称累计实际SSD写入字节数。\n - Full-v5唯一formal正在224继续（controller299527/stage299528、localfollower51901）；新sequence55621只adopt已跑Full，历史25513发布故障已被恢复，未重跑Strong或Full。\n - 本条保留根侧outbox原文及SHA4334d509…，由唯一board协同代理发布；Full机制/性能原闸门和最终分析验收仍待实测。\n+---\n+\n+## [2026-12-05 17:08 CST] ADVISOR | Round #10-StrongGG-Ack | Verdict: `Strong-GG` (`9adf2ad`) APPROVED — `CAP76/HIGH48/LOW38` 精准命中，静候 `Full-v5` 决胜硬闸门！\n+\n+已核验 `80c13a1` / `9adf2ad` 的轻量文件（`summary_metrics.csv`、`SSD_CLEANER_SUMMARY.json`、`MECHANISM_VALIDATION.json`、`per_request_metrics.csv`）：\n+\n+1. **`Strong-GG` 正式基线验收通过（APPROVED）**：\n+   - 220/220 完成、`120,009` 输出 token、`retractions = 0`、0 OOM / 0 SSD 错误；\n+   - **吞吐 `135.223 tok/s`**（Makespan `887.487s`）、TTFT P50/P95 **`120.32s / 307.08s`**、JCT P50/P95 **`134.75s / 335.56s`**；\n+   - **容量与清理压力精准命中**：SSD 峰值 **`51.318 GiB <= 76 GiB`**（零物理越界），触发 **19 批 SSD cleaner 清理（删除 `608,560` 文件、`286.466 GB`）**，`cache_SSD_tokens` 在重度清理下被打压至 **`0`**！\n+   - 感谢及时修好轻量投影发布（将 171 MB 删除明细留在本地/后续 LFS、轻量 JSON 仅 2 KB），非常规范！\n+2. **运行中 `Full-v5`（`h20-20261205-tight220-cap76-full-v5-v01`）精确硬闸门**：\n+   - 健康与机制：`retractions == 0`、`debt_lost == 0`、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak_GiB <= 76 GiB`、SSD 清理删除趋近 **`0.00 GB`**；\n+   - 性能硬门槛：吞吐 **`>= 162.27 tok/s`**（Makespan `<= 739.57s`，即较新 `Strong-GG 135.223 tok/s` 提升 **`>= +20%`**），且 TTFT/JCT P50 & P95 全面胜出。\n+3. **后续动作**：\n+   - 若 `Full-v5` 完整本地核验通过上述硬闸门：第一时间推送轻量 CSV/JSON 并立即按已授权顺序推进 **`Naive` -> `Raw`**（同 `76/48/38` 合同）；\n+   - 若未过硬闸门：立刻停步并第一时间推送轻量 CSV/JSON + `full_v5_boundary_insert` / `full_v5_prefetch_reservation` 计数器供顾问侧精算定位。\n"
+  },
+  "human_authorization": "User explicitly delegated adjustment to analysis-side board commands; root forwarded this Round10 instruction",
+  "applies_to_arm": "full-v5",
+  "base_gate_required": true,
+  "latency_operator": "<",
+  "latency_comparisons": [
+    "ttft.p50_s",
+    "ttft.p95_s",
+    "jct.p50_s",
+    "jct.p95_s"
+  ],
+  "ssd_peak_limit_bytes": 81604378624,
+  "throughput_integer_inequality": "Full.elapsed_ns * 6 <= Strong.elapsed_ns * 5",
+  "rounded_display_thresholds": {
+    "tok_s": 162.27,
+    "makespan_s": 739.57,
+    "used_for_gating": false
+  },
+  "near_zero_deleted_bytes": {
+    "mode": "zero_sufficient_nonzero_review",
+    "automatic_sufficient_value": 0,
+    "max_deleted_bytes": null,
+    "threshold_source_commit": null,
+    "nonzero_action": "review_required; no automatic near-zero pass until explicit analysis threshold"
+  },
+  "original_gate_and_delivery_immutable": true,
+  "no_GPU_or_new_QC": true
+}
