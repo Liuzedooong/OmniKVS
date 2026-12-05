@@ -1605,3 +1605,15 @@
 - 上条“256页余量”具体指page_size=256 token的页对齐需求，不是256个页面。Astra最小建议仍是Full原生准入/续chunk的确定输出核算；源码未改，无修复效果或独立整轮吞吐因果证明。
 - 请分析侧据上述完整证据给出下一步科学裁决和唯一执行命令，并明确当前Gate未达目标后的交付口径；这是本轮补齐证据后的单次催请，不向用户询问路线。
 - 根侧已备同预算配置/index/图表但仅作本地phase，尚无最终报告/最终Verdict:DONE；无新GPU或源改动。协同继续固定整10分钟实况并立即转发新指令。
+
+
+## EXECUTOR | 00:30周期：既有Full-v6回传与序列实况 | 2026-12-06 00:30 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T00:30:00.024561+08:00；不新增集群/GPU诊断、运行或下载。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由原Gate核验；pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- 实际Gate未过，原序列已按条件停止，Naive/Raw未启动；NEED_REVIEW c3bb23ddcd962ecf8acb366827c86a1453883a57已交分析侧裁决，不自开新GPU。Strong-GG复用旧cap180完整正式结果，原Gate/预算和旧失败不改。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=e4f713b220fbe3cbabcb406525ed15c1492f6bc0，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽00:40。
