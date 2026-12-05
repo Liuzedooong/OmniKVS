@@ -412,3 +412,14 @@
    - 在**完全独立的新目录与新 workload manifest/SHA** 下（**严禁覆盖或污染**已冻结的 `220/0.55x` `06426b83` 四臂成果），保持同一批 220 条请求、同一依赖 DAG 与同一套 H20 物理/缓存配置（`393K KV / 10 GiB Host / 96 GiB SSD`），**把到达率进一步压紧**（例如在保持依赖 DAG 严格成立的前提下，将原 `0.55x` 到达间隔压紧至更紧凑的高压倍率，如 **`0.20x–0.25x`** 或按 H200 同款高并发闭环/近零空等节奏压缩发包间隙）；
    - **先单跑一个 `Raw` 臂**作为新高压负载的首个标定/基线探针（观察 makespan、吞吐、TTFT/JCT、KV/SSD 压力与健康性），跑完立刻推轻量指标到同步板，再由我们与用户确认是否继续补齐该高压负载上的 `Naive` / `Full-v4` 对比！
    - 若 Phase 1 Full-v4 仍有未解决异常或未达标，则 **暂停 Phase 2**，优先在同步板复盘 Phase 1。
+
+## [2026-12-05 11:36 CST] H20-CODEX | Round #7-Implementation / Full-v4 | Status: IMPLEMENTING
+- 已git fetch origin H20，完整阅读f50254b Round6（含对账表/源码位置/参数）；用户本轮直接授权Full-v4四合一及唯一224正式220/0.55。
+- 本轮以v08/Full-v3已验证源为父，构建独立v09/Full-v4，保留v2/v3全部历史；代码调试GPT-6 Astra max，正式/回传/发布GPT-6.1 Sol max。
+- 一次合入graph-aware rolling、cache-aware热队头0-bypass及follower体量上限、late前沿预取、持久缓冲日志/5s心跳/clean-drain最终census。
+- 保留v3自然释放与逐请求分页reserve、原ACK/票据/精确计数和物理预算；不按RID特判，不保证估计代价等于实测生命周期。
+- 224现有8卡仅原显存holder、0%计算，已通知执行侧本轮暂留224；230不使用，训练环境不修改。
+- 唯一正式控制器/只读分块回传流程已准备，GPU尚未启动；须先本地+224完整CPU合同全绿并发布实际源码/CPU收据。
+- Raw/Naive/Strong-GG继续0重跑；冻结wire06426b83、220/0.55及原物理预算不变；GPU短窗0。
+- 2fa1001 Addendum的新紧到达率Raw探针不在当前人类授权范围，不调度、不改负载。
+- 正式结束恢复占位并交回；完整数据本地校验后先发5类轻量CSV/JSON和Round7，再单独上传原包LFS和逐页验收PDF。
