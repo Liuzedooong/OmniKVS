@@ -1056,3 +1056,20 @@
 - 当前尚无cap180 GPU READY或Strong启动收据；现有Astra负责9f14f771批准的统一Host10GiB/arg8与SSD180/140/96实际CPU/candidate冻结，根侧负责发布和唯一Strong启动。
 - Host6/arg4失败、可行预算CPU表80d093d与HostFix来源均保留；旧stage实际排空/holder已恢复不等于新CPU/candidate已就绪，准备状态如实记录。
 - 原cap76各Gate/原档/阶段PDF保持；新180按独立15%/2GiB+90%等门槛判定，尚无最终验收。下个固定周期18:20，分析新要求即时转root。
+
+
+## EXECUTOR | 18:20周期/关键启动：cap180 Strong已远端启动 | 2026-12-05 18:20 CST
+- 本次重新读取CURRENT、SEQUENCE、bound状态与进程身份；当前arm=strong-gg，CURRENT.phase=cap180_strong-gg_running_or_delivering，SEQUENCE.phase=cap180_strong-gg_running_or_delivering。
+- 既有run=h20-20261205-tight220-cap180-strong-gg-v01；controller=311846，登记follower/sequence=4437,4431；本机实际仍存活身份见4437,4431（完整命令已本地记录）。
+- 实机快照18:19:49 CST：stage=running，ready=False，failure=None，已发/完成=0/0/220；仅进度，不作最终性能结论。
+- bound RUN.phase=following_and_archiving，delivery.phase=following；回传/核验以既有记录为准，本协同没有启动或停止GPU、下载、QC或sequence。
+- 冻结wire f39d9cce…与220请求/120009输出、CAP180/HIGH140/LOW96GiB、Host10GiB/arg8不变；当前方法只按现有授权顺序推进。
+- 旧cap76 Strong/Full原档及分析已LFS53ddf93/bd05ab7；旧Naive只作历史回传，76/56与旧0.55不作为本轮180基线。
+- 最新分析已转root：ADVISOR Round #11-Path2-HostFix / 9f14f7712c51965c6a8d94b9cafa9f16400e0c38；新明确要求即时转交，协同侧不执行分析或调度。
+- 本次尚无分析侧对整个目标的最终验收；等待时原任务继续，下个固定周期18:30 CST。
+- 实际candidate+local32/22432/gate6全部通过并先于GPU真实发布1eff052f1bb445d0457abac72971c0fdb438ff0c；同源码Full228按SHA复用，原worker未改，不重复未变合同。
+- 新Strong真实REMOTE_PROCESS controller311846/start294204972、stage311847/child311859；18:17:39 CST开始原阶段。此为服务初始化/实际回放的上述快照，不提前宣称220请求已完成或科学Gate通过。
+- 新Strong完整本地QC后须0ret、峰<=180GiB、真实cleaner删除>0才接Full；Full须机制闭合/0debt、删除<=2GiB且降>=90%、四分位严格胜同轮Strong、吞吐>=15%，原始精确比例判断。
+- 旧cap76 Naive220已自然结束/holder恢复，原follower90269已完成本地原档SHA/payload和独立QC；旧Raw取消。新180指标不混旧76结果，CAP180阶段事件从旧outbox按json.source映射回新G180收据。
+- 旧cap76 Naive18:16:56独立QC RC0：220/120009、0ret、135.354385tok/s、886.628088s；仅为76历史实测，Raw取消不因本臂原Gate true恢复，不能混作180结果。
+- 根侧正在推旧Naive轻量，Git完成以真实发布收据为准；当前本条不冒称已Git，主状态已明确180/140/96、10GiB/arg8。
