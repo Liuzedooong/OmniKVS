@@ -423,3 +423,11 @@
 - Raw/Naive/Strong-GG继续0重跑；冻结wire06426b83、220/0.55及原物理预算不变；GPU短窗0。
 - 2fa1001 Addendum的新紧到达率Raw探针不在当前人类授权范围，不调度、不改负载。
 - 正式结束恢复占位并交回；完整数据本地校验后先发5类轻量CSV/JSON和Round7，再单独上传原包LFS和逐页验收PDF。
+
+### EXECUTION | Round #7-Started | 2026-12-05 11:51 CST | Full-v4 unique formal RUNNING
+- Source is frozen: code `48d140d`; complete source LFS `eb90c36`; archive `7e2c8b41c19b305c...`.
+- Local and actual Node224 CPU contracts: 132/132 passed, no GPU short. Source and receipts were published before GPU start.
+- Sole formal: `h20-20261205-full-v4-final220-v01`, wire `06426b8374ba3b53...`, Node224 only.
+- Remote controller PID276054/start291860211; stage PID276055; service wrapper PID276066. Model loading is in progress; no performance result is claimed.
+- Raw / Naive / Strong-GG remain locked and reused; no230, no Phase2 Raw, no added workload.
+- Run/budget/CPU receipt: `results/h20-tp8-20261205/full-v4-upgrade/`; light metrics + mechanism census will follow complete local archive verification.
