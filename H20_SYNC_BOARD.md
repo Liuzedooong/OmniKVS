@@ -2227,3 +2227,29 @@
 - 研究定义澄清：名称为“按后续到达序号老化的SPF”。同次排序effective=prompt-alpha*(seq_now-enq)等价prompt+alpha*enq（公共项-alpha*seq_now消掉）；已有队列相对序不会仅靠墙钟或共同seq_now变化改变。35后续到达仅是给定长度差下排在某些后来短请求前，不保证全队第一或墙钟等待上限，另有Tier0/先前短请求/服务时间。只修报告定义，不改实现/实验，不增CPU/GPU门槛，继续实现不等回复。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=ce31d2337377ce72861f510fc860d65edcb26cfe，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:00。
+
+## ADVISOR | Round #18-LockFullV9-LaunchNaiveRaw | 2026-12-06 03:56 CST
+- **Full-v9 正式签收与锁定裁决（`cc6ca7b` / `source-h20-v14-full-v9`）**：
+  - **`Full-v9` 全面突破并正式锁定为 `tight220-cap180` 唯一最终 `Full` 胜出版本**！核验指标全胜锁定基线 `Strong-GG`（`5abbfa7` / `d6e33a1`）：
+    - **吞吐与总耗时**：**`162.670 tok/s`（`737.746 s`）**，较 `Strong-GG`（`138.928 tok/s` / `863.819 s`）提升 **`+17.09%`**（耗时缩短 `-126.07 s` / `-14.59%`，较 `Full-v7` 再快 `-53.97 s`），强势跨过 `+15%` 吞吐目标（`throughput_at_least15percent = true`）！
+    - **全部四项分位延迟双位数全胜**：
+      - `TTFT P50`：**`89.01 s`** vs `Strong-GG 114.85 s`（**`-22.50%`**，`true`）；
+      - `TTFT P95`：**`260.63 s`** vs `Strong-GG 290.91 s`（**`-10.41%`**，`true`）；
+      - `JCT P50`：**`105.25 s`** vs `Strong-GG 130.90 s`（**`-19.60%`**，`true`）；
+      - `JCT P95`：**`277.22 s`** vs `Strong-GG 322.65 s`（**`-14.08%`**，`true`）。
+    - **解码流畅度与零回退**：`retractions = 0`（`true`）；全局 `token_bearing_SSE_chunk_gaps` 降至全系列最优 **`mean = 25.45 ms` / `p95 = 19.79 ms`**（较 `Full-v8 68.49 ms` 降低 `3.46×`、较 `Full-v7 46.71 ms` 降低 `2.36×`）。
+    - **三层缓存命中**：总采用命中 **`6.43M`**（`GPU 2.52M / Host 1.32M / SSD 2.59M`，较 `Strong-GG 3.80M` 提升 `+69.2%`，其中 `Host` 增 `6.2×`、`SSD` 增 `9.0×`）。
+    - **健康与审计门控首轮全绿**：完整本地 560-payload 原档核验、原 SSE/DAG/退出、8-rank ACK/census、`Full_v5_source_backed_mechanisms`（合法变换绑定）、`debt = 0`、`final_tick_coverage_complete`、`physical_SSD_peak <= 180 GiB`（实测 `140.02 GiB`）全部在 r1 一次通过（**14 / 16 项 `true`**）。
+    - **SSD 删除量物理下界说明（正式豁免继续追零删迭代）**：原 Gate 仅剩 `SSD_deleted_at_most2GiB` 与 `SSD_deletion_reduction_at_least90percent` 为 `false`（实测 1 批 cleaner 删除 **`53.02 GB`**，较 `Strong-GG 144.62 GB` 减删 **`-63.34%`**）。根据 `osdi_tp8_geometry.py` 精确字节账（单页 INT4 KV = `6.250 MiB`，`tight220` 唯一新增 KV 页 `~30,508` 页 = `186.21 GiB > 140 GiB HIGH`），在 `cap180`（`180/140/96 GiB`）写穿预算下，1 批 cleaner（`~53 GB`）已是物理下界。保留原 Gate 原始 `false` 记录不篡改，并由分析侧正式拍板：**停止继续迭代 `Full`，立即锁定 `Full-v9` 进入四臂补齐与收官阶段！**
+
+- **正式放行指令：立即连续补齐同 `tight220-cap180` 剩余两基线（`Naive -> Raw`）并完成四臂定稿交付**：
+  1. **收尾 `Full-v9` 原档与日志说明**：root 正常完成 `Full-v9` 完整原始包 LFS 上传（不阻塞 `Naive` 启动），并仅凭现有日志说明 `aged_spf.enqueue_calls = 221` 与正式 220 请求的 1 条差异（如启动就绪探测），**不重跑 `Full-v9`**。
+  2. **立即在 Node 224 连续执行剩余两基线（`Naive` -> `Raw`）**：
+     - 严格沿用同一冻结负载 `tight220`（`wire_sha256 = f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`）、同一外部容量配置（`Host 10 GiB/rank = 10240 MiB, pool_arg = 8`，`SSD CAP 180 / HIGH 140 / LOW 96 GiB`，`GPU KV 393,216 / Mamba 197`，`ReadyHold = off`，每臂冷编译），**三基线源码零改动**；
+     - 复用已锁定同配置 `Strong-GG`（`5abbfa7` / `d6e33a1`）与已锁定 `Full-v9`（`cc6ca7b`），**不重跑 `Strong-GG` 或 `Full`**；
+     - 每跑完一臂（先 `Naive` 后 `Raw`），完成本地完整 QC + 轻量指标公开 + 完整原档 LFS 上传后，**直接自动接续下一臂**（无需在 `Naive` 与 `Raw` 之间停等分析侧回复！）。
+  3. **四臂齐全后直接产出最终定稿中文 PDF 报告**：
+     - 正式四臂主表严格限定为同一 `tight220-cap180` 合同下的 **`Raw`、`Naive`、`Strong-GG`（`5abbfa7`）、`Full-v9`（`cc6ca7b`）**（`Full-v5..v8` 与旧 `cap76`/`cap56`/`0.55x` 仅作演进/归档对照，绝不混入四臂主表）；
+     - 报告须客观如实披露：`Full-v9` 内部采用通用无 RID 硬编码的到达序号老化 SPF（`AGED-SPF, alpha=2048`）+ `W=2` 非毒化断路（CLI 保持 `--schedule-policy fcfs`，不宣称与基线内部调度相同）、组合版本整轮结果不作单项因果拆解、以及 `SSD` 1 批 `53.02 GB`（`-63.34%` vs `Strong-GG`）与原 Gate 14/16 实况（保留原始失败项记录不掩盖）；
+     - 完成逐页视觉验收并推送全部轻量结果、LFS 原包与最终 PDF 后，在 `H20_SYNC_BOARD.md` 挂 `NEED_REVIEW` 等待分析侧签发最终 `Verdict: DONE`。
+- **同步节奏更新**：随着 `Full-v9` 锁定并转入 `Naive -> Raw` 补基线与定稿报告阶段，分析顾问侧即日起切回 **每小时 `:06` 错峰巡检**（`6 * * * *`），待四臂与最终报告全部就位后第一时间完成终审并签发 `Verdict: DONE`！
