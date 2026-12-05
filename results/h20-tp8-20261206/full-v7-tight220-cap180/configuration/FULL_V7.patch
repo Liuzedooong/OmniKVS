@@ -1,0 +1,101 @@
+--- a/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py
++++ b/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py
+@@ -785,7 +785,15 @@
+             else max_running_reqs * self.dllm_block_size
+         )
+ 
++    def _deterministic_output_tokens(self, req: Req) -> int:
++        """Fixed-length output owns its full remaining demand, in allocator pages."""
++        return self.ceil_paged_tokens(
++            max(req.sampling_params.max_new_tokens - len(req.output_ids), 0)
++        )
++
+     def _get_running_request_total_token_offset(self, req: Req) -> int:
++        if getattr(req.sampling_params, "ignore_eos", False):
++            return self._deterministic_output_tokens(req)
+         return (
+             min(
+                 (req.sampling_params.max_new_tokens - len(req.output_ids)),
+@@ -1170,9 +1178,19 @@
+         )
+         if _rem_tokens is None:
+             return req
++        deterministic_output = None
++        if getattr(req.sampling_params, "ignore_eos", False):
++            deterministic_output = self._deterministic_output_tokens(req)
++            # The native progress fallback may return a full chunk when the
++            # total budget is exhausted. Fixed outputs must retain their pages.
++            room = (self.rem_total_tokens - deterministic_output
++                    - self.per_req_token_overhead - self._mamba_gap_budget_for_req(req))
++            _rem_tokens = min(_rem_tokens, max(0, int(room // self.page_size) * self.page_size))
+         from tp2_chunk_backpressure import admit
++        # Include a zero extent in the existing TP vote; never park one rank
++        # before its peers negotiate the same continuation extent.
+         new_len = admit(self, req, min(cand_extend_input_len, _rem_tokens))
+-        if new_len is None:
++        if new_len is None or (deterministic_output is not None and new_len <= 0):
+             self._osdi_tp2_chunk_parked = True
+             return req
+         truncated = cand_extend_input_len > new_len
+@@ -1188,9 +1206,11 @@
+             0,
+             req.extend_range.length,
+             (
+-                min(req.sampling_params.max_new_tokens, CLIP_MAX_NEW_TOKENS)
+-                if not truncated
+-                else 0
++                deterministic_output if deterministic_output is not None else (
++                    min(req.sampling_params.max_new_tokens, CLIP_MAX_NEW_TOKENS)
++                    if not truncated
++                    else 0
++                )
+             ),
+             req.retracted_stain,
+             mamba_gap_reserve=self._mamba_gap_budget_for_req(req),
+@@ -1384,6 +1404,12 @@
+             req.prefix_indices
+         )
+         total_tokens = cand_extend_input_len + max_new + self.per_req_token_overhead
++        if getattr(req.sampling_params, "ignore_eos", False):
++            total_tokens = (
++                self.ceil_paged_tokens(cand_extend_input_len)
++                + self._deterministic_output_tokens(req)
++                + self.per_req_token_overhead
++            )
+         # Shared Mamba pool: fold the new mamba state's shared-gap cost into
+         # `total_tokens` so both `rem_total_tokens` gates reflect the joint budget.
+         # Read before `init_load_back` binds `req.mamba_pool_idx` — after that
+@@ -1477,7 +1503,13 @@
+                     # The ordinary gates accepted the request from the live
+                     # fallback point. Recalculate its shape with a fresh
+                     # native joint match after publishing the staged result.
+-                    total_tokens += old_prefix - len(req.prefix_indices)
++                    if getattr(req.sampling_params, "ignore_eos", False):
++                        total_tokens += (
++                            self.ceil_paged_tokens(len(req.full_untruncated_fill_ids) - len(req.prefix_indices))
++                            - self.ceil_paged_tokens(len(req.full_untruncated_fill_ids) - old_prefix)
++                        )
++                    else:
++                        total_tokens += old_prefix - len(req.prefix_indices)
+                     admission = self._select_prefill_admission(
+                         req,
+                         total_tokens=total_tokens,
+@@ -1556,6 +1588,8 @@
+                         max_new_tokens = min(
+                             req.sampling_params.max_new_tokens, CLIP_MAX_NEW_TOKENS
+                         )
++                    if getattr(req.sampling_params, "ignore_eos", False):
++                        max_new_tokens = self._deterministic_output_tokens(req)
+                     admission = _PrefillAdmission(
+                         prefix_len, extend_len, max_new_tokens, is_chunked
+                     )
+@@ -1676,6 +1710,9 @@
+         if (verdict := self._check_prefill_tile_budget(tile_tokens)) is not None:
+             return verdict
+ 
++        if getattr(req.sampling_params, "ignore_eos", False):
++            # A partial prompt does not make its deterministic future output free.
++            max_new_tokens = self._deterministic_output_tokens(req)
+         return _PrefillAdmission(prefix_len, extend_len, max_new_tokens, is_chunked)
+ 
+     def _commit_prefill_admission(

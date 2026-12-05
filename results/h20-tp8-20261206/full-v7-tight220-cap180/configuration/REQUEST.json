@@ -1,0 +1,56 @@
+{
+  "schema": "full_v7_round15_request_v1",
+  "source_commit": "9f0dbfdfeb0b3ae8c4805fd92630090352d74aec",
+  "decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/ANALYSIS_FULL_V7_DECISION.json",
+  "sequence": [
+    "Full-v7 once",
+    "Naive only after Full passes",
+    "Raw only after Naive passes"
+  ],
+  "Strong": "reuse immutable full-v5-tight220-cap180/arms/strong-gg; never rerun",
+  "unchanged": {
+    "wire": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "requests": 220,
+    "output_tokens": 120009,
+    "dependencies": 157,
+    "host_mib_per_rank": 10240,
+    "host_pool_arg": 8,
+    "SSD_GiB": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "native_slots": 393216,
+    "mamba_slots": 197,
+    "compiler": "original fresh cold per lane",
+    "backends": "FA3 + FlashInfer"
+  },
+  "Full_hard_gate": {
+    "throughput": "Full_ns*23 <= 863818672753*20",
+    "deletion": "Full_deleted<=2147483648 and Full_deleted*10<=144620650496",
+    "latency": "TTFT/JCT P50 and P95 all strictly less than locked Strong",
+    "health": "all original archive/SSE/DAG/realPIDexit/ACK/census/debt/finaltick;0retractions;peak<=180GiB"
+  },
+  "parent_source_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+  "source_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "no_GPU_short": true,
+  "no_node230": true,
+  "no_automatic_retry": true,
+  "changes": [
+    "Full ignore_eos deterministic remaining output at coefficient1 with per-request page demand",
+    "Normal radix candidate and continuing chunk page reservations; unchanged existing TP continuation vote"
+  ],
+  "preserved_v6_mechanisms": [
+    "late position>=2",
+    "TP8 noop_epochs",
+    "BoundaryStates",
+    "Host39/65",
+    "rolling/drain/buffered census"
+  ],
+  "ReadyHold_enabled": false,
+  "scientific_limits": [
+    "Advisor throughput/concurrency/zero-retraction/zero-cleaner predictions are not measured results or guarantees.",
+    "1664 remaining outputs and free_native2304 are reconstructed from different nearby observations, not a simultaneous allocator snapshot.",
+    "The exact existing continuation gate remains unchanged; a failed new measurement stops before Naive/Raw and goes back to analysis."
+  ]
+}

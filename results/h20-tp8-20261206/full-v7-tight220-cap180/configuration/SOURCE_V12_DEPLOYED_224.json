@@ -1,0 +1,12 @@
+{
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261206-v12-full-v7",
+  "receipt": "/home/shared/moccl/omnikvs-h20-20261202/SOURCE_H20_20261206_V12_FULL_V7.json",
+  "files_verified": 670,
+  "archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "changed_files": [
+    "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py"
+  ],
+  "parent_source_unchanged": true,
+  "GPU_started": false,
+  "epoch": 1796489682.7455635
+}

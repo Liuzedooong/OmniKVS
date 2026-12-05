@@ -1,0 +1,24 @@
+Full-v7 / v12 本地修复交接（2026-12-06）
+
+唯一源码变更是 Full 有效 overlay 的 schedule_policy.py；source-h20-v11-full-v6 和全部 v6 原档/失败 Gate 未改。670 个源文件中 669 个与 v11 字节一致。历史 resident 模板未作为运行覆盖更新；实际 assemble + backend patch 后的生效文件已逐字验证。
+
+ignore_eos=True：running 剩余输出不再乘 new_token_ratio，也不截到4096，逐请求以 page_size 向上取整；candidate 新增 input 和剩余 output 分别页取整，保留原有每请求页开销。部分 prefill、续 chunk 与 host rematch 继续保留确定输出的页预算。
+
+原生 available_chunk_tokens 在 remaining_total<=0 时会返回完整 chunk。因此续 chunk 依实际 remaining_total 扣除本请求确定输出、原页开销及原 Mamba gap 后限制本轮输入额度；零额度仍进入原生 TP admit 投票，再使用原有一致 park 路径。没有新增 TP 协议或修改 wait_or_retract。ordinary ignore_eos=False 保留原 ratio、clip、candidate 和续 chunk 计算；CPU 直接对照冻结 v11 的实际函数。三基线 v09 的实际装配 runtime 字节一致。
+
+本地 CPU：原 v6 必要40项+新计账实际函数10项=50；输入/预算/装配33；原精确 Gate6；入口9，全通过。新 CPU 使用真实 PrefillAdder 构造、add_one_req、_select/_commit、add_chunked_req 和 vendor PrefillBudget；TP8 验证调用实际既有 admit 和 unanimous，仅集体传输为 CPU 模拟。
+
+六请求 [565,446,222,46,70,315] 剩余输出总1664，ratio0.098、free2304 构成回归测试夹具，不冒充同一 tick 重放。旧 running 预留163.072，新逐请求预留2560。验证拒绝旧超额准入并不证明 GPU 必然零回退、并发无损、吞吐达标或 SSD 低于140GiB。
+
+Full-v7->Naive->Raw 顺序与原精确 Gate 不变；Strong-GG复用cap180完整正式结果。fresh原compiler cache、同wire/Host/SSD/KV/Mamba/后端不变，无230/短窗/性能驱动重跑。未创建 READY、BACKGROUND、REMOTE_PROCESS、SEQUENCE_PROCESS，没有新 owner PID。
+
+根侧独占剩余动作：部署 v12 -> 同脚本224 CPU -> 原源码/本地+224 CPU真实发布 -> finalize_release --require-ready -> 唯一 continue_sequence 后台。不要重新 build_candidate；候选已冻结，远端 CPU 作为发布时的实际收据绑定，不假写远端通过。
+
+命令顺序（均由根侧执行）：
+  work/task38-next/analysis-venv/bin/python -B work/omnikvs-h20-20261204/deploy_full_v12_source.py
+  work/task38-next/analysis-venv/bin/python -B work/omnikvs-h20-20261204/full-v7-tight220-cap180/deploy_tight_cpu.py
+  work/task38-next/analysis-venv/bin/python -B work/omnikvs-h20-20261204/publish_full_v7_release.py
+  work/task38-next/analysis-venv/bin/python -B work/omnikvs-h20-20261204/full-v7-tight220-cap180/finalize_release.py --require-ready
+  唯一后台运行 full-v7-tight220-cap180/continue_sequence.py，由它准备唯一 Full-v7 READY、启动一个 follower，完整回传/QC后按原 Gate 判断。
+
+本次修复侧不运行远端/Git/GPU，不留持续监控进程；确认后由 Sol Max 根侧续跟进。

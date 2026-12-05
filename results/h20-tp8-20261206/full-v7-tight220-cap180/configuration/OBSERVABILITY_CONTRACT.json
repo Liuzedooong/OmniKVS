@@ -1,0 +1,315 @@
+{
+  "schema": "full_v7_observability_contract_v1",
+  "source_archive_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+  "logical_event_reader": {
+    "module": "full_v2_trace_format",
+    "function": "expand_events",
+    "input_kind": "decoded_json_rows",
+    "files": [
+      "host-compression.jsonl"
+    ],
+    "ack_module": "ack_witnesses",
+    "ack_function": "ack_witnesses"
+  },
+  "raw_files": [
+    "host-compression.jsonl",
+    "residency.jsonl",
+    "prefetch-timing.jsonl",
+    "rev16-metrics.jsonl",
+    "rev17-telemetry.jsonl",
+    "rev18-ssd.jsonl",
+    "rev19-scheduler.jsonl",
+    "quiescence.jsonl"
+  ],
+  "summary_sources": [
+    {
+      "glob": "full-v2-summary-*.json",
+      "schema": "full_v2_host_trace_census_v1",
+      "rank_from_ready_pid": true,
+      "pid_field": "pid",
+      "counts_field": "event_counts",
+      "complete_field": "reason",
+      "complete_value": "quiescence_snapshot",
+      "after_monotonic_field": "monotonic_ns",
+      "after_monotonic_reference": "max(outputs[*].ended_mono_ns)",
+      "required_equal_fields": {
+        "write_errors": 0,
+        "compact_phase_records_pending": 0
+      },
+      "require_fresh_physical_drain": true,
+      "verify_counts_against_logical_host_rows": true,
+      "skip_raw_comparison": [
+        "rev15_cpu_job_submitted"
+      ],
+      "covered_events": [
+        "rev15_cpu_job_submitted",
+        "rev15_restore_prepare_queued",
+        "rev9_restore_abandoned",
+        "rev15_restore_deferred",
+        "full_v2_restore_credit_parked",
+        "full_v2_restore_credit_reacquired"
+      ],
+      "absent_key_means_zero": true,
+      "scope": [
+        "rev3_host_compressed_pool",
+        "rev15_observability"
+      ]
+    }
+  ],
+  "groups": {
+    "rolling_admit": [
+      "missing_suffix_admitted"
+    ],
+    "rolling_bind": [
+      "missing_suffix_bound"
+    ],
+    "rolling_release": [
+      "missing_suffix_released"
+    ],
+    "restore_credit_parked": [
+      "full_v2_restore_credit_parked"
+    ],
+    "restore_credit_reacquired": [
+      "full_v2_restore_credit_reacquired"
+    ],
+    "CPU_frame_submission": [
+      "rev15_cpu_job_submitted"
+    ],
+    "cpu_prepare": [
+      "rev15_restore_prepare_queued"
+    ],
+    "abandoned": [
+      "rev9_restore_abandoned"
+    ],
+    "head_drain": [
+      "full_v2_drain_for_head"
+    ],
+    "backfill_admitted": [
+      "full_v2_backfill_counted"
+    ]
+  },
+  "raw_only_exact_full_file_events": {
+    "residency.jsonl": [
+      "missing_suffix_admitted",
+      "missing_suffix_bound",
+      "missing_suffix_released"
+    ],
+    "prefetch-timing.jsonl": [
+      "full_v2_drain_for_head",
+      "full_v2_backfill_counted",
+      "full_v5_prefetch_reservation",
+      "full_v5_deferred_native_progress",
+      "timing_window_skip",
+      "timing_candidate_outcome",
+      "timing_noop_rearmed"
+    ]
+  },
+  "lifecycle_time_fields": {
+    "host-compression.jsonl": "time_unix",
+    "residency.jsonl": "wall_ns",
+    "prefetch-timing.jsonl": "actual event timestamp (retain raw)"
+  },
+  "limits": [
+    "Do not add inclusive source counters to raw rows.",
+    "Census applies only to the two named Host writers, not residency/prefetch.",
+    "Completeness requires current ready PID, snapshot after final response, zero write errors/pending compact phases, actual drain and raw-vs-census comparison.",
+    "final_exit=false is expected under normal SIGTERM; do not call a stale snapshot complete merely because its reason matches.",
+    "Absent key can mean zero only for the explicitly named covered Host events after completeness checks; unrelated absent events remain unknown.",
+    "Raw full-file rolling/head counts are observed records; untriggered paths are disclosed.",
+    "The separate timing tick census covers only its two listed diagnostics. Missing final census does not mean zero ticks; do not extend Host ACK/census coverage to timing or vice versa.",
+    "Graph eligibility uses admission-time unfinished running_bs+1 only; it does not prove later native arrivals cannot grow the batch beyond captured sizes. Retain actual mixed-step batch and graph evidence.",
+    "Full-v5 boundary probe counters are not physical state copies or SSD saved bytes. A missing activation/mechanism record is unknown, never zero. Original eight-rank ACK, Host census, timing final census and physical drain remain mandatory under the root run contract."
+  ],
+  "prefetch_tick_coalescing": {
+    "events": [
+      "timing_adder_break",
+      "timing_head_bypass_opportunity"
+    ],
+    "only_ignored_state_field": "scan",
+    "comparison": "per source PID/event/RID/attempt/enqueue epoch, exact remaining fields; new head or any nonfiltered event flushes the previous run",
+    "repeat_event": "timing_tick_repeats",
+    "repeat_count_field": "suppressed_count",
+    "repeat_state_field": "repeated_state",
+    "census_event": "timing_tick_census",
+    "heartbeat_s": 5.0,
+    "counts_formula": "raw event rows + sum(timing_tick_repeats.suppressed_count for source_event); never add inclusive observed_counts again",
+    "census_fields": [
+      "observed_counts",
+      "raw_written_counts",
+      "suppressed_counts",
+      "reported_suppressed_counts",
+      "pending_suppressed",
+      "write_errors",
+      "coverage_through_monotonic_ns",
+      "trace_sequence",
+      "last_event_monotonic_ns",
+      "buffer_commit",
+      "complete",
+      "reason"
+    ],
+    "complete_requires": "For each current ready PID, the latest census is complete=true/reason=shutdown, no later activity_resumed/incomplete census or event sequence, zero write_errors/pending_suppressed, observed=raw_written+suppressed, suppressed=reported_suppressed; raw+repeat rows match counters; coverage_through >= last_event and final physical-drain row is fresh after all outputs. Use max trace_sequence and event timestamps to reject stale final coverage.",
+    "raw_preserved": [
+      "all state changes other than scan tick number",
+      "all errors",
+      "full_v2_drain_for_head",
+      "full_v2_backfill_counted",
+      "timing_backfill_admitted"
+    ],
+    "missing_is_zero": false,
+    "buffered_bytes": 131072,
+    "reopen_event": "timing_tick_census",
+    "reopen_fields": {
+      "complete": false,
+      "reason": "activity_resumed"
+    },
+    "reopen_behavior": "Any subsequent actual trace call first flushes an incomplete census to the same path, before the later event can be buffered or coalesced.",
+    "final_hooks": [
+      "rev15_observability.emit_snapshot after original snapshot and existing evidence.drain_ok with no waiting/chunked/unfinished running,last,cur batch",
+      "run_scheduler_process graceful shutdown after release_host_resources",
+      "atexit remains supplementary"
+    ],
+    "final_reason": "shutdown",
+    "final_buffer_commit": "flush+fsync+close",
+    "clean_drain_row_field": "full_v4_timing_clean_drain"
+  },
+  "full_v4_buffering": {
+    "module": "full_v4_trace_io",
+    "scope": "Full overlay only",
+    "bytes": 131072,
+    "key": "current PID and path",
+    "raw_events_preserved": true,
+    "files": [
+      "prefetch-timing.jsonl",
+      "host-compression.jsonl",
+      "native-affine.jsonl"
+    ],
+    "Host_ACK_census_schema_unchanged": true,
+    "Host_census": "Existing full-v2-summary current-PID after-output physical-drain rule remains. Host buffer is flushed before summary creation; fsync only at clean drain/shutdown, not each row or active snapshot.",
+    "native_affine": "All original plan/quality/forward events retained exactly, buffered and flushed by clean drain/shutdown.",
+    "backup_action": "h20_timing already uses a persistent fd; complete backup_action timing census preserved, no claimed logging-only cause for measured latency."
+  },
+  "full_v5": {
+    "activation_env": {
+      "OSDI_FULL_V5_BOUNDARY_MAMBA": "1",
+      "OSDI_FULL_V5_PREFETCH_PERCENT": "39",
+      "OSDI_FULL_V5_PREFETCH_HEAD_PERCENT": "65",
+      "OSDI_PREFETCH_TIMING": "late",
+      "READY_HOLD_MODE": "off"
+    },
+    "boundary_policy": {
+      "file": "host-compression.jsonl",
+      "logical_reader": "unchanged expand_events",
+      "events": [
+        "full_v5_boundary_insert",
+        "osdi_frontier_step"
+      ],
+      "insert_fields": [
+        "key_tokens",
+        "prompt_end",
+        "chunked",
+        "boundary_depths",
+        "boundary_hashes",
+        "known_boundary_count",
+        "spec_calls",
+        "state_specs_kept",
+        "state_specs_pruned",
+        "cumulative_spec_calls",
+        "cumulative_state_specs_kept",
+        "cumulative_state_specs_pruned",
+        "counts_are_planner_probes_not_physical_writes"
+      ],
+      "step_fields": [
+        "prompt_end",
+        "persistent_state_depths",
+        "persistent_state_policy"
+      ],
+      "selection": "known request/prompt content identities; current key endpoint only when not chunked; page-aligned native insertion endpoint, no fabricated checkpoint for unavailable/untracked tokens",
+      "historic_boundaries": "content hashes from earlier real endpoints remain eligible for pending retries and later revisit; node-id reuse does not transfer eligibility",
+      "physical_evidence": "actual MAMBA/CONV sealed frame identities/bytes and SSD writes from unchanged original physical logs; probe counters are never physical writes or saved bytes",
+      "rank_agreement": "full_v5_mamba_boundaries native TP uniform on current endpoint/prompt/chunked and the complete known boundary hash set before registry mutation",
+      "lifetime": "native device state stays unchanged; only persistent transfer map is filtered. Native component cleanup, write ACK, spill debt retirement remain owners.",
+      "debt": "describe/admission and background original backup see the same filtered spec; omitted state has state=False debt while KV remains required; no debt_lost relaxation"
+    },
+    "prefetch_reservation": {
+      "file": "prefetch-timing.jsonl",
+      "event": "full_v5_prefetch_reservation",
+      "fields": [
+        "rid",
+        "attempt_id",
+        "allowed",
+        "queue_head",
+        "is_head",
+        "percent",
+        "host_token_capacity",
+        "occupied_tokens",
+        "requested_tokens",
+        "limit_tokens",
+        "prospective_tokens",
+        "local_allowed",
+        "held_tokens",
+        "held_requests",
+        "inflight_requests",
+        "window_limit",
+        "empty_progress_exception"
+      ],
+      "units": "native prefetch_tokens_occupied and mem_pool_host.size anchor Host-pool token slots, not a claim about exact physical bytes in all Host pools",
+      "limit_formula": "floor(floor(host_token_capacity * (65 if head else39)/100)/page)*page; held+occupied+requested <=limit, or empty held/occupied single-request exception; held+inflight <4 forhead/<3 otherwise",
+      "TP": "existing native_prefetch_capacity unanimous vote with request/span and head/role/percent/capacity identity; differing local occupancy can only reduce readiness",
+      "progress": "Deferred endpoint/epoch/priority survives paced no-op retries; only real operation increments attempts; actual native admission rearms head after release or priority promotion. No-forward-releaser native escape explicitly discloses any unissued known endpoint abandonment.",
+      "matching": "actual scheduler req.init_next_round_input runs before L3 prefetch reservation; Device and Host matching never gated",
+      "logging": "event is exact, uncoalesced, using unchanged v4 buffered trace and final census infrastructure"
+    },
+    "Host_coordination": {
+      "ready_held_tokens_included": true,
+      "Host_release_epoch": "dec_host_lock_ref increments after native unlock",
+      "deferred_record": "RID -> (known storage_hit_end,release epoch,priority); retained while real forward releasers exist",
+      "releasers": "ongoing prefetch/write-through, unfinished running/chunked, already-admitted batch, strictly earlier held request; never a later held waiter",
+      "retry": "epoch changed/becominghead/no forward releaser; only actual new operation increments count; deferred admission explicitly retries head under both early/late at the existing native admission hook",
+      "native_escape_event": "full_v5_deferred_native_progress",
+      "native_escape_fields": [
+        "storage_hit_end",
+        "release_epoch",
+        "reason",
+        "owned_prefetch_frames_dropped",
+        "unissued_known_endpoint_abandoned"
+      ],
+      "native_escape_claim": "unissued endpoint can be abandoned for native progress; never report as a consumed cache hit"
+    },
+    "CPU_limit": "Unchanged v5 boundary/reservation and numeric/codec/rolling/ACK/census functions reused by explicit source SHA. Full-v7 focused actual-function control CPU40 plus actual assembly32; no GPU numerical claim.",
+    "H200_reference_alignment": "H200_REFERENCE_ALIGNMENT.json; commit7749575d99b4babd89baa0205854064afeb2ce05"
+  },
+  "full_v7": {
+    "prefetch_policy": "late",
+    "window": 2,
+    "deep_backfill_issues_L3": false,
+    "noop_epochs": [
+      "_osdi_tp_storage_write_epoch",
+      "_osdi_host_release_epoch"
+    ],
+    "TP": "tp>1 and active; shared unanimous noop and rearm votes; only all-rank epoch changes rearm",
+    "events": {
+      "timing_window_skip": [
+        "position",
+        "backfill",
+        "issued"
+      ],
+      "timing_candidate_outcome": [
+        "position",
+        "noop",
+        "noop_epochs",
+        "operation_id"
+      ],
+      "timing_noop_rearmed": [
+        "position",
+        "previous_epochs",
+        "current_epochs"
+      ]
+    },
+    "counter_semantics": "Exact uncoalesced lifecycle rows per current ready PID. Count each rank separately; rows are not physical reads, hits or saved bytes. Final coverage remains mandatory.",
+    "ready_hold": {
+      "enabled": false,
+      "mode": "off",
+      "reason": "Actual _manager and _eligibility require TP1/PP1; optional B omitted per Round15 rather than adding new TP8 frame-lock protocol."
+    }
+  }
+}

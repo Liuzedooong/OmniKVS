@@ -1,0 +1,52 @@
+{
+  "schema": "full_v7_patch_ready_v1",
+  "PATCH_READY": true,
+  "epoch": 1796489603.5241501,
+  "source_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "source_archive": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v12-full-v7.tar.gz",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V12_FULL_V7_MANIFEST.json",
+  "source_manifest_sha256": "431d288c2eaea3ccf9014a7f847bcd9c7c8d6ab43fd8bd6e780c99be69c1ac85",
+  "source_parent_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+  "changed_source_files": {
+    "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8"
+  },
+  "source_file_count": 670,
+  "source_frozen": true,
+  "candidate_manifest_sha256": "00803be9ba9ecd3263798e3cd1e770678983aff314fe8691e7055bb66eba27a9",
+  "candidate_controller_files": 37,
+  "candidate_frozen": true,
+  "local_CPU": {
+    "focused": 50,
+    "materialization": 33,
+    "original_gate": 6,
+    "entry": 9,
+    "all_pass": true
+  },
+  "receipts": {
+    "CPU_CONTRACT.json": "cfbb9627ad0a585c59a250d0c2d5620a88dc757ae1688a6d6383ae39956b654d",
+    "CPU_TIGHT_LOCAL.json": "1ffc03b22a8c57583a302b23d6c3a01b268551d3a37a4ff442695851f66e0944",
+    "CPU_CAP180_GATE.json": "fdcecd0f19697abd7de5a5f0ada2981fb2a5454d4757613b11b6592e78189d5e",
+    "CPU_ENTRY_CONTRACT.json": "f5dc1cb9d4add293ded87768729cb227a338a97e0c4bb0370708fa465b18ee83"
+  },
+  "baseline_effective_byte_identical": true,
+  "original_Gate_unchanged": true,
+  "ordinary_EOS_path_preserved": true,
+  "remote_CPU_done": false,
+  "published": false,
+  "GPU_started": false,
+  "runtime_owner_pid": null,
+  "root_sole_GPU_owner": true,
+  "coordinator": "/root/h20_coord_sol_max_resume_20261206",
+  "followup": [
+    "deploy verified v11 clone plus v12 delta",
+    "actual same-script224 CPU",
+    "publish source and actual CPU receipts",
+    "finalize_release --require-ready",
+    "root launches one continue_sequence; Full-v7 then only original-pass Naive and Raw"
+  ],
+  "handoff": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/变更说明.txt",
+  "root_entrypoints": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/deploy_full_v12_source.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/publish_full_v7_release.py"
+  ]
+}

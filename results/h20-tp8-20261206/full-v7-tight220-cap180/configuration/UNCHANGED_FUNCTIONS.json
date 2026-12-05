@@ -1,0 +1,20 @@
+{
+  "schema": "full_v7_unchanged_function_reuse_v1",
+  "parent_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "prior_CPU_sha256": "1e77fdb7dbcd9bc5b3496e099e8064aad341d56b53041ca7e608e0400d2813a0",
+  "prior_CPU_pass": true,
+  "prior_CPU_check_count": 228,
+  "claim": "Reuse unchanged numeric/codec/Boundary/rolling/reservation/ACK/debt/census control functions only; this is not a new228 pass for the v11 archive.",
+  "file_sha256": {
+    "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py": "13362e7565a307ac0f79fb7e247327c1d4facf373ab0d7676da6a56b44283e05",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py": "af3d8c9d82e30f456916ae94669c4d9800ad575f895b0252f0da75211712c19f",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+    "runtime/arms/full/overlay/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py": "3db83036cb9458d11c23353cb322d9d0a4c09cddb7f909ad480bad9a350f69fe",
+    "runtime/arms/full/overlay/worker/launch-sources/resident/missing_suffix/execution.py": "798746d8a6ede4bfea9d5f355de9195aa628d7a06cf7590e82a4a235aacd1ffc",
+    "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+    "runtime/shared/bench/ready_hold/ready_hold.py": "57424d563377e46a838666dac5479384d19e0c813122eeb1e3fb6d1fc142bdfa"
+  }
+}
