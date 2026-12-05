@@ -1,0 +1,150 @@
+{
+  "schema": "phase_report_artifacts_v1",
+  "files": {
+    "DELIVERY_RESULT.json": {
+      "bytes": 629053,
+      "sha256": "385d939c1e1743f89634ffd180930f4a05b8db113665cd5cfee2cd228641e46e"
+    },
+    "MECHANISM_VALIDATION.json": {
+      "bytes": 60906,
+      "sha256": "0d5e1c1e9ee13e7749b054fb827e36881656f84fc4c3de150a7ec27618ebe0c2"
+    },
+    "OmniKVS-H20-tight220-cap76-Full-v5阶段报告-20261205.pdf": {
+      "bytes": 288459,
+      "sha256": "d612deb7d06c5a060d8c6c84ea5ccff009bf0e68ed0468ab438e1d56fc724078"
+    },
+    "PDF_GENERATED.json": {
+      "bytes": 348,
+      "sha256": "6a6cd7d2a685173662e70d3387ddf050bd4a97af08b1a3b8dbc08525c3fd0d76"
+    },
+    "PRIOR_VISUAL_REVIEWED_PAGE_HASHES.json": {
+      "bytes": 303,
+      "sha256": "94b357ef2ed8d95edcbbc1156e22e7d79a58c7ff1fe81d8804960c835f4bde29"
+    },
+    "REPORT_ACCEPTANCE.json": {
+      "bytes": 1162,
+      "sha256": "ce8fadb6a1bd6c033523fbf53697ebeaa1d93809c5fa4d9b22c4a955bfed89de"
+    },
+    "actual_configurations_full.json": {
+      "bytes": 576536,
+      "sha256": "7fdcd6c6a47ef478d8fa5244654a62468d68b6424023a0e1a2a388dfdc03a9a3"
+    },
+    "branch_join_metrics.csv": {
+      "bytes": 527,
+      "sha256": "148c1b28e194a352689f11ab144eddf4a084cc648a48ef0bc1d551052e892268"
+    },
+    "build_report.py": {
+      "bytes": 15614,
+      "sha256": "74c5391abfc44ce46271485d1520c80133268f2a45d11d4b2562c3fd474af8fe"
+    },
+    "figures/latency.png": {
+      "bytes": 45374,
+      "sha256": "a844729a46a72c08c07724683628e38558c050a11d56b719b6e6af49114429e6"
+    },
+    "figures/throughput.png": {
+      "bytes": 45648,
+      "sha256": "d9ae7e565188a6da6b10017e071920b9ae43cdf43bf29e7d6c83cb79a5635438"
+    },
+    "full-v5-mechanisms.json": {
+      "bytes": 29549,
+      "sha256": "baf06b7dc44515dc324e5f8ed23284a33a8f49965b82751bac86343ca3e78669"
+    },
+    "local_data_index.json": {
+      "bytes": 196100,
+      "sha256": "8c81c6620ff2431dd56e2e0becde74c88603efbdfb501aa12e6fb23ad6aa538b"
+    },
+    "page-1.png": {
+      "bytes": 141891,
+      "sha256": "d497acbe6edb912d0f67b1685e64ab298198ac9ff95961d983fc3e66d990f056"
+    },
+    "page-2.png": {
+      "bytes": 136118,
+      "sha256": "66886930d7ce98271d8e79b882687bf6e83dcc6e3d497076d1012383322554ea"
+    },
+    "page-3.png": {
+      "bytes": 198788,
+      "sha256": "d330267b03dfe02def4b92022f393e8c7af1c214f0f7e843d2f0e1ffd368cc0a"
+    },
+    "page-4.png": {
+      "bytes": 219689,
+      "sha256": "21799938d1db813077ee002a93f59ab97c8d394211c65f27fa1308ddbfb7c5eb"
+    },
+    "per_arm/full-v5/ANALYSIS_GATE_RESULT.json": {
+      "bytes": 8953,
+      "sha256": "aa47cc06113ac96cd4d241ad9e363ae13532dbf8294e64df9c8da8ea8037b898"
+    },
+    "per_arm/full-v5/DELIVERY_RESULT.json": {
+      "bytes": 271601,
+      "sha256": "d59184daafd65811e2d7e55723df4d755901e7cdff7db1736dda54a77f5103a6"
+    },
+    "per_arm/full-v5/GATE_RESULT.json": {
+      "bytes": 879,
+      "sha256": "64fe9c2bb308948bb05a6c20eaea49bb06110a56fd2e24c18c008989dc562897"
+    },
+    "per_arm/full-v5/MECHANISM_VALIDATION.json": {
+      "bytes": 55062,
+      "sha256": "9f7a849d3ee59282080bc2ff1e67c25e2679bed54b3e4d3afb16496d3485d23d"
+    },
+    "per_arm/full-v5/SSD_CLEANER_SUMMARY.json": {
+      "bytes": 632,
+      "sha256": "f759f0b27d65d53bc088ec0644aa526c8437691a4bc4dd78ccdadd887e387312"
+    },
+    "per_arm/full-v5/branch_join_metrics.csv": {
+      "bytes": 303,
+      "sha256": "35213dd28ca7db10a2948b08009589bb48f0004bc92b6797406b7bd8471334c5"
+    },
+    "per_arm/full-v5/full-v5-mechanisms.json": {
+      "bytes": 29549,
+      "sha256": "baf06b7dc44515dc324e5f8ed23284a33a8f49965b82751bac86343ca3e78669"
+    },
+    "per_arm/full-v5/full_v5_mechanism_counters.csv": {
+      "bytes": 1183,
+      "sha256": "bf68183e61d5f4db47b8b195d8ef443869f7198d428ddc6767bcae7171576ea0"
+    },
+    "per_arm/full-v5/per_request_metrics.csv": {
+      "bytes": 49390,
+      "sha256": "30ee2f90fa3c1fb0fa6bd92451c941507d68ba49308d6b93db7794f589c9abf9"
+    },
+    "per_arm/full-v5/summary_metrics.csv": {
+      "bytes": 507,
+      "sha256": "61b29e5575f1de197976a47b2a95e0428f6d62901dc506655457b0b516f3dd4f"
+    },
+    "per_arm/strong-gg/DELIVERY_RESULT.json": {
+      "bytes": 254619,
+      "sha256": "55ea38334148805da6d7280acac81bdba9635e763fa227e6a246d8a497abebb8"
+    },
+    "per_arm/strong-gg/GATE_RESULT.json": {
+      "bytes": 700,
+      "sha256": "285bb3b2f69970b2d4c2232485b2cee3ac92f7643969a3c8af5230438b7829b1"
+    },
+    "per_arm/strong-gg/MECHANISM_VALIDATION.json": {
+      "bytes": 2027,
+      "sha256": "17a037f3d992a9fc3b2faab6055f6c422532f15c3228e340b6d624f1ff9a849e"
+    },
+    "per_arm/strong-gg/SSD_CLEANER_SUMMARY.json": {
+      "bytes": 640,
+      "sha256": "ef1b0449bdfe66d1ab9ee5c93323eb4b6d1c8f40fdec05cb1eec3a56cdc980c9"
+    },
+    "per_arm/strong-gg/branch_join_metrics.csv": {
+      "bytes": 309,
+      "sha256": "179f15a5194b5f70eff18e070020ff4a222e2573e591670ef582e5386edaaeab"
+    },
+    "per_arm/strong-gg/per_request_metrics.csv": {
+      "bytes": 49867,
+      "sha256": "8a7f680605f25dad25d87debe859a7e2c14697318847add407cbb7e1cbdaecda"
+    },
+    "per_arm/strong-gg/summary_metrics.csv": {
+      "bytes": 508,
+      "sha256": "142e817289b4d8c6d75df53d370d1d551424893b212e8b369a732df336c5141b"
+    },
+    "per_request_metrics.csv": {
+      "bytes": 99016,
+      "sha256": "efde0d0344f2c32d6e9ef2ef6cedaf3c2362a6ad051bac284004d33a9f8f65f7"
+    },
+    "summary_metrics.csv": {
+      "bytes": 717,
+      "sha256": "04f172f4d36c3871c6a5621a4ff650113abe1927a3b4bc3f38eb324a0f0dbe8e"
+    }
+  },
+  "overall_task_accepted": false
+}

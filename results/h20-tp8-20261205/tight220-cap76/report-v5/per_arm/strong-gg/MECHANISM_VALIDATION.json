@@ -1,0 +1,48 @@
+{
+  "arm": "strong-gg",
+  "Full_only_ACK_and_census": "not applicable",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    293209
+  ],
+  "SSD_deleted_bytes": 286466375680,
+  "SSD_deleted_GB": 286.46637568,
+  "SSD_deleted_files": 608560,
+  "SSD_peak_allocated_bytes": 55102267392,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 608560,
+    "local_complete_json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/strong-gg/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 179735441,
+      "sha256": "8eb13ebc494e962d105536eeec5d6f0f95fb1993b4a7b6438a715aa1cd6b719a",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261205-tight220-cap76-strong-gg-v01/strong-gg-replay/rev18-ssd.jsonl",
+      "bytes": 149489359,
+      "sha256": "53bc34f236945a59f8db51c0defd4579e9648c6d6d676409991a9ba7adfae59f",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261205-tight220-cap76-strong-gg-v01--tight220-cap76-strong-gg-v01-receipts-v01.tar.gz",
+      "bytes": 266624354,
+      "sha256": "906a5c0e2fbbfa997c5d0f3868e8390ec51ffdea7cd7a58db9a31c4dae4c1934",
+      "payload_verified_locally": true,
+      "publication_status": "published",
+      "publication_commit": "53ddf937274218b7f9cbe919d002e5f0eb8c814b"
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "8eb13ebc494e962d105536eeec5d6f0f95fb1993b4a7b6438a715aa1cd6b719a",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

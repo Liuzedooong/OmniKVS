@@ -1,0 +1,845 @@
+{
+  "by_rank": {
+    "0": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "1": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "2": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "3": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "4": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "5": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "6": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "7": {
+      "boundary_event_count": 2484,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 12124,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 10276
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 12294,
+          "state_specs_kept": 1858,
+          "state_specs_pruned": 10436
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2398,
+        "observed_state_part_mentions": 368
+      },
+      "host_reservation": {
+        "event_count": 1440,
+        "allowed": 1413,
+        "rejected": 27,
+        "head": 64,
+        "non_head": 1376,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    }
+  },
+  "rank_agreement": {
+    "boundary": {
+      "pass_": true,
+      "status": "agree",
+      "counts_by_rank": {
+        "0": 2484,
+        "1": 2484,
+        "2": 2484,
+        "3": 2484,
+        "4": 2484,
+        "5": 2484,
+        "6": 2484,
+        "7": 2484
+      },
+      "ordered_identity_sha256_by_rank": {
+        "0": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "1": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "2": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "3": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "4": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "5": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "6": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+        "7": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207"
+      }
+    },
+    "Host_reservation": {
+      "pass_": true,
+      "status": "agree",
+      "counts_by_rank": {
+        "0": 1440,
+        "1": 1440,
+        "2": 1440,
+        "3": 1440,
+        "4": 1440,
+        "5": 1440,
+        "6": 1440,
+        "7": 1440
+      },
+      "ordered_identity_sha256_by_rank": {
+        "0": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "1": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "2": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "3": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "4": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "5": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "6": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+        "7": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5"
+      }
+    },
+    "Host_allowed_equals_all_rank_local_allowed": true
+  },
+  "validation_pass": true,
+  "problems": [],
+  "schema": "full_v5_mechanism_validation_v1",
+  "activation": {
+    "OSDI_FULL_V5_BOUNDARY_MAMBA": {
+      "expected": "1",
+      "actual": "1",
+      "pass_": true
+    },
+    "OSDI_FULL_V5_PREFETCH_PERCENT": {
+      "expected": "39",
+      "actual": "39",
+      "pass_": true
+    },
+    "OSDI_FULL_V5_PREFETCH_HEAD_PERCENT": {
+      "expected": "65",
+      "actual": "65",
+      "pass_": true
+    },
+    "OSDI_PREFETCH_TIMING": {
+      "expected": "early",
+      "actual": "early",
+      "pass_": true
+    }
+  },
+  "source_binding": {
+    "pass_": true,
+    "problems": [],
+    "files": {
+      "assemble.py": {
+        "expected": "fc8bcf838f0c52e3e521d740961b39b385ec8a9427e682b73726a57a45586605",
+        "actual": "fc8bcf838f0c52e3e521d740961b39b385ec8a9427e682b73726a57a45586605",
+        "pass_": true
+      },
+      "full_v2_patches.py": {
+        "expected": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837",
+        "actual": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837",
+        "pass_": true
+      },
+      "runtime/arms/full/environment.json": {
+        "expected": "a5cf8778f3544b16cab7c0ac40f5f112a7cffbcd84f4aff9db9562e856dc81eb",
+        "actual": "a5cf8778f3544b16cab7c0ac40f5f112a7cffbcd84f4aff9db9562e856dc81eb",
+        "pass_": true
+      },
+      "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py": {
+        "expected": "2be7e98fe9bb018cae38f30165ac25d1f5600cbb15664543b4970356527af16f",
+        "actual": "2be7e98fe9bb018cae38f30165ac25d1f5600cbb15664543b4970356527af16f",
+        "pass_": true,
+        "mounted_sha256": "2be7e98fe9bb018cae38f30165ac25d1f5600cbb15664543b4970356527af16f"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py": {
+        "expected": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "actual": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "pass_": true,
+        "mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": {
+        "expected": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+        "actual": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+        "pass_": true,
+        "mounted_sha256": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py": {
+        "expected": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b",
+        "actual": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b",
+        "pass_": true,
+        "mounted_sha256": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py": {
+        "expected": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "actual": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "pass_": true,
+        "mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py": {
+        "expected": "605927139c7f01079e8923b627870496f9a1d0e7e55fc6962de2a726666de29c",
+        "actual": "605927139c7f01079e8923b627870496f9a1d0e7e55fc6962de2a726666de29c",
+        "pass_": true,
+        "mounted_sha256": "605927139c7f01079e8923b627870496f9a1d0e7e55fc6962de2a726666de29c"
+      }
+    },
+    "function_lines": {
+      "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": {
+        "BoundaryState": 13,
+        "BoundaryStates": 20,
+        "handle_identity": 99,
+        "prefetch_reservation": 103,
+        "observe_prefetch": 148,
+        "record_prefetch_decision": 154,
+        "releaser_state": 168,
+        "deferred_retry_ready": 184,
+        "deferred_admission_wait": 204,
+        "__init__": 22,
+        "register": 26,
+        "finish": 60,
+        "wrap_spec": 76,
+        "reset": 95,
+        "build": 78
+      },
+      "full_v2_patches.py": {
+        "replace": 5,
+        "function": 11,
+        "patch_ceiling": 22,
+        "patch_price_receipt": 57,
+        "patch_scheduler": 94,
+        "patch_schedule_policy": 213,
+        "patch_rev9_restore": 223,
+        "patch_rev15_restore": 247,
+        "patch_host_trace": 270,
+        "patch_observability_trace": 289,
+        "patch_full_v5_scheduler": 328
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py": {
+        "InsertFrontier": 16,
+        "Debt": 27,
+        "Background": 34,
+        "ancestor_mask": 39,
+        "install": 60,
+        "insert": 87,
+        "frontier_insert": 95,
+        "debt": 110,
+        "backup": 137,
+        "rescue": 251,
+        "reset": 266,
+        "poll": 274
+      }
+    },
+    "scheduler_transform": [
+      {
+        "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+        "patcher": "full_v2_patches.patch_scheduler",
+        "before_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b",
+        "after_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be"
+      }
+    ],
+    "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a"
+  },
+  "page_tokens": 256,
+  "summary": {
+    "activation_checked": true,
+    "source_binding_checked": true,
+    "rank_agreement": {
+      "boundary": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 2484,
+          "1": 2484,
+          "2": 2484,
+          "3": 2484,
+          "4": 2484,
+          "5": 2484,
+          "6": 2484,
+          "7": 2484
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "1": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "2": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "3": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "4": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "5": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "6": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "7": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207"
+        }
+      },
+      "Host_reservation": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 1440,
+          "1": 1440,
+          "2": 1440,
+          "3": 1440,
+          "4": 1440,
+          "5": 1440,
+          "6": 1440,
+          "7": 1440
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "1": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "2": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "3": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "4": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "5": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "6": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "7": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5"
+        }
+      },
+      "Host_allowed_equals_all_rank_local_allowed": true
+    },
+    "by_rank": {
+      "0": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "1": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "2": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "3": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "4": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "5": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "6": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "7": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      }
+    },
+    "validation_pass": true,
+    "physical_state_writes": null,
+    "SSD_saved_GB_from_probes": null,
+    "units": {
+      "boundary": "logical insert events per rank",
+      "planner": "planner probes, not physical copies/writes",
+      "Host": "reservation decisions and native anchor Host-pool token slots, not total Host physical bytes",
+      "native_escape": "observed unissued-endpoint decisions, not consumed cache hits"
+    }
+  },
+  "limits": [
+    "Activation env is a declaration; frozen source/mounted hashes and observed eight-rank mechanism records are checked separately.",
+    "The boundary registry is synchronized by content identity; historical real endpoints stay eligible. A frontier depth alone cannot prove its content identity or actual state bytes.",
+    "Insert probe windows omit intervening/background calls; last observed cumulative is not a final whole-run physical-write census. Never add windows to inclusive cumulative or convert probes to saved GB.",
+    "39%/65% are page-aligned anchor Host token-slot reservations. Ready holds + inflight occupancy + requested span and the 3/4 request window are included. Empty occupancy may allow a larger single request, subject to native physical allocation.",
+    "Native escape abandons only an unissued endpoint with no forward releaser; it is not a lossless consumed cache hit. No owned prefetch frames are dropped according to this event.",
+    "The frozen retry path uses release epoch/priority and strictly earlier releasers. These control-flow properties are source-backed; escape records alone do not reconstruct every retry or releaser state.",
+    "A missing mechanism event is unknown, not zero. Allowed/rejected and exception subcounts are known within observed reservation rows; no positive-exception/escape/pruning quota is imposed.",
+    "Eight rank rows are not independent requests. This analysis adds no GPU numerical proof and does not replace original ACK, Host/tick census, debt or physical drain checks."
+  ]
+}
