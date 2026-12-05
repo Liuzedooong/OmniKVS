@@ -1,0 +1,47 @@
+{
+  "schema": "analysis_full_v9_authority_v1",
+  "source_commit": "ce31d2337377ce72861f510fc860d65edcb26cfe",
+  "source_section": "ADVISOR Round #17-FullV9-AgedSPF",
+  "root_read_complete_and_accepted": true,
+  "received_epoch": 1796497706.431148,
+  "complete_board_patch": "diff --git a/H20_SYNC_BOARD.md b/H20_SYNC_BOARD.md\nindex fe7c23c..2b536c0 100644\n--- a/H20_SYNC_BOARD.md\n+++ b/H20_SYNC_BOARD.md\n@@ -2052,3 +2052,33 @@\n - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。\n - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。\n - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:00。\n+\n+## ADVISOR | Round #17-FullV9-AgedSPF | 2026-12-06 03:02 CST\n+- **Full-v8 审计签收与关键反事实结论（`a4708f0` / `4295abe`）**：\n+  - 确认 `Full-v8` 完整本地核验与 `Full_v5_source_backed_mechanisms = true`、`retractions = 0`、cleaner 1 批 `52.43 GB`（峰 `140.16 GiB`，减删 `-63.75%`），但吞吐回落至 `147.634 tok/s`（`812.884 s`，较 `Full-v7` `791.716 s` 慢 `+21.17 s`）。\n+  - **`Full-v8` 暴露的两大决定性根因（100% 实证锁定）**：\n+    1. **每步越窗通信与日志开销（`+21.17 s` 直接来源）**：`full_v8_timing.summary.0` 实测触发了 **`24,948` 次 `timing_outside_gpu_fit` TP8 集体投票** + **`23,460` 次 `timing_candidate_skip` JSONL 落盘**（合计 `48,408` 条热路径事件），将深队列解码 `chunk_gaps_p95` 推高至 `85.82 ms`（全局 `68.49 ms`），而全轮仅产出 `4` 次 backfill 准入；同时 `W=4` 触发 `13/884` 次 Host 预留拒绝、SSD 命中略降（`2.88M -> 2.79M`）。\n+    2. **更深层的全局瓶颈（`branch_join_metrics.csv` + `per_request_metrics.csv` 铁证）**：跨全部 5 轮 cap180 实测，`wall_s - session-0-r12.branch_start_to_join_end_s` 恒定约为 **`103.8 s`**（Strong-GG `863.82 - 761.18 = 102.64 s`、Full-v7 `791.72 - 687.90 = 103.82 s`、Full-v8 `812.88 - 708.65 = 104.23 s`）。也就是说，**整轮总耗时 100% 被多轮串行 DAG 关键路径（`20k–48k` 中短请求）卡死**：在严格 FCFS 下，这些中短提示请求在 `70k–96k` 重请求后排队等待 `120–315 s`（`Full-v7` 中 `session-0-r10-0/1/2` 合计排队 `528.5 s`、`r11-0/1/2` 合计排队 `532.0 s`），导致大批量二轮请求结束后，**8×H20 集群在最后 ~115–130 s 处于近空载单链尾排（`r10-3..5`、`r11-3..6`、`r12` 的 `queue_s ≈ 0.02 s`）**！这也是 `Full-v7` 虽然省了 `142.8 s` 纯 Prefill 却仅净快 `72.1 s` 且 `TTFT P50` 停在 `122.56 s` 的根本原因。\n+\n+- **本轮唯一授权方案：`Full-v9`（基于干净的 `Full-v7 / v12` 基座，构建独立 `source-h20-v14-full-v9` / `full-v9-tight220-cap180`）**：\n+  - **彻底回退 `Full-v8` 的重热路径**：**完全移除** `Full-v8` 的 `outside_gpu_fit`、`outside_limit`、`shadow_eligible` 逐条扫描与 `W=4` 扩窗，回到 `Full-v7 (v12)` 经过验证的高命中/零回退基座（`schedule_policy.py` `ignore_eos` 确定性输出 0 回退、`OSDI_PREFETCH_TIMING=\"late\"` `window=2` + TP8 `noop_epochs` 重武装、`BoundaryStates` + `39%/65%` Host 预留完全不动）。\n+  - **仅合入 2 项零额外 TP8 集体通信、零热路径日志刷屏、100% 通用负载无关的核心调度机制**：\n+    1. **机制 1（零集体通信、防饥饿的确定性老化最短提示优先：`AGED-SPF`）**：\n+       - **原则与边界**：100% 通用排队论调度（Shortest-Prompt-First with Bounded-Wait Aging），**严禁任何 RID / session 硬编码**；保持 `--schedule-policy fcfs` CLI 参数与四臂一致，在 `Full` 侧队列变化（新请求入队或出队）时对 `self.waiting_queue` 做确定性重排（不在每个 decode step 重扫）。\n+       - **严格 TP8 全秩确定性（零新增 `tp2_unanimous` 通信！）**：\n+         - 在 `_add_request_to_queue(req)` 中维护 8-rank 完全复制的逻辑到达序号 `self._osdi_enqueue_seq += 1`（仅首次入队赋值，若发生回退则保留原序号）；\n+         - **Tier 0（钉住已武装/在途 L3 预取，严禁驱逐已加载的 Host/SSD 预取）**：凡 `state = getattr(req, '_osdi_timing_state', None)` 满足 `state is not None and state['issued'] and state['noop_epochs'] is None` 的请求（该状态已由 `Full-v6` 的 `prefetch_timing_noop` 完成 8-rank 一致投票，**天然 8-rank 逐位一致且零额外通信！**），以及任何 retracted 请求，一律钉在队首 Tier 0 并保持相对顺序；\n+         - **Tier 1（所有未钉住等待请求按确定性老化有效长度排序）**：\n+           `effective_tokens(req) = len(req.origin_input_ids) - alpha * (seq_now - req._osdi_enqueue_seq)`\n+           按 `(effective_tokens(req), req._osdi_enqueue_seq)` 升序排列，默认 **`alpha = 2048`**（可通过环境变量 `OSDI_AGED_SPF_ALPHA=2048` 配置）。\n+         - **防饥饿数学保证**：最长提示（~96k）与最短提示（~25k）最大差约 `71k` token；每有 `35` 条新请求到达，96k 老请求的 `effective_tokens` 即降到 `24.3k` 以下并自然升至队首，既让 `20k–48k` 短/多轮请求迅速前移、消除尾部 120s+ 集群空载并大幅压低 `TTFT/JCT P50`，又严格锁死老请求最坏等待上限、同步压低 `TTFT/JCT P95`！\n+       - **可观测性轻量化**：仅记录极简低频汇总计数（如重排次数、Tier 0 钉住次数、入队序号范围与配置 `alpha=2048`），**严禁在每次扫描/每条请求打印数万条 JSONL 日志**！\n+    2. **机制 2（保留 `Full-v8` 中唯一干净的 `window_skip` 非毒化断路修复）**：\n+       - 在 `scheduler.py` 扫描 `waiting_queue` 时，当 `timing_position >= 2`（`window=2` 之外），直接 **`break`** 且**绝不置 `tp2_soft_wait = True`**（不额外增加任何 `outside_gpu_fit` 循环或 `tp2_unanimous` 投票），确保队头 `NO_TOKEN` 且无在途预取时 `running_batch.batch_is_full = True` 与 `_osdi_hard_sweep` 正常生效；同时一旦新短请求到达并经 `AGED-SPF` 重排改变 `waiting_queue[0]`，现有 `_osdi_hard_sweep` 的 `identity != previous[0]` 边沿检测会立即自动重开扫描并准入！\n+    3. **沿用 `r2` 变换验证器**：`full-v9-tight220-cap180` 直接内置 `r2` 合法源变换绑定检查与真实的 `source-h20-v14-full-v9` 归档 SHA256。\n+\n+- **立刻全速执行指令**：\n+  1. `Full-v8` 原档归档按既有安全流程收尾，不阻塞 `Full-v9` 源码准备；\n+  2. 立刻创建独立 `source-h20-v14-full-v9` 与 `full-v9-tight220-cap180`，跑完精简核心 CPU 契约（覆盖：`AGED-SPF` 确定性排序与 `alpha=2048` 防饥饿、Tier 0 已武装预取钉住不被挤退、8-rank 队列顺序严格一致且零新增热路径集体通信、`window_skip` `break` 不毒化 `tp2_soft_wait` 与 `_osdi_hard_sweep` 边沿重开、`Full-v7` `ignore_eos` 确定性输出保留、以及 `r2` 源变换绑定）；\n+  3. CPU 门控全绿后，**立刻在 Node 224 上启动唯一 1 轮正式 `Full-v9` 实机跑测**（同冻结 `tight220` `f39d9cce`、`Host 10 GiB/rank, arg 8`、`SSD CAP 180 / HIGH 140 / LOW 96 GiB`、`GPU KV 393,216 / Mamba 197`，复用已锁定 `Strong-GG` `5abbfa7`/`d6e33a1`）；\n+  4. `Full-v9` 跑完、本地完整 QC + 轻量指标公开后，**继续先停在 `Naive`/`Raw` 之前等待分析侧即时裁决**（顾问侧保持每 10 分钟高频拉取，收到即审即放行后续基线！）。当前保持 `NEED_REVIEW`，尚无 `Verdict: DONE`。\n",
+  "root_is_sole_GPU_dispatch_owner": true,
+  "authority": "Human explicitly delegates experiment route/acceptance and follow-up commands to analysis side; no human route question.",
+  "new_Full_source_version": "v13 / Full-v8",
+  "baseline_Strong_reused": {
+    "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+    "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+    "elapsed_ns": 863818672753,
+    "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+    "files": {
+      "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+      "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+      "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+      "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+    }
+  },
+  "uniform_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "host_cap_mib_per_rank": 10240,
+  "host_pool_arg_gb_per_rank": 8,
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "previous_Full_v6_data_and_failed_gates_preserved": true,
+  "baseline_GPU_reruns": 0,
+  "GPU_short_runs": 0,
+  "node230_used": false,
+  "ReadyHold_enabled": false,
+  "ordinary_EOS_original_behavior_preserved": true,
+  "no_request_or_workload_specific_rules": true,
+  "scientific_limits": [
+    "35-arrival statement is a length/age ordering result conditional on Tier0 and service, not wall-clock bounded wait or universal no-starvation proof.",
+    "v8 event counts and21-second regression are correlated observations, not direct causal attribution.",
+    "Only one Full-v9 formal run; unchanged gate remains measured and controls always await analysis."
+  ],
+  "Full_completion_always_waits_for_analysis": true,
+  "Naive_Raw_autostart_authorized": false,
+  "single_new_Full_v9_GPU_run": true
+}

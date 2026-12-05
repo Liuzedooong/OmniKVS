@@ -1,0 +1,48 @@
+{
+  "schema": "full_v9_patch_ready_v1",
+  "epoch": 1796498385.6075451,
+  "local_patch_ready": true,
+  "source_frozen": true,
+  "source_archive_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8",
+  "parent_archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "source_manifest_sha256": "08c33e23772931cce7332b69f18cb2e375a22aec0d2557055a5f13702facccfc",
+  "candidate_manifest_sha256": "3d23e07919045bb3d48cc43698df3bbb14e60ff8de3d4232c3133182c8d7f458",
+  "source_changes": {
+    "backend_integration.py": "a80340030b1316dd3b641aa46625d51508f872c06001543d09ef1b5b283f2b22",
+    "full_v9_patches.py": "1e96a656c1abb30c4ed2f1e7f6f948e9ab034df222660101dd0c33daca25bff9",
+    "runtime/arms/full/environment.json": "af78e40b0d596b72d7594f2ae1fdbe70ff1c6a6a2bc09612cbcf07b9c0b53ac0",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "01677280c20b04fa3d300251975f68bf7da94ec6f7898502c4c38b2f34cd28ef",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v9_aged_spf.py": "3d09b12f3b21143399c1b27c19ad27ce65e4e196cd96c6e6b3c9c669b5899abf"
+  },
+  "local_CPU": {
+    "focused": 64,
+    "actual_materialization": 38,
+    "entry": 14,
+    "unchanged_gate": 6
+  },
+  "actual224_CPU": {
+    "focused64": "503472a50c12e10d94f662c0e575d9532b76019a38bf7659bfa146994f143072",
+    "materialization38": "4ea6babe2127cbac1be5c5685ab3734866a9396a94e1e0acbb31f3274a773ff0"
+  },
+  "remote_deployment_receipt_sha256": "f6d3eab9fdca61896c6056c4e884b20c4357128dbe64e4e1bfe641fa015d0080",
+  "source_files": 672,
+  "frozen_controller_files": 38,
+  "new_GPU_runs_by_this_agent": 0,
+  "remote_CPU_owner": "root",
+  "publication_owner": "root",
+  "runtime_owner": "root",
+  "next_steps": [
+    "publish_full_v9_release.py",
+    "full-v9-tight220-cap180/finalize_release.py --require-ready",
+    "full-v9-tight220-cap180/continue_sequence.py"
+  ],
+  "unique_entry": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v9-tight220-cap180/continue_sequence.py",
+  "after_measurement": "always stop and wait for analysis; no Naive/Raw auto-start",
+  "pending": [
+    "source_contract_publication"
+  ],
+  "internal_Full_scheduler": "AGED-SPF",
+  "CLI_schedule_policy": "fcfs",
+  "scheduler_same_as_baselines": false,
+  "scientific_limit": "Arrival-sequence ranking relation, not wall-clock bounded wait; CPU validates actual control behavior and binding, not measured GPU gains"
+}

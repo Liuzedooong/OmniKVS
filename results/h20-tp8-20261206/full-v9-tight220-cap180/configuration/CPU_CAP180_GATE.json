@@ -1,0 +1,35 @@
+{
+  "schema": "cap180_precise_gate_CPU_v1",
+  "passed": true,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "Strong_requires_zero_known_retractions_exact180GiB_peak_and_positive_real_deletion",
+      "passed": true
+    },
+    {
+      "name": "Full_exact15percent_and2GiB_and90percent_boundary_passes_without_mutating_health",
+      "passed": true
+    },
+    {
+      "name": "throughput_uses_exact_integer23_to20_not_rounded_display_or20percent_goal",
+      "passed": true
+    },
+    {
+      "name": "deletion_requires_both_absolute2GiB_and_exact90percent_with_positive_Strong_denominator",
+      "passed": true
+    },
+    {
+      "name": "all_four_latency_equalities_and_unknown_latencies_fail",
+      "passed": true
+    },
+    {
+      "name": "original_archive_physical_ACK_census_debt_tick_and_source_conditions_never_waived",
+      "passed": true
+    }
+  ],
+  "GPU_runs": 0,
+  "full_QC_runs": 0,
+  "synthetic_fixtures_only": true,
+  "gate_module_sha256": "f7402c3a13b608f856f7ff21541a53ee11c39101bd866652bd89294445c527fb"
+}

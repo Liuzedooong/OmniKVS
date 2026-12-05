@@ -1,0 +1,165 @@
+--- v12/backend_integration.py
++++ v14/backend_integration.py
+@@ -57,6 +57,9 @@
+             (work / "rev15/backend-a3/experimental/rev15_observability.py", v2.patch_observability_trace),
+             (launch / "tp2-storage/rev15_observability.py", v2.patch_observability_trace),
+         ]
++    if arm == "full":
++        import full_v9_patches as v9
++        edits.append((site / "managers/scheduler.py", v9.patch_scheduler))
+     hashes = []
+     for path, patcher in edits:
+         old = path.read_text()
+--- v12/full_v9_patches.py
++++ v14/full_v9_patches.py
+@@ -0,0 +1,53 @@
++"""Two Full-v9 edits after the unchanged v12 reference/v2 assembly chain."""
++from full_v2_patches import replace
++
++
++def patch_scheduler(source):
++    source=replace(source,
++        '''            self._osdi_prefetch_timing.enqueue(self, req, is_retracted)
++            self.waiting_queue.append(req)
++''',
++        '''            self._osdi_prefetch_timing.enqueue(self, req, is_retracted)
++            from full_v9_aged_spf import enqueue, reorder
++            enqueue(self, req, is_retracted)
++            self.waiting_queue.append(req)
++            reorder(self)
++''')
++    source=replace(source,
++        '''                self.waiting_queue.pop(idx)
++                self.beam_coordinator.retire_group(candidate_req)
++''',
++        '''                self.waiting_queue.pop(idx)
++                from full_v9_aged_spf import reorder
++                reorder(self)
++                self.beam_coordinator.retire_group(candidate_req)
++''')
++    source=replace(source,
++        '''        self.waiting_queue = [x for x in self.waiting_queue if x not in can_run_set]
++''',
++        '''        prior_waiting_count = len(self.waiting_queue)
++        self.waiting_queue = [x for x in self.waiting_queue if x not in can_run_set]
++        if len(self.waiting_queue) != prior_waiting_count:
++            from full_v9_aged_spf import reorder
++            reorder(self)
++''')
++    source=replace(source,
++        '''            logger.debug(f"Abort queued request. {req.rid=}")
++
++        if self.dllm_config is not None:
++''',
++        '''            logger.debug(f"Abort queued request. {req.rid=}")
++
++        if to_del:
++            from full_v9_aged_spf import reorder
++            reorder(self)
++        if self.dllm_config is not None:
++''')
++    return replace(source,
++        '''        for timing_position, req in enumerate(self.waiting_queue):
++''',
++        '''        for timing_position, req in enumerate(self.waiting_queue):
++            # The late window is two. Outside candidates own no async wait.
++            if timing_position >= 2:
++                break
++''')
+--- v12/runtime/arms/full/environment.json
++++ v14/runtime/arms/full/environment.json
+@@ -133,5 +133,7 @@
+   "SGLANG_HICACHE_NIXL_BACKEND_STORAGE_DIR": "/ssd/cache",
+   "SGLANG_OPT_MAMBA_SKIP_DECODE_LOCK": "0",
+   "TRANSFORMERS_OFFLINE": "1",
+-  "TRITON_CACHE_DIR": "/run/osdi/triton"
++  "TRITON_CACHE_DIR": "/run/osdi/triton",
++  "OSDI_AGED_SPF_ALPHA": "2048",
++  "OSDI_FULL_INTERNAL_SCHEDULER": "AGED-SPF"
+ }
+--- v12/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
++++ v14/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+@@ -11,6 +11,7 @@
+ import time
+ import tp2_storage as tp_storage
+ from full_v4_trace_io import append as _append, flush as _flush_io
++from full_v9_aged_spf import snapshot as _aged_spf_snapshot
+ 
+ LOG = logging.getLogger(__name__)
+ _TICK_EVENTS = frozenset(('timing_adder_break', 'timing_head_bypass_opportunity'))
+@@ -77,7 +78,8 @@
+                  last_event_monotonic_ns=_TRACE_LAST_EVENT_NS,
+                  write_errors=_TICK_WRITE_ERRORS, complete=complete, reason=reason,
+                  buffer_commit='flush+fsync+close' if final else 'flush',
+-                 coverage_through_monotonic_ns=_TICK_LAST_FLUSH_NS)
++                 coverage_through_monotonic_ns=_TICK_LAST_FLUSH_NS,
++                 aged_spf=_aged_spf_snapshot())
+     try:
+         _flush_io(path, durable=final, close=final)
+         _TICK_COMPLETE = written and complete
+--- v12/runtime/arms/full/overlay/worker/launch-sources/full_v9_aged_spf.py
++++ v14/runtime/arms/full/overlay/worker/launch-sources/full_v9_aged_spf.py
+@@ -0,0 +1,63 @@
++"""Deterministic queue-change-only aged shortest prompt ordering.
++
++No clock, request identity, cache query, collective, or per-request log is used.
++Only existing timing census rows obtain a cumulative summary via snapshot().
++"""
++import os
++
++_LAST_STATS = None
++
++
++def _stats(scheduler):
++    global _LAST_STATS
++    value=getattr(scheduler, '_osdi_aged_spf_stats', None)
++    if value is None:
++        value=dict(policy='AGED-SPF', alpha=int(os.environ.get('OSDI_AGED_SPF_ALPHA','2048')),
++                   enqueue_calls=0, new_enqueues=0, retracted_enqueues=0, seq_now=0,
++                   first_seq=None, last_seq=None, reorder_calls=0, order_changes=0,
++                   tier0_observations=0, max_tier0=0, max_waiting=0)
++        scheduler._osdi_aged_spf_stats=value
++    _LAST_STATS=value
++    return value
++
++
++def enqueue(scheduler, req, is_retracted=False):
++    stats=_stats(scheduler)
++    if not hasattr(req, '_osdi_enqueue_seq'):
++        scheduler._osdi_enqueue_seq=getattr(scheduler, '_osdi_enqueue_seq',0)+1
++        req._osdi_enqueue_seq=scheduler._osdi_enqueue_seq
++        stats['new_enqueues']+=1
++        if stats['first_seq'] is None:stats['first_seq']=req._osdi_enqueue_seq
++        stats['last_seq']=req._osdi_enqueue_seq
++    retracted=bool(is_retracted or getattr(req,'retracted_stain',False))
++    if retracted:req._osdi_aged_retracted=True
++    stats['enqueue_calls']+=1
++    stats['retracted_enqueues']+=int(retracted)
++    stats['seq_now']=scheduler._osdi_enqueue_seq
++
++
++def tier0(req):
++    state=getattr(req,'_osdi_timing_state',None)
++    return bool(getattr(req,'_osdi_aged_retracted',False)
++                or getattr(req,'retracted_stain',False)
++                or (state is not None and state['issued'] and state['noop_epochs'] is None))
++
++
++def reorder(scheduler):
++    stats=_stats(scheduler);queue=scheduler.waiting_queue
++    pinned=[];pending=[]
++    for req in queue:
++        (pinned if tier0(req) else pending).append(req)
++    seq_now=scheduler._osdi_enqueue_seq;alpha=stats['alpha']
++    pending.sort(key=lambda req:(len(req.origin_input_ids)-alpha*(seq_now-req._osdi_enqueue_seq),req._osdi_enqueue_seq))
++    ordered=pinned+pending
++    stats['order_changes']+=int(any(a is not b for a,b in zip(queue,ordered)))
++    queue[:]=ordered
++    stats['reorder_calls']+=1
++    stats['tier0_observations']+=len(pinned)
++    stats['max_tier0']=max(stats['max_tier0'],len(pinned))
++    stats['max_waiting']=max(stats['max_waiting'],len(queue))
++
++
++def snapshot():
++    return dict(_LAST_STATS) if _LAST_STATS is not None else None

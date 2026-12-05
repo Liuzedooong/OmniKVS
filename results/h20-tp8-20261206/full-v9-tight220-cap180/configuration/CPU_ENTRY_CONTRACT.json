@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks_total": 14,
+  "checks": [
+    "Round17 authorizes only Full-v9 and locks original cap180 Strong",
+    "actual isolated v14 Full binding keeps wire budget cold cache and authority",
+    "actual entry rejects strong-gg attempt1",
+    "actual entry rejects full-v9 attempt1",
+    "actual entry rejects full-v9 attempt2",
+    "actual entry rejects naive attempt1",
+    "actual entry rejects raw attempt1",
+    "actual reader accepts replicated low-frequency AGED-SPF and original W2 lifecycle",
+    "actual reader rejects deep-window issue",
+    "actual reader rejects wrong aged-SPF alpha",
+    "actual sequence has exactly one arm",
+    "actual sequence stops for measurement_gate=False",
+    "actual sequence stops for measurement_gate=True",
+    "all new local entry/helper files parse"
+  ],
+  "GPU_runs": 0,
+  "network_calls": 0,
+  "fixture_receipts": "temporary synthetic CPU directory removed; never operational release evidence",
+  "files": {
+    "experiment.py": "94ff549887387af5246dd05fec2208b87d1e4eecc6f330dc61a6f1b2ec134a2a",
+    "prepare_arm.py": "be7c3fa91190328265580eda21d803de3543111ecc2b7f62c36ddc5d77bb78d7",
+    "continue_sequence.py": "12e69e27a97481155d0c35a312537b290739f7c375bb41bce06ea08d5447c0d9",
+    "versioned224.py": "a4584979a3f0a4cda958e000a30f91c7556cd1e6312246c132a7fb6dff321346",
+    "qc_arm.py": "64a3c0abd0c4283369e6a666299487b73f40c8c2d0d0bc81acaabadcf43a2519",
+    "full_v9_timing_report.py": "5eb0daca958734e247135ce5dbf0a5b1d41b922ad72e003cb57b8899ec9100dd"
+  }
+}

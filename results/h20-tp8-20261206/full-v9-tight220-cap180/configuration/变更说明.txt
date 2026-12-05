@@ -1,0 +1,29 @@
+Full-v9 / source v14：按后续到达序号老化的最短提示优先
+
+授权和来源
+Round17 ce31d2337377ce72861f510fc860d65edcb26cfe授权唯一Full-v9正式220请求，完成后无论原测量gate真假都等待分析，不自动运行Naive/Raw。Strong-GG复用原cap180正式原档。
+v14直接从冻结Full-v7/v12 ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b复制；远端部署base同为v12。没有继承v13/v8的W4、outside_gpu_fit/limit逐条扫描、额外投票/事件或新增shadow放宽。v12已有的reference/v2变换和机制继续原样保留。
+
+只有两项调度改动
+1. AGED-SPF：实际_add_request_to_queue首次有效入队赋予复制的逻辑序号，回退/再次入队保留旧序号。在队列新增、准入移除、原队列限制删除和abort批量删除后重排；没有在每个decode step调用排序，准入列表没有改变waiting_queue成员时也不重排。
+Tier0是已issued且noop_epochs为None的请求，以及已retracted的请求；全部放在队首，保持进入本次排序前的相对顺序。此判别不读取rank本地cache完成状态。其他请求按(prompt_len-alpha*(seq_now-enqueue_seq),enqueue_seq)升序，默认OSDI_AGED_SPF_ALPHA=2048；只用整数、原提示长度与逻辑序号，没有RID/session特判，没有时钟或新增collective。
+仅原周期/final timing_tick_census行增加aged_spf对象，包含alpha、enqueue/new/retract次数、seq范围、reorder/order-change次数、Tier0观察次数/最大值与最大队列。没有新增事件行或逐请求排序日志。Tier0观察累计次数不是独立请求数；8rank计数单独列出，不乘8当独立请求。
+2. 实际装配scheduler在position>=2直接break，位于继续fairness/候选投票之前，不置soft_wait，也不访问越窗候选。真实异步等待仍保留。队头NO_TOKEN且没有可准入项时原hard_sweep生效；新短请求重排改变head identity时，原有边沿检查与原TP投票重开，未增加投票点。
+
+实际策略口径
+CLI仍为--schedule-policy fcfs，但Full内部有效策略已经是AGED-SPF，不能称Full与基线调度器相同。Full environment明确OSDI_FULL_INTERNAL_SCHEDULER=AGED-SPF与alpha2048，QC actual_configuration同样披露；基线维持原策略和原worker字节。其它模型、输入、输出、物理预算与FA3/FlashInfer后端不变。
+
+老化含义与推论边界
+同次排序中的-alpha*seq_now是所有Tier1请求的共同项，排序等价于(prompt_len+alpha*enqueue_seq,enqueue_seq)。已同时在队列的两个Tier1请求不会单因墙钟流逝或seq_now共同增长改变相对顺序。新到达请求具有更晚的序号，才使先前请求相对这些后到请求获得年龄优势。
+96000提示与后到25000提示相差35个序号时，前者有效长度24320，可排在该后到请求之前；这只是给定长度差的两者关系。更早的其他Tier1、稳定Tier0、实际服务与后续到达条件都会影响位置和耗时。它不是严格墙钟等待上限，也不是所有负载下零饥饿证明。CPU同时保留一个已有更早短请求仍领先的例子，避免把两者关系称作全队首保证。
+v8的48408事件与约21秒回退为相关观察，不能据此报告全部时间差由这些事件直接导致；本次性能只据唯一新正式实测判断。
+
+源码和CPU
+v14归档0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8，共672文件、5个delta：backend_integration.py、新full_v9_patches.py、Full environment.json、新full_v9_aged_spf.py、原Full timing census增加汇总字段。v7 schedule_policy.py原始800ebf...与合法v2变换后1b6622...保持不变，ignore_eos确定输出、每请求页预算和原TP continuation park保留。
+本地实际函数CPU64：既有控制40、v7真实PrefillAdder预算10、v9真实入队/队列删除/装配loop与hard-sweep边沿14。8rank模拟对比相同队列顺序，并保留不同rank本地缓存状态；新helper无RID/session、collective或日志输出；补丁前后原collective调用点相同。
+实际装配38：冻结220请求/120009输出与容量，三基线有效worker字节与锁定版本相等；实际Full装配，v14归档与scheduler reference→v2→v9、policy v2、ceiling reference→H20→v2逐步精确重演。反例拒绝旧archive身份、任意afterhash、任意mounted policy哈希。没有删除/放宽r2哈希约束。
+唯一入口14、原精确性能gate6项通过。224运行同脚本CPU由root保存实际收据；CPU行为与源码可达不等于新的GPU结果。
+
+保留条件
+wire f39d9cce…、Host10240MiB/rank与arg8、SSD180/140/96GiB、KV393216/Mamba197、原fresh compiler cache；late W2/TP8 noop、BoundaryStates39/65、rolling/drain/buffered census与原ACK/debt检查保留。
+性能gate仍Full_ns*23<=863818672753*20；删除<=2147483648且*10<=144620650496；TTFT/JCT P50/P95严格胜锁Strong、0回退与所有原健康/ACK/census/finaltick/debt/peak。next_arm=null且automatic_next_arm_authorized=false。本侧仅代码/CPU准备，无GPU、Git、下载；root唯一执行发布、正式轮和后续跟进。

@@ -1,0 +1,19 @@
+{
+  "apply_to_arms": [
+    "raw",
+    "strong-gg",
+    "full",
+    "naive"
+  ],
+  "host_pool_arg_gb_per_rank": 8,
+  "host_total_mib_per_rank": 10240,
+  "mamba_slots_per_rank": 197,
+  "native_slots_per_rank": 393216,
+  "schema": "tight220_uniform_capacity_v2",
+  "source_policy": "Common external profile only; original three baselines and Full-v5 source unchanged",
+  "ssd_backend_high_percent": 77.77777777777777,
+  "ssd_backend_low_percent": 53.333333333333336,
+  "ssd_cap_gib": 180,
+  "ssd_high_gib": 140,
+  "ssd_low_gib": 96
+}
