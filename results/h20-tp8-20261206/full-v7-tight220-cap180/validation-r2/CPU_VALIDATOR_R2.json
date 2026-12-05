@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "exact frozen source + recorded transform + mounted bytes",
+      "passed": true
+    },
+    {
+      "name": "old v11 identity is rejected",
+      "passed": true,
+      "problems": [
+        "source_archive_contract_mismatch"
+      ]
+    },
+    {
+      "name": "arbitrary recorded after-hash is rejected",
+      "passed": true,
+      "problems": [
+        "schedule_policy_transform_receipt_mismatch"
+      ]
+    },
+    {
+      "name": "matching arbitrary receipt and mounted hashes still fail exact replay",
+      "passed": true,
+      "problems": [
+        "schedule_policy_transform_receipt_mismatch",
+        "mounted_policy_hash:env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py"
+      ]
+    }
+  ],
+  "check_count": 4,
+  "GPU_runs": 0,
+  "scope": "Only the two actual source-binding defects; no original CPU suite repeated",
+  "reporter_sha256": "006606b087cbe65ca792e072672fb728affc770f4e294da234d51fd923a0ec9a",
+  "actual_function": "source_binding"
+}

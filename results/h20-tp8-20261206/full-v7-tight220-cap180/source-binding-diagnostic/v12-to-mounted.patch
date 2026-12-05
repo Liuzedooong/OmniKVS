@@ -1,0 +1,11 @@
+--- v12/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py
++++ actual-mounted/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py
+@@ -1650,6 +1650,8 @@
+             swa_host_hit_length=swa_host_hit_length,
+         )
+         if osdi_observe_native:
++            req._full_v4_native_budget = ((req.cache_request_handle, len(req.prefix_indices),
++                req.host_hit_length, len(req.full_untruncated_fill_ids)), bool(can_admit))
+             from observe_native_capacity import prefill_budget as observe_natural_budget
+             observe_natural_budget(self, req, can_admit, total_tokens, extend_len,
+                                    host_hit_length, swa_host_hit_length, chunk_tokens_limit)

@@ -1,0 +1,111 @@
+{
+  "schema": "full_v7_validation_r2_comparison_v1",
+  "epoch": 1796492185.167109,
+  "original_archive_sha256": "55ba59dabfb2f77fc7eefa0a126a9aadb28b7015def45dcf51e1096bd723eaeb",
+  "original_source_archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "original_37_controller_files_unchanged": true,
+  "original_first_QC_and_gate_unchanged": true,
+  "r1_source_binding": false,
+  "r2_source_binding": true,
+  "r1_mechanisms_pass": false,
+  "r2_mechanisms_pass": true,
+  "r1_gate_pass": false,
+  "r2_gate_pass": false,
+  "only_changed_gate_conditions": {
+    "Full_v5_source_backed_mechanisms": {
+      "r1": false,
+      "r2": true
+    }
+  },
+  "remaining_failed_conditions": [
+    "throughput_at_least15percent",
+    "SSD_deleted_at_most2GiB",
+    "SSD_deletion_reduction_at_least90percent",
+    "ttft_p50_s_strictly_better",
+    "ttft_p95_s_strictly_better",
+    "jct_p50_s_strictly_better"
+  ],
+  "unchanged_measurement_fields": [
+    "SSD_deleted_GB",
+    "SSD_deleted_bytes",
+    "SSD_peak_bytes",
+    "actual_configuration",
+    "arm",
+    "cache_tokens",
+    "elapsed_ns",
+    "metrics",
+    "new_GPU_runs",
+    "node",
+    "original_archive",
+    "output_tokens",
+    "profile",
+    "queue_s",
+    "requests",
+    "retractions",
+    "run",
+    "schema",
+    "wire_sha256"
+  ],
+  "measurement_CSV_fields_equal": true,
+  "CSV_comparison": {
+    "summary_metrics.csv": {
+      "common_fields_exactly_equal": true,
+      "rows": 1,
+      "byte_identical": false,
+      "r1_supplemental_fields": [
+        "ssd_cleaner_delete_batches",
+        "ssd_cleaner_deleted_file_records",
+        "ssd_cleaner_deleted_logical_bytes",
+        "ssd_peak_GiB"
+      ],
+      "r1_supplemental_values": [
+        {
+          "ssd_cleaner_delete_batches": "1",
+          "ssd_cleaner_deleted_file_records": "125200",
+          "ssd_cleaner_deleted_logical_bytes": "52451737600",
+          "ssd_peak_GiB": "140.06984329223633"
+        }
+      ],
+      "r1_sha256": "edeb8e12907a9c53ab76771264f8ca7fdd0267732795309bb4ba78abbd934b11",
+      "r2_sha256": "7782d068fd017e1a213d2b6dee52cf124df11f95376a3da6ab03bc5d305cf2cb"
+    },
+    "per_request_metrics.csv": {
+      "common_fields_exactly_equal": true,
+      "rows": 220,
+      "byte_identical": true,
+      "r1_supplemental_fields": [],
+      "r1_supplemental_values": [],
+      "r1_sha256": "3223d85118b4ddbbab0092828fb43fbc0ed5486754851833494c12f0f8ce6594",
+      "r2_sha256": "3223d85118b4ddbbab0092828fb43fbc0ed5486754851833494c12f0f8ce6594"
+    },
+    "branch_join_metrics.csv": {
+      "common_fields_exactly_equal": true,
+      "rows": 3,
+      "byte_identical": true,
+      "r1_supplemental_fields": [],
+      "r1_supplemental_values": [],
+      "r1_sha256": "b9e8f705a1cbb3f4c139501a50a721ec3c4570f80048547f2b1840741300eb9c",
+      "r2_sha256": "b9e8f705a1cbb3f4c139501a50a721ec3c4570f80048547f2b1840741300eb9c"
+    }
+  },
+  "elapsed_ns": 791716450642,
+  "throughput_tok_s": 151.5807836286402,
+  "retractions": 0,
+  "SSD_deleted_bytes": 52451737600,
+  "QC_returncode": 2,
+  "additional_GPU_runs": 0,
+  "new_sequence_processes": 0,
+  "original_result_new_GPU_runs_field": "The retained value 1 describes the original measurement; r2 launches zero GPU runs.",
+  "scripts": {
+    "verify_same_archive_r2.py": "487952506032986a1bcb5d1dded66fc910eb43a0cf105cea52b173aa0d2f8440",
+    "full_v5_mechanism_report_r2.py": "006606b087cbe65ca792e072672fb728affc770f4e294da234d51fd923a0ec9a",
+    "OBSERVABILITY_CONTRACT_R2.json": "8e97dc5e40a1af23c9a1a332413a67b954b3160155d429a9e83f8c04843eb188"
+  },
+  "original_qc_script_sha256": "5137de06567e14a1dea73c052fc7d2f50c683c47b739fe497dace77557a41cf4",
+  "original_gate_script_sha256": "0decebe4c12d4af0e8ef4ef3dcc30f1bdc7f7caf803a23fb6a976b218adbb68c",
+  "limitations": [
+    "Corrected source binding does not satisfy the unchanged performance gate.",
+    "Zero retractions does not itself establish source identity or a causal latency saving.",
+    "The earlier 198.95-second retraction gap is not directly counted as performance benefit."
+  ]
+}

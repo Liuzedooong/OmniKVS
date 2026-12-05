@@ -1,0 +1,183 @@
+{
+  "schema": "full_v7_source_binding_diagnosis_v1",
+  "epoch": 1796491990.8115299,
+  "status": "exact_frozen_transform_matches_real_remote_body",
+  "original_archive": {
+    "path": "/home/shared/moccl/omnikvs-h20-20261202/exports/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01-receipts-v01.tar.gz",
+    "bytes": 157273411,
+    "sha256": "55ba59dabfb2f77fc7eefa0a126a9aadb28b7015def45dcf51e1096bd723eaeb",
+    "files": 561,
+    "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01",
+    "payload_verified": true
+  },
+  "original_payload_manifest": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01/manifest.json",
+    "sha256": "a905183db89ca8a48ca40f88cc7481237a7870b4b345ae4a311e1680e3895c33"
+  },
+  "archived_receipts": {
+    "mounts.json": {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/mounts.json",
+      "path": "runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/mounts.json",
+      "bytes": 925657,
+      "sha256": "9d5494aed16dbcf795a53fb9e3a66e453519f0b7af8438b4e4d02908f7a0fe55"
+    },
+    "backend-patches.json": {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/backend-patches.json",
+      "path": "runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/backend-patches.json",
+      "bytes": 8873,
+      "sha256": "7d2bc8eb18fa54f8b6112ed6f860b45b4699c6c0ddf508018f13692d77295525"
+    },
+    "isolated-launch.json": {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/isolated-launch.json",
+      "path": "runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/isolated-launch.json",
+      "bytes": 23229,
+      "sha256": "b5922985de68abf4325c942c1732148947acdc70905a8a0d0af464a277d67338"
+    },
+    "command.json": {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v7-tight220-cap180-full-v7-v01--full-v7-tight220-cap180-full-v7-v01/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/command.json",
+      "path": "runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/command.json",
+      "bytes": 24051,
+      "sha256": "add96d3c1bb3b5bad8d59f000c180ef8b3443fd80c8ca0611898f7b951320bb5"
+    }
+  },
+  "source_archive": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v12-full-v7.tar.gz",
+    "sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b"
+  },
+  "source_manifest": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V12_FULL_V7_MANIFEST.json",
+    "sha256": "431d288c2eaea3ccf9014a7f847bcd9c7c8d6ab43fd8bd6e780c99be69c1ac85"
+  },
+  "policy": {
+    "source_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v12-full-v7/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+    "source_sha256": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+    "mounted_remote": {
+      "path": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+      "exists": true,
+      "read_only": true,
+      "epoch": 1796491799.4583147,
+      "bytes": 79067,
+      "sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334",
+      "mtime_ns": 1796490169822033634,
+      "local_snapshot": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/REMOTE_MOUNTED_schedule_policy.py"
+    },
+    "replayed_mounted_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334",
+    "body_equal": true,
+    "functions": {
+      "_deterministic_output_tokens": {
+        "mounted_line": 788,
+        "replayed_v12_AST_sha256": "40b6af04c8b284d9b7c8aa7e285ffc7449150f5a32f5af4f0316d13e40319f35",
+        "mounted_AST_sha256": "40b6af04c8b284d9b7c8aa7e285ffc7449150f5a32f5af4f0316d13e40319f35",
+        "equal": true
+      },
+      "_get_running_request_total_token_offset": {
+        "mounted_line": 794,
+        "replayed_v12_AST_sha256": "43ba58278e27898e776eec958e1d2bd26893fc2de88075687f34730a029eb5bd",
+        "mounted_AST_sha256": "43ba58278e27898e776eec958e1d2bd26893fc2de88075687f34730a029eb5bd",
+        "equal": true
+      },
+      "add_one_req": {
+        "mounted_line": 1387,
+        "replayed_v12_AST_sha256": "9faab0e97ef773189fba361fc45a542505a1a4e9e78d4fa0d4bb9e3658de5db2",
+        "mounted_AST_sha256": "9faab0e97ef773189fba361fc45a542505a1a4e9e78d4fa0d4bb9e3658de5db2",
+        "equal": true
+      },
+      "_select_prefill_admission": {
+        "mounted_line": 1627,
+        "replayed_v12_AST_sha256": "b8cc238ed0d9f4856848235cc0e404748e7bdbc190d81eb805062c2daa594ea8",
+        "mounted_AST_sha256": "b8cc238ed0d9f4856848235cc0e404748e7bdbc190d81eb805062c2daa594ea8",
+        "equal": true
+      },
+      "add_chunked_req": {
+        "mounted_line": 1138,
+        "replayed_v12_AST_sha256": "961db16bbe0917960406e82b2cc0479f605be9265bc5159142ca33d91c9169c3",
+        "mounted_AST_sha256": "961db16bbe0917960406e82b2cc0479f605be9265bc5159142ca33d91c9169c3",
+        "equal": true
+      }
+    },
+    "v11_source_sha256": "4754ecc48aeb999e8b07d7a03ecf34b099afab8063625296cf6329606b4ad8fc",
+    "v11_transformed_sha256": "9aa786a8e3641dd25c8ba2b5e71f2f0e5e638a222c363a6a0ebe0089f9b99798",
+    "resident_template_sha256": "429c55ea6551909d3a87c1118aa81efa2272489ef8aebbba979b86559e0d555f",
+    "local_and_224_CPU_mounted_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334"
+  },
+  "defects": [
+    {
+      "reason": "source_archive_contract_mismatch",
+      "location": "OBSERVABILITY_CONTRACT.json:source_archive_sha256",
+      "old": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+      "expected": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+      "old_is_exact_v11": true,
+      "was_frozen_before_GPU": true
+    },
+    {
+      "reason": "mounted_policy_hash",
+      "location": "full_v5_mechanism_report.py:153-158",
+      "cause": "All changed overlay files were assumed copied byte-for-byte; the existing schedule_policy transform was not replayed.",
+      "actual_transform": [
+        {
+          "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+          "patcher": "full_v2_patches.patch_schedule_policy",
+          "before_sha256": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+          "after_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334"
+        }
+      ]
+    }
+  ],
+  "startup": {
+    "assemble_copy_order": [
+      "pinned vendor engine",
+      "runtime/shared",
+      "Full overlay",
+      "backend_integration.patch_materialized"
+    ],
+    "known_policy_transform": "full_v2_patches.patch_schedule_policy",
+    "entrypoint": "frozen run.py:421 starts -m sglang.launch_server",
+    "work_mount_readonly": [
+      "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/work",
+      "/work",
+      "readonly"
+    ],
+    "pythonpath": "/work/worker/backend-study:/opt/sglang-0521/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages:/opt/osdi:/work/env/sglang/lib/python3.12/site-packages:/work/worker/launch-sources:/work/analysis/osdi-restore-execution-20261124/read-runtime/layer-dma/query-phase:/work/worker/launch-sources/chunk-publication:/work/analysis/osdi-restore-execution-20261124/read-runtime/layer-dma/service:/work/analysis/osdi-restore-execution-20261124/decode-graph:/work/analysis/osdi-natural-agent-critical-path-20261124:/work/analysis/osdi-agent-resident-service-20261123/engine:/work/analysis/osdi-hq-direct-consume-20261123:/work/worker/launch-sources/bench/prefetch_timing:/work/worker/launch-sources/bench/ready_hold:/work/worker/launch-sources/bench/checkpoint_pool:/work/worker/launch-sources/bench/observability:/work/worker/launch-sources/bench/checkpoint:/work/rev15/backend-a3/experimental/host_override_v15:/work/rev15/backend-a3/experimental:/work/worker/launch-sources/bench/placement_policy:/work/worker/launch-sources/bench",
+    "resident_template_not_bound_as_schedule_policy": true
+  },
+  "prerelease": {
+    "publication": {
+      "published_before_GPU": true,
+      "candidate_manifest_sha256": "00803be9ba9ecd3263798e3cd1e770678983aff314fe8691e7055bb66eba27a9",
+      "local_CPU_sha256": "1ffc03b22a8c57583a302b23d6c3a01b268551d3a37a4ff442695851f66e0944",
+      "CPU224_sha256": "170db7215e1ccbc4ff8c8a9cdd21461523db2ddd66fea8ccda9c009c433cd800",
+      "focused_CPU224_sha256": "86aaf648f602fe0c8cdce5fcedf463f91a24d7a8a998d953a9dd084ec96cf49e",
+      "source_archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+      "code_commit": "d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba",
+      "evidence_commit": "d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba",
+      "epoch": 1796490022.15537,
+      "focused_CPU_checks": 50,
+      "common_CPU_checks": 33,
+      "gate_CPU_checks": 6,
+      "entry_CPU_checks": 9,
+      "baseline_GPU_reruns": 0,
+      "optional_ReadyHold_enabled": false,
+      "repository_path": "results/h20-tp8-20261206/full-v7-tight220-cap180/configuration"
+    },
+    "ready_sha256": "dad3352d7709e5b57bfbd08aca657c6329f659efe657afe3cdb510f8dd873494",
+    "deployment": {
+      "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261206-v12-full-v7",
+      "receipt": "/home/shared/moccl/omnikvs-h20-20261202/SOURCE_H20_20261206_V12_FULL_V7.json",
+      "files_verified": 670,
+      "archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+      "changed_files": [
+        "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py"
+      ],
+      "parent_source_unchanged": true,
+      "GPU_started": false,
+      "epoch": 1796489682.7455635
+    }
+  },
+  "r2_scope": [
+    "one contract identity field",
+    "exact frozen policy transform + exact archived before/after receipt and mounted hash"
+  ],
+  "original_37_controller_files_unchanged": true,
+  "new_GPU_runs": 0,
+  "performance_claim": "Not determined by source hashes; all measured performance gates remain as originally defined."
+}

@@ -1,0 +1,7 @@
+{
+  "reason": "r1 summary CSV has four published SSD supplemental columns absent from the unchanged original qc_arm emitter",
+  "original_QC_completed": true,
+  "original_QC_gate_pass": false,
+  "full_QC_not_repeated": true,
+  "initial_script_sha256": "c7b2e3be0d4c6179557aae743ced2c135d879383562007a618513e34fc61fe78"
+}

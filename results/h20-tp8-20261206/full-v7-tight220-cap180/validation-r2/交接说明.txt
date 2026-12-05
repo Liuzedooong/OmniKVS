@@ -1,0 +1,32 @@
+Full-v7 源绑定误报与 validation-r2 复核交接
+
+结论：真实挂载代码包含冻结 v12 的确定输出/page/续 chunk TP park 修复。两项失败来自验证器绑定遗漏，不是旧 resident 模板覆盖。独立 r2 修正机制身份误报；完整原 Gate 仍为 false，Naive/Raw 不因此启动。
+
+实际原因：
+1. v7 观察合同复制后，source_archive_sha256 漏从 v11 b5625623...更新为 v12 ed276832...。这处是本次本地准备遗漏。该错误值已在运行前的37文件候选中冻结；实际源码发布 d6d0c2f3、部署、READY、50项CPU、33项实际装配均指向 v12。并非本轮使用了旧 CPU 结果或旧运行源码。
+2. 原 full_v5_mechanism_report.py:151–158 将所有 source_changes 中的 overlay 认作原样复制。v12 唯一修改 schedule_policy.py，但这个文件在既有 backend_integration.py:51 会经过 full_v2_patches.patch_schedule_policy；验证器原来只单列 scheduler.py 的变换，漏处理此项。
+
+精确证据：
+- 冻结 v12 schedule_policy 原文 SHA 800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8。
+- 由冻结 full_v2_patches.py:213 实际函数重演后，SHA 为 1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334。
+- 原561 payload中的 backend-patches.json:102–105、mounts.json，以及本次对已完成 run/work 单文件的只读正文采集都精确对应此变换。正文79067字节，与重演逐字一致。
+- v12 原文到挂载正文只多2行 _full_v4_native_budget 观察元数据。_deterministic_output_tokens、running offset、add_one_req、_select_prefill_admission、add_chunked_req 的挂载AST全部与重演后的冻结v12一致。
+- v11经同一变换的SHA为9aa786a8e3641dd25c8ba2b5e71f2f0e5e638a222c363a6a0ebe0089f9b99798，与本轮不同。resident历史模板SHA429c55...也不同，未被单独绑定到生效路径。
+- assemble顺序为vendor engine、shared、Full overlay、既有backend变换；原isolated-launch把本轮work只读挂载到/work，PYTHONPATH选该env包；run.py:421启动sglang.launch_server。真实挂载文件无旧模板覆盖。
+- 原归档不包含.py正文。本次正文采集是独立补充证据，明确记录远端路径/mtime/采集时间/字节/SHA，没有冒充原归档payload；原payload自身的manifest哈希链在source-binding-diagnostic/EVIDENCE.json。
+
+独立修复范围：
+- OBSERVABILITY_CONTRACT_R2.json只修改source_archive_sha256一项，绑定运行前已固定的ed276832...；原合同不改。
+- 复制的full_v5_mechanism_report_r2.py精确重演冻结patch函数；要求原记录的唯一path/patcher/before/after全部等于重演结果，再要求mounted SHA相等。未跳过源哈希，也未接受任意after值。原其它机制/ACK/census/finaltick/debt规则不变。
+- 4项针对性CPU通过：真链通过、旧v11身份拒绝、任意after拒绝、同时伪造一致after与mounted也拒绝。未重跑原50项套件。
+- 原qc_arm.py和cap180_gate.py未改，通过仅供QC的独立输入引用，将同一份原数据的复核写到validation-r2/analysis；未启动GPU或运行序列。
+
+r1与r2：
+- source binding和机制判定false→true；唯一改变的Gate条件为Full_v5_source_backed_mechanisms。
+- Gate仍false。剩余失败：15%吞吐、删除<=2GiB、减删>=90%、TTFT P50、TTFT P95、JCT P50；JCT P95仍通过。
+- 220请求/120009输出、0 retractions、791.716450642秒、151.5807836286402 tok/s、删除52,451,737,600字节完全不变。不能把旧198.95秒回退间隔直接计为收益。
+- DELIVERY中除epoch/Gate外全部字段精确相等；per_request和branch CSV字节相同。r1 summary CSV已由根侧增补4列SSD汇总，原qc的r2输出只有原14列；共同字段逐值相同，额外4列及原值明确留在R1_VS_R2.json，未删改原CSV。
+- 原r1 MECH/GATE/DELIVERY、86c216...首判、37冻结控制文件、源码与原归档均未修改。首次r2收尾的“整CSV字节相等”断言因上述额外4列失败；历史脚本和说明已留history，随后只完成对比收尾，没有重复完整QC。
+
+交付与后续：
+PUBLISHING_LIST_R2.json列明独立r2与诊断文件。根侧负责Git/LFS发布与分析同步；本修复侧不重启任何序列。源绑定问题已核实并修正，原性能目标失败仍由分析侧裁决。

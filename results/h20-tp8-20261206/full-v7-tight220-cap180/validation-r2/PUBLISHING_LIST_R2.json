@@ -1,0 +1,147 @@
+{
+  "schema": "full_v7_validation_r2_publishing_list_v1",
+  "additional_GPU_runs": 0,
+  "original_control_files_modified": false,
+  "original_source_modified": false,
+  "original_r1_results_modified": false,
+  "Gate_still_false": true,
+  "files": [
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/EVIDENCE.json",
+      "sha256": "49b4192da67de73b89db9df65dfd63d308b5843b372e576ef0a404f6f23b4ee0",
+      "bytes": 11320
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/REMOTE_MOUNTED_schedule_policy.py",
+      "sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334",
+      "bytes": 79067
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/REMOTE_READ_RECEIPT.json",
+      "sha256": "c63e5bab5409b83ddac052e392da19a9db8a332d57ad2f4261043bfa95c8fc25",
+      "bytes": 600
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/v11-to-mounted.patch",
+      "sha256": "411e44a463fd5a606bb52a6fa10659b4f3f12afbd3205597f311a8c9e65ebf93",
+      "bytes": 5825
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/v12-to-mounted.patch",
+      "sha256": "bb5d19a8229f20f93bab0a546cdb67461d5d2f249f3c9202e95bb54196d34df1",
+      "bytes": 786
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/CPU_VALIDATOR_R2.json",
+      "sha256": "aa3b0328047f62e7f49eaff78c4bb0e77ab3bef7e2cf865363a630cbe7e8d53c",
+      "bytes": 1041
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/IMMUTABLE_R1_INPUTS.json",
+      "sha256": "adca8a0f91081a99b38dd9e18f9a7aa5b25d03bca60e5e9930a5a65ebd756215",
+      "bytes": 11112
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/OBSERVABILITY_CONTRACT_R2.json",
+      "sha256": "8e97dc5e40a1af23c9a1a332413a67b954b3160155d429a9e83f8c04843eb188",
+      "bytes": 14001
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/QC_OWNERSHIP_REFERENCE.json",
+      "sha256": "34aa24f9f63d28e76a4a33fa9b0b8adb36ab47499501077ac5795368326d1d20",
+      "bytes": 1287
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/R1_VS_R2.json",
+      "sha256": "0c28d4e8e8a8f02e7576c051f52610dc29340d2f773cc3c08e704fd720086535",
+      "bytes": 4065
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/VALIDATOR_R2.patch",
+      "sha256": "c85bb506bd6e384a82493ed1aec3b08603396cac0b6d23ac9c678939c4fd5efa",
+      "bytes": 2183
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/DELIVERY_RESULT.json",
+      "sha256": "a04ffe03c3f952b2f23aaaff48f70e59bdaf473287d17a057e63f3b3b3a3c3ed",
+      "bytes": 272146
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/GATE_RESULT.json",
+      "sha256": "e7cbfe79411c68002b9a13a7ec09dfd3fd82664b10dc0c6d1b85f736a662702b",
+      "bytes": 1186
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/MECHANISM_VALIDATION.json",
+      "sha256": "1d073c12929a88783e3b0016a16d0173291754e8746dc6a1543356f12c2dfd78",
+      "bytes": 36998359
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/branch_join_metrics.csv",
+      "sha256": "b9e8f705a1cbb3f4c139501a50a721ec3c4570f80048547f2b1840741300eb9c",
+      "bytes": 304
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/full-analysis.json",
+      "sha256": "ca1a7f70ae0248660a00f7a395063c41d1684ec380e2672eb51136923c01fa8f",
+      "bytes": 121198
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/full-v7-mechanisms.json",
+      "sha256": "a6a8f9e3b17bc15fbc8e270021dbe178dc3ba962a93390ddcfcb99b665258d97",
+      "bytes": 34249
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/logical-four-component-ACK.json",
+      "sha256": "7bb9e5e4e3e74a7e239bf59e3de4345be8e5295fb616aec8fa58cd31d49d3880",
+      "bytes": 4735893
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/mechanism-and-log-counters.json",
+      "sha256": "0e255c5fba9789c8285d54cdee9a9d8ffc2c6f568dd02e21e93348fd29aa62d5",
+      "bytes": 9355329
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/per_request_metrics.csv",
+      "sha256": "3223d85118b4ddbbab0092828fb43fbc0ed5486754851833494c12f0f8ce6594",
+      "bytes": 49438
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/analysis/summary_metrics.csv",
+      "sha256": "7782d068fd017e1a213d2b6dee52cf124df11f95376a3da6ab03bc5d305cf2cb",
+      "bytes": 371
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/full_v5_mechanism_report_r2.py",
+      "sha256": "006606b087cbe65ca792e072672fb728affc770f4e294da234d51fd923a0ec9a",
+      "bytes": 23977
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/history/POSTCOMPARISON_NOTE.json",
+      "sha256": "c5548d2eac50ab46d7b7638cb52100cdc170c4be7fcec80c96f2b84e92c21388",
+      "bytes": 321
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/history/verify_same_archive_r2.before_csv_comparison_amend.py",
+      "sha256": "c7b2e3be0d4c6179557aae743ced2c135d879383562007a618513e34fc61fe78",
+      "bytes": 7990
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/qc-input/READY_FOR_QC_ONLY.json",
+      "sha256": "873ccbc09eb7f973d0e1e9e9522a6461316ae205cc75e6bc3ee240fabaffa8b9",
+      "bytes": 6082
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/verify_same_archive_r2.py",
+      "sha256": "487952506032986a1bcb5d1dded66fc910eb43a0cf105cea52b173aa0d2f8440",
+      "bytes": 9913
+    },
+    {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/交接说明.txt",
+      "sha256": "ec0073e0faa6ba4d57563bc31f96d5b9456f0e29e6cf0b9cfe0e67b8c223c81a",
+      "bytes": 4342
+    }
+  ],
+  "key_result": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/validation-r2/R1_VS_R2.json",
+  "scientific_boundary": "Only mechanism identity false positive is corrected; all performance targets and values retained."
+}

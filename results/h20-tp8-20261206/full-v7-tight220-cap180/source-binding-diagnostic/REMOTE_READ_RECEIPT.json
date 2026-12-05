@@ -1,0 +1,10 @@
+{
+  "path": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261206-full-v7-tight220-cap180-full-v7-v01/full-v7-replay/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+  "exists": true,
+  "read_only": true,
+  "epoch": 1796491799.4583147,
+  "bytes": 79067,
+  "sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334",
+  "mtime_ns": 1796490169822033634,
+  "local_snapshot": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/source-binding-diagnostic/REMOTE_MOUNTED_schedule_policy.py"
+}

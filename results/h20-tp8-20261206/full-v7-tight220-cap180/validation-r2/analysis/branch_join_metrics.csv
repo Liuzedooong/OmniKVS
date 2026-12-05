@@ -1,0 +1,4 @@
+method,rid,ttft_s,jct_s,last_dependency_ready_to_first_s,branch_start_to_join_end_s
+full-v7,session-0-r12,1.059246913,3.055140625,1.078581337,687.898134833
+full-v7,session-1-r9,1.393833241,16.548357381,1.412705126,471.049757337
+full-v7,session-2-r8,1.214417142,22.079558764,1.224960486,308.440729107

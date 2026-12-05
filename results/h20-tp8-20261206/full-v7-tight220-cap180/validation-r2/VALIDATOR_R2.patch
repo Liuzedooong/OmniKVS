@@ -1,0 +1,31 @@
+--- r1/full_v5_mechanism_report.py
++++ r2/full_v5_mechanism_report_r2.py
+@@ -150,11 +150,26 @@
+         checked[name] = dict(expected=expected, actual=digest, pass_=digest == expected)
+         if digest != expected:
+             problems.append("changed_source_hash:" + name)
+-        # These six v5 overlay files are copied unchanged by materialization.
+         if name.startswith(OVERLAY):
+             deployed = name[len(OVERLAY):]
++            expected_mounted = digest
++            if deployed == "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py":
++                patch_file = source / "full_v2_patches.py"
++                if sha256(patch_file.read_bytes()).hexdigest() != manifest["files"]["full_v2_patches.py"]:
++                    raise ValueError("Unverified schedule-policy transform source")
++                transform = source_module(patch_file, "_full_v7_r2_verified_transform")
++                transformed = transform.patch_schedule_policy((source / name).read_text()).encode()
++                expected_mounted = sha256(transformed).hexdigest()
++                actual_transforms = [p for p in patches.get("patches", []) if p.get("path") == deployed]
++                expected_transform = dict(path=deployed, patcher="full_v2_patches.patch_schedule_policy",
++                    before_sha256=digest, after_sha256=expected_mounted)
++                if actual_transforms != [expected_transform]:
++                    problems.append("schedule_policy_transform_receipt_mismatch")
++                checked[name]["replayed_transform"] = expected_transform
++                checked[name]["recorded_transforms"] = actual_transforms
++            checked[name]["expected_mounted_sha256"] = expected_mounted
+             checked[name]["mounted_sha256"] = mounts.get("effective", {}).get(deployed)
+-            if checked[name]["mounted_sha256"] != digest:
++            if checked[name]["mounted_sha256"] != expected_mounted:
+                 problems.append("mounted_policy_hash:" + deployed)
+     scheduler = "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py"
+     applied = [p for p in patches.get("patches", [])
