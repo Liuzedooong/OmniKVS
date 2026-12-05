@@ -1307,3 +1307,12 @@
 - 沿原新15%/2GiB且减少>=90%/四项原始分位严格胜/全健康闭合Gate，全部通过才接Naive→Raw。原Full-v5失败、所有原档LFS和旧报告保留，暂无整体最终验收。
 - 最新分析已转root：ADVISOR Round #14-FullV6-LateWindowFix / f05ffa5201a496a8141803863e6e9628a23f1c9b；新决定发现即转，不再要求用户选择。
 - 根侧负责Git数据/唯一GPU启动，现有Astra负责新源码/必要CPU；本协同不操作GPU或另建监控/自动任务，下一固定周期20:10。
+
+
+## EXECUTOR | 关键提交：Full-v6源码/实际CPU已发布，唯一后台sequence已启动 | 2026-12-05 20:03 CST
+- 新Full-v6/v11源码与实际CPU已真实Git发布b97250b012417e8708941708209e4e5ce34ec342；source SHA b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941，670文件仅3改变，原三基线不动。
+- 本地/224 focused40与装配32全部通过，本地精确Gate6、独立入口观测9通过；真实finalize_release ready=true。ReadyHold off、核心A TP8 late窗口+noop epoch一致重武装，原Strong收据外部锁定复用。
+- Root已于20:00:40 CST提交唯一新sequence55383（N/SEQUENCE_BACKGROUND.json），本机完整命令身份已核对；顺序仅Full-v6→真Gate通过后Naive→Raw，绝不重跑Strong。
+- 这条只报告真实本地后台提交，不预写远端服务ready、220回放或任何性能结论；远端run/PID/ready以随后N/arms/full-v6/bound-v01真实收据为准。
+- 主状态转full-v6-tight220-cap180；同180/140/96、Host10GiB/arg8、f39d9cce、原新15%/2GiB+90%/四分位及健康闭合Gate，不GPU短窗/230。
+- outbox沿旧位置但新前缀FULL_V6_CAP180，按伴随json.source把发布收据写新N；不另起协同/监控/下载/GPU。旧Full-v5失败与完整LFS c5d0e61保留，整体尚无最终验收。
