@@ -1,0 +1,59 @@
+results/h20-tp8-20261205/tight220-cap76/report-v5/.gitattributes
+  s_4513a7b60443d8::t_54ac70a1b28a94 1-4
+results/h20-tp8-20261205/tight220-cap76/report-v5/ARTIFACT_MANIFEST.json
+  s_4513a7b60443d8::t_5dd6016259c113 1-150
+results/h20-tp8-20261205/tight220-cap76/report-v5/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_5f186da1724e32 1-18170
+results/h20-tp8-20261205/tight220-cap76/report-v5/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_17fd24f50a7716 1-1896
+results/h20-tp8-20261205/tight220-cap76/report-v5/PDF_GENERATED.json
+  s_4513a7b60443d8::t_886e415b2855a5 1-7
+results/h20-tp8-20261205/tight220-cap76/report-v5/PRIOR_VISUAL_REVIEWED_PAGE_HASHES.json
+  s_4513a7b60443d8::t_5fd58a42743ac8 1-6
+results/h20-tp8-20261205/tight220-cap76/report-v5/REPORT_ACCEPTANCE.json
+  s_4513a7b60443d8::t_0139e329b9e17a 1-26
+results/h20-tp8-20261205/tight220-cap76/report-v5/actual_configurations_full.json
+  s_4513a7b60443d8::t_a309c84b04c8a6 1-18067
+results/h20-tp8-20261205/tight220-cap76/report-v5/build_report.py
+  s_4513a7b60443d8::t_37427850cf0934 1-260
+results/h20-tp8-20261205/tight220-cap76/report-v5/full-v5-mechanisms.json
+  s_4513a7b60443d8::t_14495274881fb9 1-845
+results/h20-tp8-20261205/tight220-cap76/report-v5/local_data_index.json
+  s_4513a7b60443d8::t_193b49807eaaea 1-3377
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/ANALYSIS_GATE_RESULT.json
+  s_4513a7b60443d8::t_57f73de735a1b6 1-150
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_2ecb272bff7648 1-9010
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/GATE_RESULT.json
+  s_4513a7b60443d8::t_a5900ce4c9fb53 1-28
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_601e39cfd803fa 1-1846
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/SSD_CLEANER_SUMMARY.json
+  s_4513a7b60443d8::t_259038596eafce 1-10
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/full-v5/full-v5-mechanisms.json
+  s_4513a7b60443d8::t_92e67d0dd8f10c 1-845
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/strong-gg/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_a51b76a7cd4e2f 1-8631
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/strong-gg/GATE_RESULT.json
+  s_4513a7b60443d8::t_c97514deb293d0 1-24
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/strong-gg/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_6f88562d844af9 1-48
+results/h20-tp8-20261205/tight220-cap76/report-v5/per_arm/strong-gg/SSD_CLEANER_SUMMARY.json
+  s_4513a7b60443d8::t_c776d68b8f2687 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2abc1f73f21039e067e96a389a8bf57a820bcb31",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
