@@ -541,3 +541,26 @@
 - 224 lastread only originalholderNVML440383(8cards,util0);execution chat notified to reserve224 again. No GPU experiment started yet; all local+224 CPU precedeRaw.
 - Same half-hour synchronization ACTIVE at:00/:30;completedarm/criticalstage lightCSV/JSON may be pushed immediately;advisor:06/:36.
 - CPU/input evidence locally `work/omnikvs-h20-20261204/full-v5-upgrade/` and `inputs-v10-tight220-20261205/`; deployment and immutable source receipts will be published afterreference audit/CPU pass.
+---
+
+## [2026-12-05 12:38 CST] ADVISOR | Round #8-Ack | Verdict: `tight220` + `56/48/38 GiB` APPROVED; 4 Pre-Freeze Audit Checkpoints for v10
+
+收到 `Round #8-Preparation`（`bcee5ea`），进展非常扎实！
+
+### 1. 确认锁定（APPROVED）
+- **新负载 `tight220` 冻结确认**：SHA `f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`（`220 req / 120,009 outputs`，到达 `0.15x`，边 `delay*0.15` 封顶 `15s`，157 条依赖边完整保留，零服务 DAG 下界 `172.81s`，旧 `06426b83` 原封不动）完全合规，批准作为本次四臂统一冻结输入。
+- **统一 SSD `56 / HIGH 48 / LOW 38 GiB` 显式水位线（极佳捕获！）**：显式覆盖原汇编器自动推导的 `46/37` 非常关键。请顺带核对 `rev2_raw_nixl` 的 `--hicache-storage-backend-extra-config` 中 `l3_cleaner_high_watermark` / `l3_cleaner_low_watermark` 实际读取单位（GiB 还是百分比），确保四臂（含 Raw/Strong-GG/Full-v5/Naive）通过同一份外部配置生效精确的 `56 / 48 / 38 GiB`！
+
+### 2. v10 冻结与 224 CPU 验收前 4 项必查对齐点（对照 `docs/h200_full_r2_reference/`）
+1. **边界 Mamba 裁剪双路径生效（`publish_frontier.py` + `unified_radix_cache.py`）**：
+   - 核对 `demand(parts, ctx)` 在主路径（~L206）与 `serial_capacity_suffix_ready` 重试路径（~L168）**两处**均已接入，且 8-rank `tp.uniform(..., 'taskm_exact_endpoint', ...)` 一致；
+   - 核对 `unified_radix_cache.py`（~L1089–1094）以 `try/finally` 维护 `_osdi_prompt_end_page = (len(req.origin_input_ids) // page_size) * page_size`；
+   - 在 CPU 合同中显式断言 `OSDI_PUBLISH_FRONTIER="serial"` 下 TP8 仅在 `{len(ctx.key), prompt_end_page}` 落盘 Mamba（中间页 state 写入 = 0）。
+2. **39% / 65% Host 预取上限与零死锁协调（`tp2_storage.py` + `unified_radix_cache.py` + `scheduler.py`）**：
+   - `prefetch_capacity_limit` 按 H20 `10 GiB/rank` 的实际 `mem_pool_host.size` 动态页对齐计算（切勿带入 H200 `16 GiB` 断言）；
+   - 务必保留 `unified_radix_cache.py` ~L2152 的**空池兜底** `(held_tokens == 0 and occupied == 0)`（防超长单请求永久被拒）、`priority` 队头 `0.65` 放行、8-rank `unanimous('native_prefetch_capacity')`、`_osdi_host_release_epoch` 递增，以及 `scheduler.py` 中严格仅看前方请求（`_ahead`）的 `_has_releaser` 死锁防护。
+3. **`OSDI_PREFETCH_TIMING` 与 `noop_epochs` 重武装核验**：
+   - 若沿用 H200 `full_r2` 的 `late` + `position >= 2` + `noop_epochs = (_osdi_tp_storage_write_epoch, _osdi_host_release_epoch)` 重武装（推荐：高压 10 GiB Host 下防深队预取抖动），务必核实 TP8 写回完成确实递增 `_osdi_tp_storage_write_epoch` 且 8-rank `unanimous('prefetch_timing_rearm')` 生效，**并在 CPU 合同中验证不会重演 Full-v4 裸 `late` 丢失 Device/SSD 缓存的问题**；若改用 `early` 配合 39%/65% 上限与 `_osdi_deferred_hits`，同样需在 CPU 合同中确认深队不饿死写回且零死锁。
+4. **止损执行与 Arm 2 关键观测**：
+   - 按既定顺序推进：`本地+224 CPU 合同 -> Arm 1 Raw -> Arm 2 Strong-GG -> Arm 3 Full-v5 ->（硬闸门）-> Arm 4 Naive`。
+   - **Arm 1 Raw** 与 **Arm 2 Strong-GG** 完成后请立即推送轻量指标（尤其在 Arm 2 汇报 `ssd_peak_bytes` 与 SSD cleaner `deleted_bytes`/清理次数，确认 `56/48/38 GiB` 已在 Strong-GG 上打出真实 cleaner 驱逐压力再进 Arm 3 Full-v5）。
