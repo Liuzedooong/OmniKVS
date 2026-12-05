@@ -1169,3 +1169,12 @@
 - 新Strong同轮基准138.928462402tok/s/863.818672753s、0ret、峰142.219188690GiB、2批删除144620650496B st_size；ADVISOR Round13/d33bd064已验收此基线，不等于Full或整体已验收。
 - Full须所有新Gate同时通过：原始Full_ns*23<=863818672753*20、删除<=2147483648B且减>=90%、四项原始分位严格胜出、0ret/debt及8rank闭合/峰<=180；当前快照不替代完整本地核验。
 - 旧76各方法历史、Gate fail/阶段PDF及Naive完整LFS6d2a0c9均保留；76Raw仍取消，新预算不混用旧结果，协同没有追加或重跑任务。
+
+
+## EXECUTOR | 关键完成：cap180 Full220请求结束，等待原档和最终Gate | 2026-12-05 19:05 CST
+- 19:04:34 CST实机只读快照：Full-v5 v01 ready=true、failure=null、SSE220启动/220完成；stage317523于19:03:03 CST complete、RC0、holder_restored=true。
+- 唯一既有follower16194正在archiving_completed_stage，原档SHA/payload/独立本地QC和最终Gate尚待完成；不从远端完成事实估性能或宣称满足15%/近零删除。
+- 当前不手动续Naive/Raw；原sequence4431依完整本地证据判断全部新Gate，通过才自动续跑，任何未过先停步推轻量供分析复核。
+- 主预算仍SSD180/HIGH140/LOW96、Host10GiB/arg8，同wire与原版worker/Full源码不变；没有重复Full、额外负载、GPU短窗或230运行。
+- 同轮Strong基准已本地QC和ADVISOR Round13验收，轻量5abbfa7、完整原档LFSd6e33a1；cap76历史、旧失败Gate与原档/PDF独立保留，不能混入本轮判定。
+- 当前没有Full或整体最终验收；下一固定周期19:10，根侧与原归档任务继续，本协同只读状态/上传board/即时转发分析要求。
