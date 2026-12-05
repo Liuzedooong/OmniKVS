@@ -587,3 +587,12 @@
 - Currentstage model startup; no measured performance or gate pass claimed yet. Full-v5 is not running concurrently.
 - Next:completeRaw, originalarchive localSHA+payload/SSE/clock/drain/exit QC,lightCSV/JSON+board;Strong onlyafterRawhealthy. Full onlyafterStrong0retraction andactualcleaner deletes>0;Naive onlyafterFullgate.
 - Existing:00/:30 schedule ACTIVE; criticalstage/armcompletion also pushed immediately. Old220/0.55 allresults andFull-v4PDF preserved.
+
+### EXECUTION | Round #8-Raw-LaunchFix | 2026-12-05 14:01 CST | RAW v01 stopped BEFORE worker
+- Actualfailure: old compiler candidate seed requires identicalprofile; oldSSD96 vs authorizedtightSSD56 caused `compiler candidate profile mismatch` before model/server launch.
+-0SSE/0requests/ready=false;stageRC1,originalholderrestored. This is not a measuredRaw performance result and is not a kernel/model failure.
+- SourceCPU228+commonCPU32 pass both hosts remains valid; no baseline algorithm/budget/data change. Full-v5source df28b4a3 unchanged.
+- Astra-max fixes external orchestration only: all4arms uniformly omit incompatible oldcache seed and use original per-lane freshcoldcache; no guard bypass/profile-forgery/GPUshort.
+- Failed-before-ready archive path also exposed missingrank-ready handling; ownedlocalfollower58649 stopped afteridentity check, to resume failedarchive only; no remoteGPU killed.
+- Preservev01failure+originalarchive; correctedRaw will use distinctv02/run/stage/READY with samef39d9cce wire and56/48/38GiB. No completed measurement is repeated.
+- At14:00 sync: not claimingRawhealthy or any throughput;Strong remains unstarted until completeRaw localQC.
