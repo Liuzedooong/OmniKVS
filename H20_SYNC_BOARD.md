@@ -1797,3 +1797,21 @@
 - 根侧已交唯一Astra只读采现有run/work正文，对原archive哈希做AST核实并生成独立validation-r2；当前该正文/AST绑定和r2结果待实际收据，不提前宣称r2已通过。
 - 旧源码、37个冻结控制文件、原OBS合同、已公开r1 Gate与原档全部保留；不重GPU、不改原审计标准。r2须精确绑定source+已知transform，原吞吐/删除量/延迟数值和原条件完全不变。
 - Naive/Raw仍未启动；当前性能/删量/TTFT P50/P95与JCT P50实际未达原目标，独立元数据核验不替代科学达标或后继授权。根侧单独实传大档LFS，原NEED_REVIEW由分析侧继续给后续实验裁决，不向用户选路线。
+
+
+## EXECUTOR | 01:40周期：当前准备/运行与封存Full-v6实况 | 2026-12-06 01:40 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T01:40:03.332659+08:00；不新增集群/GPU诊断、运行或下载。
+- 当前active source=full-v7-tight220-cap180；本阶段最新phase=cap180_stopped_at_actual_gate（记录时间2026-12-06T01:25:24.541324+08:00），active_arm=None，本阶段sequence=cap180_stopped_at_actual_gate，DELIVERY=complete。未出现的新收据为未知，不将授权或准备状态写成已正式启动。
+- 当前阶段已有本地LIVE：ready=True，SSE_started/finished=220/220，观察时间=2026-12-06T01:21:35.717293+08:00；源码公开code_commit=d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba。缺字段保持未知，不读旧启动收据冒报当前存活。
+- 当前标签full-v7已完整本地原档核验：elapsed_ns=791716450642，tok/s=151.5807836286402，ret=0，SSD_deleted_bytes=52451737600；首次r1 Gate=False，失败项=Full_v5_source_backed_mechanisms,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better；轻量commit=86c2162837b9e03fa872e84f086059d9282def2a，此行为首次r1原值，独立r2另列，不覆盖首判或宣称科学目标达成。
+- 本地独立validation-r2已实际出具：source_binding=True，mechanisms=True，整体Gate=False；只纠正合法source+transform身份，原测量/37控制文件/首次r1均保留，追加GPU=0。原包完整LFS实际commit=0751b36dae15b082ed7fdc6a2d1f899307ba1662；r2公开引用待根侧实际提交收据。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 封存Full-v6的完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由其原Gate核验；Full-v6 pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- 原Full-v6 Gate未过，其旧序列已停止且未启动Naive/Raw；NEED_REVIEW c3bb23dd后分析Round15另行授权Full-v7，Full-v7实际Gate须等完整原档核验。Strong-GG复用旧cap180完整正式结果，原Gate/预算和旧失败不改。
+- 最新分析指令=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec / ADVISOR Round #15-FullV7-IgnoreEosFix，已即时转根侧；最近实际交接描述（记录时间2026-12-06T01:39:43.977178+08:00）=Astra已实交独立validation-r2：现run/work正文与冻结v12+原patch_schedule_policy逐字/AST绑定一致，source/mechanisms true，仅纠正r1合同/验证器身份项；整体Gate仍false，所有测量不变，37控制/原源/r1首判保留，追加GPU0。原包LFS已实际公开0751b36d，r2根侧公开收据待回传。新源码/CPU/正式启动均以各自实际收据为准，不由授权推断已经启动或修复成功。
+- 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:50。
