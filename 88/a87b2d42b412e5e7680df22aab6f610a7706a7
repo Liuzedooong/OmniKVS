@@ -1,0 +1,48 @@
+H20_TIGHT220_RAW_BUDGET_FAILURE_20261205.md
+  h_949bc2aaaebf3c 1-13
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/.gitattributes
+  h_949bc2aaaebf3c 1-4
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/ARTIFACT_MANIFEST.json
+  h_949bc2aaaebf3c 1-98
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/CPU_RELEASE_READY.json
+  h_949bc2aaaebf3c 1-22
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-245
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/PDF_GENERATED.json
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/PUBLICATION_RECEIPTS.json
+  h_949bc2aaaebf3c 1-20
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/RAW_MEASUREMENT_DIAGNOSTIC.json
+  h_949bc2aaaebf3c 1-9311
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/RAW_V03_SSD_FAILURE_DIAGNOSIS.json
+  h_949bc2aaaebf3c 1-245
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/REPORT_ACCEPTANCE.json
+  h_949bc2aaaebf3c 1-15
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/RESOURCE_RETURN_CONFIRMED.json
+  h_949bc2aaaebf3c 1-62
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/RESOURCE_RETURN_NOTIFIED.json
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/RESOURCE_RETURN_OBSERVATION.json
+  h_949bc2aaaebf3c 1-157
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/SOURCE_EVIDENCE.txt
+  h_949bc2aaaebf3c 1-186
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/actual_configurations_full.json
+  h_949bc2aaaebf3c 1-6322
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/build_failure_report.py
+  h_949bc2aaaebf3c 1-180
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/local_data_index.json
+  h_949bc2aaaebf3c 1-3113
+results/h20-tp8-20261205/tight220/raw-budget-failure-report/待确认的公共SSD修复范围.txt
+  h_949bc2aaaebf3c 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "88a87b2d42b412e5e7680df22aab6f610a7706a7",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
