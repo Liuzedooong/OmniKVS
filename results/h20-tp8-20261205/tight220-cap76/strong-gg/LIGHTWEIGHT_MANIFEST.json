@@ -8,12 +8,12 @@
     "sha256": "0bce593f28a2bb029ffc8f3c1eaefef7ae758c22e4f2bfeaab58ef28d98acbf6"
   },
   "summary_metrics.csv": {
-    "bytes": 360,
-    "sha256": "3430f78319379ee0a13f4729a866f9ec309b9f4006cd36561a983ed5ffc8289a"
+    "bytes": 508,
+    "sha256": "142e817289b4d8c6d75df53d370d1d551424893b212e8b369a732df336c5141b"
   },
   "README_\u4e2d\u6587.md": {
-    "bytes": 679,
-    "sha256": "375968a730aca588e628171f1763066a057d52e58feb913a078bada1f7d967d4"
+    "bytes": 1088,
+    "sha256": "f69ce4bb402a27cc8dc2b95129ad0e1a3de9002c3a6878c7d3698ed366214906"
   },
   "MECHANISM_VALIDATION.json": {
     "bytes": 1998,
@@ -46,6 +46,10 @@
   "REMOTE_PROCESS.json": {
     "bytes": 1345,
     "sha256": "2f576993f5f51823321292232da02bac8b0b50229fa9b8d51208d1cfb984b4a8"
+  },
+  "SSD_CLEANER_SUMMARY.json": {
+    "bytes": 640,
+    "sha256": "ef1b0449bdfe66d1ab9ee5c93323eb4b6d1c8f40fdec05cb1eec3a56cdc980c9"
   },
   ".gitattributes": {
     "bytes": 67,
