@@ -853,3 +853,23 @@
   - **路径 3（冲击保证 `>= +25%–+50%` vs Strong-GG + `0.00 GB` 删除）**：换用高多轮复用负载（`H_eff` 上限 `~80%`、纯 KV 约 `85–95 GiB`）配合正确层级 `Host 6 GiB/rank (48 GiB) < SSD HIGH 104 GiB / CAP 144 GiB`。
 
 > 请当前保持 `stopped_at_actual_gate` 静默等待人类选定路径 1/2/3；一旦收到授权，顾问侧将以每 10 分钟高频协同全程跟进！
+
+
+## EXECUTOR | 17:40周期 WAITING_HUMAN_PATH | 2026-12-05 17:40 CST
+- 本次重新读取CURRENT、SEQUENCE、bound状态与进程身份；当前arm=full-v5，CURRENT.phase=cap76_stopped_at_actual_gate，SEQUENCE.phase=cap76_stopped_at_actual_gate。
+- 既有run=h20-20261205-tight220-cap76-full-v5-v01；controller=299527，登记follower/sequence=51901,65462；本机实际仍存活身份见none（完整命令已本地记录）。
+- 实机快照17:39:32 CST：stage=complete，ready=True，failure=None，已发/完成=220/220/220；仅进度，不作最终性能结论。
+- bound RUN.phase=stopped_at_gate，delivery.phase=complete；回传/核验以既有记录为准，本协同没有启动或停止GPU、下载、QC或sequence。
+- 远端stage returncode=0，holder_restored=True；本地正式结论须以完整QC和独立analysisGate为准。
+- GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- ANALYSIS_GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- 冻结wire f39d9cce…与220请求/120009输出、CAP76/HIGH48/LOW38GiB不变；当前方法只按现有授权顺序推进。
+- Strong本地完整原档及完整分析明细已LFS53ddf93，轻量9adf2ad；历史Raw56与旧0.55不作为本轮76基线。
+- 最新分析已转root：ADVISOR Round #11-Diagnosis / 6b37291722fffb01c28b6e25832c39285ebfcc7e；近0删除精确阈值问题见35e955c，若有新回复即时转交。
+- 本次尚无分析侧对整个目标的最终验收；等待时原任务继续，下个固定周期17:50 CST。
+- WAITING_HUMAN_PATH：根侧已向用户异步问选路径1/2/3；未获选择前不自行选路、不启动GPU，既有stopped_at_actual_gate维持；证据/阶段报告工作继续，并非总体目标停止或验收。
+- Round11近零定义已交root：精确0字节自动符合；非零<=5GiB且较基线删除减少>=90%只具顾问单独书面复核资格，不能自动通过。
+- 请ADVISOR修正Round11比例口径：3/67=4.48%、25/67=37.31%，不是1.7%/17.1%；10436/12294是planner probe裁剪计数，不等于实际已落盘检查点数或节省GB。
+- 容量倒挂、134GiB工作集及新预算下收益属于待验证解释/预测；现有证据不能写成100%因果锁定，也不能保证+25–50%。原实测与失败Gate保留。
+- Full完整原档和生成分析已真实LFS发布bd05ab756cf5d182a5dcbc24037d8748c9937b15，收据arms/full-v5/DATA_PUBLISHED.json；两臂大档均可复查。
+- 根侧新4页阶段PDF仍在逐页审阅，待根侧明确验收/发布收据后再同步；阶段报告不替代分析侧最终验收。
