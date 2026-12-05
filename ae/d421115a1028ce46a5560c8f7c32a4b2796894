@@ -1,0 +1,86 @@
+results/h20-tp8-20261205/tight220/controller-recovery/CPU_CONTROLLER_RECOVERY.json
+  h_949bc2aaaebf3c 1-52
+results/h20-tp8-20261205/tight220/controller-recovery/CPU_RELEASE_READY.json
+  h_949bc2aaaebf3c 1-22
+results/h20-tp8-20261205/tight220/controller-recovery/LOCAL_ARCHIVES.json
+  h_949bc2aaaebf3c 1-18
+results/h20-tp8-20261205/tight220/controller-recovery/RAW_V01_FAILURE_LOCAL_VERIFIED.json
+  h_949bc2aaaebf3c 1-15
+results/h20-tp8-20261205/tight220/controller-recovery/README_中文.md
+  h_949bc2aaaebf3c 1-5
+results/h20-tp8-20261205/tight220/controller-recovery/SCOPE_REAFFIRMED_FOUR_ARMS.json
+  h_949bc2aaaebf3c 1-11
+results/h20-tp8-20261205/tight220/controller-recovery/check_controller_v03.py
+  h_949bc2aaaebf3c 1-143
+results/h20-tp8-20261205/tight220/controller-recovery/prepare_arm.py
+  h_949bc2aaaebf3c 1-142
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-98
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/READY.json
+  h_949bc2aaaebf3c 1-55
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/TIGHT220_CAPACITY.json
+  h_949bc2aaaebf3c 1-13
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/arm-job.json
+  h_949bc2aaaebf3c 1-66
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/command.json
+  h_949bc2aaaebf3c 1-196
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/failure.json
+  h_949bc2aaaebf3c 1-46
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/manifest.json
+  h_949bc2aaaebf3c 1-117
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/node224-plan.json
+  h_949bc2aaaebf3c 1-24
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/profile.json
+  h_949bc2aaaebf3c 1-12
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v01/verified.json
+  h_949bc2aaaebf3c 1-8
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-98
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/READY.json
+  h_949bc2aaaebf3c 1-68
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/TIGHT220_CAPACITY.json
+  h_949bc2aaaebf3c 1-13
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/USER_STOP_REQUEST.json
+  h_949bc2aaaebf3c 1-25
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/arm-job.json
+  h_949bc2aaaebf3c 1-70
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/command.json
+  h_949bc2aaaebf3c 1-196
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/failure.json
+  h_949bc2aaaebf3c 1-46
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/manifest.json
+  h_949bc2aaaebf3c 1-157
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/node224-plan.json
+  h_949bc2aaaebf3c 1-24
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/profile.json
+  h_949bc2aaaebf3c 1-12
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v02/verified.json
+  h_949bc2aaaebf3c 1-8
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v03-BACKGROUND_LAUNCH.json
+  h_949bc2aaaebf3c 1-18
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v03-READY.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v03-REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/tight220/controller-recovery/raw-v03-arm-job.json
+  h_949bc2aaaebf3c 1-76
+results/h20-tp8-20261205/tight220/controller-recovery/run_arm.py
+  h_949bc2aaaebf3c 1-72
+results/h20-tp8-20261205/tight220/controller-recovery/versioned224.py
+  h_949bc2aaaebf3c 1-228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aed421115a1028ce46a5560c8f7c32a4b2796894",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
