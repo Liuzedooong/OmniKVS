@@ -1,0 +1,14 @@
+{
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v11-full-v6",
+  "receipt": "/home/shared/moccl/omnikvs-h20-20261202/SOURCE_H20_20261205_V11_FULL_V6.json",
+  "files_verified": 670,
+  "archive_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+  "changed_files": [
+    "assemble.py",
+    "runtime/arms/full/environment.json",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py"
+  ],
+  "parent_source_unchanged": true,
+  "GPU_started": false,
+  "epoch": 1796471576.8308578
+}

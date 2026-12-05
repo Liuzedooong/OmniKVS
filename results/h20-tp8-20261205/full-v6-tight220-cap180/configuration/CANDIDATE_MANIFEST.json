@@ -1,0 +1,142 @@
+{
+  "schema": "full_v6_external_candidate_v1",
+  "experiment": "full-v6-tight220-cap180",
+  "epoch": 1796471704.8678532,
+  "authorization": {
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v6-tight220-cap180/ANALYSIS_FULL_V6_DECISION.json",
+    "route_sha256": "0f0cfd32865028647baf5c5f5a8824fa7465c25b8d4d0cf69e61948f1670147e",
+    "route_source_commit": "f05ffa5201a496a8141803863e6e9628a23f1c9b",
+    "locked_Strong_reference": {
+      "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+      "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+      "elapsed_ns": 863818672753,
+      "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "files": {
+        "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+        "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+        "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+        "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+      }
+    },
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "sequence": [
+      "full-v6",
+      "naive",
+      "raw"
+    ],
+    "original_Strong_gate_unchanged": true
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "uniform_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "sequence": [
+    "full-v6",
+    "naive",
+    "raw"
+  ],
+  "source_archives": {
+    "baseline": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "full-v6": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941"
+  },
+  "original_source_verification": {
+    "baseline": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+      "sha256": "eb30e195c9e2ee216dbaf8e5046488f87f99c2204a42e795b2c3b272ba377cfe",
+      "archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "files_verified": 669
+    },
+    "full-v6": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V11_FULL_V6_MANIFEST.json",
+      "sha256": "e3c207f96a217f2cc68094ce04fc26a8e7629b528800f6cca5659c77eb532b50",
+      "archive_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+      "files_verified": 670
+    }
+  },
+  "controller_files": {
+    "analyze_local_lane.py": "b8f31577fc4e695df1c60f597ff3a687ca744bc69ef9f081d3f6ecc1210d160e",
+    "build_candidate.py": "27a3cc606ee3fbdcd289a5e7d4390e76d431423e48f18f74ea005f1b3fd65bb3",
+    "cap180_gate.py": "c973efee272ff755ffecd2db48fe3e73bedd8ccbf8a40db48d9990e0013067d3",
+    "check_cap180_gate.py": "e0c63923677ebc581624b51bc5a70935d666893b4b5cc486a1a8147a66a06700",
+    "check_cpu_contract.py": "797b01eb3a2eabd2a47b261d7a3e50ff69097e80dd41245cb95325399675038f",
+    "check_entry_contract.py": "61cfec931b1ed132e17e271e61594aa81d5ac7bcce4975066b01790be7a7722f",
+    "check_live.py": "f9bd679c56e0c17281e23ddc32e9f7b792b50b3dd0559e794051c980efc00929",
+    "check_tight_contract.py": "d333ebbd321faf07766c389c3e1fc64cdfbf7d3fa6e85a1933045739f33844db",
+    "continue_sequence.py": "ab4827196aa59108d470b73d89b437cfc3546c5ca359fbdc6c62947f86bd4dfb",
+    "counter_report.py": "efc8d2d1615312d967617b761feecfe6f4723b9d9b642775b85be38fac52e4ee",
+    "deploy_tight_cpu.py": "ec289e2b653e76d27377948deb8fc34a4e2ecac32f30b1813110f03612426b16",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "experiment.py": "0140a73e1092811725dd504d1b193602dbfa6eae2333b3bfaf5d13fa2646c29a",
+    "finalize_release.py": "be7f233b108858e4c1640f0f5ce7e3168d8829d8e0652224c3eed9dec65fa108",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "full_v5_mechanism_report.py": "fe725d4d345f3a8ba6f7a46b74bbfe315133471f8ae67e390c2dfb74e791ea2f",
+    "full_v6_timing_report.py": "e62f5aa662e8968dba0ffc7b042e414e89d2fb8baf82bc8ff1dd07f8015a7747",
+    "logical_ack_report.py": "9d7c90ed9888b04b091aebd2f816b91f88ce6e44927be9cdc2e8e7e842b562ad",
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "prepare_arm.py": "3f91c0e9dadda6d7778a735ba977aa297bb57ff12c7822ba24bd5d8710758276",
+    "publish_arm_archives.py": "82d21cf08deddf1ae9544616575286f7cecdab1bd5c71ac4dd421a69e9c77f2e",
+    "publish_arm_light.py": "3484ff0478da96859e42837b09becb31630544af3e3a780f07ce875dce51cb65",
+    "publish_board.py": "2b1944aa826f7d9410f6242faba206b5a85973c11231310d68f460864e71550c",
+    "qc_arm.py": "5a077998484bf5fe8a90c0b288518957e1aec5d119692f82bb7f98cfaf50a8ad",
+    "run_arm.py": "2c6f63a2ec0357282654b1101f50506bc3fda2feaa2db0521d630e94eed0ad62",
+    "summarize_output_clocks.py": "c2991f8eef831de0735e897764b60291ccbada12fe9f26473e06d86748b321dc",
+    "tight_capacity.py": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+    "tight_harness.py": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+    "versioned224.py": "35acb69471b370562ef38e0019e863c8c24d8d6c5bd373a7e31ad6ee18f6ee52",
+    "ANALYSIS_FULL_V6_DECISION.json": "0f0cfd32865028647baf5c5f5a8824fa7465c25b8d4d0cf69e61948f1670147e",
+    "HUMAN_AUTHORIZATION.json": "2bd79fbfac8e99366b1eaab4a094f2cccf547307dcac7afeca7b9106dd898f42",
+    "REQUEST.json": "ced61584e8dccd6d69596b028de2db2d0e6f1c1b2e9544062db92fea38b140e3",
+    "SOURCE_REFERENCE_224.json": "70f363b19fcaee497ca24e86d7d7d08edaf16879107bc051946179d110dc5f6c",
+    "BOARD_PUBLICATION_DELEGATION.json": "0db64862044b23c9f8d49abe3127d8efc78c1a7b294a55b55d0537992fba1800",
+    "OBSERVABILITY_CONTRACT.json": "0ec740ed18b6af0eb967521421509f4cd0dd59cebf71135c599ce121a2d9a7f7",
+    "UNCHANGED_FUNCTIONS.json": "672066583a23a065e5d9b93722d48b808a28da41b5f05f4ba9411b0000a4b777"
+  },
+  "input_metadata_files": {
+    "profile.json": "829416260f8bd99cf397f04e781cd6483be55bb66d3fff12d7f39fc377a08497",
+    "capacity.json": "25204d97c00b31d4fe0f4b39ad12b6a036384fab19eff5a65108521a03caeb7d",
+    "FREEZE_RECEIPT.json": "d344569214f91d9f8e51e8054e6c2d60fc6dc8f620085223281271286f52287c",
+    "baseline-runtime-mounts.json": "f2fac5760eb3c306b9f069afe2930f8a063c9601d11b649ae89494b89ce1249a"
+  },
+  "CPU_receipts": {
+    "CPU_CONTRACT.json": "aac92a3240becace1cc1019a2830ad149da808658550e233937df9c3b0eafbfd",
+    "CPU_CONTRACT_224.json": "1550dbe8ae8067d4e8b9caf22eedfe332b85d1d7bc680e92b9140418f1f8de04",
+    "CPU_TIGHT_LOCAL.json": "f0cbca48683a36df72369bfd5026da30762387b039eb59e0a65433409e36f05f",
+    "CPU_TIGHT_224.json": "c1f7eb0a2a9a3242613ddfd8bc73e2fe4a8eac8c14631b5723727841b37b9aed",
+    "CPU_CAP180_GATE.json": "1cc5a21fbab9c27bd713c7ea6fb3c5fc94456c8dda8ddea014f0ff69adc24cca",
+    "CPU_ENTRY_CONTRACT.json": "b5fce27766c6928e0f2af8296057ab89d82f97dcb4f0715361bd67e51ed34c19"
+  },
+  "baseline_sources_modified": false,
+  "Full_source_modified": true,
+  "source_CPU228_whole_package_reused": false,
+  "unchanged_function_reuse": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v6-tight220-cap180/UNCHANGED_FUNCTIONS.json",
+    "sha256": "672066583a23a065e5d9b93722d48b808a28da41b5f05f4ba9411b0000a4b777"
+  },
+  "node": "224",
+  "GPU_short": false,
+  "automatic_retries": false,
+  "root_sole_runtime_owner": true,
+  "published": false
+}

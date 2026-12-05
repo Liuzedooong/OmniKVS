@@ -1,0 +1,13 @@
+Full-v6 变更说明
+
+依据分析 Round14 f05ffa5201a496a8141803863e6e9628a23f1c9b，基于冻结 v10 新建 v11，670 个文件中只改变 assemble.py、Full environment.json、实际有效的 Full prefetch_timing.py。
+
+Full 改为 late；首次 candidate 发起 L3 仅在 queue position 0 或 1，深队 backfill 不再绕过窗口，跳过不设置 issued。空操作保存 storage-write/Host-release 两个 epoch；采用原 TP unanimous 接口，任一 rank 尚未变化则全组不重武装。新增共同 no-op 决策，避免本地完成可见性不同时让各 rank 走不同后续 collective。原 Device/Host 匹配、Host39/65、deferred native progress、BoundaryStates、rolling、ACK 与 final census 均保留。Device 匹配合同以实际 native prefetch 函数为对象；不把 CPU fixture 当模型 GPU 数值证据。
+
+B 未启用：当前真实 ready_hold._manager/_eligibility 明确 TP1/PP1 限制，TP8 需要新锁所有权/释放协议；按 Round14 可先 A 的裁决保持 off，不加改造。
+
+本地必要 CPU：40 项实际控制函数（模拟 TP8 运输）、32 项实际装配（Host10/arg8、SSD180/140/96、基线有效文件全等）、6 项精确 gate、9 项独立入口/观测解析。旧228合同只按 UNCHANGED_FUNCTIONS.json 的明确文件哈希复用未改机制，v11 使用新归档身份。224 必须同脚本运行并实际回执，不伪称发布或远端通过。
+
+只运行新 Full-v6 一轮；Strong 复用原 cap180 完整接受结果。Full_ns*23<=863818672753*20，删除<=2147483648 且*10<=144620650496，四项延迟严格小于 Strong，原全部健康和峰值<=180GiB 必须通过。过后新 Naive→Raw，失败停步并发布，不重跑 Full/Strong。
+
+新增 timing_candidate_outcome、timing_noop_rearmed 和原 timing_window_skip 走原持久缓冲/5秒心跳/finaltick 路径，均为各 rank 实际观测行，不是物理 SSD 命中、写入或节省字节。原所有旧失败记录与旧 Gate 保持不动。

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks_total": 9,
+  "checks": [
+    "Round14 locks complete immutable cap180 Strong and excludes its rerun",
+    "Full-v6 binds one isolated v11 run with unchanged wire and budget",
+    "baseline Strong, duplicate Full, automatic retry and ungated Naive are all rejected",
+    "a failed Full-v6 gate cannot continue into Naive",
+    "passed synthetic Full gate binds unchanged v09 Naive and distinct paths",
+    "Raw follows only the new independent Naive gate with original v09",
+    "actual new observation reader accepts matching TP8 window/rearm evidence",
+    "actual observation reader rejects deep candidate and rank mismatch",
+    "all new local entry/helper files parse"
+  ],
+  "GPU_runs": 0,
+  "network_calls": 0,
+  "fixture_receipts": "temporary synthetic CPU directory removed; never used as operational release evidence",
+  "files": {
+    "experiment.py": "0140a73e1092811725dd504d1b193602dbfa6eae2333b3bfaf5d13fa2646c29a",
+    "prepare_arm.py": "3f91c0e9dadda6d7778a735ba977aa297bb57ff12c7822ba24bd5d8710758276",
+    "continue_sequence.py": "ab4827196aa59108d470b73d89b437cfc3546c5ca359fbdc6c62947f86bd4dfb",
+    "versioned224.py": "35acb69471b370562ef38e0019e863c8c24d8d6c5bd373a7e31ad6ee18f6ee52",
+    "qc_arm.py": "5a077998484bf5fe8a90c0b288518957e1aec5d119692f82bb7f98cfaf50a8ad",
+    "full_v6_timing_report.py": "e62f5aa662e8968dba0ffc7b042e414e89d2fb8baf82bc8ff1dd07f8015a7747"
+  }
+}

@@ -1,0 +1,96 @@
+--- a/assemble.py
++++ b/assemble.py
+@@ -26,7 +26,7 @@
+ REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
+               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
+               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
+-PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "early"}
++PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "late"}
+ 
+ 
+ def digest(path):
+--- a/runtime/arms/full/environment.json
++++ b/runtime/arms/full/environment.json
+@@ -50,8 +50,8 @@
+   "OSDI_PLACEMENT_STATIC": "default",
+   "OSDI_PLACEMENT_TRACE": "/run/osdi/placement-policy.jsonl",
+   "OSDI_POOL_OBSERVER_MANIFEST": "{\"base_derivation\":{\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"sha256\":\"ff6fb43aad8b4f5c064eb0461291d6eeea3eee42b6187e791c20e8c34695e3c4\",\"source\":\"bench/checkpoint_pool/unified_radix_cache.py\"},\"base_sha256\":\"8969b36f0e56fc6604551f98c5bcfbb4aac16ac301b008cee8774155dcd3945c\",\"bind_read_only\":true,\"container_target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py\",\"effective_sha256\":\"caa4b5488519ffbef376938b01ba96c6e8773e42b13ecb47b86fe4a7d2de1bbf\",\"effective_source\":\"bench/ready_hold/cache.py\",\"helper_sha256\":\"eaf2a0f844cd20ecd1f7d93f83eabc181a5565202114c4df7609c1e4e9f9dbf5\",\"helper_source\":\"bench/checkpoint_pool/pool_observe.py\",\"helper_target\":\"/work/worker/launch-sources/bench/checkpoint_pool/pool_observe.py\",\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"policy\":\"on\",\"tp2_storage_base_sha256\":\"da8ddf5db468caf064c108a1d8c66d7b8d23303deb9b12e2119eef7acdb58b01\"}",
+-  "OSDI_PREFETCH_TIMING": "early",
+-  "OSDI_PREFETCH_TIMING_MANIFEST": "{\"active_overlay\":true,\"base_sha256\":\"f86d98b2d05a3d790a64d79a6dd14ac884c51d8415fdc499e703e0119e90d623\",\"base_source\":\"bench/ready_hold/scheduler.py\",\"bind_read_only\":true,\"effective_sha256\":\"1c4ae8aab4a87eb59355dc2a93d23f55de712e3e34495e2b2a6d3ff14c502f5e\",\"effective_source\":\"bench/prefetch_timing/scheduler.py\",\"helper_sha256\":\"9093ca267e4f5cd8a1df6fcf12f28b4d2144a71a7a8ffe9e07ccec39948a0e3e\",\"helper_source\":\"bench/prefetch_timing/prefetch_timing.py\",\"helper_target\":\"/work/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py\",\"lookahead_per_batch\":0,\"patch_sha256\":\"1a56a3097fe088ff1c32b6e42aca622f8db617711151347189d4f835871b6a19\",\"policy\":\"late\",\"target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\",\"window\":2}",
++  "OSDI_PREFETCH_TIMING": "late",
++  "OSDI_PREFETCH_TIMING_MANIFEST": "{\"active_overlay\":true,\"base_sha256\":\"f86d98b2d05a3d790a64d79a6dd14ac884c51d8415fdc499e703e0119e90d623\",\"base_source\":\"bench/ready_hold/scheduler.py\",\"bind_read_only\":true,\"deep_backfill_L3\":false,\"effective_sha256\":\"1c4ae8aab4a87eb59355dc2a93d23f55de712e3e34495e2b2a6d3ff14c502f5e\",\"effective_source\":\"bench/prefetch_timing/scheduler.py\",\"helper_sha256\":\"63a9fa5ab081af66923b5d2de835ac57cca4f52092633bb868ae6e72b28b99a3\",\"helper_source\":\"bench/prefetch_timing/prefetch_timing.py\",\"helper_target\":\"/work/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py\",\"lookahead_per_batch\":0,\"noop_rearm_epochs\":[\"storage_write_epoch\",\"host_release_epoch\"],\"patch_sha256\":\"1a56a3097fe088ff1c32b6e42aca622f8db617711151347189d4f835871b6a19\",\"policy\":\"late\",\"target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\",\"window\":2}",
+   "OSDI_PREFETCH_TIMING_TRACE": "/run/osdi/prefetch-timing.jsonl",
+   "OSDI_PREFILL_PLAN": "eager",
+   "OSDI_PRIVATE_TRITON_LOG": "/run/osdi/private-triton-cache.jsonl",
+--- a/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+@@ -158,7 +158,7 @@
+                  buffer_pipeline, hold_mode, pool_mode):
+         if mode not in ('early', 'late', 'late_lookahead'):
+             raise ValueError('unknown prefetch timing policy')
+-        self.tp2 = tp == tp_storage.SIZE and tp_storage.active()
++        self.tp2 = tp > 1 and tp_storage.active()
+         if self.tp2 and mode not in ('early', 'late'):
+             raise RuntimeError('unsupported TP2 prefetch timing policy')
+         if (policy != 'fcfs' or priority or not (tp == 1 or self.tp2) or pp != 1 or
+@@ -178,7 +178,7 @@
+         state = getattr(req, '_osdi_timing_state', None)
+         if state is None or state['handle'] != handle:
+             state = {'handle': handle, 'epoch': getattr(req, '_osdi_timing_epoch', 0), 'issued': False, 'gate': False,
+-                     'window_skip': False, 'pending': False, 'ready': False, 'lookahead_tried': False, 'lookahead_armed': False, 'lookahead_next_gate': False}
++                     'window_skip': False, 'noop_epochs': None, 'pending': False, 'ready': False, 'lookahead_tried': False, 'lookahead_armed': False, 'lookahead_next_gate': False}
+             req._osdi_timing_state = state
+         return state
+ 
+@@ -270,11 +270,27 @@
+                               operation_id=self.op(scheduler.tree_cache, req))
+             except BaseException:
+                 pass
++        tree = scheduler.tree_cache
++        if (self.mode in ('late', 'late_lookahead') and state['issued']
++                and state['noop_epochs'] is not None and position < 2):
++            current_epochs = (getattr(tree, '_osdi_tp_storage_write_epoch', 0),
++                              getattr(tree, '_osdi_host_release_epoch', 0))
++            rearm = current_epochs != state['noop_epochs']
++            if self.tp2:
++                identity = (tp_storage.request_identity(req), state['epoch'], position)
++                rearm = tp_storage.unanimous(tree, 'prefetch_timing_rearm', identity, rearm)
++            if rearm:
++                prior_epochs = state['noop_epochs']
++                state['issued'] = False
++                state['noop_epochs'] = None
++                self.emit(req, 'timing_noop_rearmed', position=position,
++                          previous_epochs=prior_epochs, current_epochs=current_epochs)
+         if self.mode in ('late', 'late_lookahead') and not state['issued']:
+-            if position >= 2 and not backfill:
++            if position >= 2:
+                 if not state['window_skip']:
+                     state['window_skip'] = True
+-                    self.emit(req, 'timing_window_skip', position=position, reason='not_issued')
++                    self.emit(req, 'timing_window_skip', position=position,
++                              backfill=bool(backfill), reason='not_issued', issued=False)
+                 return False
+             # This is the native adder's current shared budget state, not a
+             # request-specific prediction or reservation of future admission.
+@@ -288,6 +304,21 @@
+                     self.emit(req, 'timing_budget_skip', position=position)
+                 return False
+             self.issue(scheduler, req, 'candidate')
++            retries = tree.storage_prefetch_retries
++            armed = (req.cache_request_handle in tree.ongoing_prefetch or
++                     (retries is not None and req.rid in retries._pending) or
++                     tree.prefetch_loaded_tokens_by_reqid.get(req.cache_request_handle, 0) > 0)
++            # A common no-op decision keeps all TP ranks on the same future
++            # rearm collective, even while native completion visibility differs.
++            noop = not armed
++            if self.tp2:
++                identity = (tp_storage.request_identity(req), state['epoch'], position)
++                noop = tp_storage.unanimous(tree, 'prefetch_timing_noop', identity, noop)
++            state['noop_epochs'] = (getattr(tree, '_osdi_tp_storage_write_epoch', 0),
++                                    getattr(tree, '_osdi_host_release_epoch', 0)) if noop else None
++            self.emit(req, 'timing_candidate_outcome', position=position,
++                      noop=noop, noop_epochs=state['noop_epochs'],
++                      operation_id=self.op(tree, req))
+         return True
+ 
+     def lookahead(self, scheduler, batch, free_slots):
