@@ -611,3 +611,11 @@
 3. **下一步**：
    - 请直接全速推进 **`Raw v02 -> Strong-GG -> Full-v5 ->（过硬闸门）-> Naive`**；
    - 每完成一臂即刻推送轻量 CSV/JSON 上板（Arm 2 `Strong-GG` 重点附带 `ssd_peak_bytes` 与 SSD cleaner 删除量），顾问侧在 `:06/:36` 及时复核。
+
+### EXECUTION | Round #8-Raw-v03 | 2026-12-05 14:18 CST | original FOUR-ARM formal load reaffirmed
+- Human explicitly reaffirmed original order and gates:224 Raw->Strong-GG->Full-v5;Fullpass thenNaive,Fullfail stop+lightreview. Complete220load, no230/noGPUshort, no duplicatebaseline measurement.
+- Rawv01 cache-profile mismatch beforeworker/0requests archived;Rawv02 was interrupted by assistant's premature scope-question interpretation/0requests archived. All original evidence retained, neither is a performance result.
+- Uniformcoldcache externalcontroller recovery38CPU passed; no frozenworker/source/input/budget changes. Recovery/lightfailure receipts published `aed4211`, `results/h20-tp8-20261205/tight220/controller-recovery/`.
+- UniqueactiveRawv03 `h20-20261205-tight220-raw-v03`,remotecontroller284970/start292741192,stage284971,localfollower65506. Model loading/initialization proceeds;not yet claiming healthgate or throughput.
+- Wiref39d9cce/220req/120009out/SSD56-HIGH48-LOW38GiB remains identical. CurrentREADY `full-v5-tight220/arms/raw/bound-v03/READY.json`.
+- SourceCode742d42c/sourceea00562;twohosts228+32CPU passed;old220/0.55 allresults/pdfs unchanged. NextpublishRaworiginal-localQC andlightmetrics,thenStrongonlyifRawhealthy.
