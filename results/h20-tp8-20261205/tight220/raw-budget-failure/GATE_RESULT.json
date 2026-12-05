@@ -1,0 +1,12 @@
+{
+  "arm": "raw",
+  "pass_for_next_arm": false,
+  "physical_SSD_cap_pass": false,
+  "observed_peak_GiB": 66.4326400756836,
+  "cap_GiB": 56,
+  "complete220_SSE_and_clocks_verified": true,
+  "original_archive_and_payload_verified": true,
+  "formal_comparison_admitted": false,
+  "failure_retained": true,
+  "automatic_GPU_retry": false
+}

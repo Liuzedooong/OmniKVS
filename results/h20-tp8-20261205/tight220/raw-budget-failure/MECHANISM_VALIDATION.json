@@ -1,0 +1,245 @@
+{
+  "schema": "raw_v03_actual_SSD_failure_diagnosis_v1",
+  "classification": "actual_owned_directory_allocated_capacity_breach",
+  "parser_bug": false,
+  "formal_budget_pass": false,
+  "gate_relaxed": false,
+  "code_modified": false,
+  "GPU_runs": 0,
+  "downloads": 0,
+  "full_QC_repeats": 0,
+  "archive": {
+    "path": "/home/shared/moccl/omnikvs-h20-20261202/exports/h20-20261205-tight220-raw-v03--tight220-raw-v03-receipts-v01.tar.gz",
+    "bytes": 161816089,
+    "sha256": "2a0af2d127338eb0aef7c8269a7c51acd017e45da219585239b6f17611534240",
+    "files": 498,
+    "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-tight220-raw-v03--tight220-raw-v03",
+    "payload_verified": true
+  },
+  "relevant_payload": {
+    "path": "runs/h20-20261205-tight220-raw-v03/raw-replay/rev18-ssd.jsonl",
+    "bytes": 153508268,
+    "sha256": "4aa4fe4316b7d92cf47037fbfb7c3a238abee273f78db8ac835eb5f2e0e3c5a2",
+    "local_sha256_checked": true
+  },
+  "ready_rank0_pid": 285079,
+  "observed_PIDs": [
+    285079
+  ],
+  "observed_paths": [
+    "/ssd/cache"
+  ],
+  "actual_limits": {
+    "cap_bytes": 60129542144,
+    "HIGH_bytes": 51539607552,
+    "LOW_bytes": 40802189312,
+    "command_env": {
+      "OSDI_SSD_CAP_GIB": "56",
+      "OSDI_SSD_HIGH_GIB": "48",
+      "OSDI_SSD_LOW_GIB": "38"
+    },
+    "all_measurement_thresholds_match": true
+  },
+  "measurements": {
+    "total": 963,
+    "over_cap": 62,
+    "breach_events": 62,
+    "measurement_errors": [],
+    "peak": {
+      "line": 231,
+      "utc": "2026-12-05T06:22:06.929163+00:00",
+      "time_unix_ns": 1796451726929163163,
+      "allocated_bytes": 71331504128,
+      "allocated_GiB": 66.4326400756836
+    },
+    "peak_over_cap_bytes": 11201961984,
+    "peak_over_cap_GiB": 10.432640075683594,
+    "peak_over_cap_percent": 18.629714420863564,
+    "first": {
+      "line": 2,
+      "utc": "2026-12-05T06:18:51.869169+00:00",
+      "time_unix_ns": 1796451531869169470,
+      "allocated_bytes": 1052672,
+      "allocated_GiB": 0.000980377197265625
+    },
+    "last": {
+      "line": 1091,
+      "utc": "2026-12-05T06:34:03.561787+00:00",
+      "time_unix_ns": 1796452443561787365,
+      "allocated_bytes": 45272178688,
+      "allocated_GiB": 42.163002014160156
+    },
+    "first_breach": {
+      "line": 57,
+      "utc": "2026-12-05T06:20:15.276037+00:00",
+      "time_unix_ns": 1796451615276037214,
+      "allocated_bytes": 60545593344,
+      "allocated_GiB": 56.38747787475586
+    },
+    "last_breach": {
+      "line": 1005,
+      "utc": "2026-12-05T06:30:57.166034+00:00",
+      "time_unix_ns": 1796452257166034082,
+      "allocated_bytes": 61660524544,
+      "allocated_GiB": 57.425838470458984
+    },
+    "before_first_breach": {
+      "line": 55,
+      "utc": "2026-12-05T06:20:10.215222+00:00",
+      "time_unix_ns": 1796451610215221657,
+      "allocated_bytes": 39783026688,
+      "allocated_GiB": 37.05083084106445
+    },
+    "before_peak": {
+      "line": 230,
+      "utc": "2026-12-05T06:22:01.877563+00:00",
+      "time_unix_ns": 1796451721877562898,
+      "allocated_bytes": 51283210240,
+      "allocated_GiB": 47.76121139526367
+    }
+  },
+  "active_window": {
+    "start_mono_ns": 3259111396279830,
+    "approx_start_unix_ns": 1796451547015798550,
+    "start_derivation": "minimum request start_mono + median paired ended_ns-ended_mono; not an independent wall-clock start observation",
+    "wall_minus_mono_offset_range_ns": [
+      1793192435619518182,
+      1793192435619520422
+    ],
+    "last_output_unix_ns": 1796452446761954707,
+    "breaches_in_derived_request_window": 62
+  },
+  "scope": {
+    "owned_mount": [
+      "/home/shared/moccl/omnikvs-h20-20261202/ssd/osdi122b-raw-replay-rxr90ij0",
+      "/ssd",
+      ""
+    ],
+    "cache": "/ssd/cache",
+    "fresh_directory_source": "run.new_ssd uses tempfile.mkdtemp then creates cache",
+    "measurement": "GNU du --summarize --one-file-system --block-size=1 -- /ssd/cache: allocated blocks of reachable entries under this owned cache",
+    "not_whole_filesystem": true,
+    "not_apparent_file_size": true,
+    "unlinked_open_files": "Already-unlinked files are not reachable to this directory traversal and are not what raises the measured du count. Such extra physical usage could be omitted, not explain away the observed excess.",
+    "non_atomic_measurement": "du walks a directory while writes/deletes may continue; timestamps are samples, not atomic all-file snapshots. 62 measured breaches plus actual cleaner high>100% records remain failed under the original audit."
+  },
+  "cleaning": {
+    "deletion_batches": 65,
+    "deleted_file_records": 622368,
+    "deleted_file_logical_st_size_bytes": 1280579076096,
+    "deleted_bytes_unit": "native _safe_unlink os.stat.st_size, separate from du allocated-byte peak",
+    "runtime_interval_s": 5.0,
+    "startup_print_interval_s": 30.0,
+    "interval_explanation": "HiCacheNixl parent constructor prints30s; Rev2RawNixl.__init__ then assigns interval_sec=5.0. Subsequent native loop waits interval after each tick; one initial wait can race construction.",
+    "root_cause": "56GiB is a diagnostic comparator, not write admission/quota. Cleaner scans/deletes asynchronously at48/38 while concurrent NIXL writes have no shared byte reservation. Thus successful clean-to-low does not ensure pre-clean peak<56."
+  },
+  "source_mount_hashes": {
+    "bench/observability/rev18_ssd.py": "936bd86f257956aaba2cbe1b29167a8f2f4d72393b9b5858cfc05745794bcae6",
+    "env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/storage/nixl/nixl_cleaner.py": "c3d0f83d2195ad15eeef7a2435b4417f637451958bea454ce4b4ddf78f78f44d",
+    "rev15/backend-a3/experimental/rev2_raw_nixl.py": "1b132db2b120d17b3682b44e09e8a6be07ebb2238eda85e5b717b5ad0108cbf6",
+    "worker/launch-sources/bench/observability/rev18_ssd.py": "936bd86f257956aaba2cbe1b29167a8f2f4d72393b9b5858cfc05745794bcae6"
+  },
+  "source_evidence": {
+    "runtime/shared/bench/observability/rev18_ssd.py": {
+      "sha256": "936bd86f257956aaba2cbe1b29167a8f2f4d72393b9b5858cfc05745794bcae6",
+      "line_ranges": [
+        [
+          10,
+          17
+        ],
+        [
+          43,
+          53
+        ],
+        [
+          69,
+          89
+        ],
+        [
+          91,
+          101
+        ]
+      ]
+    },
+    "runtime/shared/rev15/backend-a3/experimental/rev2_raw_nixl.py": {
+      "sha256": "1b132db2b120d17b3682b44e09e8a6be07ebb2238eda85e5b717b5ad0108cbf6",
+      "line_ranges": [
+        [
+          8,
+          22
+        ]
+      ]
+    },
+    "run.py": {
+      "sha256": "8f44b46141bb1696cf14327a2f4d10e11d98824c69dba5897fbc461ebe8c1c3e",
+      "line_ranges": [
+        [
+          258,
+          266
+        ],
+        [
+          394,
+          404
+        ]
+      ]
+    },
+    "vendor/sglang-runtime.tar.gz::engine/sglang/srt/mem_cache/storage/nixl/nixl_cleaner.py": {
+      "sha256": "c3d0f83d2195ad15eeef7a2435b4417f637451958bea454ce4b4ddf78f78f44d",
+      "line_ranges": [
+        [
+          159,
+          174
+        ],
+        [
+          176,
+          210
+        ]
+      ]
+    },
+    "vendor/sglang-runtime.tar.gz::engine/sglang/srt/mem_cache/storage/nixl/hicache_nixl.py": {
+      "sha256": "8d9109990e4bbb2fd0ad60dc676c4369fabbd946ab84cd32c6a093af5125797f",
+      "line_ranges": [
+        [
+          167,
+          180
+        ],
+        [
+          984,
+          1013
+        ]
+      ]
+    }
+  },
+  "minimal_options": [
+    {
+      "option": "Keep current scientific failure",
+      "changes": "none",
+      "effect": "Retain Raw v03 as completed220 request observation with failed56GiB budget; no pass gate, no automatic baseline rerun."
+    },
+    {
+      "option": "External per-lane filesystem capacity enforcement",
+      "within_frozen_worker_bytes": true,
+      "location": "external tight_harness.py/tight_capacity.py wrapping runner.new_ssd before worker launch; unique cache path receives56GiB project quota or isolated capacity-limited filesystem, preserving48/38 cleaner inputs for every arm",
+      "effect": "Can enforce physical allocation capacity without changing baseline cache code. A quota alone can raise ENOSPC/EDQUOT and does not prove completion or successful spill/backpressure. Exact quota support/privileges and NIXL failure behavior remain unverified; proposal only."
+    },
+    {
+      "option": "Common write-byte reservation/backpressure with existing cleanup",
+      "within_frozen_worker_effective_behavior": false,
+      "location": "common storage write/allocate layer before HiCacheNixl._batch_xfer WRITE; aggregate all8ranks, include in-flight physical reservations, release only after actual allocation/deletion completion",
+      "effect": "Direct successful-run remedy would need shared reservation/progress semantics, not merely the current env values. It changes common runtime behavior and is outside the strict original-baseline constraint; requires a separate decision, not implemented."
+    }
+  ],
+  "launch_config_only_conclusion": "No currently exposed launch/backend parameter supplies a hard-cap admission barrier. The allowed backend extras are directIO,cleaner_enabled,high,low; values are already correct. Shorter polling is not a hard bound and interval is not accepted by the Raw backend config. Changing poll/cleaner behavior or lowering watermarks would not preserve the stated original56/48/38 configuration.",
+  "evidence_files": {
+    "RAW_V03_SSD_TIMELINE.csv": "8132e4e862319ec8ee12f1f858e6913c8ccc1d113441ce198b4efc30424d2856",
+    "SOURCE_EVIDENCE.txt": "050799c6a50e3c019e21a76e5b110581a6e2822375ae08ac17b8149e4bdcc9a1"
+  },
+  "evidence_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/bound-v03/ssd-failure-evidence",
+  "failure_status_unchanged": {
+    "phase": "stopped_at_gate",
+    "arm": "raw",
+    "local_qc_returncode": 1,
+    "epoch": 1796452816.529378,
+    "automatic_GPU_retry": false
+  }
+}

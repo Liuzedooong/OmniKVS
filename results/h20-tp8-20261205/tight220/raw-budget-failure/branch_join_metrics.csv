@@ -1,0 +1,4 @@
+method,formal_budget_pass,rid,ttft_s,jct_s,last_dependency_ready_to_first_s,branch_start_to_join_end_s
+raw,False,session-0-r12,7.086069236,9.25754659,7.097623055,779.315550342
+raw,False,session-1-r9,8.123501009,26.248793923,8.136784864,592.94070945
+raw,False,session-2-r8,1.84804053,23.072760969,1.855102637,392.960452734

@@ -1,0 +1,2 @@
+method,formal_budget_pass,accepted_formal_comparison,requests,output_tokens,throughput_tok_s,makespan_s,ttft_p50_s,ttft_p95_s,jct_p50_s,jct_p95_s,retractions
+raw,False,False,220,120009,133.38095324594502,899.74615625,122.269872913,297.2765950957,137.53563808349998,319.70358041905,1

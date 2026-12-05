@@ -1,0 +1,7 @@
+{
+  "phase": "stopped_at_gate",
+  "arm": "raw",
+  "local_qc_returncode": 1,
+  "epoch": 1796452816.529378,
+  "automatic_GPU_retry": false
+}
