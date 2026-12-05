@@ -1,0 +1,75 @@
+{
+  "authorization": {
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json",
+    "route_sha256": "4212981a941e78cacb2208e429442dab5a1316051bfc8ffabd1c617df06889bb",
+    "route_source_commit": "6f6d30f205d5620f3aecdf5e328b5606d6d70d25",
+    "Host_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_PROFILE_DECISION.json",
+    "Host_decision_sha256": "9628042fffbc014e70870ffe9453af8b33702b2e957d6f1d3cad0beff7b9699e",
+    "Host_source_commit": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "sequence": [
+      "strong-gg",
+      "full-v5",
+      "naive",
+      "raw"
+    ]
+  },
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "precise_gate_CPU_pass": true,
+  "experiment": "tight220-cap180",
+  "uniform_capacity": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "local_Full_CPU_pass": true,
+  "remote_Full_CPU_pass": true,
+  "local_tight_CPU_pass": true,
+  "remote_tight_CPU_pass": true,
+  "source_and_CPU_published_before_GPU": true,
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "Full_source_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "candidate_manifest_sha256": "601b08187e924bf540dcc871b28791159ae71ea7eec592940363cc160f3f38cc",
+  "reused_Full_CPU": {
+    "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/CPU_CONTRACT.json",
+    "local_sha256": "1e77fdb7dbcd9bc5b3496e099e8064aad341d56b53041ca7e608e0400d2813a0",
+    "remote": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/CPU_CONTRACT_224.json",
+    "remote_sha256": "3cb868170c442c9ffc4a548ce8899046f368b93dc46e1685cca18ccdf3fd9dce",
+    "reason": "Full source and algorithm unchanged; reuse original228 actual-function CPU contracts"
+  },
+  "source_publication": {
+    "published_before_GPU": true,
+    "candidate_manifest_sha256": "601b08187e924bf540dcc871b28791159ae71ea7eec592940363cc160f3f38cc",
+    "local_CPU_sha256": "d19d69651b2b82dcecf1cdbcf354f1e8c7a35dc32b24bc59128659f1eff17a9b",
+    "CPU224_sha256": "8bfca785f3fe211ff196b85e1f07310d1a6e1e07892e6da7a2c2e776e1aec3bb",
+    "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+    "code_commit": "1eff052f1bb445d0457abac72971c0fdb438ff0c",
+    "evidence_commit": "1eff052f1bb445d0457abac72971c0fdb438ff0c",
+    "epoch": 1796465793.975648,
+    "original_worker_algorithm_changed": false,
+    "Host_budget_source": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+    "repository_path": "results/h20-tp8-20261205/tight220-cap180/configuration"
+  },
+  "epoch": 1796465850.101776,
+  "GPU_started": false,
+  "ready": true,
+  "pending": []
+}

@@ -1,0 +1,24 @@
+{
+  "node": "224",
+  "root": "/home/shared/moccl/omnikvs-h20-20261202",
+  "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v09-full-v4",
+  "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+  "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-cap180-strong-gg-v01",
+  "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-strong-gg-v01",
+  "stages_role": "Strong-GG cap180 high-pressure baseline",
+  "steps": [
+    {
+      "label": "n224-tight220-cap180-strong-gg-v01",
+      "argv": [
+        "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+        "-B",
+        "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-strong-gg-v01/formal_arm224.py",
+        "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-strong-gg-v01/arm-job.json"
+      ],
+      "timeout_s": 14400,
+      "archive_lane": "strong-gg-replay",
+      "archive_snapshot": "tight220-cap180-strong-gg-v01"
+    }
+  ]
+}
