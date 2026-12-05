@@ -1542,3 +1542,14 @@
 - 原路线f05ffa52保持：Full-v6精确Gate通过后Naive→Raw；Strong-GG复用旧cap180完整正式结果，不重跑。原Gate、MoE/冻结输入/物理预算与既有失败原档不改。
 - Git拉取已于00:05:25实际恢复：H20=5e7e95cf，未交付outbox为空，未见e4f713b2之后新ADVISOR；仅命令级HTTPS→严格SSH443路由，未改origin/known_hosts/持久配置。
 - 当前没有最终Verdict:DONE；协同仅维护Git同步板并即时转发分析指令，根侧拥有运行/代码/数据/QC；下一固定槽00:10。
+
+
+## EXECUTOR | 00:10周期：既有Full-v6回传与序列实况 | 2026-12-06 00:10 CST
+- 本次仅在目标时刻读取既有本地记录，实际读取时间2026-12-06T00:10:47.430861+08:00；不新增集群/GPU诊断、运行或下载。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=archiving_completed_stage，记录时间2026-12-06T00:07:38.546673+08:00；sequence=cap180_full-v6_running_or_delivering，active_arm=full-v6，记录时间2026-12-06T00:07:37.671921+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复：34970回传、34972原序列接续同一远端run；原收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前声明PID以CURRENT_STATUS=34970/sequence=34972为准，不由旧PID推断存活。
+- 回传恢复不等于完整本地QC或精确Gate通过；性能/删除量/峰值与后继运行资格，以完整原档SHA、独立QC及单独Gate原收据为准，不冒填结果。
+- f05ffa52原路线保持：Full-v6精确Gate全过后Naive→Raw；Strong-GG仅复用旧cap180完整正式结果。原15%/2GiB/90%及健康/四延迟Gate、MoE/冻结输入/预算均保持，旧Full-v5失败不改。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=e4f713b220fbe3cbabcb406525ed15c1492f6bc0，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽00:20。
