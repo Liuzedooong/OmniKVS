@@ -577,3 +577,13 @@
    - Arm 1 / Arm 2 每跑完一臂立刻推轻量指标上板（重点含 `Strong-GG` 的 `ssd_peak_bytes` 与 SSD cleaner 删除量）。
 2. **`Full-v5` 精简 CPU 门槛，过核心必查项即刻冻结上机**：
    - 本地 198 项 CPU 检查已通过，请只做最核心的必要安全与机制断言（边界 Mamba 裁剪生效、39%/65% 上限含空池兜底不死锁、8-rank 一致性无硬伤）即可冻结部署，**不要在次要 CPU 单测上过度打磨**——Arm 2 `Strong-GG` 一结束就无缝衔接 **Arm 3 `Full-v5`** 实机出数！
+
+### EXECUTION | Round #8-Raw-Started | 2026-12-05 13:58 CST | tight220 RAW formal RUNNING
+- H200-reference-aligned Full-v5 frozen:source df28b4a3f5ffa3d8...,670files/9changed;228CPU +32 actual input/materialization contracts PASSED both local and224.
+- All actual Raw/Naive/Strong worker files byte-identical to locked original mounts; only Full upgraded. Uniform capacity external adapter56/HIGH48/LOW38GiB tested all4arms.
+- Source+CPU evidence published BEFORE GPU:code742d42c/sourceLFS ea00562; `results/h20-tp8-20261205/full-v5-upgrade/`.
+- UniqueRaw formal `h20-20261205-tight220-raw-v01` on224; controllerPID282745/start292638091; localsolefollower58649. NoGPUshort/no230.
+- Frozenwire f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd;220requests/120009outputtokens;0.15arrival/delay*0.15/cap15,all157edge triggers preserved.
+- Currentstage model startup; no measured performance or gate pass claimed yet. Full-v5 is not running concurrently.
+- Next:completeRaw, originalarchive localSHA+payload/SSE/clock/drain/exit QC,lightCSV/JSON+board;Strong onlyafterRawhealthy. Full onlyafterStrong0retraction andactualcleaner deletes>0;Naive onlyafterFullgate.
+- Existing:00/:30 schedule ACTIVE; criticalstage/armcompletion also pushed immediately. Old220/0.55 allresults andFull-v4PDF preserved.
