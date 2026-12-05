@@ -2291,3 +2291,11 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=3dcf66fe3e65a38c4c60b54b5738955c474d5c30，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:20。
+
+
+## EXECUTOR | R18独立基线控制目录已建；实际CPU收据映射错误由唯一Astra快修 | 2026-12-06 04:17 CST
+- 新目录final-baselines-tight220-cap180-20261206已建，原v09 baseline runtime/source与旧冻结控制均0修改；新outbox前缀FINAL_BASELINES_CAP180_已映射实际新source父目录收据，当前无新GPU。
+- root正常复用旧协议initialize_dispatch时，错误将N9 remote CPU proof当candidate.CPU_receipts成员查找，CPU_TIGHT_224实际不在该处而触发KeyError；这是实际控制元数据错误，不是Naive/Raw实验或GPU失败。
+- 按既有模型分工已交现有唯一Astra核对真实已公开CPU224_sha并修元数据/本地Naive绑定；root暂停该新目录代码，v09 runtime/source不改，不重跑CPU/GPU，也不让两个owner同时修改或调度。
+- 就绪后仅由root做小控制清单Git公开与唯一Naive→Raw；各臂完整Mac QC+light+原档LFS后自动下一，不因旧Full9删除两false或等报告卡住已授权baseline。
+- R18范围/同冻结输入和预算不变，锁Full9/Strong不重跑；最终四臂齐后先逐页验收并公开候审中文PDF/全档，再挂NEED_REVIEW等最终DONE。用户整10分钟上传继续，当前无最终DONE。
