@@ -1,0 +1,53 @@
+{
+  "GPU_short": false,
+  "approved": true,
+  "authorization": {
+    "Host_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_PROFILE_DECISION.json",
+    "Host_decision_sha256": "9628042fffbc014e70870ffe9453af8b33702b2e957d6f1d3cad0beff7b9699e",
+    "Host_source_commit": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json",
+    "route_sha256": "4212981a941e78cacb2208e429442dab5a1316051bfc8ffabd1c617df06889bb",
+    "route_source_commit": "6f6d30f205d5620f3aecdf5e328b5606d6d70d25",
+    "sequence": [
+      "strong-gg",
+      "full-v5",
+      "naive",
+      "raw"
+    ],
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd"
+  },
+  "automatic_retry": false,
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "root_only_runtime_owner": true,
+  "schema": "cap180_authorized_execution_v1",
+  "sequence": [
+    "strong-gg",
+    "full-v5",
+    "naive",
+    "raw"
+  ],
+  "uniform_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd"
+}

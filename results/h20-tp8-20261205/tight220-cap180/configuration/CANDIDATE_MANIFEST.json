@@ -1,0 +1,132 @@
+{
+  "schema": "tight220_cap180_external_candidate_v1",
+  "experiment": "tight220-cap180",
+  "epoch": 1796465700.366843,
+  "authorization": {
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json",
+    "route_sha256": "4212981a941e78cacb2208e429442dab5a1316051bfc8ffabd1c617df06889bb",
+    "route_source_commit": "6f6d30f205d5620f3aecdf5e328b5606d6d70d25",
+    "Host_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_PROFILE_DECISION.json",
+    "Host_decision_sha256": "9628042fffbc014e70870ffe9453af8b33702b2e957d6f1d3cad0beff7b9699e",
+    "Host_source_commit": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "sequence": [
+      "strong-gg",
+      "full-v5",
+      "naive",
+      "raw"
+    ]
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "uniform_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "sequence": [
+    "strong-gg",
+    "full-v5",
+    "naive",
+    "raw"
+  ],
+  "node": "224",
+  "GPU_short": false,
+  "automatic_retries": false,
+  "root_sole_runtime_owner": true,
+  "source_archives": {
+    "baseline": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "full-v5": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a"
+  },
+  "original_source_verification": {
+    "baseline": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+      "sha256": "eb30e195c9e2ee216dbaf8e5046488f87f99c2204a42e795b2c3b272ba377cfe",
+      "archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "files_verified": 669
+    },
+    "full-v5": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V10_FULL_V5_MANIFEST.json",
+      "sha256": "340a77df787b0586b5039fa78aa93f4015106ee9aeab841cc3b06a9774a98843",
+      "archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+      "files_verified": 670
+    }
+  },
+  "controller_files": {
+    "analyze_local_lane.py": "b8f31577fc4e695df1c60f597ff3a687ca744bc69ef9f081d3f6ecc1210d160e",
+    "build_candidate.py": "d4aa7417c32e763521eda87eba3f73e2709bcdda3d0521c3020007d58f1fe071",
+    "cap180_gate.py": "b7071c3576dfb64e0b4f9fa64bb1b0776b42d26cc9b3bbb8937fc4ff59c7a5b4",
+    "check_cap180_gate.py": "bb6e37c8783d9a21db6940aa4fa31a77ce4f9aad53e858f47c0ca0c8e411e93e",
+    "check_host_geometry.py": "310a69d9a5eecd2c188ef2f14823c71ab9f929fd0afe928a07133572076f0be1",
+    "check_live.py": "f9bd679c56e0c17281e23ddc32e9f7b792b50b3dd0559e794051c980efc00929",
+    "check_tight_contract.py": "7c59af24a26b1a37216ce70b84cbf44c81effd6197d50fd28896e06adfc03a2e",
+    "continue_sequence.py": "6b5bc9d7a746544419127d1d47181fd9cf1ee959b800adf8df346f5b58109b19",
+    "counter_report.py": "efc8d2d1615312d967617b761feecfe6f4723b9d9b642775b85be38fac52e4ee",
+    "deploy_inputs.py": "31628a7b33a4d06e2d2783af18a94ca19711e727645a1a3b98cae705cdd63535",
+    "deploy_tight_cpu.py": "715c1ae9e4a556852abb61704a14f76921710af8a71b6a173f6c3c9668f1973e",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "experiment.py": "7bc287d14519b5e8112789a82da0df476d436268940423c34f4d3d26b05b243b",
+    "finalize_release.py": "07da30a17fd7170e6f4c061b02a48afeea34a48736791cb2f616620789ceae1d",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "freeze_inputs.py": "31c456e1d9f31b041d6b227ea08e3a561ff2ae3970341b62896ebed8f877d8f0",
+    "full_v5_mechanism_report.py": "b88b1aad1c83d717edcc86f8ccf8ce70c04569e912fb8accc5b792af1f4a8c5d",
+    "logical_ack_report.py": "9d7c90ed9888b04b091aebd2f816b91f88ce6e44927be9cdc2e8e7e842b562ad",
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "prepare_arm.py": "ced0321d8f6afd4d127689d62a8704fa292bc83fca04f50c7ab914bfbbf29bf0",
+    "publish_arm_archives.py": "427c974d26828c611e3b77e6e2fbf810326c6218a151d9d9a866daea2d768f99",
+    "publish_arm_light.py": "768b255ce68c2f30c03f7a62f94fdec5e2ed36f15e7f681f0578b8af2f88c0ad",
+    "publish_board.py": "cd16d7087b5f842640759523d3a91875e14620547a066a272a3518def22994dd",
+    "qc_arm.py": "4fb7c314298f3243023abf3fdc898b2dfb60698e7df83180f3df37c32b455cf6",
+    "run_arm.py": "116b097ed997d07e2bf5f5ea917f0eb0ce04984fe0825d3a2085bd836e49a15e",
+    "summarize_output_clocks.py": "c2991f8eef831de0735e897764b60291ccbada12fe9f26473e06d86748b321dc",
+    "tight_capacity.py": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+    "tight_harness.py": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+    "versioned224.py": "e63e0978e3728ff74a77c11240219bb7b1bdba4390df850111d11308da7dcb2f",
+    "ANALYSIS_PATH2_DECISION.json": "4212981a941e78cacb2208e429442dab5a1316051bfc8ffabd1c617df06889bb",
+    "HOST_PROFILE_DECISION.json": "9628042fffbc014e70870ffe9453af8b33702b2e957d6f1d3cad0beff7b9699e",
+    "ANALYSIS_HOSTFIX_DECISION.json": "7978d28937291dd06712fb4f4349bace5b96ccce26b4b9eed4016a352d6c5910",
+    "HUMAN_AUTHORIZATION.json": "f7bfccd99f2572f8e3cbcc3e2b1132e7ba50e0e61e4f8e4598832ad924c79691",
+    "REQUEST.json": "f7bfccd99f2572f8e3cbcc3e2b1132e7ba50e0e61e4f8e4598832ad924c79691",
+    "SOURCE_REFERENCE_224.json": "c4f912065d350507a20767c77c0b186df368816ee650b06c3edc8bb61e404679",
+    "BOARD_PUBLICATION_DELEGATION.json": "0db64862044b23c9f8d49abe3127d8efc78c1a7b294a55b55d0537992fba1800"
+  },
+  "input_metadata_files": {
+    "profile.json": "829416260f8bd99cf397f04e781cd6483be55bb66d3fff12d7f39fc377a08497",
+    "capacity.json": "25204d97c00b31d4fe0f4b39ad12b6a036384fab19eff5a65108521a03caeb7d",
+    "FREEZE_RECEIPT.json": "d344569214f91d9f8e51e8054e6c2d60fc6dc8f620085223281271286f52287c",
+    "baseline-runtime-mounts.json": "f2fac5760eb3c306b9f069afe2930f8a063c9601d11b649ae89494b89ce1249a"
+  },
+  "local_CPU": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/CPU_TIGHT_LOCAL.json",
+    "sha256": "d19d69651b2b82dcecf1cdbcf354f1e8c7a35dc32b24bc59128659f1eff17a9b"
+  },
+  "CPU224": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/CPU_TIGHT_224.json",
+    "sha256": "8bfca785f3fe211ff196b85e1f07310d1a6e1e07892e6da7a2c2e776e1aec3bb"
+  },
+  "exact_gate_CPU": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/CPU_CAP180_GATE.json",
+    "sha256": "6a516ed8b92f957323c032d3e06bbc6f69ce3e3599154c5c7cde0127341f892a"
+  },
+  "worker_sources_modified": false,
+  "source_CPU228_reused_without_rerun": true,
+  "published": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "cap180_final_Host_budget_authority_v1",
+  "approved": true,
+  "source_commit": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+  "source_section": "ADVISOR Round #11-Path2-HostFix",
+  "host_cap_mib_per_rank": 10240,
+  "host_pool_arg_gb_per_rank": 8,
+  "uniform_for_all_four_arms": true,
+  "source_record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/ANALYSIS_HOSTFIX_DECISION.json",
+  "source_record_sha256": "7978d28937291dd06712fb4f4349bace5b96ccce26b4b9eed4016a352d6c5910",
+  "previous_Host6_arg4_rejection_preserved": true,
+  "runtime_worker_sources_unchanged": true,
+  "SSD_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "epoch": 1796465384.7034628
+}
