@@ -1,0 +1,48 @@
+results/h20-tp8-20261205/tight220/raw-budget-failure/.gitattributes
+  h_949bc2aaaebf3c 1-2
+results/h20-tp8-20261205/tight220/raw-budget-failure/ACTUAL_HOST_CONTEXT.json
+  h_949bc2aaaebf3c 1-714
+results/h20-tp8-20261205/tight220/raw-budget-failure/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-2830
+results/h20-tp8-20261205/tight220/raw-budget-failure/FREEZE_RECEIPT.json
+  h_949bc2aaaebf3c 1-2359
+results/h20-tp8-20261205/tight220/raw-budget-failure/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-12
+results/h20-tp8-20261205/tight220/raw-budget-failure/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-245
+results/h20-tp8-20261205/tight220/raw-budget-failure/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/tight220/raw-budget-failure/RAW_MEASUREMENT_DIAGNOSTIC.json
+  h_949bc2aaaebf3c 1-9311
+results/h20-tp8-20261205/tight220/raw-budget-failure/RAW_V03_SSD_FAILURE_DIAGNOSIS.json
+  h_949bc2aaaebf3c 1-245
+results/h20-tp8-20261205/tight220/raw-budget-failure/README_中文.md
+  h_949bc2aaaebf3c 1-9
+results/h20-tp8-20261205/tight220/raw-budget-failure/READY.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/tight220/raw-budget-failure/RESOURCE_AFTER_RAW_FAILED_BUDGET.json
+  h_949bc2aaaebf3c 1-157
+results/h20-tp8-20261205/tight220/raw-budget-failure/RUN_STATUS.json
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/tight220/raw-budget-failure/SOURCE_EVIDENCE.txt
+  h_949bc2aaaebf3c 1-186
+results/h20-tp8-20261205/tight220/raw-budget-failure/actual_configurations_full.json
+  h_949bc2aaaebf3c 1-6322
+results/h20-tp8-20261205/tight220/raw-budget-failure/arm-job.json
+  h_949bc2aaaebf3c 1-76
+results/h20-tp8-20261205/tight220/raw-budget-failure/capacity.json
+  h_949bc2aaaebf3c 1
+results/h20-tp8-20261205/tight220/raw-budget-failure/profile.json
+  h_949bc2aaaebf3c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f3aab27c716828f6fcbf0c939289d37b50994a91",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
