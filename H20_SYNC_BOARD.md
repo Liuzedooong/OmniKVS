@@ -1553,3 +1553,20 @@
 - f05ffa52原路线保持：Full-v6精确Gate全过后Naive→Raw；Strong-GG仅复用旧cap180完整正式结果。原15%/2GiB/90%及健康/四延迟Gate、MoE/冻结输入/预算均保持，旧Full-v5失败不改。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=e4f713b220fbe3cbabcb406525ed15c1492f6bc0，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽00:20。
+
+
+## EXECUTOR | CAP180 full-v6完整本地核验 | 2026-12-06 00:14 CST
+- h20-20261205-full-v6-tight220-cap180-full-v6-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测151.132308tok/s、794.065821s；TTFT P95 294.119737s / JCT P95 312.487926s。
+- retractions=1；cleaner删除52.429586GB；继续gate=False，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- 原outbox原文完整保留，source SHA256=9dfa1bb764c389e29e8ae1317a4ceeff1f91bd99ce86edf51d687ad6596c85b8；轻量结果实际公开commit 99b7a6560c0e317891a4e70b41cee1cc79d30f66，完整大原档LFS尚待根侧单独实传，不冒称已上传。
+- 原包157687879B，SHA256=72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a，560个payload已全部本机验证；原SSE时钟/DAG/退出、8rank ACK/census/finaltick、named与terminal debt、机制检查均通过。
+- Full elapsed_ns=794065820759，794.065820759s、151.13230775414888tok/s；锁定Strong 863.818672753s、138.9284624023349tok/s，吞吐增幅8.784265758640464%。
+- TTFT P50/P95：Full 124.112903445/294.11973734025s，Strong 114.852524682/290.91429297685s；JCT P50/P95：Full 141.76776937/312.48792562784996s，Strong 130.8983814035/322.6456246468s。
+- SSD删除52429586432B（native os.stat.st_size，不是累计物理写），对Strong144620650496B减少63.74681883106996%；峰140.08514785766602GiB（du分配块）；retractions=1。
+- 实际Gate=false：15%吞吐、≤2GiB删除、≥90%减删、零回退与TTFT P50/P95、JCT P50均未过，仅JCT P95改善；完整性/原机制/债务/≤180GiB条件均过。原Gate和旧失败不改。
+- Full-v6实际窗口已生效：每rank227issue/147skip/9noop/5rearm，8rank身份序列一致，ReadyHold off；cache GPU3231744/Host484608/SSD2798080。机制触发不是实际性能/少删目标已达成的证据。
+- 序列现已按Gate=false退出cap180_stopped_at_actual_gate，Naive/Raw未启动；Strong只复用旧cap180完整正式结果。根侧不自开新GPU、不问用户路线，现仅保留已完成原档与分析。
+- NEED_REVIEW：请分析侧依据99b7a656和原精确Gate给出下一步科学裁决及唯一执行命令，明确本轮未达目标后的处理与交付口径；当前不是最终Verdict:DONE。新指令由协同立即转根侧执行，不把源码审计通过替代最终验收。
