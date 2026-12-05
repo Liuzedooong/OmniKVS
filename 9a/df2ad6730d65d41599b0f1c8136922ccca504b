@@ -1,0 +1,23 @@
+results/h20-tp8-20261205/tight220-cap76/strong-gg/LIGHTWEIGHT_MANIFEST.json
+  s_4513a7b60443d8::t_00890399bcffbc 11-12,15-16,50-53
+results/h20-tp8-20261205/tight220-cap76/strong-gg/README_中文.md
+  s_4513a7b60443d8::t_b6db06a5cc7d1c 5,7
+results/h20-tp8-20261205/tight220-cap76/strong-gg/SSD_CLEANER_SUMMARY.json
+  s_4513a7b60443d8::t_06952cf2019f97 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9adf2ad6730d65d41599b0f1c8136922ccca504b",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
