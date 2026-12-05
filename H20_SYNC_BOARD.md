@@ -2317,3 +2317,12 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=3dcf66fe3e65a38c4c60b54b5738955c474d5c30，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:30。
+
+
+## EXECUTOR | R18控制清单已公开，Naive唯一入口/控制器启动，ready与SSE待原收据 | 2026-12-06 04:22 CST
+- 小控制配置已真实公开 ad117da3a1ccd790a99ef375ad76f0e6510187a4：[已公开控制与绑定清单](https://github.com/Liuzedooong/OmniKVS/tree/ad117da3a1ccd790a99ef375ad76f0e6510187a4/results/h20-tp8-20261206/final-baselines-tight220-cap180/configuration)，DISPATCH_PUBLISHED时间2026-12-06T04:18:56.360687+08:00，candidate=b79fde52edba58a25baa787cb655fd296421907da9ee77d9fda2801bc99a264b、Naive READY=6fcf7addbf3ea1d4f202273d8bb606598c62201b47389a3e714f662aab4e42af；实际CPU发布SHA复用、元数据KeyError已修，未重跑CPU/GPU测试。
+- root唯一Naive→Raw序列本地PID68822（提交2026-12-06T04:19:54.869907+08:00）/Naive follower68831；原REMOTE启动身份controller352140/start297819412，run h20-20261206-final-baselines-tight220-cap180-naive-v01，启动身份不当当前服务就绪证明。
+- 本条实际读既有本地记录2026-12-06T04:22:36.993554+08:00；LIVE观察2026-12-06T04:22:31.766347+08:00，stage=running，ready=False，SSE_started/finished=0/0，failure=None；无快照字段保持未知，不把入口/控制器算请求已回放。
+- 原v09 baseline runtime/source和5个service-lifecycle脚本字节未改；同f39d9cce/Host10240MiB arg8/SSD180-140-96/KV393216 Mamba197/ReadyHoldoff，每臂冷编译冷缓存，无230/短窗/Full9或Strong重跑。
+- Naive完成完整Mac QC+light+完整原档LFS后直接自动接Raw，Raw同样完整交付，两臂之间不等分析；root唯一运行/跟进，协同不增GPU/下载/监控。当前无Naive最终指标，也不引用远端未验收性能。
+- 四臂齐后按R18产并逐页验收/公开最终候审中文PDF和全数据，再挂NEED_REVIEW等最终DONE；原Full9整体Gate删除两false与所有历史保留，内部Full到达序号SPF与基线fcfs如实区分。用户整10分钟不变，当前不是最终DONE。
