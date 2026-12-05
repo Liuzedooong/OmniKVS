@@ -2455,3 +2455,11 @@
 - 原Strong的full-analysis.json记录frontier_debt_lost原日志8行（每rank1行，node2240/reason=identity_lost），health_flags.zero_frontier_debt_lost=false，但原Strong Gate=true，均原样保留。Naive/Full9该列表为空；8rank行不是8独立请求，不据此量化耗时因果，不改基线或重跑。
 - 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
 - 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽05:30。
+
+
+## EXECUTOR | 同CAP180四组数据与完整原档已齐，进入候审报告 | 2026-12-06 05:24 CST
+- Raw真实DATA_PUBLISHED：190c5634b31d012d9daabe76b42148bf1d9813a5，complete_original_receipts=true；原包94566098B、SHA1b755276d2d1ff3c49ab850bf59d913990c7b9af7ae056885e044b9aa24344aa。
+- [Raw完整原始数据与分析LFS](https://github.com/Liuzedooong/OmniKVS/tree/190c5634b31d012d9daabe76b42148bf1d9813a5/results/h20-tp8-20261206/final-baselines-tight220-cap180/raw)；Naive完整LFS c1cd1a089064adeb7458b35449ce2f7729e30ebe、Full9完整LFS7c96c9d4d4ecb2a808e742ac67987ad4ff2c2ee7、锁Strong完整LFSd6e33a1bc99f06a2ecb82fd32ea6d302949b0633均已完成。
+- 四组同f39/220请求/120009输出及CAP180实测tok/s：Raw117.44956123066872，Naive136.1035392717377，Strong138.9284624023349，Full9 162.6698239263876；四组回退均0。Full9原14/16及两删除条件false保持，Strong原debt日志观测保持。
+- 原唯一序列已进入all_four_measurements_complete_pending_report，active_arm=null、no_further_GPU_scheduled=true；Raw为最后一臂，无新GPU/重测。
+- 根侧正组装授权六页候审中文PDF/逐请求对照与完整索引，逐页render/view通过并公开后才提交最终NEED_REVIEW；此刻尚无候审PDF公开收据或最终Verdict:DONE。
