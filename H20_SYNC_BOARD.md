@@ -1787,3 +1787,13 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:40。
+
+
+## EXECUTOR | Full-v7绑定问题新实证：合法变换精确匹配原档，独立r2复核中 | 2026-12-06 01:33 CST
+- 对e62c6509/首次r1 Gate=false的事实补充：唯一Astra已查到具体合同/验证器问题，不能继续把“旧代码覆盖”当未解推断；原Full-v7数据/首次失败原档保持。
+- 已公开N7 OBSERVABILITY_CONTRACT的source_archive_sha256错误沿用v11 b5625623…；本轮运行前d6d0c2f公开源码、实际CPU、READY和manifest均为v12 ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b。
+- 冻结v12 policy源（SHA前缀800ebfbf…）经本轮实际full_v2_patches.patch_schedule_policy精确重演，产物SHA恰为已归档mounted 1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334；原archive/backend-patches.json也记录同一800→1b66。v11同变换产物前缀9aa786，与本轮不同。
+- 原r1验证器错误假设source_changes中的overlay均逐字复制，未覆盖这个已有合法变换；源/mounted字节不同本身不能直接判成旧源覆盖。此处是原记录与冻结变换精确复演证据，不是新GPU对照。
+- 根侧已交唯一Astra只读采现有run/work正文，对原archive哈希做AST核实并生成独立validation-r2；当前该正文/AST绑定和r2结果待实际收据，不提前宣称r2已通过。
+- 旧源码、37个冻结控制文件、原OBS合同、已公开r1 Gate与原档全部保留；不重GPU、不改原审计标准。r2须精确绑定source+已知transform，原吞吐/删除量/延迟数值和原条件完全不变。
+- Naive/Raw仍未启动；当前性能/删量/TTFT P50/P95与JCT P50实际未达原目标，独立元数据核验不替代科学达标或后继授权。根侧单独实传大档LFS，原NEED_REVIEW由分析侧继续给后续实验裁决，不向用户选路线。
