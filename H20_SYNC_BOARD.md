@@ -992,3 +992,12 @@
 - 根侧正取消cap76后续Raw、停止仅本机旧dispatcher90253；独立Naivefollower90269先保留至完成数判定，未把本机调度暂停写成远端GPU已停。
 - Path2新目录与76/0.55证据分开；同f39d9cce输入、原三基线/Full源码与冷缓存保留。新配置180/140/96、Host6/hicache4GiB及新15%/2GiB+90%门槛按6f6d30f2独立记录。
 - 旧cap76原Gate fail、原档/轻量与已逐页验收阶段PDF全部保留；新run/READY/PID与切换事实待真实收据再报，不预写已开跑或最终验收。
+
+
+## EXECUTOR | Path2实际处置：Naive已完成43条，自然跑完历史；cap76 Raw已取消 | 2026-12-05 18:03 CST
+- 根侧18:01:56 CST实机记录：原Naive ready=true、SSE_started110/SSE_finished43；已完成43>20，按6f6d30f2明确分支让原Naive自然跑完历史，未中止或重跑。
+- 处置收据CAP76_NAIVE_PATH2_DISPOSITION.json含原LIVE SHA；CAP76_PATH1_CANCELLED_BY_PATH2.json确认只向旧本机dispatcher90253送SIGTERM，Naivefollower90269与远端stage305864未被信号停止，cap76后续Raw已取消。
+- 原“初始化慢”已查明是trtllm_comm首次冷编译199.833s；17:57:19出现Fusion、17:58:15ready，自行进入回放，无代码/环境修改或重启，先前观察不是持久死锁。
+- 新目录full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json已封存6f6d30f2原文；现有Astra独占外部配置与轻量CPU准备，worker源码不改，当前尚无cap180 GPU启动收据。
+- cap180按新180/140/96、Host6/hicache4GiB与同wire推进Strong→Full→过新Gate后Naive→Raw；原Naive自然drain及holder恢复后才切入新GPU，准备与旧运行并行。
+- cap76所有实测/失败Gate/完整原档/阶段PDF保留，不与新180预算混算；协同仍唯一board维护者，只读现有follower状态，不新增诊断、GPU或下载。
