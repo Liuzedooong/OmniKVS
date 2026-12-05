@@ -1,0 +1,66 @@
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/.gitattributes
+  h_949bc2aaaebf3c 1-4
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/ARTIFACT_MANIFEST.json
+  h_949bc2aaaebf3c 1-160
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/CURRENT_DIRECTION.json
+  h_949bc2aaaebf3c 1-5
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-17792
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/FIGURE_REVIEW.json
+  h_949bc2aaaebf3c 1-19
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/HISTORICAL_FULL_VERSIONS.json
+  h_949bc2aaaebf3c 1-56
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-2194
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/PDF_GENERATED.json
+  h_949bc2aaaebf3c 1-11
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/REPORT_ACCEPTANCE.json
+  h_949bc2aaaebf3c 1-36
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/RUNTIME_ENVIRONMENT_224.json
+  h_949bc2aaaebf3c 1-177
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/actual_configurations_full.json
+  h_949bc2aaaebf3c 1-18140
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/figures/01_throughput_and_latency.svg
+  h_949bc2aaaebf3c 1-3307
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/figures/02_cache_and_cleaner.svg
+  h_949bc2aaaebf3c 1-3263
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/figures/03_branch_groups.svg
+  h_949bc2aaaebf3c 1-2197
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/figures/FIGURE_MANIFEST.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/local_data_index.json
+  h_949bc2aaaebf3c 1-2671
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-9022
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-37
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-2144
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/full-v8-mechanisms.json
+  h_949bc2aaaebf3c 1-1516
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/full-v8/logical-four-component-ACK.json
+  h_949bc2aaaebf3c 1-311746
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/strong-gg/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-8634
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/strong-gg/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-25
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/strong-gg/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/per_arm/strong-gg/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/full-v8-tight220-cap180/phase-report-v8/report-source/build_report.py
+  h_949bc2aaaebf3c 1-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f33bba54e7e4f1c449a27db2d68ee0f25c23b11",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
