@@ -1,0 +1,32 @@
+{
+  "full-analysis.json.gz": {
+    "bytes": 27895,
+    "sha256": "333493ae3f67453d83919fd212da55859c6a30c6487cd3467c7c236d9e680b8a",
+    "decoded_bytes": 120878,
+    "decoded_sha256": "a4423c869eb37f96b4057db94f9426dfd4019c21aa13366456ea3b3f5debdf22"
+  },
+  "MECHANISM_VALIDATION.json.gz": {
+    "bytes": 22421223,
+    "sha256": "b1bd552f8b362c8ba67f01f873734fa29c2fcc5221814af73d566d5cb7cfc4d9",
+    "decoded_bytes": 132924582,
+    "decoded_sha256": "bc06d226706fc28c735627bdd10ace210556e755fad7f766a5b2c7c8f0db3942"
+  },
+  "logical-four-component-ACK.json.gz": {
+    "bytes": 172508,
+    "sha256": "97580a104e97655c1e7a7d661d5ce23a5008302a4f4a25f0f0d6ee48e7d1da25",
+    "decoded_bytes": 5397397,
+    "decoded_sha256": "dfb0c3e1c340f6e79f438af1b77aff342a6424c302e8c3cf8bdf8535e4bb9561"
+  },
+  "mechanism-and-log-counters.json.gz": {
+    "bytes": 232006,
+    "sha256": "f1c1b8ee251f81dea319fcb5dccc5cf0aa739b9061cfec3d5de055108047e741",
+    "decoded_bytes": 8955418,
+    "decoded_sha256": "fe8bace8c83833e2d5cb879a55a0388e8b5fef27e4e1b9dc71d6fa0c9509ac02"
+  },
+  "full-v5-mechanisms.json.gz": {
+    "bytes": 3578,
+    "sha256": "d2c8fc632d9ce1bd7d9e3b34bb893e75b7832973872c584d773e1d4e8c9b380b",
+    "decoded_bytes": 29549,
+    "decoded_sha256": "baf06b7dc44515dc324e5f8ed23284a33a8f49965b82751bac86343ca3e78669"
+  }
+}
