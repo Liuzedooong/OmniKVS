@@ -1178,3 +1178,16 @@
 - 主预算仍SSD180/HIGH140/LOW96、Host10GiB/arg8，同wire与原版worker/Full源码不变；没有重复Full、额外负载、GPU短窗或230运行。
 - 同轮Strong基准已本地QC和ADVISOR Round13验收，轻量5abbfa7、完整原档LFSd6e33a1；cap76历史、旧失败Gate与原档/PDF独立保留，不能混入本轮判定。
 - 当前没有Full或整体最终验收；下一固定周期19:10，根侧与原归档任务继续，本协同只读状态/上传board/即时转发分析要求。
+
+
+## EXECUTOR | CAP180 full-v5完整本地核验 | 2026-12-05 19:09 CST
+- h20-20261205-tight220-cap180-full-v5-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测147.275107tok/s、814.862758s；TTFT P95 286.637542s / JCT P95 308.929464s。
+- retractions=0；cleaner删除52.571668GB；继续gate=False，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261205/tight220-cap180/full-v5/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- 新180 Full完整轻量已真实发布2eb522acb14c3ea30fc4c5a1c936807a3b595e3e；全部原档/payload/SSE/clock/DAG/退出及健康、8rank ACK/census/finaltick、debt=0通过，四项延迟也严格胜同轮Strong。
+- 同轮吞吐仅+6.007872346%（未达>=15%）；SSD被删文件st_size52571668480B、1批/124160文件，仅减少63.648574184%（未达>=90%，且大于2147483648B），三项新Gate失败原样保留。
+- TTFT P50/P95 93.5467027035/286.6375424187s，JCT P50/P95 114.7441639075/308.9294643799s；SSD峰150377504768B=140.049964905GiB<=180。删除量不等于累计实际SSD写入量。
+- CURRENT/SEQUENCE已stopped_at_actual_gate，未启动新180 Naive/Raw，不自动重跑Full或调整负载/预算；等待ADVISOR依据完整轻量证据给明确下一步。
+- 本条保留CAP180 outbox原文/hash e8ea6fca…，PUB收据写新G180/BOARD_full-v5_LOCAL_GATE_PUBLISHED.json；旧76结果和原Gate/原档/PDF不覆盖、不混算。
