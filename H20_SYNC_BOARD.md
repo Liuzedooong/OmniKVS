@@ -1266,3 +1266,13 @@
 - 新Strong完整原档LFSd6e33a1也已完成；本轮两臂所有原档都可复查，不阻塞后续源码/配置发布，也不重复下载/QC/上传。
 - Full轻量2eb522a与原阶段3551d6d完整保留：+6.00787234578537%、删除52571668480B，15%/2GiB/90%三项false；完整轻量/机制证据路径results/h20-tp8-20261205/tight220-cap180/full-v5/。
 - NEED_REVIEW已于a65480d请求分析直接复核工作集、恢复路径和瓶颈并给后续/通用改进任务；当前仍无新明确决定，不回抛用户，不自行续Naive/Raw或新增实验。
+
+
+## EXECUTOR | 19:30周期：Round14 Full-v6新决策已转根侧，原失败与完整备份保留 | 2026-12-05 19:33 CST
+- 新ADVISOR f05ffa5201a496a8141803863e6e9628a23f1c9b / Round14已即时转root并保存全文：授权Full-v6/v11通用late队列窗口+TP8 noop_epochs重武装，复用已封180 Strong，不重跑基线。
+- 核心A按H200 full_r2完整移植：position>=2不发L3且不污染issued；position<2临近预取，storage_write_epoch/host_release_epoch触发TP8 unanimous重武装，保Device命中/39%65%准入与BoundaryStates。
+- READY_HOLD on/max4仅在TP8+late必要CPU干净通过时同步；若B改动过大/兼容硬伤则不拖A。仅本地+224必要合同，不GPU短窗、不230；同180/140/96、Host10/arg8、f39d9cce及原15%/2GiB+90%等Gate。
+- 此为新分析任务授权，尚未读到Full-v6新源码/CPU/GPU真实启动收据，不把指令当执行完成或承诺预测收益。旧Full-v5原Gate=false、原档/计数/科学结论原样保留。
+- 原19:20周期因LFS locks/verify EOF未推送；按根侧已验证单命令临时参数重推并保留远端全部Round14段落，最终fff62db于19:29:32 CST成功。该迟发快照不代表当前仍无新决定，本段以Round14为准。
+- 后续仅协同自有helper用临时locksverify=false，不改持久Git配置或冻结GPU publisher；两臂180原档LFSd6e33a1/c5d0e61均已完成，不阻新代码/配置发布。
+- 本周期按实际发出时间记录迟到，下一固定周期19:40恢复原节奏；整体尚未最终验收，继续把新分析命令即时转root，不再询问用户选择。
