@@ -1,0 +1,1014 @@
+[
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/server.log",
+    "original_payload_sha256": "d82ba3ec7ce435cf6dfe15c90ecb3dc58b8dbbc795c75264821f7ea18e882845",
+    "rows": [
+      {
+        "line": 3962,
+        "text": "[2026-12-05 12:07:45 TP0] Prefill batch, #new-seq: 1, #new-token: 4096, #cached-token: 0, full token usage: 1.00, mamba usage: 0.12, #running-req: 5, #queue-req: 39, #pending-token: 2773440, cuda graph: True, input throughput (token/s): 34733.91"
+      },
+      {
+        "line": 3963,
+        "text": "[2026-12-05 12:07:46 TP0] Prefill batch, #new-seq: 1, #new-token: 1536, #cached-token: 0, full token usage: 1.00, mamba usage: 0.19, #running-req: 5, #queue-req: 39, #pending-token: 2771904, cuda graph: True, input throughput (token/s): 5687.11"
+      },
+      {
+        "line": 3964,
+        "text": "[2026-12-05 12:07:46 TP0] Decode batch, #running-req: 6, #full token: 392704, full token usage: 1.00, mamba num: 24, mamba usage: 0.12, cuda graph: True, gen throughput (token/s): 46.45, #queue-req: 39"
+      },
+      {
+        "line": 3965,
+        "text": "[2026-12-05 12:07:46] INFO:     127.0.0.1:53856 - \"POST /generate HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3966,
+        "text": "[2026-12-05 12:07:46] Receive: obj=GenerateReqInput(rid='smoke-session-16-r529', session_id=None, mm_hashes=None, mm_content_hashes=None, use_audio_in_video=False, video_config=None, return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_sampling_mask=False, sampling_logprobs_mode=None, return_text_in_logprobs=False, return_flat_raw_top_logprobs=False, return_flat_raw_top_logprobs_b64=False, stream=True, log_metrics=True, return_hidden_states=False, return_routed_experts=False, routed_experts_start_len=0, return_indexer_topk=False, modalities=None, session_params=None, lora_id=None, custom_logit_processor=None, positional_embed_overrides=None, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, bootstrap_pair_key=None, decode_tp_size=None, routed_dp_rank=None, data_parallel_rank=None, disagg_prefill_dp_rank=None, routing_key=None, conversation_id=None, http_worker_ipc=None, background=False, require_reasoning=False, max_thinking_tokens=None, priority=None, extra_key='session-16', no_logs=False, custom_labels=None, return_bytes=False, return_entropy=False, return_prompt_token_ids=False, external_trace_header=None, received_time=None, need_wait_for_mm_inputs=None, num_items_assigned=None, encoder_urls=None, max_dynamic_patch=None, min_dynamic_patch=None, image_max_dynamic_patch=None, video_max_dynamic_patch=None, images_config=None, multi_item_delimiter_indices=None, token_indices_to_pool=None, cache_salt=None, kv_hints=None)"
+      },
+      {
+        "line": 3967,
+        "text": "[2026-12-05 12:07:47 TP0] Decode batch, #running-req: 6, #full token: 393216, full token usage: 1.00, mamba num: 24, mamba usage: 0.12, cuda graph: True, gen throughput (token/s): 546.19, #queue-req: 40"
+      },
+      {
+        "line": 3968,
+        "text": "[2026-12-05 12:07:47] INFO:     127.0.0.1:53868 - \"POST /generate HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3969,
+        "text": "[2026-12-05 12:07:47] Receive: obj=GenerateReqInput(rid='smoke-session-48-r0', session_id=None, mm_hashes=None, mm_content_hashes=None, use_audio_in_video=False, video_config=None, return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_sampling_mask=False, sampling_logprobs_mode=None, return_text_in_logprobs=False, return_flat_raw_top_logprobs=False, return_flat_raw_top_logprobs_b64=False, stream=True, log_metrics=True, return_hidden_states=False, return_routed_experts=False, routed_experts_start_len=0, return_indexer_topk=False, modalities=None, session_params=None, lora_id=None, custom_logit_processor=None, positional_embed_overrides=None, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, bootstrap_pair_key=None, decode_tp_size=None, routed_dp_rank=None, data_parallel_rank=None, disagg_prefill_dp_rank=None, routing_key=None, conversation_id=None, http_worker_ipc=None, background=False, require_reasoning=False, max_thinking_tokens=None, priority=None, extra_key='session-48', no_logs=False, custom_labels=None, return_bytes=False, return_entropy=False, return_prompt_token_ids=False, external_trace_header=None, received_time=None, need_wait_for_mm_inputs=None, num_items_assigned=None, encoder_urls=None, max_dynamic_patch=None, min_dynamic_patch=None, image_max_dynamic_patch=None, video_max_dynamic_patch=None, images_config=None, multi_item_delimiter_indices=None, token_indices_to_pool=None, cache_salt=None, kv_hints=None)"
+      },
+      {
+        "line": 3970,
+        "text": "[2026-12-05 12:07:47 TP0] Decode batch, #running-req: 6, #full token: 393216, full token usage: 1.00, mamba num: 24, mamba usage: 0.12, cuda graph: True, gen throughput (token/s): 546.95, #queue-req: 41"
+      },
+      {
+        "line": 3971,
+        "text": "[2026-12-05 12:07:47 TP0] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3972,
+        "text": "[2026-12-05 12:07:47 TP1] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3973,
+        "text": "[2026-12-05 12:07:47 TP3] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3974,
+        "text": "[2026-12-05 12:07:47 TP7] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3975,
+        "text": "[2026-12-05 12:07:47 TP4] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3976,
+        "text": "[2026-12-05 12:07:47 TP2] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3977,
+        "text": "[2026-12-05 12:07:47 TP5] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3978,
+        "text": "[2026-12-05 12:07:47 TP6] KV cache pool is full. Retract requests. #retracted_reqs: 1, #new_tokens_gained: 256, #mamba_num_gained: 3, #new_token_ratio: 0.0980 -> 0.6256"
+      },
+      {
+        "line": 3979,
+        "text": "[2026-12-05 12:07:48 TP0] Decode batch, #running-req: 5, #full token: 334336, full token usage: 0.85, mamba num: 20, mamba usage: 0.10, cuda graph: True, gen throughput (token/s): 159.57, #queue-req: 42"
+      },
+      {
+        "line": 5021,
+        "text": "[2026-12-05 12:11:10] Finish: obj=GenerateReqInput(rid='smoke-session-19-r29', session_id=None, mm_hashes=None, mm_content_hashes=None, use_audio_in_video=False, video_config=None, return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_sampling_mask=False, sampling_logprobs_mode=None, return_text_in_logprobs=False, return_flat_raw_top_logprobs=False, return_flat_raw_top_logprobs_b64=False, stream=True, log_metrics=True, return_hidden_states=False, return_routed_experts=False, routed_experts_start_len=0, return_indexer_topk=False, modalities=None, session_params=None, lora_id=None, custom_logit_processor=None, positional_embed_overrides=None, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, bootstrap_pair_key=None, decode_tp_size=None, routed_dp_rank=None, data_parallel_rank=None, disagg_prefill_dp_rank=None, routing_key=None, conversation_id=None, http_worker_ipc=None, background=False, require_reasoning=False, max_thinking_tokens=None, priority=None, extra_key='session-19', no_logs=False, custom_labels=None, return_bytes=False, return_entropy=False, return_prompt_token_ids=False, external_trace_header=None, received_time=None, need_wait_for_mm_inputs=None, num_items_assigned=None, encoder_urls=None, max_dynamic_patch=None, min_dynamic_patch=None, image_max_dynamic_patch=None, video_max_dynamic_patch=None, images_config=None, multi_item_delimiter_indices=None, token_indices_to_pool=None, cache_salt=None, kv_hints=None), out={'meta_info': {'id': 'smoke-session-19-r29', 'finish_reason': {'type': 'length', 'length': 198}, 'prompt_tokens': 58880, 'weight_version': 'default', 'num_retractions': 1, 'forward_entry_time': 1796472463.365189, 'prefill_finished_time': 1796472465.8550086, 'queue_time': 254.33930102922022, 'reasoning_tokens': 0, 'completion_tokens': 198, 'cached_tokens': 0, 'weight_versions': [{'version': 'default', 'start': 0, 'end': 198}], 'cached_tokens_details': None, 'dp_rank': None, 'e2e_latency': 262.63431439641863, 'request_received_ts': 1796472407.8346102, 'first_token_latency': 58.20644851308316, 'api_server_dispatch_finish_ts': 1796472407.8360639, 'response_sent_to_client_ts': 1796472466.0412135, 'request_finished_ts': 1796472670.4689245, 'decode_throughput': 0.9636651008841698}}"
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/prefetch-timing.jsonl",
+    "original_payload_sha256": "a614bb95a71d5a922ae8277d410d7061a98387a760a4aa2063301ee5bcb375c3",
+    "rows": [
+      {
+        "line": 3506,
+        "record": {
+          "allowed": true,
+          "attempt_id": 0,
+          "empty_progress_exception": false,
+          "event": "full_v5_prefetch_reservation",
+          "held_requests": 0,
+          "held_tokens": 0,
+          "host_token_capacity": 2150144,
+          "inflight_requests": 0,
+          "is_head": true,
+          "limit_tokens": 1397504,
+          "local_allowed": true,
+          "monotonic_ns": 3280027640668816,
+          "occupied_tokens": 0,
+          "percent": 65,
+          "pid": 323942,
+          "prospective_tokens": 58624,
+          "queue_head": [
+            "smoke-session-19-r29",
+            0
+          ],
+          "requested_tokens": 58624,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 587,
+          "wall_ns": 1796472463260186369,
+          "window_limit": 4
+        }
+      },
+      {
+        "line": 3507,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_issue",
+          "monotonic_ns": 3280027641069592,
+          "native_call_end_ns": 3280027641052483,
+          "native_call_start_ns": 3280027638904195,
+          "native_call_wall_s": 0.002148288,
+          "operation_id": 342,
+          "pid": 323942,
+          "repeat_enqueue": false,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 588,
+          "wall_ns": 1796472463260587216,
+          "where": "candidate"
+        }
+      },
+      {
+        "line": 3508,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_candidate_outcome",
+          "monotonic_ns": 3280027642552604,
+          "noop": false,
+          "noop_epochs": null,
+          "operation_id": 342,
+          "pid": 323942,
+          "position": 0,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 589,
+          "wall_ns": 1796472463262070236
+        }
+      },
+      {
+        "line": 3516,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_first_progress_clear",
+          "monotonic_ns": 3280027740600855,
+          "operation_id_after": null,
+          "operation_id_before": null,
+          "pid": 323942,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 597,
+          "wall_ns": 1796472463360118420
+        }
+      },
+      {
+        "line": 3517,
+        "record": {
+          "attempt_id": 0,
+          "batch_marked_full": false,
+          "committed": true,
+          "enqueue_epoch": 1,
+          "event": "timing_adder_break",
+          "free_native": 2304,
+          "monotonic_ns": 3280027745541741,
+          "pid": 323942,
+          "position": 0,
+          "queue_head": "smoke-session-19-r29",
+          "remaining_chunk_tokens": 0,
+          "remaining_input_tokens": 12288,
+          "remaining_mamba_slots": null,
+          "remaining_total_tokens": 55077.46,
+          "request_host_tokens": 0,
+          "rid": "smoke-session-19-r29",
+          "running_bs": 5,
+          "trace_sequence": 598,
+          "verdict": "OTHER",
+          "wall_ns": 1796472463365059284
+        }
+      },
+      {
+        "line": 4068,
+        "record": {
+          "allocatable_reqs": 33,
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_scan_suppressed",
+          "free_native": 768,
+          "monotonic_ns": 3280030159349582,
+          "pid": 323942,
+          "queued": 39,
+          "reason": "running_batch_marked_full",
+          "rid": "smoke-session-20-r45",
+          "running_bs": 6,
+          "trace_sequence": 602,
+          "wall_ns": 1796472465778867105
+        }
+      },
+      {
+        "line": 4070,
+        "record": {
+          "allocatable_reqs": 33,
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_scan_suppressed",
+          "free_native": 0,
+          "monotonic_ns": 3280031378145180,
+          "pid": 323942,
+          "queued": 40,
+          "reason": "running_batch_marked_full",
+          "rid": "smoke-session-20-r45",
+          "running_bs": 6,
+          "trace_sequence": 604,
+          "wall_ns": 1796472466997662757
+        }
+      },
+      {
+        "line": 4072,
+        "record": {
+          "allocatable_reqs": 33,
+          "attempt_id": 0,
+          "enqueue_epoch": 1,
+          "event": "timing_scan_suppressed",
+          "free_native": 0,
+          "monotonic_ns": 3280031542280665,
+          "pid": 323942,
+          "queued": 41,
+          "reason": "running_batch_marked_full",
+          "rid": "smoke-session-20-r45",
+          "running_bs": 6,
+          "trace_sequence": 606,
+          "wall_ns": 1796472467161798256
+        }
+      },
+      {
+        "line": 4073,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 2,
+          "event": "timing_enqueue",
+          "inherited_native": false,
+          "is_retracted": true,
+          "monotonic_ns": 3280032003572809,
+          "pid": 323942,
+          "policy": "late",
+          "queue_len_before": 41,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 607,
+          "wall_ns": 1796472467623090343
+        }
+      },
+      {
+        "line": 4085,
+        "record": {
+          "allocatable_reqs": 34,
+          "already_admitted": 0,
+          "attempt_id": 0,
+          "chunked_active": false,
+          "enqueue_epoch": 2,
+          "event": "timing_first_gate",
+          "monotonic_ns": 3280032052919499,
+          "operation_id": null,
+          "pid": 323942,
+          "policy": "late",
+          "position": 41,
+          "remaining_chunk_tokens": 4096,
+          "remaining_input_tokens": 16384,
+          "remaining_mamba_slots": null,
+          "rid": "smoke-session-19-r29",
+          "running_bs": 5,
+          "trace_sequence": 619,
+          "wall_ns": 1796472467672437191
+        }
+      },
+      {
+        "line": 4086,
+        "record": {
+          "attempt_id": 0,
+          "backfill": true,
+          "enqueue_epoch": 2,
+          "event": "timing_window_skip",
+          "issued": false,
+          "monotonic_ns": 3280032052935476,
+          "pid": 323942,
+          "position": 41,
+          "reason": "not_issued",
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 620,
+          "wall_ns": 1796472467672453179
+        }
+      },
+      {
+        "line": 10689,
+        "record": {
+          "allowed": true,
+          "attempt_id": 0,
+          "empty_progress_exception": false,
+          "event": "full_v5_prefetch_reservation",
+          "held_requests": 0,
+          "held_tokens": 0,
+          "host_token_capacity": 2150144,
+          "inflight_requests": 1,
+          "is_head": false,
+          "limit_tokens": 838400,
+          "local_allowed": true,
+          "monotonic_ns": 3280222210717172,
+          "occupied_tokens": 64000,
+          "percent": 39,
+          "pid": 323942,
+          "prospective_tokens": 122880,
+          "queue_head": [
+            "smoke-session-48-r0",
+            0
+          ],
+          "requested_tokens": 58880,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 1916,
+          "wall_ns": 1796472657830234736,
+          "window_limit": 3
+        }
+      },
+      {
+        "line": 10698,
+        "record": {
+          "attempt_id": 0,
+          "enqueue_epoch": 2,
+          "event": "full_v4_follower_limits_deferred",
+          "max_input_tokens": 49152,
+          "max_output_tokens": 512,
+          "max_uncached_tokens": 32768,
+          "monotonic_ns": 3280223253766896,
+          "pid": 323942,
+          "queue_head": "smoke-session-48-r0",
+          "remaining_output_tokens": 70,
+          "rid": "smoke-session-19-r29",
+          "total_input_tokens": 59008,
+          "trace_sequence": 1925,
+          "uncached_tokens": 128,
+          "wall_ns": 1796472658873284478
+        }
+      },
+      {
+        "line": 10705,
+        "record": {
+          "admitted_bypasses": 0,
+          "attempt_id": 0,
+          "cached_tokens": 58880,
+          "enqueue_epoch": 2,
+          "event": "full_v2_drain_for_head",
+          "hot": true,
+          "io_pending": false,
+          "monotonic_ns": 3280226098424756,
+          "pid": 323942,
+          "ready_ticket": false,
+          "rid": "smoke-session-19-r29",
+          "trace_sequence": 1950,
+          "waited_s": 0.140651702,
+          "waiting_gpu_kv": true,
+          "wall_ns": 1796472661717942364
+        }
+      },
+      {
+        "line": 10706,
+        "record": {
+          "attempt_id": 0,
+          "batch_marked_full": true,
+          "committed": false,
+          "enqueue_epoch": 2,
+          "event": "timing_adder_break",
+          "free_native": 7680,
+          "monotonic_ns": 3280226099150227,
+          "pid": 323942,
+          "position": 0,
+          "queue_head": "smoke-session-19-r29",
+          "remaining_chunk_tokens": 0,
+          "remaining_input_tokens": 12288,
+          "remaining_mamba_slots": null,
+          "remaining_total_tokens": 56305.520000000004,
+          "request_host_tokens": 58880,
+          "rid": "smoke-session-19-r29",
+          "running_bs": 4,
+          "trace_sequence": 1951,
+          "verdict": "NO_TOKEN",
+          "wall_ns": 1796472661718667865
+        }
+      },
+      {
+        "line": 10877,
+        "record": {
+          "allocatable_reqs": 34,
+          "attempt_id": 0,
+          "enqueue_epoch": 2,
+          "event": "timing_scan_suppressed",
+          "free_native": 768,
+          "monotonic_ns": 3280228549812120,
+          "pid": 323942,
+          "queued": 58,
+          "reason": "running_batch_marked_full",
+          "rid": "smoke-session-19-r29",
+          "running_bs": 5,
+          "trace_sequence": 1953,
+          "wall_ns": 1796472664169329671
+        }
+      },
+      {
+        "line": 10878,
+        "record": {
+          "attempt_id": 0,
+          "batch_marked_full": false,
+          "committed": false,
+          "enqueue_epoch": 2,
+          "event": "timing_adder_break",
+          "free_native": 3840,
+          "monotonic_ns": 3280230770585737,
+          "pid": 323942,
+          "position": 0,
+          "queue_head": "smoke-session-19-r29",
+          "remaining_chunk_tokens": 4096,
+          "remaining_input_tokens": 16384,
+          "remaining_mamba_slots": null,
+          "remaining_total_tokens": 67883.536,
+          "request_host_tokens": 58880,
+          "rid": "smoke-session-19-r29",
+          "running_bs": 4,
+          "trace_sequence": 1954,
+          "verdict": "OTHER",
+          "wall_ns": 1796472666390103295
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/rev16-metrics.jsonl",
+    "original_payload_sha256": "a83578e5ffedcf1139bfaeeb8c1880772892a17166bf3281f32c793f31c23cac",
+    "rows": [
+      {
+        "line": 9864,
+        "record": {
+          "event": "rev16_extend_submitted",
+          "time_unix_ns": 1796472463445605531,
+          "pid": 323942,
+          "scheduler_dispatch_return_ns": 3280027826081995,
+          "forward_mode": "1",
+          "queue_depth": 38,
+          "running_count": 5,
+          "requests": [
+            {
+              "rid": "smoke-session-19-r29",
+              "attempt_id": 0,
+              "prompt_tokens": 58880,
+              "extend_start": 0,
+              "extend_end": 4096,
+              "extend_tokens": 4096,
+              "prefix_tokens": 0,
+              "cached_tokens": 0,
+              "cached_device": 0,
+              "cached_host": 0,
+              "cached_storage": 0,
+              "breakdown_computed": true,
+              "retracted_stain": false,
+              "host_hit_length": 0,
+              "host_loaded_length": 0,
+              "storage_hit_start": null,
+              "storage_hit_length": 0,
+              "host_hit_is_storage": false
+            }
+          ],
+          "rank": 0,
+          "scheduler_dispatch_ns": 3280027749410521
+        }
+      },
+      {
+        "line": 9977,
+        "record": {
+          "event": "rev16_extend_submitted",
+          "time_unix_ns": 1796472465769764055,
+          "pid": 323942,
+          "scheduler_dispatch_return_ns": 3280030150240647,
+          "forward_mode": "1",
+          "queue_depth": 39,
+          "running_count": 5,
+          "requests": [
+            {
+              "rid": "smoke-session-19-r29",
+              "attempt_id": 0,
+              "prompt_tokens": 58880,
+              "extend_start": 57344,
+              "extend_end": 58880,
+              "extend_tokens": 1536,
+              "prefix_tokens": 57344,
+              "cached_tokens": 0,
+              "cached_device": 0,
+              "cached_host": 0,
+              "cached_storage": 0,
+              "breakdown_computed": true,
+              "retracted_stain": false,
+              "host_hit_length": 0,
+              "host_loaded_length": 0,
+              "storage_hit_start": null,
+              "storage_hit_length": 0,
+              "host_hit_is_storage": false
+            }
+          ],
+          "rank": 0,
+          "scheduler_dispatch_ns": 3280030115255220
+        }
+      },
+      {
+        "line": 31849,
+        "record": {
+          "event": "rev16_extend_submitted",
+          "time_unix_ns": 1796472666508917640,
+          "pid": 323942,
+          "scheduler_dispatch_return_ns": 3280230889393982,
+          "forward_mode": "1",
+          "queue_depth": 57,
+          "running_count": 4,
+          "requests": [
+            {
+              "rid": "smoke-session-19-r29",
+              "attempt_id": 0,
+              "prompt_tokens": 58880,
+              "extend_start": 58880,
+              "extend_end": 59008,
+              "extend_tokens": 128,
+              "prefix_tokens": 58880,
+              "cached_tokens": 0,
+              "cached_device": 0,
+              "cached_host": 0,
+              "cached_storage": 0,
+              "breakdown_computed": true,
+              "retracted_stain": true,
+              "host_hit_length": 58880,
+              "host_loaded_length": 58880,
+              "storage_hit_start": 0,
+              "storage_hit_length": 58880,
+              "host_hit_is_storage": false
+            }
+          ],
+          "rank": 0,
+          "scheduler_dispatch_ns": 3280230855813532
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/rev19-scheduler.jsonl",
+    "original_payload_sha256": "6cfa0b2254e663e9e7af30773399efe878d439075837b6913c68b242fcaed529",
+    "rows": [
+      {
+        "line": 734,
+        "record": {
+          "event": "rev19_scheduler_snapshot",
+          "pid": 323942,
+          "wall_ns": 1796472466658812728,
+          "monotonic_ns": 3280031039295136,
+          "snapshot_kind": "after_run",
+          "batch_forward_mode": "2",
+          "batch_is_decode": true,
+          "pressure_waiting_rids": [],
+          "pressure_executing_rids": [],
+          "foreground_waiting_rids": [
+            "smoke-session-0-r10-0",
+            "smoke-session-0-r11-0",
+            "smoke-session-0-r9-0",
+            "smoke-session-1-r5",
+            "smoke-session-11-r109",
+            "smoke-session-12-r7",
+            "smoke-session-13-r13",
+            "smoke-session-20-r45",
+            "smoke-session-21-r9",
+            "smoke-session-22-r18",
+            "smoke-session-23-r2",
+            "smoke-session-24-r4",
+            "smoke-session-25-r19",
+            "smoke-session-26-r11",
+            "smoke-session-27-r23",
+            "smoke-session-28-r1",
+            "smoke-session-29-r6",
+            "smoke-session-30-r22",
+            "smoke-session-31-r19",
+            "smoke-session-32-r10",
+            "smoke-session-33-r3",
+            "smoke-session-34-r27",
+            "smoke-session-35-r15",
+            "smoke-session-36-r5",
+            "smoke-session-37-r5",
+            "smoke-session-38-r24",
+            "smoke-session-39-r11",
+            "smoke-session-40-r4",
+            "smoke-session-41-r14",
+            "smoke-session-42-r834",
+            "smoke-session-43-r428",
+            "smoke-session-44-r22",
+            "smoke-session-45-r14",
+            "smoke-session-46-r7",
+            "smoke-session-47-r38",
+            "smoke-session-6-r36",
+            "smoke-session-7-r32",
+            "smoke-session-8-r8",
+            "smoke-session-9-r4"
+          ],
+          "foreground_executing_rids": [
+            "smoke-session-10-r20",
+            "smoke-session-14-r115",
+            "smoke-session-17-r18",
+            "smoke-session-18-r7",
+            "smoke-session-19-r29",
+            "smoke-session-3-r8"
+          ],
+          "foreground_running_rids": [
+            "smoke-session-10-r20",
+            "smoke-session-14-r115",
+            "smoke-session-17-r18",
+            "smoke-session-18-r7",
+            "smoke-session-19-r29",
+            "smoke-session-3-r8"
+          ],
+          "foreground_idle": false,
+          "targets": {},
+          "batch_start_wall_ns": 1796472466655854569,
+          "batch_start_monotonic_ns": 3280031036337073,
+          "batch_end_wall_ns": 1796472466658669464
+        }
+      },
+      {
+        "line": 741,
+        "record": {
+          "event": "rev19_scheduler_snapshot",
+          "pid": 323942,
+          "wall_ns": 1796472467675250665,
+          "monotonic_ns": 3280032055733064,
+          "snapshot_kind": "after_run",
+          "batch_forward_mode": "2",
+          "batch_is_decode": true,
+          "pressure_waiting_rids": [],
+          "pressure_executing_rids": [],
+          "foreground_waiting_rids": [
+            "smoke-session-0-r10-0",
+            "smoke-session-0-r11-0",
+            "smoke-session-0-r9-0",
+            "smoke-session-1-r5",
+            "smoke-session-11-r109",
+            "smoke-session-12-r7",
+            "smoke-session-13-r13",
+            "smoke-session-16-r529",
+            "smoke-session-19-r29",
+            "smoke-session-20-r45",
+            "smoke-session-21-r9",
+            "smoke-session-22-r18",
+            "smoke-session-23-r2",
+            "smoke-session-24-r4",
+            "smoke-session-25-r19",
+            "smoke-session-26-r11",
+            "smoke-session-27-r23",
+            "smoke-session-28-r1",
+            "smoke-session-29-r6",
+            "smoke-session-30-r22",
+            "smoke-session-31-r19",
+            "smoke-session-32-r10",
+            "smoke-session-33-r3",
+            "smoke-session-34-r27",
+            "smoke-session-35-r15",
+            "smoke-session-36-r5",
+            "smoke-session-37-r5",
+            "smoke-session-38-r24",
+            "smoke-session-39-r11",
+            "smoke-session-40-r4",
+            "smoke-session-41-r14",
+            "smoke-session-42-r834",
+            "smoke-session-43-r428",
+            "smoke-session-44-r22",
+            "smoke-session-45-r14",
+            "smoke-session-46-r7",
+            "smoke-session-47-r38",
+            "smoke-session-48-r0",
+            "smoke-session-6-r36",
+            "smoke-session-7-r32",
+            "smoke-session-8-r8",
+            "smoke-session-9-r4"
+          ],
+          "foreground_executing_rids": [
+            "smoke-session-10-r20",
+            "smoke-session-14-r115",
+            "smoke-session-17-r18",
+            "smoke-session-18-r7",
+            "smoke-session-3-r8"
+          ],
+          "foreground_running_rids": [
+            "smoke-session-10-r20",
+            "smoke-session-14-r115",
+            "smoke-session-17-r18",
+            "smoke-session-18-r7",
+            "smoke-session-3-r8"
+          ],
+          "foreground_idle": false,
+          "targets": {},
+          "batch_start_wall_ns": 1796472467673047052,
+          "batch_start_monotonic_ns": 3280032053529543,
+          "batch_end_wall_ns": 1796472467675110523
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/rev17-telemetry.jsonl",
+    "original_payload_sha256": "8480eddd3273069f579d6f67d51c587988a564228f399d963236dbed1b816d22",
+    "rows": [
+      {
+        "line": 11947,
+        "record": {
+          "event": "rev17_device_victim",
+          "time_unix_ns": 1796472465450337797,
+          "monotonic_ns": 3280029830820165,
+          "pid": 323942,
+          "method": "_evict_device_leaf",
+          "before": {
+            "node": 28,
+            "known": true,
+            "root": false,
+            "full_device_evicted": false,
+            "backuped": true
+          },
+          "after": {
+            "node": 28,
+            "known": true,
+            "root": false,
+            "full_device_evicted": true,
+            "backuped": true
+          }
+        }
+      },
+      {
+        "line": 12330,
+        "record": {
+          "event": "rev17_device_victim",
+          "time_unix_ns": 1796472467624166562,
+          "monotonic_ns": 3280032004648948,
+          "pid": 323942,
+          "method": "_evict_device_leaf",
+          "before": {
+            "node": 333,
+            "known": true,
+            "root": false,
+            "full_device_evicted": false,
+            "backuped": true
+          },
+          "after": {
+            "node": 333,
+            "known": true,
+            "root": false,
+            "full_device_evicted": true,
+            "backuped": true
+          }
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/quiescence.jsonl",
+    "original_payload_sha256": "afd8b47866d8d520baeee159bf59a633771e9aba7e5983433d1a47c363d62523",
+    "rows": [
+      {
+        "line": 1291,
+        "record": {
+          "event": "rev15_quiescence",
+          "time_unix": 1796472467.302961,
+          "pid": 323942,
+          "mode": "GG",
+          "server_running": true,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "hbm": {
+            "free_bytes": 55983603712,
+            "total_bytes": 102237995008,
+            "peak_allocated_bytes": 40583631360,
+            "peak_reserved_bytes": 41490055168
+          }
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/host-compression.jsonl",
+    "original_payload_sha256": "514f713f70aedc90ff39107b44e91a7b4fe66ad0a20bcec45b0cb2299860c8fa",
+    "rows": [
+      {
+        "line": 40189,
+        "record": {
+          "event": "tp2_native_restore_attempt",
+          "time_unix": 1796472452.0392184,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "rid": "smoke-session-5-r3",
+          "attempt_id": 0,
+          "monotonic_ns": 3280016419689603,
+          "node": 44,
+          "route": "locked_native"
+        }
+      },
+      {
+        "line": 40190,
+        "record": {
+          "event": "tp2_native_restore_queued",
+          "time_unix": 1796472452.0648248,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "rid": "smoke-session-5-r3",
+          "attempt_id": 0,
+          "monotonic_ns": 3280016445291680,
+          "node": 44,
+          "receipt_id": 140588528397792,
+          "kv_tokens": 61696,
+          "recurrent_source_refs": 2
+        }
+      },
+      {
+        "line": 40201,
+        "record": {
+          "event": "tp2_native_restore_h2d_ack",
+          "time_unix": 1796472452.7225733,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "node": 44,
+          "receipt_id": 140588528397792,
+          "monotonic_ns": 3280017103041846
+        }
+      },
+      {
+        "line": 145203,
+        "record": {
+          "time_unix": 1796472666.3748567,
+          "pid": 323942,
+          "event": "rev15_restore_prepare_queued",
+          "rid": "smoke-session-19-r29",
+          "logical_admission_bytes": 191184896
+        }
+      },
+      {
+        "line": 145207,
+        "record": {
+          "time_unix": 1796472666.4117396,
+          "pid": 323942,
+          "event": "full_v2_restore_credit_parked",
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "anchor": 995,
+          "released_credit_bytes": 191184896,
+          "used_credit_bytes": 0,
+          "host_pin_retained": true,
+          "preparation_future_retained": true
+        }
+      },
+      {
+        "line": 145208,
+        "record": {
+          "time_unix": 1796472666.4192774,
+          "pid": 323942,
+          "event": "full_v2_restore_credit_reacquired",
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "anchor": 995,
+          "reserved_credit_bytes": 191184896,
+          "used_credit_bytes": 191184896,
+          "credit_cap_bytes": 939524096,
+          "ticket_cap": 4
+        }
+      },
+      {
+        "line": 145209,
+        "record": {
+          "event": "tp2_native_restore_attempt",
+          "time_unix": 1796472666.421798,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "monotonic_ns": 3280230802264669,
+          "node": 995,
+          "route": "compressed_prepare"
+        }
+      },
+      {
+        "line": 145210,
+        "record": {
+          "event": "tp2_native_restore_attempt",
+          "time_unix": 1796472666.4265182,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "monotonic_ns": 3280230806986140,
+          "node": 995,
+          "route": "locked_native"
+        }
+      },
+      {
+        "line": 145211,
+        "record": {
+          "event": "tp2_native_restore_queued",
+          "time_unix": 1796472666.4478374,
+          "pid": 323942,
+          "tp_rank": 0,
+          "tp_size": 8,
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "monotonic_ns": 3280230828304069,
+          "node": 995,
+          "receipt_id": 140588527451200,
+          "kv_tokens": 58880,
+          "recurrent_source_refs": 2
+        }
+      },
+      {
+        "line": 145213,
+        "record": {
+          "time_unix": 1796472666.4479756,
+          "pid": 323942,
+          "event": "rev9_restore_admitted",
+          "rid": "smoke-session-19-r29",
+          "node": 995,
+          "kv_tokens": 58880,
+          "mamba": true,
+          "prefetched_tokens": 58880
+        }
+      },
+      {
+        "line": 145221,
+        "record": {
+          "time_unix": 1796472666.5097797,
+          "pid": 323942,
+          "event": "rev15_restore_h2d_complete",
+          "rid": "smoke-session-19-r29",
+          "attempt_id": 0,
+          "anchor": 995
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-19-r29.jsonl",
+    "original_payload_sha256": "8f4df193d4233674908db4314781e4a4c1bf5f09a68acf345629c44ff54f2f42",
+    "rows": [
+      {
+        "line": 128,
+        "record": {
+          "received_mono_ns": 3280032001336284,
+          "sse_end_offset": 50245,
+          "completion_tokens": 128,
+          "new_tokens": 1
+        }
+      },
+      {
+        "line": 129,
+        "record": {
+          "received_mono_ns": 3280032012287050,
+          "sse_end_offset": 50634,
+          "completion_tokens": 128,
+          "new_tokens": 0
+        }
+      },
+      {
+        "line": 130,
+        "record": {
+          "received_mono_ns": 3280230955667093,
+          "sse_end_offset": 51025,
+          "completion_tokens": 129,
+          "new_tokens": 1
+        }
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  },
+  {
+    "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse/session-19-r29.sse",
+    "original_payload_sha256": "6dac47936b4e5d56fa596327f8919607071fc457eaa768a3a1b4f7506abff729",
+    "rows": [
+      {
+        "line": 397,
+        "text": "data: {\"text\":\"\\t\",\"output_ids\":[197],\"meta_info\":{\"id\":\"smoke-session-19-r29\",\"finish_reason\":{\"type\":\"length\",\"length\":198},\"prompt_tokens\":58880,\"weight_version\":\"default\",\"num_retractions\":1,\"forward_entry_time\":1796472463.365189,\"prefill_finished_time\":1796472465.8550086,\"queue_time\":254.33930102922022,\"reasoning_tokens\":0,\"completion_tokens\":198,\"cached_tokens\":0,\"weight_versions\":[{\"version\":\"default\",\"start\":0,\"end\":198}],\"cached_tokens_details\":null,\"dp_rank\":null,\"e2e_latency\":262.63431439641863,\"request_received_ts\":1796472407.8346102,\"first_token_latency\":58.20644851308316,\"api_server_dispatch_finish_ts\":1796472407.8360639,\"response_sent_to_client_ts\":1796472466.0412135,\"request_finished_ts\":1796472670.4689245,\"decode_throughput\":0.9636651008841698}}"
+      },
+      {
+        "line": 399,
+        "text": "data: [DONE]"
+      }
+    ],
+    "view_note": "rev17 hash arrays and quiescence detail omitted in this small excerpt; original files unchanged"
+  }
+]

@@ -1,0 +1,14 @@
+Full-v6 单次回退诊断（只读）
+
+唯一请求 smoke-session-19-r29，2026-12-05 12:07:47 UTC / 20:07:47 CST。server.log 3971–3978 是同一事件在8 rank上的副本，不是8次回退。原警告明确为 native KV capacity不足；回退前6 running、393216/393216槽，回退后5 running。prefetch-timing.jsonl 4070、4072分别在12:07:46.997663、47.161798记录 free_native=0；4073在47.623090记录重新入队，队列原41条，因此排在第42位。原档没有同tick数值evictable记录，不能补写成“实测evictable=0”。邻近quiescence.jsonl 1291仍有55,983,603,712 B物理HBM空闲，不能把固定KV槽耗尽写成CUDA显存耗尽。
+
+目标此前是0 Device/Host/SSD命中的58880-token冷native分块prefill：rev16-metrics.jsonl 9864/9977是首4096和末1536片；15片后原生decode占满池。首次准入prefetch-timing.jsonl 3517记录free_native=2304、5 running、remaining_total_tokens=55077.46。该请求在回退之前没有native restore、rolling或promote证据；临近窗口没有rolling/promote过渡。最近另一个native restore是session-5-r3，12:07:32.72已ACK。目标自己的58880-token native restore发生在12:11:06.447837，晚于回退约198.825秒（host-compression.jsonl 145211），不能倒因为这次回退的原因。原生恢复后只重算128输出token（rev16-metrics.jsonl 31849）。
+
+原生调度器把new_token_ratio从0.0980上调到0.6256，此后成功decode继续decay；相同未完成输出的预测保留相应增大，不能把整个后续队列时延全部归因于ratio。目标在输出128之后被排回队尾，直到输出129出现；sse-clocks/session-19-r29.jsonl 128→130两条有新token记录的间隔为198.954330809秒，第129行是new_tokens=0的状态更新，不应拿它缩短token间隔。最终198输出、TTFT58.211580213秒、JCT262.639811564秒，原1次回退保留。
+
+直接相关源码：冻结workload.py 69–70设置ignore_eos=True、max_new_tokens，输出长度是确定的；Full的schedule_policy.py 675–681、788–795却对既有running请求的剩余输出无条件乘new_token_ratio。另一个cache-disabled专用分支1239–1245才对ignore_eos使用1.0，正常radix路径不走该分支（1373–1374）。按同一时刻附近原始SSE，六请求还需565/446/222/46/70/315，共1664个确定输出，0.098折算只有163.072；六请求prompt+已发输出页取整合计恰393216。这是与日志一致的SSE推算，不是同tick内部allocator采样。两个最少已发输出都为128，目标prompt58880长于session-18-r7的45184，符合schedule_batch.py 3390–3428的length回退排序。
+
+最小修复建议只指向Full原生准入/续chunk对ignore_eos确定长度running请求的剩余输出与256-token页需求计账。普通EOS请求可保留原预测路径；不建议改rolling/promote/预取阈值，不扩大物理预算，不改冻结基线或输入，不做rid特判。本次没有实施改动、CPU合同或GPU实验，也不宣称这一修复已能零回退或达成性能Gate。还未知同tick精确evictable/各请求committed长度，以及这一事件独立造成的整轮性能损失。
+
+原始lane：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay
+原包SHA：72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a；560 payload已由原QC核验。小诊断DIAGNOSIS.json和EVIDENCE.json保留精确路径/原行号及manifest SHA。原始文件、源码、Gate均未修改。

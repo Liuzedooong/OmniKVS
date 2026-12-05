@@ -1,0 +1,233 @@
+{
+  "schema": "full_v6_single_retraction_readonly_diagnostic_v1",
+  "epoch": 1796487678.36991,
+  "rid": "smoke-session-19-r29",
+  "original_run": "h20-20261205-full-v6-tight220-cap180-full-v6-v01",
+  "original_archive_sha256": "72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a",
+  "original_payload_count": 560,
+  "scope": "Only the one observed retraction; local original evidence and frozen source; no GPU, CPU contracts, Git or source mutation",
+  "event": {
+    "warning_time_UTC": "2026-12-05 12:07:47",
+    "warning_time_CST": "2026-12-05 20:07:47",
+    "reenqueue_wall_ns": 1796472467623090343,
+    "reenqueue_monotonic_ns": 3280032003572809,
+    "reenqueue_timestamp_is_after_warning": true,
+    "logical_retractions": 1,
+    "TP_rank_warning_copies": 8,
+    "reason": "native check_decode_mem returned false",
+    "native_KV_capacity_tokens": 393216,
+    "page_tokens": 256,
+    "running_before": 6,
+    "running_after": 5,
+    "queue_before_reenqueue": 41,
+    "reenqueued_zero_based_position": 41,
+    "queue_after": 42,
+    "native_allocator_free_observations": [
+      {
+        "wall_ns": 1796472465778867105,
+        "tokens": 768,
+        "line": 4068
+      },
+      {
+        "wall_ns": 1796472466997662757,
+        "tokens": 0,
+        "line": 4070
+      },
+      {
+        "wall_ns": 1796472467161798256,
+        "tokens": 0,
+        "line": 4072
+      }
+    ],
+    "instantaneous_evictable_tokens": null,
+    "evictable_limit": "No numeric same-tick evictable counter in these archived observations; failed allocator check proves insufficient capacity after its own capacity/eviction handling, not an exact zero-evictable measurement.",
+    "hbm_free_bytes_nearby": 55983603712,
+    "hbm_observation_wall_s": 1796472467.302961,
+    "new_tokens_gained_in_retraction_log": 256,
+    "mamba_slots_gained": 3,
+    "new_token_ratio_printed_before": 0.098,
+    "new_token_ratio_printed_after": 0.6256
+  },
+  "target_path": {
+    "first_admitted_wall_ns": 1796472463365059284,
+    "first_admission_free_native": 2304,
+    "first_admission_remaining_total_tokens": 55077.46,
+    "first_admission_running": 5,
+    "first_prefill_prompt_tokens": 58880,
+    "first_prefill_chunks": 15,
+    "first_prefill_device_host_storage_hits": [
+      0,
+      0,
+      0
+    ],
+    "initial_prefetch_issued_but_no_adopted_hit": true,
+    "target_native_restore_before_retraction": false,
+    "target_rolling_or_promote_observed_before_retraction": false,
+    "nearest_prior_other_request_native_restore": {
+      "rid": "smoke-session-5-r3",
+      "queued_wall_s": 1796472452.0648248,
+      "ack_wall_s": 1796472452.7225733
+    },
+    "causal_bound": "No target restore precedes the event; no rolling/promote transition was observed in the local event window. Absence of these records does not isolate all global cache-history effects.",
+    "reentry_native_restore_wall_s": 1796472666.4478374,
+    "reentry_native_prefix_tokens": 58880,
+    "reentry_prefill_extend_start": 58880,
+    "reentry_prefill_extend_end": 59008,
+    "reprocessed_output_tokens": 128,
+    "first_restore_queue_delay_from_reenqueue_s": 198.8247468471527,
+    "max_token_bearing_SSE_gap_ns": 198954330809,
+    "max_gap_from_completion": 128,
+    "max_gap_to_completion": 129,
+    "max_gap_clock_lines": [
+      128,
+      130
+    ],
+    "metrics": {
+      "ttft_s": 58.211580213,
+      "jct_s": 262.639811564,
+      "output_chunks": 198,
+      "chunk_gaps": {
+        "samples": 197,
+        "mean_s": 1.0377069660812184,
+        "p50_s": 0.011077416,
+        "p95_s": 0.05978348019999999,
+        "max_s": 198.954330809
+      }
+    }
+  },
+  "active_requests_SSE_derived": [
+    {
+      "rid": "smoke-session-10-r20",
+      "prompt_tokens": 86656,
+      "max_new_tokens": 1270,
+      "last_emitted_tokens": 705,
+      "remaining_deterministic_output_tokens": 565,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-10-r20.jsonl",
+      "clock_line": 705,
+      "last_received_mono_ns": 3280032001018480,
+      "page_ceiled_prompt_plus_emitted_minus_one": 87552
+    },
+    {
+      "rid": "smoke-session-14-r115",
+      "prompt_tokens": 59264,
+      "max_new_tokens": 766,
+      "last_emitted_tokens": 320,
+      "remaining_deterministic_output_tokens": 446,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-14-r115.jsonl",
+      "clock_line": 320,
+      "last_received_mono_ns": 3280032001245325,
+      "page_ceiled_prompt_plus_emitted_minus_one": 59648
+    },
+    {
+      "rid": "smoke-session-17-r18",
+      "prompt_tokens": 83264,
+      "max_new_tokens": 384,
+      "last_emitted_tokens": 162,
+      "remaining_deterministic_output_tokens": 222,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-17-r18.jsonl",
+      "clock_line": 162,
+      "last_received_mono_ns": 3280032001134020,
+      "page_ceiled_prompt_plus_emitted_minus_one": 83456
+    },
+    {
+      "rid": "smoke-session-18-r7",
+      "prompt_tokens": 45184,
+      "max_new_tokens": 174,
+      "last_emitted_tokens": 128,
+      "remaining_deterministic_output_tokens": 46,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-18-r7.jsonl",
+      "clock_line": 128,
+      "last_received_mono_ns": 3280032001075842,
+      "page_ceiled_prompt_plus_emitted_minus_one": 45312
+    },
+    {
+      "rid": "smoke-session-19-r29",
+      "prompt_tokens": 58880,
+      "max_new_tokens": 198,
+      "last_emitted_tokens": 128,
+      "remaining_deterministic_output_tokens": 70,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-19-r29.jsonl",
+      "clock_line": 128,
+      "last_received_mono_ns": 3280032001336284,
+      "page_ceiled_prompt_plus_emitted_minus_one": 59136
+    },
+    {
+      "rid": "smoke-session-3-r8",
+      "prompt_tokens": 56832,
+      "max_new_tokens": 1398,
+      "last_emitted_tokens": 1083,
+      "remaining_deterministic_output_tokens": 315,
+      "clock_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/sse-clocks/session-3-r8.jsonl",
+      "clock_line": 1083,
+      "last_received_mono_ns": 3280032000977726,
+      "page_ceiled_prompt_plus_emitted_minus_one": 58112
+    }
+  ],
+  "derived": {
+    "page_ceiled_active_tokens_sum": 393216,
+    "deterministic_output_remaining_sum": 1664,
+    "remaining_sum_times_printed_old_ratio": 163.072,
+    "limitation": "SSE emission state is not the same-tick internal kv_committed_len/output_ids allocator snapshot; use these sums as consistency evidence, not exact per-page ownership or a counterfactual experiment."
+  },
+  "source_findings": [
+    {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v11-full-v6/workload.py",
+      "lines": [
+        66,
+        72
+      ],
+      "fact": "Frozen client sends ignore_eos=True and max_new_tokens, so all these remaining output lengths are deterministic."
+    },
+    {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v11-full-v6/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+      "lines": [
+        675,
+        681,
+        788,
+        795
+      ],
+      "fact": "Running-request total_offset uses min(max_new_tokens-len(output_ids), CLIP_MAX_NEW_TOKENS) * new_token_ratio unconditionally."
+    },
+    {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v11-full-v6/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+      "lines": [
+        1239,
+        1245,
+        1373,
+        1374
+      ],
+      "fact": "An ignore_eos-specific ratio of 1.0 exists in the separate ignore_eos/cache-disabled path, not this normal radix-cache path."
+    },
+    {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v11-full-v6/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+      "lines": [
+        4508,
+        4525,
+        4545,
+        4574
+      ],
+      "fact": "Native decode capacity failure triggers retraction, updates the ratio, re-enqueues the request, and subsequent successful decodes decay the ratio."
+    },
+    {
+      "file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v11-full-v6/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_batch.py",
+      "lines": [
+        3261,
+        3265,
+        3280,
+        3297,
+        3390,
+        3428
+      ],
+      "fact": "Next-decode demand is page based. Length retraction order prefers more emitted output; ties retract the longer prompt. The two lowest emitted counts were both 128 and session-19 prompt was longer."
+    }
+  ],
+  "conclusion": "Direct trigger is native KV page-capacity exhaustion after cold native chunked prefill; fixed-length running-request reserve is discounted by the decaying ratio. This is the smallest source-backed correction target, not evidence that rolling/promote/restore caused the event.",
+  "minimum_fix_recommendation": "Ask the existing analysis owner to correct Full native admission/continuing-chunk accounting for ignore_eos deterministic remaining outputs and 256-token page needs. Keep ordinary EOS prediction behavior separate. Do not change frozen baselines, physical budget, input, thresholds or request-specific policy. This diagnostic implements no fix and does not claim that this alone guarantees zero retractions or the performance gate.",
+  "unresolved": [
+    "Exact instantaneous evictable size and internal per-request committed/allocated lengths were not logged at retraction.",
+    "The whole-run performance loss attributable only to this event cannot be separated from changed queue/cache history by these logs.",
+    "No counterfactual repair run or CPU contract was performed; efficacy and whole-run speed remain unmeasured."
+  ],
+  "evidence_file": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v6-tight220-cap180/retraction-diagnostic/EVIDENCE.json",
+  "source_or_original_files_changed": false
+}

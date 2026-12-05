@@ -1,0 +1,21 @@
+{
+  "epoch": 1796487824.227247,
+  "run": "h20-20261205-full-v6-tight220-cap180-full-v6-v01",
+  "source_archive_sha256": "72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a",
+  "complete_original_archive_commit": "5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5",
+  "diagnostic_kind": "read-only actual single retraction; no fix/CPU contract/new GPU",
+  "files": {
+    "EVIDENCE.json": {
+      "bytes": 40869,
+      "sha256": "161b2303c6eb4fdd343e4506d4a0cb00894abc5f2aaf367f132ee6299f1768a1"
+    },
+    "DIAGNOSIS_中文.txt": {
+      "bytes": 3666,
+      "sha256": "d9afcbedf18c25cf0092c8eb4b61a09413c54920986d144c6e11c1f658581c3d"
+    },
+    "DIAGNOSIS.json": {
+      "bytes": 11482,
+      "sha256": "1163431959b072669dfd3a1ec9f882920bde5d779c1a312c403485a436070f4e"
+    }
+  }
+}
