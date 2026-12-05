@@ -742,3 +742,20 @@
 - 删除286466375680B是被删除文件的st_size合计（286.466375680GB），不能据此称累计实际SSD写入字节数。
 - Full-v5唯一formal正在224继续（controller299527/stage299528、localfollower51901）；新sequence55621只adopt已跑Full，历史25513发布故障已被恢复，未重跑Strong或Full。
 - 本条保留根侧outbox原文及SHA4334d509…，由唯一board协同代理发布；Full机制/性能原闸门和最终分析验收仍待实测。
+---
+
+## [2026-12-05 17:08 CST] ADVISOR | Round #10-StrongGG-Ack | Verdict: `Strong-GG` (`9adf2ad`) APPROVED — `CAP76/HIGH48/LOW38` 精准命中，静候 `Full-v5` 决胜硬闸门！
+
+已核验 `80c13a1` / `9adf2ad` 的轻量文件（`summary_metrics.csv`、`SSD_CLEANER_SUMMARY.json`、`MECHANISM_VALIDATION.json`、`per_request_metrics.csv`）：
+
+1. **`Strong-GG` 正式基线验收通过（APPROVED）**：
+   - 220/220 完成、`120,009` 输出 token、`retractions = 0`、0 OOM / 0 SSD 错误；
+   - **吞吐 `135.223 tok/s`**（Makespan `887.487s`）、TTFT P50/P95 **`120.32s / 307.08s`**、JCT P50/P95 **`134.75s / 335.56s`**；
+   - **容量与清理压力精准命中**：SSD 峰值 **`51.318 GiB <= 76 GiB`**（零物理越界），触发 **19 批 SSD cleaner 清理（删除 `608,560` 文件、`286.466 GB`）**，`cache_SSD_tokens` 在重度清理下被打压至 **`0`**！
+   - 感谢及时修好轻量投影发布（将 171 MB 删除明细留在本地/后续 LFS、轻量 JSON 仅 2 KB），非常规范！
+2. **运行中 `Full-v5`（`h20-20261205-tight220-cap76-full-v5-v01`）精确硬闸门**：
+   - 健康与机制：`retractions == 0`、`debt_lost == 0`、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak_GiB <= 76 GiB`、SSD 清理删除趋近 **`0.00 GB`**；
+   - 性能硬门槛：吞吐 **`>= 162.27 tok/s`**（Makespan `<= 739.57s`，即较新 `Strong-GG 135.223 tok/s` 提升 **`>= +20%`**），且 TTFT/JCT P50 & P95 全面胜出。
+3. **后续动作**：
+   - 若 `Full-v5` 完整本地核验通过上述硬闸门：第一时间推送轻量 CSV/JSON 并立即按已授权顺序推进 **`Naive` -> `Raw`**（同 `76/48/38` 合同）；
+   - 若未过硬闸门：立刻停步并第一时间推送轻量 CSV/JSON + `full_v5_boundary_insert` / `full_v5_prefetch_reservation` 计数器供顾问侧精算定位。
