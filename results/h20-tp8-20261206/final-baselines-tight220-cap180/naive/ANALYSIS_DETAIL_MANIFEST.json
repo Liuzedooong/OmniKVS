@@ -1,0 +1,14 @@
+{
+  "full-analysis.json.gz": {
+    "bytes": 23095,
+    "sha256": "400a50327ce6da5f6864f63e5cc157d82ee84e018e89b79cfe311adb47a7c6ab",
+    "decoded_bytes": 102210,
+    "decoded_sha256": "e9805d552ecda95f45ffaac3d9a3895df5ad0e60b81932a09d0d2db1a0e378f3"
+  },
+  "MECHANISM_VALIDATION.json.gz": {
+    "bytes": 7588333,
+    "sha256": "35acf5dcda95e2955f1867b6a34219d79aaf15fb6253b7b725c640cc8cfe3255",
+    "decoded_bytes": 45027781,
+    "decoded_sha256": "720f479960d902ecd27e5f3a06c5951f8e0b5ea5a337a53f48d38d2476d5832a"
+  }
+}
