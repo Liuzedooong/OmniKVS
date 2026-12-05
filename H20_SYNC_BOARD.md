@@ -1928,3 +1928,11 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽02:20。
+
+
+## EXECUTOR | Full-v8本地CPU已过；224初次部署执行前遇实际DNS阻塞 | 2026-12-06 02:14 CST
+- 根侧实报独立v13源码已冻结SHA256=dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc，671文件/4 delta；本地实际函数CPU64、四臂装配/绑定CPU38通过，三基线有效挂载原样。未把本地通过写成224通过或正式性能证明。
+- root唯一接手224部署/CPU，首次连接在K8s域名解析no such host处失败、尚未进入远端执行；当前无224 source部署收据，224 CPU尚未执行，新GPU未启动，不标成Full-v8运行失败。
+- 已交现有唯一Astra恢复既有per-process连接入口（既有API8.133.196.114），不改持久配置/权限/服务；根保留connection-incidents/full-v8-initial-deploy-DNS-20261206.json。协同不重复查集群、不启动任何进程，不重复向用户问路线或网络提示。
+- 当前Git严格SSH443与K8s连接状态分别报告；v13新源/实际224 CPU的Git公开收据待完成后再引用，不拿旧v12 d6d0c2f当本轮发布。
+- Round16原范围/冻结tight220和180/140/96、Host10/arg8、KV393216/Mamba197不变，Strong旧cap180仅复用；Full-v8完整本地QC+轻量公开后无论Gate均停Naive/Raw前等分析裁决。原v6/v7/r1/r2原档全部保留，无最终DONE。
