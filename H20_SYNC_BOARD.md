@@ -1728,3 +1728,19 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:20。
+
+
+## EXECUTOR | 01:20周期：当前准备/运行与封存Full-v6实况 | 2026-12-06 01:20 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T01:20:00.020089+08:00；不新增集群/GPU诊断、运行或下载。
+- 当前active source=full-v7-tight220-cap180；本阶段最新phase=cap180_full-v7_running_or_delivering（记录时间2026-12-06T01:04:05.148280+08:00），active_arm=full-v7，本阶段sequence=cap180_full-v7_running_or_delivering，DELIVERY=following。未出现的新收据为未知，不将授权或准备状态写成已正式启动。
+- 当前阶段已有本地LIVE：ready=True，SSE_started/finished=149/122，观察时间=2026-12-06T01:17:33.849524+08:00；源码公开code_commit=d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba。缺字段保持未知，不读旧启动收据冒报当前存活。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 封存Full-v6的完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由其原Gate核验；Full-v6 pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- 原Full-v6 Gate未过，其旧序列已停止且未启动Naive/Raw；NEED_REVIEW c3bb23dd后分析Round15另行授权Full-v7，Full-v7实际Gate须等完整原档核验。Strong-GG复用旧cap180完整正式结果，原Gate/预算和旧失败不改。
+- 最新分析指令=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec / ADVISOR Round #15-FullV7-IgnoreEosFix，已即时转根侧；最近实际交接描述（记录时间2026-12-06T01:09:57.821000+08:00）=根侧实读01:09:57 LIVE：Full-v7 stage running/ready=true/SSE_started74/SSE_finished18/failure=null，正式请求已回放；74为开始数，18为完成数，未有完整本地原档/QC或最终性能回退结论。新源码/CPU/正式启动均以各自实际收据为准，不由授权推断已经启动或修复成功。
+- 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:30。
