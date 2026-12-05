@@ -1,0 +1,81 @@
+{
+  "epoch": 1796486859.8378353,
+  "ranks": {
+    "0": {
+      "pid": 323942,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "1": {
+      "pid": 323943,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "2": {
+      "pid": 323944,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "3": {
+      "pid": 323945,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "4": {
+      "pid": 323946,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "5": {
+      "pid": 323947,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "6": {
+      "pid": 323948,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    },
+    "7": {
+      "pid": 323949,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null,
+      "status": "exit_observed",
+      "exit_observed": true
+    }
+  },
+  "stage_phase": "complete",
+  "after_holder_restored": true,
+  "unknown_ranks": [],
+  "all_rank_exit_observed": true
+}
