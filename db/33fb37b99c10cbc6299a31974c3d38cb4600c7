@@ -1,0 +1,151 @@
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/ANALYSIS_FULL_V9_DECISION.json
+  s_4513a7b60443d8::t_bd2568ac2ecb27 1-47
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/BOARD_PUBLICATION_DELEGATION.json
+  s_4513a7b60443d8::t_e3fdf73022fe7d 1-6
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CANDIDATE_MANIFEST.json
+  s_4513a7b60443d8::t_32fb51f6ef1fb2 1-147
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_CAP180_GATE.json
+  s_4513a7b60443d8::t_0fba34b36f08ce 1-35
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_CONTRACT.json
+  s_4513a7b60443d8::t_a5c9f062bc1d97 1-187
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_CONTRACT_224.json
+  s_4513a7b60443d8::t_88ebcfc227e72e 1-196
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_ENTRY_CONTRACT.json
+  s_4513a7b60443d8::t_cbfae9e7794728 1-31
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_TIGHT_224.json
+  s_4513a7b60443d8::t_fc29063b4914ff 1-22487
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_TIGHT_LOCAL.json
+  s_4513a7b60443d8::t_e83a19f6b70305 1-22287
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/FULL_V9_SOURCE.patch
+  s_4513a7b60443d8::t_b251d102675686 1-165
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/HUMAN_AUTHORIZATION.json
+  s_4513a7b60443d8::t_91202422cff38a 1-25
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/OBSERVABILITY_CONTRACT.json
+  s_4513a7b60443d8::t_ae79bf3e8fc703 1-321
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/PATCH_READY.json
+  s_4513a7b60443d8::t_addedec813effb 1-48
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/REQUEST.json
+  s_4513a7b60443d8::t_ffba858f1b9cfa 1-59
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/SOURCE_REFERENCE_224.json
+  s_4513a7b60443d8::t_e09643ae923a01 1-6
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/SOURCE_V14_DEPLOYED_224.json
+  s_4513a7b60443d8::t_5e83fcd943dc84 1-16
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/UNCHANGED_FUNCTIONS.json
+  s_4513a7b60443d8::t_262c25494b41e3 1-20
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/analyze_local_lane.py
+  s_4513a7b60443d8::t_683eab943cea9c 1-166
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/build_candidate.py
+  s_4513a7b60443d8::t_1b97033ba5ff3e 1-37
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/cap180_gate.py
+  s_4513a7b60443d8::t_b52d9303fd39ce 1-46
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_aged_spf.py
+  s_4513a7b60443d8::t_ee87dc97280b46 1-202
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_cap180_gate.py
+  s_4513a7b60443d8::t_d81c47043b9340 1-69
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_cpu_contract.py
+  s_4513a7b60443d8::t_1ec0155c44296b 1-264
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_deterministic_budget.py
+  s_4513a7b60443d8::t_d6a469d0c3d6bd 1-189
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_entry_contract.py
+  s_4513a7b60443d8::t_56b0da3b99ebd8 1-98
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_live.py
+  s_4513a7b60443d8::t_c67cc6cdf5b13b 1-27
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/check_tight_contract.py
+  s_4513a7b60443d8::t_fb2f9bf813f53e 1-122
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/continue_sequence.py
+  s_4513a7b60443d8::t_72f25497d7a175 1-159
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/counter_report.py
+  s_4513a7b60443d8::t_e88c9da7020d26 1-155
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/deploy_tight_cpu.py
+  s_4513a7b60443d8::t_13445b53e801bb 1-60
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/dev_harness.py
+  s_4513a7b60443d8::t_c0cfeb955ddbe2 1-270
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/entrypoints/deploy_full_v14_source.py
+  s_4513a7b60443d8::t_9433a9e5315a99 1-68
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/entrypoints/publish_full_v9_release.py
+  s_4513a7b60443d8::t_1b537416e195d3 1-119
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/experiment.py
+  s_4513a7b60443d8::t_1e5f83b71096ff 1-56
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/finalize_release.py
+  s_4513a7b60443d8::t_a7f3e6412ad835 1-62
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/formal_arm224.py
+  s_4513a7b60443d8::t_b82738cae02465 1-41
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/full_v5_mechanism_report.py
+  s_4513a7b60443d8::t_77fc2d9f42af10 1-388
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/full_v9_timing_report.py
+  s_4513a7b60443d8::t_e7e9ee4b91db7c 1-57
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/input_metadata/FREEZE_RECEIPT.json
+  s_4513a7b60443d8::t_f05255c47c971a 1-2386
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/input_metadata/baseline-runtime-mounts.json
+  s_4513a7b60443d8::t_10b9f7d9f0a7e5 1-15532
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/input_metadata/capacity.json
+  s_4513a7b60443d8::t_de640747803489 1-19
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/input_metadata/profile.json
+  s_4513a7b60443d8::t_bf59cb71786b61 1-12
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/locked_Strong_reference/DATA_PUBLISHED.json
+  s_4513a7b60443d8::t_fd262b2674a955 1-10
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/locked_Strong_reference/LIGHTWEIGHT_PUBLISHED.json
+  s_4513a7b60443d8::t_660ee2a0550ead 1-46
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/locked_Strong_reference/analysis/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_4a9ca5795bdf34 1-8634
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/locked_Strong_reference/analysis/GATE_RESULT.json
+  s_4513a7b60443d8::t_cd35cd14bb282f 1-25
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/logical_ack_report.py
+  s_4513a7b60443d8::t_48922eff162430 1-39
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/node224_driver.py
+  s_4513a7b60443d8::t_4b96970bb8f743 1-76
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/prepare_arm.py
+  s_4513a7b60443d8::t_071c1a5fc6565e 1-109
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/publish_arm_archives.py
+  s_4513a7b60443d8::t_5875267054158a 1-115
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/publish_arm_light.py
+  s_4513a7b60443d8::t_bd765cd3423771 1-170
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/publish_board.py
+  s_4513a7b60443d8::t_16e3012b01c9eb 1-18
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/qc_arm.py
+  s_4513a7b60443d8::t_4c005df3f018c3 1-145
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/run_arm.py
+  s_4513a7b60443d8::t_2ec805c0c56099 1-72
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/.gitattributes
+  s_4513a7b60443d8::t_534a2406adf36e 1
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/SOURCE_V14_FULL_V9_MANIFEST.json
+  s_4513a7b60443d8::t_d1f3274897b08c 1-704
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/changed-files/backend_integration.py
+  s_4513a7b60443d8::t_3bdcdc9ac8f242 1-91
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/changed-files/full_v9_patches.py
+  s_4513a7b60443d8::t_4f8230c8edbeef 1-53
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/changed-files/runtime/arms/full/environment.json
+  s_4513a7b60443d8::t_a6eae90bbafadc 1-139
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/changed-files/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+  s_4513a7b60443d8::t_c656d8fd646fa0 1-382
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/changed-files/runtime/arms/full/overlay/worker/launch-sources/full_v9_aged_spf.py
+  s_4513a7b60443d8::t_eea34c80864365 1-63
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/source-h20-v14-full-v9.tar.gz
+  s_4513a7b60443d8::t_e838dc08e30c3e 1-3
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/summarize_output_clocks.py
+  s_4513a7b60443d8::t_a023f6c8c5cda9 1-103
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/tight_capacity.py
+  s_4513a7b60443d8::t_1d68ab8d9c114c 1-57
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/tight_harness.py
+  s_4513a7b60443d8::t_963ec3c518fa3f 1-36
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/versioned224.py
+  s_4513a7b60443d8::t_18804039ff806c 1-238
+results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/变更说明.txt
+  s_4513a7b60443d8::t_b272450837b836 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "db33fb37b99c10cbc6299a31974c3d38cb4600c7",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
