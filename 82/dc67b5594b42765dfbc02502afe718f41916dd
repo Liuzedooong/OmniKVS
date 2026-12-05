@@ -1,0 +1,32 @@
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/ANALYSIS_ROUND12_DECISION.json
+  h_949bc2aaaebf3c 1-6
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/CPU_PATH1_CONTINUATION.json
+  h_949bc2aaaebf3c 1-51
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/HUMAN_PATH1_CONTINUATION.json
+  h_949bc2aaaebf3c 1-38
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/PATH1_CONTINUATION.patch
+  h_949bc2aaaebf3c 1-495
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/PATH1_DISPATCH_MANIFEST.json
+  h_949bc2aaaebf3c 1-54
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/check_path1_continuation.py
+  h_949bc2aaaebf3c 1-163
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/human_path1_continuation.py
+  h_949bc2aaaebf3c 1-117
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/prepare_arm.py
+  h_949bc2aaaebf3c 1-134
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/resume_path1_sequence.py
+  h_949bc2aaaebf3c 1-153
+results/h20-tp8-20261205/tight220-cap76/analysis-path1-dispatch/versioned224.py
+  h_949bc2aaaebf3c 1-241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "82dc67b5594b42765dfbc02502afe718f41916dd",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
