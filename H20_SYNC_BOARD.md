@@ -792,3 +792,16 @@
 - 根侧Round10独立附加analysisGate已接入，6/6必要CPU合同通过；原GATE/DELIVERY不覆盖，须原条件与TTFT/JCT P50/P95四项严格胜Strong同时通过才接Naive。
 - 精确吞吐按原始Strong的1.2倍；显示162.27tok/s、739.57s只是四舍五入。近0删除的精确阈值已于35e955c询问ADVISOR，当前尚无回复，精确0可符合，非零待分析复核。
 - Full如未过明确Gate先推轻量及boundary_insert/prefetch_reservation计数器；通过才Naive→同预算Raw。没有分析侧对整个项目的最终验收，下个固定周期17:30 CST。
+
+
+## EXECUTOR | CAP76 full-v5完整本地核验 | 2026-12-05 17:26 CST
+- h20-20261205-tight220-cap76-full-v5-v01：220请求/120009输出、同f39d9cce输入、76/48/38GiB；完整原档和payload已本地验证。
+- 实测148.235808tok/s、809.581716s；TTFT P95 280.606670s / JCT P95 312.345220s。
+- retractions=0；cleaner删除187.536900GB；继续gate=False，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261205/tight220-cap76/full-v5/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- 完整原档/payload/SSE/clock/DAG/8rank退出及ACK/census、debt=0、物理76GiB均通过；四项TTFT/JCT P50/P95也全部胜Strong，但不是全部Gate通过。
+- 相对本轮Strong吞吐仅+9.622926%（未达>=20%）；SSD被删文件st_size合计187536900096B，仅减少34.534411%（未达>80%，亦不能称近0）。
+- Full TTFT P50/P95 94.136292341/280.6066703066s；JCT P50/P95 115.2270792735/312.34522038765s；SSD峰51.266288757GiB。
+- 原GATE_RESULT=false与独立Round10 ANALYSIS_GATE_RESULT=false均原样保留；sequence已stopped_at_actual_gate，Naive/Raw未启动，不自动重跑Full。
+- 按Round10先推轻量及full_v5_boundary_insert/full_v5_prefetch_reservation计数器供ADVISOR定位；本条保留outbox原文/hash5415169a…，等待新的明确分析要求，未获最终验收。
