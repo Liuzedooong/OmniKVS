@@ -1,0 +1,52 @@
+results/h20-tp8-20261205/tight220-cap76/full-v5/.gitattributes
+  h_949bc2aaaebf3c 1-2
+results/h20-tp8-20261205/tight220-cap76/full-v5/ACTUAL_HOST_CONTEXT.json
+  h_949bc2aaaebf3c 1-714
+results/h20-tp8-20261205/tight220-cap76/full-v5/ANALYSIS_GATE_RESULT.json
+  h_949bc2aaaebf3c 1-150
+results/h20-tp8-20261205/tight220-cap76/full-v5/CPU_RELEASE_READY.json
+  h_949bc2aaaebf3c 1-43
+results/h20-tp8-20261205/tight220-cap76/full-v5/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-9010
+results/h20-tp8-20261205/tight220-cap76/full-v5/FREEZE_RECEIPT.json
+  h_949bc2aaaebf3c 1-2364
+results/h20-tp8-20261205/tight220-cap76/full-v5/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-28
+results/h20-tp8-20261205/tight220-cap76/full-v5/LIGHTWEIGHT_MANIFEST.json
+  h_949bc2aaaebf3c 1-94
+results/h20-tp8-20261205/tight220-cap76/full-v5/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-1846
+results/h20-tp8-20261205/tight220-cap76/full-v5/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/tight220-cap76/full-v5/README_中文.md
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/tight220-cap76/full-v5/READY.json
+  h_949bc2aaaebf3c 1-74
+results/h20-tp8-20261205/tight220-cap76/full-v5/REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/tight220-cap76/full-v5/REQUEST.json
+  h_949bc2aaaebf3c 1-34
+results/h20-tp8-20261205/tight220-cap76/full-v5/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261205/tight220-cap76/full-v5/arm-job.json
+  h_949bc2aaaebf3c 1-76
+results/h20-tp8-20261205/tight220-cap76/full-v5/capacity.json
+  h_949bc2aaaebf3c 1-18
+results/h20-tp8-20261205/tight220-cap76/full-v5/full-v5-mechanisms.json
+  h_949bc2aaaebf3c 1-845
+results/h20-tp8-20261205/tight220-cap76/full-v5/node224-plan.json
+  h_949bc2aaaebf3c 1-24
+results/h20-tp8-20261205/tight220-cap76/full-v5/profile.json
+  h_949bc2aaaebf3c 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "76ef7399842d0c2412d56ecf72896c890a99fa71",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
