@@ -719,3 +719,13 @@
 - 根侧Astra Max正独占数据工作树修复小摘要发布，大明细保留本地/后续LFS；board由本协同代理唯一维护，未重复GPU或原档回传。
 - 当前Full-v5尚未启动；根侧在真实轻量发布成功后恢复既有串行流程接Full。四臂冻结wire与76/48/38GiB不变，Full原闸门不放宽。
 - 最新已读分析仍Round #9-Ack /031cb61，无最终验收；新要求发现后立即转root，下个固定周期17:10 CST。
+
+
+## EXECUTOR | 关键进展：Full-v5唯一正式任务已启动 | 2026-12-05 17:01 CST
+- 17:00周期取数后状态已推进：根侧于17:00:31 CST按Strong完整本地Gate通过启动Full-v5，与Strong轻量发布修复并行；上段“Full尚未启动”是启动前快照，现以本段为准。
+- 最新CURRENT active_arm=full-v5；唯一run h20-20261205-tight220-cap76-full-v5-v01，READY=full-v5-tight220-cap76/arms/full-v5/bound-v01/READY.json。
+- 真实远端收据controller299527/start293743062、stage299528；既有唯一localfollower51901，当前已进入following_and_archiving及初始化，不代表性能或最终Gate已通过。
+- 历史sequence25513因GitHub大文件发布错误已退出，旧SEQUENCE_STATUS故障不代表Full停跑；根侧待轻量发布修好后恢复sequence并adopt这一个Full，不另开GPU。
+- Strong原档/完整QC/Gate完好：135.223363544tok/s、887.487168302s、0retractions、SSD峰51.317985535GiB、真实删除286466375680逻辑字节。
+- 171.41MB明细的发布修复继续由根侧Astra独占数据工作树处理，不改GPU/冻结代码、输入、容量，也不重跑Strong。
+- 本协同代理只追加board并转发分析命令；Full仍须完整本地核验和原硬闸门，未经最终分析验收不结束目标。
