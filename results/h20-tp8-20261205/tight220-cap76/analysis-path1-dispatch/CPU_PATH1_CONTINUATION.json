@@ -1,0 +1,51 @@
+{
+  "schema": "path1_dispatch_CPU_v1",
+  "passed": true,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "pending_rejected_other_route_unconfirmed_or_unbound_decisions_cannot_dispatch",
+      "passed": true
+    },
+    {
+      "name": "path1_authorizes_only_remaining_arms_and_preserves_actual_failed_Full_gate",
+      "passed": true
+    },
+    {
+      "name": "route_exception_does_not_waive_original_physical_or_mechanism_QC",
+      "passed": true
+    },
+    {
+      "name": "actual_prepare_keeps_wire_cap76_baseline_source_cold_cache_and_rechecks_latest_decision",
+      "passed": true
+    },
+    {
+      "name": "Raw_requires_completed_verified_Naive_QC_and_never_uses_Full_as_a_pass",
+      "passed": true
+    },
+    {
+      "name": "existing_owner_is_adopted_terminal_never_restarted_original_follow_QC_and_guards_unchanged",
+      "passed": true
+    }
+  ],
+  "original_evidence_sha256": {
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/full-v5/analysis/GATE_RESULT.json": "64fe9c2bb308948bb05a6c20eaea49bb06110a56fd2e24c18c008989dc562897",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/full-v5/analysis/ANALYSIS_GATE_RESULT.json": "aa47cc06113ac96cd4d241ad9e363ae13532dbf8294e64df9c8da8ea8037b898",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/qc_arm.py": "fcb88b994885d138cc276181dcb421b95a07807a53233a567fb92b2047a3de62",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/run_arm.py": "116b097ed997d07e2bf5f5ea917f0eb0ce04984fe0825d3a2085bd836e49a15e",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/CANDIDATE_MANIFEST.json": "432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/CPU_RELEASE_READY.json": "b12721765a815bf2de1e03d522eb40a7f83e6519c04414ebff225ba575f67e06"
+  },
+  "GPU_runs": 0,
+  "remote_calls": 0,
+  "full_QC_runs": 0,
+  "actual_READY_created": false,
+  "fixture_authorizations_not_real_decisions": true,
+  "module_sha256": {
+    "human_path1_continuation.py": "5db6ccaf6699b05a44e076c05d32b8a8228ae8190373d1e852556ab98b58261f",
+    "prepare_arm.py": "6ed8c51a1811278add394aac8f09bdb26fc46790ea9af49e05ce97bc5281026e",
+    "versioned224.py": "ff905e46cfa0eb716335db8080d454ab320fb088518e6ba892521a50f7e18371",
+    "resume_path1_sequence.py": "6e317ba190cadb8416f7e04c05e9ca1a0e7d54b960bd604041c49023b8ae469d",
+    "check_path1_continuation.py": "3e68b5b3de0ea235fd9740b4b3fadb4912983e9a9f679c3159c065f0de16862a"
+  }
+}

@@ -1,0 +1,495 @@
+--- a/prepare_arm.py
++++ b/prepare_arm.py
+@@ -51,7 +51,8 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser();parser.add_argument('--arm',choices=['raw','strong-gg','full-v5','naive'],required=True)
+-    parser.add_argument('--attempt',type=int,default=1);args=parser.parse_args()
++    parser.add_argument('--attempt',type=int,default=1)
++    parser.add_argument('--continuation-authorization',type=Path);args=parser.parse_args()
+     arm=args.arm;release=read(HERE/'CPU_RELEASE_READY.json')
+     assert args.attempt==1,'Only one new cap76 v01 per arm is authorized; no automatic retries'
+     assert all(release[k] for k in ['local_Full_CPU_pass','remote_Full_CPU_pass','local_tight_CPU_pass','remote_tight_CPU_pass','source_and_CPU_published_before_GPU'])
+@@ -59,8 +60,14 @@
+     assert release['candidate_manifest_sha256']==digest(HERE/'CANDIDATE_MANIFEST.json')
+     auth=read(HERE/'HUMAN_AUTHORIZATION.json');assert auth['approved'] and auth['wire_sha256']==release['wire_sha256']
+     previous={'full-v5':'strong-gg','naive':'full-v5','raw':'naive'}
+-    prior=None;initial=None
+-    if arm in previous:
++    prior=None;initial=None;continuation=None
++    if args.continuation_authorization:
++        from human_path1_continuation import authorize
++        continuation=authorize(arm,HERE,args.continuation_authorization)
++        # Preserve the actual predecessor gate, including Full's failure. The
++        # independent route decision is recorded separately, never as a pass.
++        prior=HERE/'arms'/previous[arm]/'analysis/GATE_RESULT.json'
++    elif arm in previous:
+         prior=HERE/'arms'/previous[arm]/'analysis/GATE_RESULT.json';gate=read(prior)
+         assert gate['pass_for_next_arm'] and gate['next_arm']==arm and gate['wire_sha256']==release['wire_sha256']
+         assert gate['experiment']=='tight220-cap76' and gate['uniform_capacity']==dict(cap=76,high=48,low=38)
+@@ -119,6 +126,8 @@
+         ownership_handoff_receipt=str(handoff_path),workload_local=freeze['workload'],workload_sha256=freeze['wire_sha256'],
+         formal_requests=220,arrival_scale=.15,prior_arm_gate=str(prior) if prior else None,
+         short_explicitly_waived_by_user=True,one_arm_only=True,uniform_capacity=dict(cap=76,high=48,low=38),epoch=time.time())
++    if continuation is not None:
++        ready['human_path1_continuation']=continuation
+     write(destination/'READY.json',ready);print(destination/'READY.json')
+ 
+ 
+--- a/versioned224.py
++++ b/versioned224.py
+@@ -94,7 +94,11 @@
+     assert handoff['node'] == '224' and handoff['ownership_transferred'] is True
+     assert handoff['cpu_contract_224_passed'] is True
+     assert handoff['skip_GPU_short_by_explicit_user_request'] is True
+-    if ready['prior_arm_gate'] is not None:
++    if ready.get('human_path1_continuation') is not None:
++        sys.path.insert(0,str(HERE))
++        from human_path1_continuation import authorize
++        authorize(ready['arm'],HERE,ready['human_path1_continuation']['authorization'],ready=ready)
++    elif ready['prior_arm_gate'] is not None:
+         gate = json.loads(Path(ready['prior_arm_gate']).read_text())
+         assert gate['pass_for_next_arm'] is True
+         assert gate['wire_sha256'] == ready['workload_sha256']
+--- /dev/null
++++ b/human_path1_continuation.py
+@@ -0,0 +1,117 @@
++"""Separate route authorization; never changes an experimental QC/gate result."""
++from hashlib import sha256
++import json
++from pathlib import Path
++import re
++
++HERE = Path(__file__).resolve().parent
++ORDER = ('naive', 'raw')
++WIRE = 'f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd'
++CAPACITY = dict(cap=76, high=48, low=38)
++BASELINE_SOURCE = '7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b'
++PERFORMANCE_CONDITIONS = {'throughput_at_least20percent', 'SSD_zero_or_over80percent_less'}
++
++
++def read(path):
++    return json.loads(Path(path).read_text())
++
++
++def digest(path):
++    return sha256(Path(path).read_bytes()).hexdigest()
++
++
++def completed_qc(base, arm, require_pass):
++    folder = base / 'arms' / arm
++    gate_path = folder / 'analysis/GATE_RESULT.json'
++    result = read(folder / 'analysis/DELIVERY_RESULT.json')
++    gate = read(gate_path)
++    state = read(folder / 'bound-v01/RUN_STATUS.json')
++    assert state['phase'] in {'complete_local_qc', 'stopped_at_gate'}, 'Original local QC is not complete'
++    assert gate['arm'] == result['arm'] == arm
++    assert result['run'] == 'h20-20261205-tight220-cap76-' + arm + '-v01'
++    assert result['gate'] == gate and result['original_archive']['payload_verified'] is True
++    assert gate['experiment'] == 'tight220-cap76' and gate['uniform_capacity'] == CAPACITY
++    assert gate['wire_sha256'] == result['wire_sha256'] == WIRE
++    assert result['requests'] == 220 and result['output_tokens'] == 120009
++    assert result['profile']['ssd_gib'] == 76
++    if require_pass:
++        assert state['phase'] == 'complete_local_qc' and state['local_qc_returncode'] == 0
++        assert gate['pass_for_next_arm'] is True and all(v is True for v in gate['conditions'].values())
++    else:
++        assert arm == 'full-v5' and gate['pass_for_next_arm'] is False
++        assert PERFORMANCE_CONDITIONS <= set(gate['conditions'])
++        assert all(value is True for name, value in gate['conditions'].items()
++                   if name not in PERFORMANCE_CONDITIONS), 'Route selection does not waive original physical/mechanism QC'
++    return gate_path, gate
++
++
++def validate_ready(ready, binding):
++    """The continuation changes dispatch permission only, not an arm's workload."""
++    arm = ready['arm']
++    assert arm in ORDER and ready['attempt'] == 1
++    assert ready['human_path1_continuation'] == binding, 'Continuation decision changed since READY was bound'
++    assert ready['experiment'] == 'tight220-cap76' and ready['uniform_capacity'] == CAPACITY
++    assert ready['workload_sha256'] == WIRE and ready['formal_requests'] == 220
++    assert ready['source_archive_sha256'] == BASELINE_SOURCE
++    assert ready['source_receipt'] == 'SOURCE_H20_20261205_V09_FULL_V4.json'
++    cache = ready['compiler_cache']
++    assert cache['protocol'] == 'fresh_cold_per_lane_all_four_arms'
++    assert cache['compiler_candidate_reuse'] is False and cache['seed'] is None
++    assert ready['plan']['node'] == '224' and ready['one_arm_only'] is True
++    assert ready['plan']['run'] == 'h20-20261205-tight220-cap76-' + arm + '-v01'
++    assert ready['short_explicitly_waived_by_user'] is True
++
++
++def authorize(arm, base=HERE, authorization_path=None, ready=None):
++    base = Path(base).resolve()
++    assert arm in ORDER, 'Path1 permits only the remaining Naive -> Raw arms'
++    path = (Path(authorization_path) if authorization_path else base / 'HUMAN_PATH1_CONTINUATION.json').resolve()
++    assert path == base / 'HUMAN_PATH1_CONTINUATION.json'
++    auth = read(path)
++    decision = auth.get('analysis_decision', {})
++    assert decision.get('approved') is True and decision.get('path') == 'path1', 'Awaiting latest analysis-side path1 decision'
++    assert re.fullmatch(r'[0-9a-f]{40}', decision.get('source_commit') or ''), 'Analysis decision must identify its real source commit'
++    assert auth.get('root_activation_confirmed') is True, 'Root has not confirmed the latest analysis route'
++    if 'wire_sha256' in auth:
++        assert auth['wire_sha256'] == WIRE and auth['uniform_capacity_GiB'] == CAPACITY
++    if 'continue_only_arms' in decision:
++        assert decision['continue_only_arms'] == list(ORDER)
++    if 'original_Full_failed_targets_waived_for_continuation_only' in decision:
++        assert set(decision['original_Full_failed_targets_waived_for_continuation_only']) == PERFORMANCE_CONDITIONS
++    if decision.get('source_record'):
++        assert digest(decision['source_record']) == decision['source_record_sha256']
++    # The inherited experiment defines the immutable workload/resources. The
++    # latest analysis decision selects only whether to complete its two arms.
++    scope = read(base / 'HUMAN_AUTHORIZATION.json')
++    assert scope['approved'] is True and scope['wire_sha256'] == WIRE
++    assert scope['uniform_capacity_GiB'] == CAPACITY
++    release = read(base / 'CPU_RELEASE_READY.json')
++    assert release['ready'] is True and release['wire_sha256'] == WIRE
++    assert release['uniform_capacity'] == CAPACITY
++    full_path, full_gate = completed_qc(base, 'full-v5', require_pass=False)
++    _, strong_gate = completed_qc(base, 'strong-gg', require_pass=True)
++    assert strong_gate['next_arm'] == 'full-v5'
++    prior_path = None
++    if arm == 'raw':
++        prior_path, prior = completed_qc(base, 'naive', require_pass=True)
++        assert prior['next_arm'] == 'raw', 'Raw still requires the actual new Naive QC pass'
++    analysis_path = full_path.with_name('ANALYSIS_GATE_RESULT.json')
++    for name, expected in auth.get('original_gate_sha256', {}).items():
++        assert name in {'GATE_RESULT.json', 'ANALYSIS_GATE_RESULT.json'}
++        assert digest(full_path.with_name(name)) == expected, 'Historical Full gate changed after route decision'
++    binding = dict(
++        schema='independent_path1_dispatch_authorization_v1',
++        authorization=str(path), authorization_sha256=digest(path),
++        analysis_source_commit=decision['source_commit'],
++        root_activation_confirmed=True, arm=arm, order=list(ORDER),
++        wire_sha256=WIRE, uniform_capacity=CAPACITY,
++        original_Full_gate=str(full_path), original_Full_gate_sha256=digest(full_path),
++        original_Full_pass_for_next_arm=full_gate['pass_for_next_arm'],
++        original_analysis_gate_sha256=digest(analysis_path) if analysis_path.exists() else None,
++        prior_Naive_gate=str(prior_path) if prior_path else None,
++        prior_Naive_gate_sha256=digest(prior_path) if prior_path else None,
++        authority='Latest analysis route confirmed by root; separate from experimental performance acceptance',
++        original_gates_modified=False, automatic_retry=False)
++    if ready is not None:
++        validate_ready(ready, binding)
++    return binding
+--- /dev/null
++++ b/resume_path1_sequence.py
+@@ -0,0 +1,153 @@
++"""Complete only Naive -> Raw after the latest analysis route is confirmed."""
++import argparse
++import fcntl
++from hashlib import sha256
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++import traceback
++
++import continue_sequence as original
++from human_path1_continuation import ORDER, authorize
++
++HERE = Path(__file__).resolve().parent
++TERMINAL = {'complete_local_qc', 'stopped_at_gate', 'failed_archived',
++            'interrupted_before_requests_archived', 'actual_failure'}
++read, save = original.read, original.save
++
++
++def dispatch_action(state, record_exists, owner_live, remote_exists):
++    if state.get('phase') in TERMINAL:
++        return 'reuse_terminal'
++    if record_exists:
++        assert owner_live, 'Existing follower is not live; no automatic GPU or download retry'
++        return 'adopt'
++    assert not remote_exists, 'An unowned remote arm needs explicit recovery'
++    return 'start'
++
++
++def update(phase, arm=None, ready=None, **extra):
++    original.update(phase, arm, ready, continuation_path1=True,
++        continuation_order=list(ORDER), original_Full_performance_gate_pass=False,
++        **extra)
++
++
++def queue_board(arm, result, gate):
++    """Always use the existing coordinator outbox; this script never edits Git."""
++    delegation = read(HERE / 'BOARD_PUBLICATION_DELEGATION.json')
++    assert delegation['active'] is True
++    outbox = HERE / 'coordination-outbox'
++    outbox.mkdir(exist_ok=True)
++    name = 'BOARD_' + arm + '_LOCAL_GATE'
++    metric = result['metrics']
++    text = (f'\n\n## EXECUTOR | CAP76 {arm}完整本地核验 | CST_NOW\n'
++        f"- {result['run']}：220请求/120009输出、同f39d9cce输入、76/48/38GiB；原档/payload已验证。\n"
++        f"- 吞吐{metric['output_tokens_per_makespan_s']:.6f} tok/s，makespan {metric['makespan_s']:.6f}s；"
++        f"TTFT P50/P95 {metric['ttft']['p50_s']:.6f}/{metric['ttft']['p95_s']:.6f}s；"
++        f"JCT P50/P95 {metric['jct']['p50_s']:.6f}/{metric['jct']['p95_s']:.6f}s。\n"
++        f"- retractions={result['retractions']}；cleaner删除st_size合计{result['SSD_deleted_bytes']}B（非物理写入量）；本臂原QC通过={gate['pass_for_next_arm']}。\n"
++        '- 按分析侧已确认的路径1补齐Naive→Raw；Full原性能gate仍失败，未重标达标。\n'
++        '- 未增加短窗或重跑Strong/Full；下一臂仍要求本臂完整本地原QC通过。\n')
++    entry = HERE / (name + '.txt')
++    entry.write_text(text)
++    (outbox / entry.name).write_text(text)
++    save(outbox / (name + '.json'), dict(coordinator=delegation['coordinator'],
++        source=str(entry), sha256=sha256(text.encode()).hexdigest(), pending_board_upload=True))
++    save(HERE / (name + '_PATH1_QUEUED.json'), dict(outbox=str(outbox / entry.name),
++        pending_board_upload=True, epoch=time.time()))
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument('--check-only', action='store_true')
++    mode.add_argument('--run', action='store_true')
++    args = parser.parse_args()
++    # Pending/rejected/superseded decisions fail before any READY or process.
++    binding = authorize('naive', HERE)
++    if args.check_only:
++        print(json.dumps(dict(authorized=True, GPU_started=False, binding=binding), ensure_ascii=False))
++        return 0
++    lock = (HERE / 'SEQUENCE_OWNER.lock').open('a+')
++    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++    prior = HERE / 'path1-dispatch/prior_sequence'
++    prior.mkdir(parents=True, exist_ok=True)
++    for name in ('SEQUENCE_PROCESS.json', 'SEQUENCE_STATUS.json'):
++        if (HERE / name).exists() and not (prior / name).exists():
++            (prior / name).write_bytes((HERE / name).read_bytes())
++    save(HERE / 'SEQUENCE_PROCESS.json', dict(pid=os.getpid(), argv=sys.argv, epoch=time.time(),
++        role='analysis-confirmed path1 owner; remaining Naive -> Raw only',
++        analysis_source_commit=binding['analysis_source_commit'], original_Full_gate_pass=False))
++    try:
++        for arm in ORDER:
++            binding = authorize(arm, HERE)
++            ready = HERE / 'arms' / arm / 'bound-v01/READY.json'
++            if not ready.exists():
++                original.command('prepare_arm.py', '--arm', arm,
++                                 '--continuation-authorization', binding['authorization'])
++            bound = read(ready)
++            authorize(arm, HERE, ready=bound)
++            b = ready.parent
++            record_path = b / 'BACKGROUND_LAUNCH.json'
++            state_path = b / 'RUN_STATUS.json'
++            state = read(state_path) if state_path.exists() else {}
++            record = read(record_path) if record_path.exists() else None
++            action = dispatch_action(state, record is not None,
++                original.own_process_live(record) if record else False, (b / 'REMOTE_PROCESS.json').exists())
++            if action != 'reuse_terminal':
++                if action == 'start':
++                    argv = [sys.executable, '-u', '-B', str(HERE / 'run_arm.py'), '--arm', arm, '--ready', str(ready)]
++                    with (b / 'background.log').open('xb') as log:
++                        p = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=log,
++                            stderr=subprocess.STDOUT, start_new_session=True)
++                    record = dict(pid=p.pid, argv=argv, arm=arm, ready=str(ready), epoch=time.time())
++                    save(record_path, record)
++                update('cap76_' + arm + '_running_or_delivering', arm, ready,
++                       analysis_source_commit=binding['analysis_source_commit'])
++                while True:
++                    state = read(state_path) if state_path.exists() else {}
++                    if state.get('phase') in TERMINAL:
++                        break
++                    if not original.own_process_live(record):
++                        time.sleep(1)
++                        state = read(state_path) if state_path.exists() else {}
++                        if state.get('phase') not in TERMINAL:
++                            raise RuntimeError('Follower stopped without a terminal result; preserve it for diagnosis')
++                        break
++                    time.sleep(15)
++            analysis = b.parent / 'analysis'
++            if state.get('phase') not in {'complete_local_qc', 'stopped_at_gate'} or not all(
++                    (analysis / name).exists() for name in ('GATE_RESULT.json', 'DELIVERY_RESULT.json')):
++                update('cap76_actual_fault_requires_diagnosis', failed_arm=arm,
++                       actual_run_status=state, no_further_GPU_scheduled=True)
++                return 3
++            gate, result = read(analysis / 'GATE_RESULT.json'), read(analysis / 'DELIVERY_RESULT.json')
++            assert gate['arm'] == result['arm'] == arm and result['run'] == bound['plan']['run']
++            assert result['gate'] == gate and result['original_archive']['payload_verified'] is True
++            light = b.parent / 'LIGHTWEIGHT_PUBLISHED.json'
++            if light.exists():
++                assert read(light)['archive_sha256'] == result['original_archive']['sha256']
++            else:
++                update('cap76_' + arm + '_publishing_light', arm, ready)
++                original.command('publish_arm_light.py', '--ready', ready)
++            if not (HERE / ('BOARD_' + arm + '_LOCAL_GATE_PATH1_QUEUED.json')).exists():
++                queue_board(arm, result, gate)
++            if not gate['pass_for_next_arm']:
++                update('cap76_stopped_at_actual_gate', failed_arm=arm, failed_gate=gate,
++                       no_further_GPU_scheduled=True)
++                return 2
++        update('cap76_four_arm_measurements_complete_full_targets_not_met',
++               no_further_GPU_scheduled=True, report_and_original_LFS_pending=True,
++               all_four_measurements_complete=True, all_four_performance_gates_pass=False)
++        return 0
++    except BaseException:
++        update('cap76_sequence_fault_requires_diagnosis', traceback=traceback.format_exc(),
++               no_further_GPU_scheduled=True)
++        raise
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- /dev/null
++++ b/check_path1_continuation.py
+@@ -0,0 +1,163 @@
++"""Six local CPU contracts for dispatch only; no GPU, remote call or full QC."""
++from contextlib import redirect_stdout
++from copy import deepcopy
++from hashlib import sha256
++import io
++import json
++from pathlib import Path
++import shutil
++import sys
++import tempfile
++
++import human_path1_continuation as route
++import prepare_arm
++import resume_path1_sequence as sequence
++
++HERE = Path(__file__).resolve().parent
++
++
++def write(path, value):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
++
++
++def rejected(function):
++    try:
++        function()
++    except (AssertionError, FileNotFoundError):
++        return True
++    return False
++
++
++def main():
++    checks = []
++    def check(name, value):
++        checks.append(dict(name=name, passed=bool(value)))
++        assert value, name
++    read = route.read
++    old_gate = HERE / 'arms/full-v5/analysis/GATE_RESULT.json'
++    old_analysis = old_gate.with_name('ANALYSIS_GATE_RESULT.json')
++    preserved = {str(p): route.digest(p) for p in [old_gate, old_analysis, HERE / 'qc_arm.py',
++        HERE / 'run_arm.py', HERE / 'CANDIDATE_MANIFEST.json', HERE / 'CPU_RELEASE_READY.json']}
++    with tempfile.TemporaryDirectory(prefix='cap76-path1-cpu-') as temp:
++        root = Path(temp)
++        base = root / 'full-v5-tight220-cap76'
++        base.mkdir()
++        for name in ['HUMAN_AUTHORIZATION.json', 'CPU_RELEASE_READY.json', 'CANDIDATE_MANIFEST.json',
++                     'node224_driver.py', 'formal_arm224.py', 'dev_harness.py', 'tight_harness.py', 'tight_capacity.py']:
++            shutil.copyfile(HERE / name, base / name)
++        for arm in ['strong-gg', 'full-v5']:
++            for name in ['analysis/GATE_RESULT.json', 'analysis/DELIVERY_RESULT.json', 'bound-v01/RUN_STATUS.json']:
++                target = base / 'arms' / arm / name
++                target.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copyfile(HERE / 'arms' / arm / name, target)
++        shutil.copyfile(old_analysis, base / 'arms/full-v5/analysis/ANALYSIS_GATE_RESULT.json')
++        for name in ['source-h20-v09-full-v4', 'inputs-v10-tight220-cap76-20261205', 'full-v4-formal']:
++            (root / name).symlink_to(HERE.parent / name, target_is_directory=True)
++        shutil.copyfile(HERE.parent / 'SOURCE_V09_FULL_V4_MANIFEST.json', root / 'SOURCE_V09_FULL_V4_MANIFEST.json')
++        path = base / 'HUMAN_PATH1_CONTINUATION.json'
++        approved = dict(schema='CPU_fixture_only_not_authority',
++            analysis_decision=dict(approved=True, path='path1', source_commit='0' * 40),
++            root_activation_confirmed=True)
++        variants = [dict(approved, analysis_decision=dict(approved=False, path='pending_analysis_reply', source_commit=None)),
++            dict(approved, root_activation_confirmed=False),
++            dict(approved, analysis_decision=dict(approved=True, path='path2', source_commit='0' * 40)),
++            dict(approved, analysis_decision=dict(approved=True, path='path1', source_commit=None))]
++        outcomes = []
++        for value in variants:
++            write(path, value)
++            outcomes.append(rejected(lambda: route.authorize('naive', base)))
++        check('pending_rejected_other_route_unconfirmed_or_unbound_decisions_cannot_dispatch', all(outcomes))
++
++        write(path, approved)
++        binding = route.authorize('naive', base)
++        check('path1_authorizes_only_remaining_arms_and_preserves_actual_failed_Full_gate',
++            binding['original_Full_pass_for_next_arm'] is False and not binding['original_gates_modified']
++            and binding['original_Full_gate_sha256'] == route.digest(old_gate)
++            and route.ORDER == ('naive', 'raw')
++            and all(rejected(lambda arm=arm: route.authorize(arm, base)) for arm in ['strong-gg', 'full-v5']))
++
++        source_gate = read(base / 'arms/full-v5/analysis/GATE_RESULT.json')
++        changed = deepcopy(source_gate)
++        changed['conditions']['physical_SSD_budget_healthy'] = False
++        bad_result = read(base / 'arms/full-v5/analysis/DELIVERY_RESULT.json')
++        good_result = deepcopy(bad_result)
++        bad_result['gate'] = changed
++        write(base / 'arms/full-v5/analysis/GATE_RESULT.json', changed)
++        write(base / 'arms/full-v5/analysis/DELIVERY_RESULT.json', bad_result)
++        health_rejected = rejected(lambda: route.authorize('naive', base))
++        write(base / 'arms/full-v5/analysis/GATE_RESULT.json', source_gate)
++        write(base / 'arms/full-v5/analysis/DELIVERY_RESULT.json', good_result)
++        check('route_exception_does_not_waive_original_physical_or_mechanism_QC', health_rejected)
++
++        previous_here, previous_root, previous_argv = prepare_arm.HERE, prepare_arm.ROOT, sys.argv
++        prepare_arm.HERE, prepare_arm.ROOT = base, root
++        try:
++            # Exercise the actual arm materializer, including source SHA,
++            # cold-cache argv and original job/profile construction.
++            sys.argv = ['prepare_arm.py', '--arm', 'naive', '--continuation-authorization', str(path)]
++            with redirect_stdout(io.StringIO()):
++                prepare_arm.main()
++        finally:
++            prepare_arm.HERE, prepare_arm.ROOT, sys.argv = previous_here, previous_root, previous_argv
++        ready = read(base / 'arms/naive/bound-v01/READY.json')
++        bound = route.authorize('naive', base, ready=ready)
++        job = read(base / 'arms/naive/bound-v01/arm-job.json')
++        changes = []
++        for key, value in [('workload_sha256', 'wrong'), ('source_archive_sha256', 'wrong'),
++                           ('uniform_capacity', dict(cap=96, high=48, low=38))]:
++            wrong = deepcopy(ready)
++            wrong[key] = value
++            changes.append(rejected(lambda: route.validate_ready(wrong, bound)))
++        wrong = deepcopy(ready); wrong['compiler_cache']['compiler_candidate_reuse'] = True
++        changes.append(rejected(lambda: route.validate_ready(wrong, bound)))
++        write(path, variants[0])
++        changes.append(rejected(lambda: route.authorize('naive', base, ready=ready)))
++        write(path, approved)
++        check('actual_prepare_keeps_wire_cap76_baseline_source_cold_cache_and_rechecks_latest_decision',
++            all(changes) and job['formal_input']['profile']['ssd_gib'] == 76
++            and job['uniform_SSD_GiB'] == route.CAPACITY
++            and job['formal_input']['requests'] == 220
++            and not any(str(a).startswith(('--triton-cache-seed', '--triton-cache-policy')) for a in job['replay_argv'])
++            and ready['prior_arm_gate'] == str(base / 'arms/full-v5/analysis/GATE_RESULT.json')
++            and all(route.digest(base / 'arms/naive/bound-v01' / n) == route.digest(HERE / n)
++                    for n in ['node224_driver.py', 'formal_arm224.py', 'dev_harness.py', 'tight_harness.py', 'tight_capacity.py']))
++
++        raw_requires_naive = rejected(lambda: route.authorize('raw', base))
++        naive = deepcopy(read(base / 'arms/strong-gg/analysis/DELIVERY_RESULT.json'))
++        naive.update(arm='naive', run='h20-20261205-tight220-cap76-naive-v01')
++        naive['gate'].update(arm='naive', next_arm='raw')
++        write(base / 'arms/naive/analysis/GATE_RESULT.json', naive['gate'])
++        write(base / 'arms/naive/analysis/DELIVERY_RESULT.json', naive)
++        write(base / 'arms/naive/bound-v01/RUN_STATUS.json', dict(phase='complete_local_qc', local_qc_returncode=0))
++        raw_allowed = route.authorize('raw', base)['prior_Naive_gate'] is not None
++        write(base / 'arms/naive/bound-v01/RUN_STATUS.json', dict(phase='failed_archived', local_qc_returncode=1))
++        check('Raw_requires_completed_verified_Naive_QC_and_never_uses_Full_as_a_pass',
++            raw_requires_naive and raw_allowed and rejected(lambda: route.authorize('raw', base)))
++
++        import ast
++        original_source = ast.parse((HERE / 'path1-dispatch/original/versioned224.py').read_text())
++        current_source = ast.parse((HERE / 'versioned224.py').read_text())
++        functions = lambda tree: {n.name: ast.dump(n, include_attributes=False) for n in tree.body if isinstance(n, ast.FunctionDef)}
++        old, new = functions(original_source), functions(current_source)
++        check('existing_owner_is_adopted_terminal_never_restarted_original_follow_QC_and_guards_unchanged',
++            sequence.dispatch_action({}, True, True, True) == 'adopt'
++            and sequence.dispatch_action(dict(phase='stopped_at_gate'), True, False, True) == 'reuse_terminal'
++            and rejected(lambda: sequence.dispatch_action({}, True, False, True))
++            and rejected(lambda: sequence.dispatch_action({}, False, False, True))
++            and all(old[name] == new[name] for name in ['rank_exit_observation', 'delivery_phase', 'follow'])
++            and all(route.digest(Path(p)) == h for p, h in preserved.items()))
++
++    result = dict(schema='path1_dispatch_CPU_v1', passed=all(c['passed'] for c in checks),
++        checks_total=len(checks), checks=checks, original_evidence_sha256=preserved,
++        GPU_runs=0, remote_calls=0, full_QC_runs=0, actual_READY_created=False,
++        fixture_authorizations_not_real_decisions=True,
++        module_sha256={name: route.digest(HERE / name) for name in [
++            'human_path1_continuation.py', 'prepare_arm.py', 'versioned224.py', 'resume_path1_sequence.py',
++            'check_path1_continuation.py']})
++    write(HERE / 'CPU_PATH1_CONTINUATION.json', result)
++    print(json.dumps(dict(passed=result['passed'], checks=result['checks_total'])))
++
++
++if __name__ == '__main__':
++    main()

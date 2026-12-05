@@ -1,0 +1,38 @@
+{
+  "schema": "path1_continuation_authorization_v1",
+  "epoch": 1796463927.3692951,
+  "prior_human_reply": "补跑同预算 Naive、Raw，完成当前四组报告（推荐）",
+  "latest_human_instruction": "这种问题不要问我，你问分析侧，看分析侧给的回复",
+  "analysis_decision": {
+    "approved": true,
+    "path": "path1",
+    "source_commit": "d6980a977a2744cee54b82c04fdd1852de9ec01d",
+    "source_section": "ADVISOR Round #12-Decision",
+    "source_record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/ANALYSIS_ROUND12_DECISION.json",
+    "source_record_sha256": "2cde0090014fad6b04a7871c117b043fc4113b43e9af20cd7ee4930702ab4b64",
+    "continue_only_arms": [
+      "naive",
+      "raw"
+    ],
+    "original_Full_failed_targets_waived_for_continuation_only": [
+      "throughput_at_least20percent",
+      "SSD_zero_or_over80percent_less"
+    ],
+    "original_Full_performance_targets_achieved": false
+  },
+  "root_activation_confirmed": true,
+  "current_Full_performance_gate_remains": "fail",
+  "GPU_launches_authorized_by_this_pending_record": true,
+  "status": "activated_by_true_analysis_Round12_decision",
+  "activation_epoch": 1796464133.079726,
+  "uniform_capacity_GiB": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "original_gate_sha256": {
+    "GATE_RESULT.json": "64fe9c2bb308948bb05a6c20eaea49bb06110a56fd2e24c18c008989dc562897",
+    "ANALYSIS_GATE_RESULT.json": "aa47cc06113ac96cd4d241ad9e363ae13532dbf8294e64df9c8da8ea8037b898"
+  }
+}
