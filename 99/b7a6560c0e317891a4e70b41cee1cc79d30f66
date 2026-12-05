@@ -1,0 +1,50 @@
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/.gitattributes
+  h_949bc2aaaebf3c 1-2
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/ACTUAL_HOST_CONTEXT.json
+  h_949bc2aaaebf3c 1-714
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/CPU_RELEASE_READY.json
+  h_949bc2aaaebf3c 1-86
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-9019
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/FREEZE_RECEIPT.json
+  h_949bc2aaaebf3c 1-2386
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-35
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/LIGHTWEIGHT_MANIFEST.json
+  h_949bc2aaaebf3c 1-90
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-1947
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/README_中文.md
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/READY.json
+  h_949bc2aaaebf3c 1-111
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/REQUEST.json
+  h_949bc2aaaebf3c 1-42
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/arm-job.json
+  h_949bc2aaaebf3c 1-76
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/capacity.json
+  h_949bc2aaaebf3c 1-19
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/full-v6-mechanisms.json
+  h_949bc2aaaebf3c 1-980
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/node224-plan.json
+  h_949bc2aaaebf3c 1-24
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/profile.json
+  h_949bc2aaaebf3c 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "99b7a6560c0e317891a4e70b41cee1cc79d30f66",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
