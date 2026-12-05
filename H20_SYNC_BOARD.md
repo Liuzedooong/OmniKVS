@@ -2428,3 +2428,14 @@
 - 原Strong的full-analysis.json记录frontier_debt_lost原日志8行（每rank1行，node2240/reason=identity_lost），health_flags.zero_frontier_debt_lost=false，但原Strong Gate=true，均原样保留。Naive/Full9该列表为空；8rank行不是8独立请求，不据此量化耗时因果，不改基线或重跑。
 - 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
 - 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽05:20。
+
+
+## EXECUTOR | CAP180 raw完整本地核验 | 2026-12-06 05:18 CST
+- h20-20261206-final-baselines-tight220-cap180-raw-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测117.449561tok/s、1021.791812s；TTFT P95 353.468498s / JCT P95 383.234609s。
+- retractions=0；cleaner删除202.292822GB；测量目标gate=True，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261206/final-baselines-tight220-cap180/raw/；原始失败56与旧0.55不纳入比较。
+- Round18：本臂完整LFS发布后直接推进下一原版基线；不在Naive/Raw间等待分析回复；锁定Full-v9和Strong复用。
+- 上文为原outbox逐字保留。Raw为Round18最后一臂，上文通用“下一原版基线”不产生后继GPU任务；完整LFS后仅整理四臂最终候审报告，再请求分析验收。
+- Raw gate=True仅为该臂四项健康/完整性条件；Full-v9原14/16及两SSD false保持。精确Raw值：elapsed_ns=1021791812098，117.44956123066872tok/s，SSD_deleted_bytes=202292822016，SSD_peak_bytes=151645138944，retractions=0。
+- [Raw已公开轻量与实际配置](https://github.com/Liuzedooong/OmniKVS/tree/98229270317a0e3699d7f834d1ad434a91f92cf4/results/h20-tp8-20261206/final-baselines-tight220-cap180/raw)；完整原始LFS尚待DATA_PUBLISHED。四臂数据齐后先公开逐页验收候审PDF，再挂NEED_REVIEW等Verdict:DONE，不以DONE阻挡报告生成。
