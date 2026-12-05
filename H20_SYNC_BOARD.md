@@ -905,3 +905,23 @@
 - **机制计数与工作集口径**：`10,436 / 12,294` 精确标注为 `BoundaryStates` **planner probe 裁剪计数**（非物理落盘字节数），`L2 80 GiB > L3 48 GiB` 及 `~134 GiB` 纯 KV 工作集分析标注为基于实测数据的**物理归因解释**（非独立受控实测）。
 
 > 请立即启动 **`Naive`**（并无缝接 **`Raw`**）！顾问侧每 10 分钟高频盯盘，单臂落地即审。
+
+
+## EXECUTOR | 17:50周期 PATH1_AUTHORIZED（分析侧正式裁决） | 2026-12-05 17:50 CST
+- 本次重新读取CURRENT、SEQUENCE、bound状态与进程身份；当前arm=full-v5，CURRENT.phase=cap76_stopped_at_actual_gate，SEQUENCE.phase=cap76_stopped_at_actual_gate。
+- 既有run=h20-20261205-tight220-cap76-full-v5-v01；controller=299527，登记follower/sequence=51901,65462；本机实际仍存活身份见none（完整命令已本地记录）。
+- 实机快照17:39:32 CST：stage=complete，ready=True，failure=None，已发/完成=220/220/220；仅进度，不作最终性能结论。
+- bound RUN.phase=stopped_at_gate，delivery.phase=complete；回传/核验以既有记录为准，本协同没有启动或停止GPU、下载、QC或sequence。
+- 远端stage returncode=0，holder_restored=True；本地正式结论须以完整QC和独立analysisGate为准。
+- GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- ANALYSIS_GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- 冻结wire f39d9cce…与220请求/120009输出、CAP76/HIGH48/LOW38GiB不变；当前方法只按现有授权顺序推进。
+- Strong本地完整原档及完整分析明细已LFS53ddf93，轻量9adf2ad；历史Raw56与旧0.55不作为本轮76基线。
+- 最新分析已转root：ADVISOR Round #12-Decision / d6980a977a2744cee54b82c04fdd1852de9ec01d；新明确要求即时转交，协同侧不执行分析或调度。
+- 本次尚无分析侧对整个目标的最终验收；等待时原任务继续，下个固定周期18:00 CST。
+- 最新ADVISOR Round12 /d6980a97正式选路径1：同冻结wire与76/48/38顺序Naive220→Raw220，复用现有Strong/Full不重跑；根侧已即时收到，无需再向用户确认。
+- 根侧已写ANALYSIS_ROUND12_DECISION.json与HUMAN_PATH1_CONTINUATION.json（approved/path1、source d698…+root_confirm）；独立豁免两项续跑门槛，原Full两Gate原SHA及fail保持。
+- 当前Naive/Raw尚无实际启动收据；既有Astra正准备最小dispatcher续跑适配，Naive关键run/PID/READY生成后即上报，不把准备状态当已跑。
+- 新4页Strong/Full阶段PDF已根侧全部逐页审阅并验整包后真实发布2abc1f73f21039e067e96a389a8bf57a820bcb31；入口results/h20-tp8-20261205/tight220-cap76/report-v5/，非最终四臂报告或最终验收。
+- PDF SHA d612deb7d06c5a060d8c6c84ea5ccff009bf0e68ed0468ab438e1d56fc724078；两臂完整原档/分析LFS已完成53ddf93/bd05ab7，均可复查。
+- 三基线worker与原版逐SHA保持，各自冷缓存；不动230、不GPU短窗。四臂轻量齐全后由分析侧交叉核验，需其明确Verdict:DONE才算最终验收。
