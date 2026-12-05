@@ -1,0 +1,160 @@
+{
+  "epoch": 1796498734.149763,
+  "report_role": "phase_only",
+  "document_accepted": true,
+  "overall_task_accepted": false,
+  "files": {
+    "CURRENT_DIRECTION.json": {
+      "bytes": 414,
+      "sha256": "9f34b56db89ebec091ebda4c204e58f85383a5231e35eb2a2a7f31ea8a675c0f"
+    },
+    "DELIVERY_RESULT.json": {
+      "bytes": 604222,
+      "sha256": "325ee95d78bad0303f0bff91a5ebe45828e55eb3f65059088e42a5a406f49cf5"
+    },
+    "FIGURE_REVIEW.json": {
+      "bytes": 873,
+      "sha256": "a427cc83e534d0b1429bc309f577689b0fb336ffed945895ffaa0d29120551d4"
+    },
+    "HISTORICAL_FULL_VERSIONS.json": {
+      "bytes": 2690,
+      "sha256": "9fbe13980537ba7ec1651e169fd849eeda419d3a0c968ee42aa2f3c3a7d5ad8c"
+    },
+    "MECHANISM_VALIDATION.json": {
+      "bytes": 72624,
+      "sha256": "39bc3453533aacf22c1155a00e93da16c9e523134b01659b10798c5983d294c3"
+    },
+    "OmniKVS-H20-tight220-CAP180-Full-v8-阶段报告.pdf": {
+      "bytes": 526771,
+      "sha256": "7d13dbdb7fa322789d4b2d001cd83cf49ed15857c535311f21b5bc0a4614a435"
+    },
+    "PDF_GENERATED.json": {
+      "bytes": 674,
+      "sha256": "aff809b1abe62ef56d076f40d6ca1913f0224bbe58537bd62720c2b347136a43"
+    },
+    "REPORT_ACCEPTANCE.json": {
+      "bytes": 1507,
+      "sha256": "d87a52a5f7e50fdf0bf7349a47aa5ece22d08d71587700e8ea3f57a96233a8b2"
+    },
+    "RUNTIME_ENVIRONMENT_224.json": {
+      "bytes": 10140,
+      "sha256": "166a59513cf355720de9ee4dbde72e9f866298dc5095942da21e9dd943d3a1ad"
+    },
+    "actual_configurations_full.json": {
+      "bytes": 580488,
+      "sha256": "7be97e6e021ea333751e747fc91badcc012ae75aea6e0a3abe37e96fa6c1e6c5"
+    },
+    "branch_join_metrics.csv": {
+      "bytes": 529,
+      "sha256": "6475b8378800bdcd4192ec0b8944d520d00d313b43b39bbc5cd4da357b01cdd0"
+    },
+    "figures/01_throughput_and_latency.png": {
+      "bytes": 113732,
+      "sha256": "70645c5719171e1f0a03ad906733dd4a703ea5a2f0c9d293031e577eea6b9ac7"
+    },
+    "figures/01_throughput_and_latency.svg": {
+      "bytes": 76682,
+      "sha256": "769195dac4e020188a9cb89747244b5649f882bcf8293ca87599df7d5e9b5471"
+    },
+    "figures/02_cache_and_cleaner.png": {
+      "bytes": 87179,
+      "sha256": "72e0684f59f360fe0bbe8348865ed3ab65224ce1b812c978632ee33dda93ea96"
+    },
+    "figures/02_cache_and_cleaner.svg": {
+      "bytes": 68077,
+      "sha256": "9751a25ed4fcd5fb4ed11b80ebd0039ee92a064e672c9b07de81ae58f286c888"
+    },
+    "figures/03_branch_groups.png": {
+      "bytes": 65607,
+      "sha256": "c6f1c850178b477be03714c91c7992d63dbc420742c7a53aed9ae407f201fdf6"
+    },
+    "figures/03_branch_groups.svg": {
+      "bytes": 46376,
+      "sha256": "e85b19531da0499082830a402a73dae37b04d14a261c5706727bf745c2b0d2bb"
+    },
+    "figures/FIGURE_MANIFEST.json": {
+      "bytes": 1295,
+      "sha256": "6a9a797b53916dbfab574d2be018bafd116cbb83e90de3aa28cef28c67e72d05"
+    },
+    "local_data_index.json": {
+      "bytes": 99780,
+      "sha256": "97bbd24540a38a4db66fca6b711a72a509e698eb356f8641d4e208a7af1922e2"
+    },
+    "per_arm/full-v8/DELIVERY_RESULT.json": {
+      "bytes": 272432,
+      "sha256": "f5e8c02c28b73025b4ee4c12c61c88e6971560c72a6009a33f26dd7464ce8e20"
+    },
+    "per_arm/full-v8/GATE_RESULT.json": {
+      "bytes": 1263,
+      "sha256": "b2b8857c1f906cc41d7b855e8aaae147453d303670587db319314b96924c31ef"
+    },
+    "per_arm/full-v8/MECHANISM_VALIDATION.json": {
+      "bytes": 66180,
+      "sha256": "65d2c11876e32bec6cd123054482b391c83c3440b8ddc544bda4001da98ac727"
+    },
+    "per_arm/full-v8/SSD_CLEANER_SUMMARY.json": {
+      "bytes": 658,
+      "sha256": "e10228872a53b86ba68a24020c1c08db7bf8fcc3cac6860920450ea371dae0d4"
+    },
+    "per_arm/full-v8/branch_join_metrics.csv": {
+      "bytes": 304,
+      "sha256": "90499837456e76bb2787118ff1e8af54c21f0d9a8bb77544cf34982ce95b435c"
+    },
+    "per_arm/full-v8/full-v8-mechanisms.json": {
+      "bytes": 57159,
+      "sha256": "b708110179532160ee5f425bd4e46b62a42b66584590cfd131c5f7a5f574edd3"
+    },
+    "per_arm/full-v8/full_v5_mechanism_counters.csv": {
+      "bytes": 1175,
+      "sha256": "3b2553c7d5b83a459106212ae8d903e1e762817fe482f89f5a8f9cc95941a8fa"
+    },
+    "per_arm/full-v8/logical-four-component-ACK.json": {
+      "bytes": 4739917,
+      "sha256": "cd818ac21dd1bf900d294ebc4dad2e243d5ca8911d3d3d2b1989de13b861698f"
+    },
+    "per_arm/full-v8/per_request_metrics.csv": {
+      "bytes": 49576,
+      "sha256": "c97284821288490090cc3dab39bcb255187f7b367a8b7ae4ec758cad6d204865"
+    },
+    "per_arm/full-v8/summary_metrics.csv": {
+      "bytes": 520,
+      "sha256": "d481aaf77127229835e1b6980e917270b80b5d5978c4879f437b72e8ac9bd6a0"
+    },
+    "per_arm/strong-gg/DELIVERY_RESULT.json": {
+      "bytes": 254814,
+      "sha256": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f"
+    },
+    "per_arm/strong-gg/GATE_RESULT.json": {
+      "bytes": 748,
+      "sha256": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780"
+    },
+    "per_arm/strong-gg/MECHANISM_VALIDATION.json": {
+      "bytes": 2031,
+      "sha256": "2b99625bca8b3a7eea9e4e2f4d273e8add570e6139e3bbef714b00e7b4caee37"
+    },
+    "per_arm/strong-gg/SSD_CLEANER_SUMMARY.json": {
+      "bytes": 643,
+      "sha256": "c8de14a340cbc375544610596adb8b52b04aed0df99289777deebd994dcc18b5"
+    },
+    "per_arm/strong-gg/branch_join_metrics.csv": {
+      "bytes": 310,
+      "sha256": "86f43fecfe0c1c24941e9f8f62d992ef191e36bf27f9ad38093fc410693c2aa2"
+    },
+    "per_arm/strong-gg/per_request_metrics.csv": {
+      "bytes": 49829,
+      "sha256": "2919e871e6545f6184938f50a16df9093fa9fd8365cd5e409dbc715411d8a182"
+    },
+    "per_arm/strong-gg/summary_metrics.csv": {
+      "bytes": 511,
+      "sha256": "2ff0910bd1169eb7cf8e47f39429a9d35957d1413b5de439382a2f84bf275ad6"
+    },
+    "per_request_metrics.csv": {
+      "bytes": 99164,
+      "sha256": "3dabbb6fbf359d063163b13b67d69162a6b78a9511ac08769d0da98c141328ae"
+    },
+    "summary_metrics.csv": {
+      "bytes": 733,
+      "sha256": "776d783087761288bcf721969b6ce55dd264c695308ebc416e028b3b415cabfd"
+    }
+  }
+}

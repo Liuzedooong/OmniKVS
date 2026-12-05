@@ -1,0 +1,11 @@
+{
+  "pdf": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-tight220-cap180-full-v8-phase-20261206/OmniKVS-H20-tight220-CAP180-Full-v8-阶段报告.pdf",
+  "sha256": "7d13dbdb7fa322789d4b2d001cd83cf49ed15857c535311f21b5bc0a4614a435",
+  "pages": 5,
+  "report_role": "阶段报告",
+  "generated_at": "2026-12-06T03:21:25.980460+08:00",
+  "source_delivery_sha256": "325ee95d78bad0303f0bff91a5ebe45828e55eb3f65059088e42a5a406f49cf5",
+  "visual_acceptance": "pending every-page rendering and inspection",
+  "analysis_final_acceptance_received": false,
+  "current_direction_sha256": "9f34b56db89ebec091ebda4c204e58f85383a5231e35eb2a2a7f31ea8a675c0f"
+}

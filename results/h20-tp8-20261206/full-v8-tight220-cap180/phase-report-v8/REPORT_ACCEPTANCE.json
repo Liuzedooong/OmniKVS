@@ -1,0 +1,36 @@
+{
+  "epoch": 1796498734.125752,
+  "PDF": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-tight220-cap180-full-v8-phase-20261206/OmniKVS-H20-tight220-CAP180-Full-v8-阶段报告.pdf",
+  "PDF_sha256": "7d13dbdb7fa322789d4b2d001cd83cf49ed15857c535311f21b5bc0a4614a435",
+  "root_visual_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "render_dpi": 120,
+  "rendered_pages": {
+    "1": "c591202454d09e2edb0ed64b328648dffadb1e3279f31a72be53e605da150368",
+    "2": "447c1f93fdbf7fe821da089d4dac3665641d975448e50d6cabd0f302f2a98eb8",
+    "3": "3a1577ec5c9186cde72870a163e84a345a9433e4e7fd901bdc53a4ea4f80e436",
+    "4": "6d303068255d863ad2d78ef2ec986b6c29b4eed2f96d27ddbaab2c37a01395a1",
+    "5": "002d1704982b0f47e96474b046dcf96ac128ffeacf6968c1eacb5c2c394f87e7"
+  },
+  "document_accepted": true,
+  "overall_task_accepted": false,
+  "report_role": "phase_only",
+  "methods": [
+    "strong-gg",
+    "full-v8"
+  ],
+  "all_four_current_methods_present": false,
+  "original_performance_gate": false,
+  "scientific_checks": [
+    "Numeric tables and figures agree with verified local data.",
+    "Full8 regression, false performance gate and all four worse latency quantiles are explicit.",
+    "Actual software snapshot is labelled Full7 with image/runtime matches; no fabricated per-method sampling.",
+    "No duplicate-policy events counted as independent requests; SSE/causality/SSD units distinguished.",
+    "Current next instruction linked to Round17; no final DONE claimed."
+  ]
+}

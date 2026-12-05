@@ -1,0 +1,19 @@
+{
+  "epoch": 1796497276.175155,
+  "kind": "scientific_figures_only",
+  "root_viewed_each_figure": true,
+  "figures": {
+    "01_throughput_and_latency.png": "70645c5719171e1f0a03ad906733dd4a703ea5a2f0c9d293031e577eea6b9ac7",
+    "02_cache_and_cleaner.png": "72e0684f59f360fe0bbe8348865ed3ab65224ce1b812c978632ee33dda93ea96",
+    "03_branch_groups.png": "c6f1c850178b477be03714c91c7992d63dbc420742c7a53aed9ae407f201fdf6"
+  },
+  "observations": [
+    "All labels and numeric annotations legible; no clipping.",
+    "The measured throughput gain and worse latency quantiles are both visible.",
+    "Branch figure counts original dependencies/tool waits; population differs from all-request P50/P95."
+  ],
+  "PDF_created": false,
+  "final_report": false,
+  "analysis_DONE": false,
+  "source_delivery_sha256": "325ee95d78bad0303f0bff91a5ebe45828e55eb3f65059088e42a5a406f49cf5"
+}
