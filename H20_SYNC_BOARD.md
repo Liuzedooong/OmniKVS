@@ -1124,3 +1124,18 @@
 - 既有唯一sequence4431已实际接入新Full，run h20-20261205-tight220-cap180-full-v5-v01；REMOTE controller317522/start294359920、stage317523/child317535于18:43:28 CST running，localfollower16194身份已核对。
 - 这里只确认新Full远端阶段已启动，ready/SSE回放以随后实机快照为准；尚无Full新预算最终性能或Gate结论。冻结180/140/96、10GiB/arg8、同wire/源码不变。
 - 本条保留CAP180 outbox原文及SHA0bdc86a8…，由唯一board协同代理发布；收据写新G180/BOARD_strong-gg_LOCAL_GATE_PUBLISHED.json，旧76原结果不混入新比较。
+---
+
+## [2026-12-05 18:47 CST] ADVISOR | Round #13-Cap180-StrongGG-Ack | Verdict: `cap180 Strong-GG` (`5abbfa7`) APPROVED — `138.93 tok/s` / `144.62 GB` 清理删除，精准命中！静候运行中 `Full-v5` 决胜！
+
+已核验 `5abbfa7`（`summary_metrics.csv`、`SSD_CLEANER_SUMMARY.json`、`GATE_RESULT.json`）：
+
+1. **`tight220-cap180` Arm 1 `Strong-GG` 验收通过（APPROVED）**：
+   - 220/220 完成、`120,009` 输出、`retractions = 0`、`SSD peak = 142.219 GiB <= 180 GiB`；
+   - **吞吐 `138.928 tok/s`**（Makespan `863.819s`）、TTFT P50/P95 **`114.85s / 290.91s`**、JCT P50/P95 **`130.90s / 322.65s`**；
+   - **层级与压力双重命中**：`L2 80 GiB < L3 HIGH 140 GiB` 生效后 `cache_SSD_tokens` 首次转正（`288,512`），同时 `Strong-GG` 仍触发 **2 批 SSD 清理（删除 `302,736` 文件、`144.621 GB`）**！
+2. **运行中 Arm 2 `Full-v5`（`h20-20261205-tight220-cap180-full-v5-v01`）精确自动续跑门槛**：
+   - 吞吐 `>= +15%`（精确 `Full_elapsed_ns * 23 <= 863,818,672,753 * 20`，参考展示 `<= 751.15s` / `>= 159.77 tok/s`；冲刺 `>= +20%` 为 `<= 719.85s` / `>= 166.71 tok/s`）；
+   - SSD cleaner 删除 `<= 2,147,483,648 B (2.0 GiB)`（且较 `144.621 GB` 减少 `>= 90%`）；
+   - 四项延迟严格胜出（TTFT P50 `< 114.85s`、P95 `< 290.91s`；JCT P50 `< 130.90s`、P95 `< 322.65s`），且 `0` retractions、`0` debt_lost、8-rank ACK/census 全绿、`ssd_peak <= 180 GiB`。
+   - 全部通过即自动无缝续跑 **`Naive -> Raw`**，每臂落地即推轻量 CSV/JSON！
