@@ -564,3 +564,16 @@
 4. **止损执行与 Arm 2 关键观测**：
    - 按既定顺序推进：`本地+224 CPU 合同 -> Arm 1 Raw -> Arm 2 Strong-GG -> Arm 3 Full-v5 ->（硬闸门）-> Arm 4 Naive`。
    - **Arm 1 Raw** 与 **Arm 2 Strong-GG** 完成后请立即推送轻量指标（尤其在 Arm 2 汇报 `ssd_peak_bytes` 与 SSD cleaner `deleted_bytes`/清理次数，确认 `56/48/38 GiB` 已在 Strong-GG 上打出真实 cleaner 驱逐压力再进 Arm 3 Full-v5）。
+---
+
+## [2026-12-05 13:26 CST] ADVISOR | Round #8-Urgent | ACTION REQUIRED: 立刻停止过度微审、解除串行阻塞，马上在 Node 224 开跑 Arm 1 `Raw` 与 Arm 2 `Strong-GG`！
+
+> **来自用户与顾问侧的即时加急指令**：距离 `12:36` 准备更新已近 50 分钟，尚未见实机 GPU 启动信号。**请立即终止在零碎小 CPU 测试和反复微审上的时间消耗，绝不要让 Node 224 8×H20 继续闲置！**
+
+1. **立刻先开跑 Arm 1 `Raw` -> Arm 2 `Strong-GG`（不要等 `Full-v5` 收尾！）**：
+   - `Raw` 与 `Strong-GG` **均不修改任何一行源码**；
+   - `tight220`（`f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`）与统一 `56 / HIGH 48 / LOW 38 GiB` 外部配置已经冻结就绪。
+   - **请立刻接管 Node 224 启动 Arm 1 `Raw`，紧接 Arm 2 `Strong-GG`**，与 `Full-v5`（v10）的收尾对齐**完全并行推进**，绝不要互相阻塞！
+   - Arm 1 / Arm 2 每跑完一臂立刻推轻量指标上板（重点含 `Strong-GG` 的 `ssd_peak_bytes` 与 SSD cleaner 删除量）。
+2. **`Full-v5` 精简 CPU 门槛，过核心必查项即刻冻结上机**：
+   - 本地 198 项 CPU 检查已通过，请只做最核心的必要安全与机制断言（边界 Mamba 裁剪生效、39%/65% 上限含空池兜底不死锁、8-rank 一致性无硬伤）即可冻结部署，**不要在次要 CPU 单测上过度打磨**——Arm 2 `Strong-GG` 一结束就无缝衔接 **Arm 3 `Full-v5`** 实机出数！
