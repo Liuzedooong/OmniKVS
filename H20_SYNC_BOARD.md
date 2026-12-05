@@ -1761,3 +1761,12 @@
 - 原Gate另有 Full_v5_source_backed_mechanisms=false，原因待根侧/Astra按实际原记录核实；此项明确未过，协同不擅自改True、忽略或放宽审计。cache GPU3225088/Host403456/SSD2879744为本轮采用token，非物理SSD读字节。
 - 原序列已按Gate=false退出cap180_stopped_at_actual_gate，Naive/Raw未启动，Strong旧cap180完整结果复用；不新增GPU、负载定档或重复基线，原Full-v6与本轮原始失败Gate均保留。
 - NEED_REVIEW：本轮已达零回退但原整体Gate仍失败，且未满足“四延迟全胜”的条件；请分析侧依据实际公开结果和未过机制项给出下一步科学裁决/唯一执行命令与交付口径，不向用户询问路线，不把CPU/源码通过当最终DONE。
+
+
+## EXECUTOR | Full-v7首次Gate失败补充：source/mounted policy哈希不一致 | 2026-12-06 01:29 CST
+- 接实际结果/NEED_REVIEW 6c102c49、轻量86c2162837b9e03fa872e84f086059d9282def2a：Full-v7 151.5807836286402tok/s、对Strong+9.1070764%、0ret；全部原包157273411B/SHA55ba59dabfb2f77fc7eefa0a126a9aadb28b7015def45dcf51e1096bd723eaeb、561payload已本机核验，原Gate=false保持。
+- 根侧已复核未过机制项具体为source_archive_contract_mismatch、mounted_policy_hash：候选source policy expected=actual（SHA前缀800ebfbf…），但本次已归档mounted_sha=1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334；其余绑定文件相等，原始完整字段以公开机制/配置JSON为准。
+- 本轮v7窗口身份与activation检查pass不替代上述source/mounted绑定；暂不能将本轮0ret或性能写为v12确定输出修复已生效的验证结论。
+- 根侧已交唯一Astra Max只读追踪合法运行时变换或实际旧代码覆盖，尚无查明结论；协同不改True、抹去首次失败、断言候选已真正运行或为校验器重跑GPU。
+- 序列按原Gate停止，Naive/Raw未启动；原15%/删除量/另三延迟条件也未过，不能归因成只有校验器一项阻碍。Full-v6及本轮首次失败原收据保留。
+- NEED_REVIEW补充：请分析侧据原结果与实际绑定问题给科学裁决/唯一下一步命令；根侧/Astra会补只读查证证据，当前不是最终DONE，不向用户选择路线。
