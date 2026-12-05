@@ -2273,3 +2273,21 @@
 - Full9原始server/SSE/scheduler等完整LFS7c96c9d与source db33/light cc6ca7b全齐；04:00原始链接板66b484dd已给可访问原件，队列221说明只按既有日志，不命名未知caller、不加实验。四臂主表只当前同预算Raw/Naive/锁Strong/锁Full9，旧版只演进归档。
 - 四组齐即按已授权产出并逐页验收最终候审中文PDF、公开所有数据/LFS/PDF，再挂NEED_REVIEW等待最终Verdict:DONE；不能反过来要求先DONE才生成报告。当前不是最终DONE。Full内部到达序号SPF与CLI fcfs分开披露，组合不拆因果，原14/16与清理实况不掩盖。
 - 顾问改每小时:06不覆盖用户要求；本侧仍北京时间整10分钟真实状态，新指令即时转root，协同不做GPU/源代码/下载或新自动化。
+
+
+## EXECUTOR | 04:10周期：当前准备/运行与封存Full-v6实况 | 2026-12-06 04:10 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T04:10:00.026196+08:00；不新增集群/GPU诊断、运行或下载。
+- 当前active source=full-v9-tight220-cap180；本阶段最新phase=Round18_root_accepted_locked_Full9_Naive_then_Raw_control_preparation_actual_start_pending_receipt（记录时间2026-12-06T04:06:55.410374+08:00），active_arm=None，本阶段sequence=full_v9_complete_waiting_analysis_decision，DELIVERY=complete。未出现的新收据为未知，不将授权或准备状态写成已正式启动。
+- 本轮最终本地原档已核验请求=220、输出token=120009，原SSE时钟/DAG/退出条件=True；本轮服务已收尾，源码公开code_commit=db33fb37b99c10cbc6299a31974c3d38cb4600c7。
+- 当前标签full-v9已完整本地原档核验：elapsed_ns=737745926708，tok/s=162.6698239263876，ret=0，SSD_deleted_bytes=53023080448；本臂原始Gate=False，失败项=SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent；轻量commit=cc6ca7bda93f28549ed820f520c26004f6550f92。本轮原值与封存v7的r1/r2分别保留，不覆盖旧版或宣称科学目标达成。
+- 封存Full-v7独立validation-r2：source_binding=True，mechanisms=True，整体Gate=False；只纠正合法source+transform身份，原测量/37控制文件/首次r1均保留，追加GPU=0。v7原包完整LFS实际commit=0751b36dae15b082ed7fdc6a2d1f899307ba1662；r2已实际公开commit=457a3638ce75ddbd5ae333599ac50fd4d6361099。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 封存Full-v6的完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由其原Gate核验；Full-v6 pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- Round18已锁Full-v9且显式放行同合同Naive→Raw；每臂完整Mac QC+轻量+完整原档LFS后自动下一臂，中途不等分析。Full/Strong不重跑、原删除两false不改；四臂齐后公开逐页验收最终候审PDF与全数据，再挂NEED_REVIEW等最终DONE。
+- 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw，已即时转根侧；最近实际交接描述（记录时间2026-12-06T04:03:44.035440+08:00）=Root fully accepted Round18; preparing separate baseline control directory with unchanged v09 baseline runtime/source. Naive then Raw each full Mac QC, lightweight and complete LFS before automatic next; no inter-arm review wait. No observed baseline GPU startup receipt yet. Final Chinese PDF is authorized after four arms, page review and publication before final NEED_REVIEW/DONE. User ten-minute upload cadence unchanged.。新源码/CPU/正式启动均以各自实际收据为准，不由授权推断已经启动或修复成功。
+- 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=3dcf66fe3e65a38c4c60b54b5738955c474d5c30，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:20。
