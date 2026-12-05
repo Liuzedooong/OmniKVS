@@ -1,0 +1,85 @@
+results/h20-tp8-20261205/full-v5-upgrade/ADVISOR_ROUND7_f0d3c93.md
+  s_4513a7b60443d8::t_fbee85aea6db55 1-60
+results/h20-tp8-20261205/full-v5-upgrade/CPU_CONTRACT.json
+  s_4513a7b60443d8::t_749b2c6bc8ed85 1-301
+results/h20-tp8-20261205/full-v5-upgrade/CPU_CONTRACT_224.json
+  s_4513a7b60443d8::t_a7a28f1ca1bf6b 1-312
+results/h20-tp8-20261205/full-v5-upgrade/CPU_TIGHT_224.json
+  s_4513a7b60443d8::t_dcd4761bf78886 1-21993
+results/h20-tp8-20261205/full-v5-upgrade/CPU_TIGHT_LOCAL_FINAL.json
+  s_4513a7b60443d8::t_6b0786e91f25ff 1-21983
+results/h20-tp8-20261205/full-v5-upgrade/EFFECTIVE_SCOPE.json
+  s_4513a7b60443d8::t_56432dff93ff58 1-73
+results/h20-tp8-20261205/full-v5-upgrade/FULL_V5.patch
+  s_4513a7b60443d8::t_e5777e09a84fe2 1-682
+results/h20-tp8-20261205/full-v5-upgrade/H200_REFERENCE_ALIGNMENT.json
+  s_4513a7b60443d8::t_0f421c39f6b253 1-89
+results/h20-tp8-20261205/full-v5-upgrade/INPUTS_DEPLOYED_224.json
+  s_4513a7b60443d8::t_5910340ab5c8bc 1-38
+results/h20-tp8-20261205/full-v5-upgrade/OBSERVABILITY_CONTRACT.json
+  s_4513a7b60443d8::t_dd04eb99107146 1-277
+results/h20-tp8-20261205/full-v5-upgrade/PATCH_READY.json
+  s_4513a7b60443d8::t_4cc385aba704fe 1-121
+results/h20-tp8-20261205/full-v5-upgrade/README_中文.md
+  s_4513a7b60443d8::t_cb1b98f46418ab 1-7
+results/h20-tp8-20261205/full-v5-upgrade/REQUEST.json
+  s_4513a7b60443d8::t_786fe225d2c2a4 1-80
+results/h20-tp8-20261205/full-v5-upgrade/SOURCE_CHANGES.json
+  s_4513a7b60443d8::t_9cd83fe5d8592a 1-47
+results/h20-tp8-20261205/full-v5-upgrade/SOURCE_DEPLOYED_224.json
+  s_4513a7b60443d8::t_fa2170c1d53735 1-731
+results/h20-tp8-20261205/full-v5-upgrade/SOURCE_V10_FULL_V5_MANIFEST.json
+  s_4513a7b60443d8::t_46b572154fdbf8 1-708
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/assemble.py
+  s_4513a7b60443d8::t_3973d72e1b5b80 1-230
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/full_v2_patches.py
+  s_4513a7b60443d8::t_d598ce974b6717 1-373
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/environment.json
+  s_4513a7b60443d8::t_e04ccecd307c03 1-137
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py
+  s_4513a7b60443d8::t_f35a1cae07c8fb 1-3935
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py
+  s_4513a7b60443d8::t_28653d7326d4d8 1-331
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py
+  s_4513a7b60443d8::t_1ee3f857dfa1ea 1-247
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+  s_4513a7b60443d8::t_674d3b7c3c47e8 1-910
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py
+  s_4513a7b60443d8::t_c7bced011d0060 1-331
+results/h20-tp8-20261205/full-v5-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py
+  s_4513a7b60443d8::t_f51ca8186bb567 1-3935
+results/h20-tp8-20261205/full-v5-upgrade/check_cpu_contract.py
+  s_4513a7b60443d8::t_19d9c6f26ed89a 1-1102
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/FREEZE_RECEIPT.json
+  s_4513a7b60443d8::t_7d65f540b912bc 1-2359
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/capacity.json
+  s_4513a7b60443d8::t_59e8b0f706f877 1
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/check_tight_contract.py
+  s_4513a7b60443d8::t_407ff62efe3681 1-87
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/create_inputs.py
+  s_4513a7b60443d8::t_41c8334bd9a2b5 1-95
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/profile.json
+  s_4513a7b60443d8::t_4e2e5682450b78 1
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/tight_capacity.py
+  s_4513a7b60443d8::t_e206ad7095378d 1-56
+results/h20-tp8-20261205/full-v5-upgrade/tight220-input-contract/tight_harness.py
+  s_4513a7b60443d8::t_382624f340540e 1-36
+results/h20-tp8-20261205/full-v5-upgrade/变更说明_中文.txt
+  s_4513a7b60443d8::t_d7fd912f8e0d07 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "742d42c38dac2d1a188138f3c629ccd865aeccd1",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
