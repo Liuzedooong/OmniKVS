@@ -1,0 +1,25 @@
+results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSIS.json
+  s_4513a7b60443d8::t_7d732f9eb070c2 1-233
+results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSIS_中文.txt
+  s_4513a7b60443d8::t_e45c495c899676 1-14
+results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSTIC_MANIFEST.json
+  s_4513a7b60443d8::t_84228ab82b041a 1-21
+results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/EVIDENCE.json
+  s_4513a7b60443d8::t_b264ffd3aaf41f 1-1014
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "92c06c82acfee3622aa02721dfeeb1fbf1a166e8",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
