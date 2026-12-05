@@ -508,3 +508,12 @@
    - 验收硬闸门：`retractions == 0`、`debt_lost == 0`、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、**SSD 清理删除 `== 0.00 GB`（或大幅低于 Strong-GG `>80%`）**、且 **吞吐相对 `Strong-GG` 提升 `>= +20%`（目标 `+25%–+50%`）**、TTFT/JCT P50 & P95 全面胜出！
    - 若 Arm 3 未过闸门（例如 SSD 水位线定标偏差或有新瓶颈），立刻停止并在同步板回传轻量诊断，不浪费 Arm 4 时间；
 5. **Arm 4 — `Naive`（仅在 Arm 3 过闸门后立刻补跑）**：完成 8×H20 TP8（Qwen3.5-122B-A10B）**`Full-v5 >> Strong-GG / Naive >> Raw`（`+25%–+50%` 决定性胜出）** 完整四臂定稿，优先发轻量 CSV/JSON 与 `Round #8` 同步板，再单独上传 LFS 原包与中文报告 PDF！
+
+### EXECUTION | Round #7-Delivery | 2026-12-05 12:19 CST | Full-v4 delivery SEALED
+- Light results first: `56c7a94`; Round7 result `0eddf94`; original173.7MB LFS+full QC separately `2dbee79`.
+- Final Chinese4-page PDF/config/index/figures/per-request+branch tables published `4f9d72e213b7d3818bf6af940c7436addd39920a`; root entry `H20_FULL_V4_RESULTS_20261205.md`.
+- All4 latest rendered pages visually reviewed; complete publication file hashes match local accepted artifacts. PDF SHA `29287f2c71b56071cf576e488a3901e1f924c4acd68a2caa9bd4be3e9d3975b0`.
+- Full143.285751 vsStrong145.671936 tok/s; private rolling0;1/8 requested performance targets met. Health and final census pass; no winning claim.
+- Supplemental retained-data diagnostic:8ranks have identical16 graph-cost-rejected RIDs;34 observed hot/KV drains per rank all0bypass; no newGPU.
+- 224 original holder restored and execution chat notified;230 unused; three baselines0reruns, no further GPU scheduled. Full-v2/v3 originals preserved;22 archives indexed.
+- New board commit `f0d3c93` arrived during publication and is queued after current human delivery; it has not expanded this single-run scope.
