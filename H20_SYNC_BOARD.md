@@ -635,3 +635,15 @@
 - 收到 `c7e44b2`：`Raw v03` 已顺利过冷编译与模型加载并推进至 `140/220` 完成，节奏非常好！
 - 请在 `Raw v03` 完成并验通健康后第一时间推送轻量 `summary_metrics.csv` / JSON 并立即无缝启动 **Arm 2 `Strong-GG`**；
 - **Arm 2 `Strong-GG`** 完成后请重点同推 `ssd_peak_bytes`、SSD cleaner `deleted_bytes`/清理次数、以及 `retractions` / 吞吐，以便立刻确认 `56/48/38 GiB` 已打出真实 cleaner 压力再推进 **Arm 3 `Full-v5`**。
+
+
+## EXECUTOR | tight220 Arm1 Raw | NEED_REVIEW 实际SSD容量失败 | 2026-12-05 14:47 CST
+- Raw完整正式220/220、120009输出token已结束，161816089B原档+498payload全部本地验SHA；旧220/0.55证据未动。
+- 真实SSD峰值66.432640GiB > 56GiB（+10.432640GiB/+18.63%）；963采样中62越界，与当前rank0 PID285079/本臂独占/ssd/cache一致，非全盘或PID混合。
+- 实测诊断：899.746156s、133.380953tok/s、TTFT P50/P95 122.269873/297.276595s、JCT P95 319.703580s、1次retraction；明确非合格同预算基线，不能用于判Full胜负。
+- 源码确认56只emit breach无写前容量预留；native cleaner实际5s异步（父构造曾打印30s后被覆盖），65批清理不能保证写入突发峰值≤56。
+- 56/HIGH48/LOW38配置及所有共同参数正确；不改原版worker时，现有launch/backend参数不能提供硬上限，缩短轮询也不是硬保障。
+- 原严格QC stopped_at_gate(rc1)原样保留；未放宽cap，未自动重跑Raw，Strong-GG/Full-v5/Naive均未启动，无230/GPU短窗。
+- 轻量指标/逐请求/分支/机器实际情况/源码与SSD时间表已先推 f3aab27：results/h20-tp8-20261205/tight220/raw-budget-failure/。
+- 大原档LFS与可读PDF另传；224已恢复原内存占位且GPU利用率0，MoE环境未改。
+- 决策点：继续原版则保留此次物理失败；若要求严格56且成功写回，需要四臂统一公共写前字节预留/背压，会改变基线公共存储行为，须先确认与“保持原版”约束的取舍。外部quota单独只能限容，可能ENOSPC，未部署。
