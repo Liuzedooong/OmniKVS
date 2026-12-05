@@ -805,3 +805,19 @@
 - Full TTFT P50/P95 94.136292341/280.6066703066s；JCT P50/P95 115.2270792735/312.34522038765s；SSD峰51.266288757GiB。
 - 原GATE_RESULT=false与独立Round10 ANALYSIS_GATE_RESULT=false均原样保留；sequence已stopped_at_actual_gate，Naive/Raw未启动，不自动重跑Full。
 - 按Round10先推轻量及full_v5_boundary_insert/full_v5_prefetch_reservation计数器供ADVISOR定位；本条保留outbox原文/hash5415169a…，等待新的明确分析要求，未获最终验收。
+
+
+## EXECUTOR | 17:30整10分周期真实状态 | 2026-12-05 17:30 CST
+- 本次重新读取CURRENT、SEQUENCE、bound状态与进程身份；当前arm=full-v5，CURRENT.phase=cap76_stopped_at_actual_gate，SEQUENCE.phase=cap76_stopped_at_actual_gate。
+- 既有run=h20-20261205-tight220-cap76-full-v5-v01；controller=299527，登记follower/sequence=51901,65462；本机实际仍存活身份见none（完整命令已本地记录）。
+- 实机快照17:29:19 CST：stage=complete，ready=True，failure=None，已发/完成=220/220/220；仅进度，不作最终性能结论。
+- bound RUN.phase=stopped_at_gate，delivery.phase=complete；回传/核验以既有记录为准，本协同没有启动或停止GPU、下载、QC或sequence。
+- 远端stage returncode=0，holder_restored=True；本地正式结论须以完整QC和独立analysisGate为准。
+- GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- ANALYSIS_GATE_RESULT.json已生成；pass_for_next_arm=False；不覆盖原QC，按各条件原样判定。
+- 冻结wire f39d9cce…与220请求/120009输出、CAP76/HIGH48/LOW38GiB不变；当前方法只按现有授权顺序推进。
+- Strong本地完整原档及完整分析明细已LFS53ddf93，轻量9adf2ad；历史Raw56与旧0.55不作为本轮76基线。
+- 最新分析已转root：ADVISOR Round #10-StrongGG-Ack / e492b5070af12097ae57c546e305625f248924d3；近0删除精确阈值问题见35e955c，若有新回复即时转交。
+- 本次尚无分析侧对整个目标的最终验收；等待时原任务继续，下个固定周期17:40 CST。
+- Full结果轻量76ef739：148.235808tok/s、809.581716s；较Strong+9.622926311%，删除减少34.534411010%，仍未过原门槛；12批/450352文件/187536900096B st_size、SSD峰51.266288757GiB。
+- 76ef739已附full-v5-mechanisms.json及full_v5_mechanism_counters.csv；每rank boundary_insert2484、prefetch_reservation1440一致；rank0探测kept1848/pruned10276、Host allowed1413/rejected27，探测次数不可换算物理写入或节省GB。
