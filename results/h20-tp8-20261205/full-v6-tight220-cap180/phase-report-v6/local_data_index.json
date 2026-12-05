@@ -1,0 +1,2597 @@
+{
+  "measured": [
+    {
+      "arm": "strong-gg",
+      "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+      "archive_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/h20-20261205-tight220-cap180-strong-gg-v01--tight220-cap180-strong-gg-v01-receipts-v01.tar.gz",
+      "archive_bytes": 247942273,
+      "archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "whole_archive_verified": true,
+      "payload_verified": true,
+      "payload_files": 535,
+      "receipt_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-tight220-cap180-strong-gg-v01--tight220-cap180-strong-gg-v01",
+      "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "local_QC": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg/analysis/MECHANISM_VALIDATION.json",
+      "local_QC_sha256": "b01ecd697ba98cdcf8bfcfe85bfdab9d588094fd56c261e7bba2d7f25db3186c",
+      "lightweight_publication": {
+        "commit": "5abbfa72deec29f7ded7ca5ab49f3ef69093e772",
+        "epoch": 1796467399.775278,
+        "arm": "strong-gg",
+        "archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+        "gate": {
+          "experiment": "tight220-cap180",
+          "uniform_capacity": {
+            "cap": 180,
+            "high": 140,
+            "low": 96
+          },
+          "arm": "strong-gg",
+          "next_arm": "full-v5",
+          "pass_for_next_arm": true,
+          "conditions": {
+            "complete_local_archive_verified": true,
+            "original_SSE_clocks_DAG_and_exit_verified": true,
+            "physical_SSD_budget_healthy": true,
+            "zero_retractions": true,
+            "actual_cleaner_deleted_positive": true,
+            "physical_SSD_peak_at_most180GiB": true
+          },
+          "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+          "elapsed_ns": 863818672753,
+          "SSD_deleted_bytes": 144620650496,
+          "stage_completed_even_if_performance_gate_failed": true,
+          "no_automatic_GPU_retry": true,
+          "epoch": 1796467373.349525
+        },
+        "analysis_gate_sha256": null,
+        "lightweight_manifest_sha256": "a2db557efbc7db79347cafa4bb1eebc52123c16519b5c6aca9b34038ce0b0bc4",
+        "published_mechanism_sha256": "6e2113911f93610cebb1f3e8776e4cc8d97831401084d12890ebebc53e217dc1",
+        "local_complete_mechanism_sha256": "b01ecd697ba98cdcf8bfcfe85bfdab9d588094fd56c261e7bba2d7f25db3186c",
+        "original_archive_publication_status": "pending_LFS_upload",
+        "cleaner_summary": {
+          "ssd_peak_GiB": 142.21918869018555,
+          "ssd_cleaner_delete_batches": 2,
+          "ssd_cleaner_deleted_file_records": 302736,
+          "ssd_cleaner_deleted_logical_bytes": 144620650496,
+          "cleaner_owner_pid": 311949,
+          "deleted_bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical writes",
+          "peak_bytes_basis": "owned-cache du allocated blocks; not logical file sizes",
+          "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-tight220-cap180-strong-gg-v01--tight220-cap180-strong-gg-v01/runs/h20-20261205-tight220-cap180-strong-gg-v01/strong-gg-replay/rev18-ssd.jsonl"
+        }
+      },
+      "complete_archive_publication": {
+        "commit": "d6e33a1bc99f06a2ecb82fd32ea6d302949b0633",
+        "epoch": 1796467764.236922,
+        "arm": "strong-gg",
+        "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+        "archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+        "archive_bytes": 247942273,
+        "lightweight_commit": "5abbfa72deec29f7ded7ca5ab49f3ef69093e772",
+        "complete_original_receipts": true
+      }
+    },
+    {
+      "arm": "full-v6",
+      "run": "h20-20261205-full-v6-tight220-cap180-full-v6-v01",
+      "archive_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/downloads/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01-receipts-v01.tar.gz",
+      "archive_bytes": 157687879,
+      "archive_sha256": "72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a",
+      "whole_archive_verified": true,
+      "payload_verified": true,
+      "payload_files": 560,
+      "receipt_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01",
+      "source_archive_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+      "local_QC": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v6-tight220-cap180/arms/full-v6/analysis/MECHANISM_VALIDATION.json",
+      "local_QC_sha256": "cdf0f8a888eba12269afdd4607a83680dc41efa70d6ea8ddc943aa1512796740",
+      "lightweight_publication": {
+        "commit": "99b7a6560c0e317891a4e70b41cee1cc79d30f66",
+        "epoch": 1796487128.4867442,
+        "arm": "full-v6",
+        "archive_sha256": "72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a",
+        "gate": {
+          "experiment": "full-v6-tight220-cap180",
+          "uniform_capacity": {
+            "cap": 180,
+            "high": 140,
+            "low": 96
+          },
+          "arm": "full-v6",
+          "next_arm": "naive",
+          "pass_for_next_arm": false,
+          "conditions": {
+            "complete_local_archive_verified": true,
+            "original_SSE_clocks_DAG_and_exit_verified": true,
+            "physical_SSD_budget_healthy": true,
+            "zero_retractions": false,
+            "Full_original_ACK_and_complete_census": true,
+            "Full_v5_source_backed_mechanisms": true,
+            "named_and_terminal_debt_zero": true,
+            "final_tick_coverage_complete": true,
+            "physical_SSD_peak_at_most180GiB": true,
+            "throughput_at_least15percent": false,
+            "SSD_deleted_at_most2GiB": false,
+            "SSD_deletion_reduction_at_least90percent": false,
+            "ttft_p50_s_strictly_better": false,
+            "ttft_p95_s_strictly_better": false,
+            "jct_p50_s_strictly_better": false,
+            "jct_p95_s_strictly_better": true
+          },
+          "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+          "elapsed_ns": 794065820759,
+          "SSD_deleted_bytes": 52429586432,
+          "stage_completed_even_if_performance_gate_failed": true,
+          "no_automatic_GPU_retry": true,
+          "epoch": 1796487094.218603
+        },
+        "analysis_gate_sha256": null,
+        "lightweight_manifest_sha256": "f470d6e974b22e095564094a0813a844487a5f63230343609cca7fa2aad3c55e",
+        "published_mechanism_sha256": "359b33ad60f78544d64197273b527246fc38f67eebc2ad13da10ddf042c6746e",
+        "local_complete_mechanism_sha256": "cdf0f8a888eba12269afdd4607a83680dc41efa70d6ea8ddc943aa1512796740",
+        "original_archive_publication_status": "pending_LFS_upload",
+        "cleaner_summary": {
+          "ssd_peak_GiB": 140.08514785766602,
+          "ssd_cleaner_delete_batches": 1,
+          "ssd_cleaner_deleted_file_records": 125184,
+          "ssd_cleaner_deleted_logical_bytes": 52429586432,
+          "cleaner_owner_pid": 323942,
+          "deleted_bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical writes",
+          "peak_bytes_basis": "owned-cache du allocated blocks; not logical file sizes",
+          "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01/runs/h20-20261205-full-v6-tight220-cap180-full-v6-v01/full-v6-replay/rev18-ssd.jsonl"
+        }
+      },
+      "complete_archive_publication": {
+        "commit": "5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5",
+        "epoch": 1796487673.6405828,
+        "arm": "full-v6",
+        "run": "h20-20261205-full-v6-tight220-cap180-full-v6-v01",
+        "archive_sha256": "72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a",
+        "archive_bytes": 157687879,
+        "lightweight_commit": "99b7a6560c0e317891a4e70b41cee1cc79d30f66",
+        "complete_original_receipts": true
+      }
+    }
+  ],
+  "input_freeze": {
+    "all_payloads_and_edge_triggers_unchanged": true,
+    "arrival_scale_absolute": 0.15,
+    "authorization": {
+      "Host_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_PROFILE_DECISION.json",
+      "Host_decision_sha256": "9628042fffbc014e70870ffe9453af8b33702b2e957d6f1d3cad0beff7b9699e",
+      "Host_source_commit": "9f14f7712c51965c6a8d94b9cafa9f16400e0c38",
+      "host_cap_mib_per_rank": 10240,
+      "host_pool_arg_gb_per_rank": 8,
+      "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json",
+      "route_sha256": "4212981a941e78cacb2208e429442dab5a1316051bfc8ffabd1c617df06889bb",
+      "route_source_commit": "6f6d30f205d5620f3aecdf5e328b5606d6d70d25",
+      "sequence": [
+        "strong-gg",
+        "full-v5",
+        "naive",
+        "raw"
+      ],
+      "uniform_capacity": {
+        "cap": 180,
+        "high": 140,
+        "low": 96
+      },
+      "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd"
+    },
+    "capacity_sha256": "25204d97c00b31d4fe0f4b39ad12b6a036384fab19eff5a65108521a03caeb7d",
+    "conditional_no_queue_model": {
+      "TTFT_s": 0.2,
+      "decode_seconds_per_token": 0.01,
+      "makespan_s": 320.34699999999975
+    },
+    "dependency_delay_cap_s": 15,
+    "dependency_delay_multiplier": 0.15,
+    "dependency_edges": 157,
+    "dependency_trigger_counts": {
+      "end": 155,
+      "start": 2
+    },
+    "epoch": 1796458694.480978,
+    "last_planned_arrival_s": 172.81155,
+    "limits": [
+      "The10ms/token estimate is a conditional model, not a physical hardware lower bound.",
+      "Two original start-trigger edges are preserved; they are not silently converted to end dependencies.",
+      "Original deterministic performance token workload retained; no new language-quality claim.",
+      "Old220/0.55 input and all old measured results remain unchanged."
+    ],
+    "local_wire_reference": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-cap180-20261205/tight220-scale015-delay015-cap15.json",
+    "old_arrival_scale": 0.55,
+    "old_wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "old_workload": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v04/capacity220-scale055-candidate.json",
+    "prior_freeze_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-cap76-20261205/FREEZE_RECEIPT.json",
+    "prior_freeze_sha256": "ed84c52e164cbe1f4917b47a592c3c2d57a401a7c08cac6d644132e538320f5a",
+    "profile": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-cap180-20261205/profile.json",
+    "profile_sha256": "829416260f8bd99cf397f04e781cd6483be55bb66d3fff12d7f39fc377a08497",
+    "request_identities": [
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-0-r8",
+        "input_i32le_sha256": "0e3370fc22afd83a039b35b0a65fc24fdfeca5024e0d7c7942972a3f9086e0bf",
+        "input_tokens": 108224,
+        "max_new_tokens": 189
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r8"
+          }
+        ],
+        "id": "session-0-r9-0",
+        "input_i32le_sha256": "6ba145e4079f4ee7fbaff93aa6adbde0a82e6f5ee36f797802e2019042f8ddc6",
+        "input_tokens": 32000,
+        "max_new_tokens": 781
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r8"
+          }
+        ],
+        "id": "session-0-r10-0",
+        "input_i32le_sha256": "40596d2dba71c7059049ac18278aae7df2429f0de32f463c4e4a7d75d2cad01f",
+        "input_tokens": 27648,
+        "max_new_tokens": 235
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-0"
+          }
+        ],
+        "id": "session-0-r10-1",
+        "input_i32le_sha256": "8c3e7de0185044088de4411ffcd59c25ff5d97eed323434b84888a5cfb4ea0a8",
+        "input_tokens": 31040,
+        "max_new_tokens": 614
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-1"
+          }
+        ],
+        "id": "session-0-r10-2",
+        "input_i32le_sha256": "b111f3d342ced23c654dae5a4bb0c23c41a40b2c61b88907a71498033b5b2fc6",
+        "input_tokens": 31872,
+        "max_new_tokens": 1006
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-2"
+          }
+        ],
+        "id": "session-0-r10-3",
+        "input_i32le_sha256": "659f8866f2077f64c7e65a733928ee04e1f76e7f1e21625e654618694e592026",
+        "input_tokens": 33088,
+        "max_new_tokens": 1222
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-3"
+          }
+        ],
+        "id": "session-0-r10-4",
+        "input_i32le_sha256": "1c7e4c5d517ad0a9359fb3ebba3d18a0238306ab60d34da0c535d5f1c51b441b",
+        "input_tokens": 34432,
+        "max_new_tokens": 1344
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-4"
+          }
+        ],
+        "id": "session-0-r10-5",
+        "input_i32le_sha256": "74e4b2778a6f42a778e2a2f6b36c8353bba3f2dccb542c734bdcc22af95e1d19",
+        "input_tokens": 36288,
+        "max_new_tokens": 1680
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r10-5"
+          }
+        ],
+        "id": "session-0-r10-6",
+        "input_i32le_sha256": "9251bc8f63146b5093dba7142fe6be6da162513bc1c9acc17f7ff3b91409509a",
+        "input_tokens": 38336,
+        "max_new_tokens": 2
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r8"
+          }
+        ],
+        "id": "session-0-r11-0",
+        "input_i32le_sha256": "28902204a3462ba42cea912761be050fd538f7a742180e7d5170262f0140aa7a",
+        "input_tokens": 32064,
+        "max_new_tokens": 211
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-0"
+          }
+        ],
+        "id": "session-0-r11-1",
+        "input_i32le_sha256": "17e0dbd32e35f096ac4384ff0b45857f5483972288ae440bdad28bdcac69efdd",
+        "input_tokens": 41600,
+        "max_new_tokens": 207
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-1"
+          }
+        ],
+        "id": "session-0-r11-2",
+        "input_i32le_sha256": "9e4fe442b3d44effc0f3e44cd88fcea89bbc09e49f0e19db9e10e2036e7dcdd5",
+        "input_tokens": 41920,
+        "max_new_tokens": 86
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-2"
+          }
+        ],
+        "id": "session-0-r11-3",
+        "input_i32le_sha256": "8d48a4fc90eb227302e94909d3b885c667079606bdfe7d20e074668a4661abf9",
+        "input_tokens": 42112,
+        "max_new_tokens": 198
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-3"
+          }
+        ],
+        "id": "session-0-r11-4",
+        "input_i32le_sha256": "a5327eaabe43afc41bb1099e187dd4cf252dc516f14f1b9697a42a4f4bb0257f",
+        "input_tokens": 45120,
+        "max_new_tokens": 105
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-4"
+          }
+        ],
+        "id": "session-0-r11-5",
+        "input_i32le_sha256": "ff0c49cf995821da5d9177ed99b5977d62a6b392cf963a33d4ecf4cc3e825b5e",
+        "input_tokens": 53888,
+        "max_new_tokens": 2731
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-5"
+          }
+        ],
+        "id": "session-0-r11-6",
+        "input_i32le_sha256": "e43fd080a47edeaa1d175c1d82c411ee89b054607b330678e2cc50cb2566cc64",
+        "input_tokens": 64448,
+        "max_new_tokens": 2682
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r11-6"
+          }
+        ],
+        "id": "session-0-r11-7",
+        "input_i32le_sha256": "7e7c4f7546d132f491de89462fbe5a27b8dcde3a65fba383aa2ed902fc7561d8",
+        "input_tokens": 67456,
+        "max_new_tokens": 2
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-0-r8"
+          },
+          {
+            "at": "end",
+            "id": "session-0-r9-0"
+          },
+          {
+            "at": "end",
+            "id": "session-0-r10-6"
+          },
+          {
+            "at": "end",
+            "id": "session-0-r11-7"
+          }
+        ],
+        "id": "session-0-r12",
+        "input_i32le_sha256": "f53503ebdc4d07412d62458cacde9848995ae8cb36fc31ed86fdeadb4488fd04",
+        "input_tokens": 113728,
+        "max_new_tokens": 186
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-1-r5",
+        "input_i32le_sha256": "054bc9cc9ab09cd5985209e888e40b5e81b9dcd800aaf9bc5a4086c504b0b089",
+        "input_tokens": 102144,
+        "max_new_tokens": 1052
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r5"
+          }
+        ],
+        "id": "session-1-r6",
+        "input_i32le_sha256": "7ea9d638e01263d7c397a95cb93ff05843d43c33d61e21d27825a9e16c30fd12",
+        "input_tokens": 113344,
+        "max_new_tokens": 2379
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "start",
+            "id": "session-1-r6"
+          }
+        ],
+        "id": "session-1-r7-0",
+        "input_i32le_sha256": "aa023fc020307b2fdb7d62565d5e07505630582d846efa0a191d94d8106876fa",
+        "input_tokens": 35840,
+        "max_new_tokens": 146
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-0"
+          }
+        ],
+        "id": "session-1-r7-1",
+        "input_i32le_sha256": "d7b19fede41dbcd6558d7da93291f4a6f176b7c946ee44f3b564d2c233b9408d",
+        "input_tokens": 37120,
+        "max_new_tokens": 189
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-1"
+          }
+        ],
+        "id": "session-1-r7-2",
+        "input_i32le_sha256": "ce51977941599a6cfe5f57c4eec14c8cf89acbb765468ef761b599ec5a5165b8",
+        "input_tokens": 37760,
+        "max_new_tokens": 257
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-2"
+          }
+        ],
+        "id": "session-1-r7-3",
+        "input_i32le_sha256": "2f78edb4d81b34e78be1de796dadca00fbaa3253b668a6aab3ae378ddfd31936",
+        "input_tokens": 38208,
+        "max_new_tokens": 251
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-3"
+          }
+        ],
+        "id": "session-1-r7-4",
+        "input_i32le_sha256": "297056844f5fc537dd780cfc56505b4e9e45647c994b6ab5df72845e0054c022",
+        "input_tokens": 38784,
+        "max_new_tokens": 234
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-4"
+          }
+        ],
+        "id": "session-1-r7-5",
+        "input_i32le_sha256": "9cdfdcae654a6aab0fcac87b18009da24113c817cc4e250f94fe4ba991024c21",
+        "input_tokens": 39168,
+        "max_new_tokens": 231
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-5"
+          }
+        ],
+        "id": "session-1-r7-6",
+        "input_i32le_sha256": "b7b4b70c3245de88dd5eb65eae64fba552f359bb4eccbae7f41ae21bba5f11fd",
+        "input_tokens": 47680,
+        "max_new_tokens": 332
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-6"
+          }
+        ],
+        "id": "session-1-r7-7",
+        "input_i32le_sha256": "ba115b3fd4d53780542f355d13345ce424d55375f57a38a3fd85796dbb7e7a48",
+        "input_tokens": 48064,
+        "max_new_tokens": 376
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-7"
+          }
+        ],
+        "id": "session-1-r7-8",
+        "input_i32le_sha256": "cbf8230e16e761141404d5ca49425b0bfb21a07af9b4f9674e6538f792432913",
+        "input_tokens": 57408,
+        "max_new_tokens": 474
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r7-8"
+          }
+        ],
+        "id": "session-1-r7-9",
+        "input_i32le_sha256": "4d765106fce4f6553191c3c68c58b3f6f00a84b600e86e46c403b239c7134fd9",
+        "input_tokens": 61184,
+        "max_new_tokens": 4993
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r6"
+          }
+        ],
+        "id": "session-1-r8-0",
+        "input_i32le_sha256": "367c5e25e586021e7215893e733831280d0d8d5b4512b333a42927aaf7274f3c",
+        "input_tokens": 35968,
+        "max_new_tokens": 176
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-0"
+          }
+        ],
+        "id": "session-1-r8-1",
+        "input_i32le_sha256": "2d6a1427200bb92a6f382b9224f2881b82b41589d2a1cc2959c99784f63ae4eb",
+        "input_tokens": 37504,
+        "max_new_tokens": 330
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-1"
+          }
+        ],
+        "id": "session-1-r8-2",
+        "input_i32le_sha256": "cfdc1698cee070cc0fdb362993a36b7b99320211be027605f7845d260a69d889",
+        "input_tokens": 41600,
+        "max_new_tokens": 405
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-2"
+          }
+        ],
+        "id": "session-1-r8-3",
+        "input_i32le_sha256": "ec824c951f15030735165f3b5a3b4efdb09933840e41ecb6bb8ab83b70a88933",
+        "input_tokens": 42048,
+        "max_new_tokens": 268
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-3"
+          }
+        ],
+        "id": "session-1-r8-4",
+        "input_i32le_sha256": "33b530aa14a8610e2f37d6a609a00bd48d3002a2388e64ada415d0bbb3a22603",
+        "input_tokens": 42368,
+        "max_new_tokens": 397
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-4"
+          }
+        ],
+        "id": "session-1-r8-5",
+        "input_i32le_sha256": "d0103033c68cd8ade1f406beb74ba7ebd92ca56ef479889d8b44d6e5f14caeae",
+        "input_tokens": 43008,
+        "max_new_tokens": 509
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-5"
+          }
+        ],
+        "id": "session-1-r8-6",
+        "input_i32le_sha256": "c9276b81fdb62e1a5d149d70ea86612fc7b5a18a9e914b0beb61de863c0a19ee",
+        "input_tokens": 44544,
+        "max_new_tokens": 478
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-6"
+          }
+        ],
+        "id": "session-1-r8-7",
+        "input_i32le_sha256": "86421d32700c9e23523b54389bcbd765a34722274574daedf6c7d02ba8864369",
+        "input_tokens": 45888,
+        "max_new_tokens": 441
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-7"
+          }
+        ],
+        "id": "session-1-r8-8",
+        "input_i32le_sha256": "6976e39688cbb67291ca2ca0af9028ed0d846f7f3790d1d9368f4ea71bf68e65",
+        "input_tokens": 47104,
+        "max_new_tokens": 348
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-8"
+          }
+        ],
+        "id": "session-1-r8-9",
+        "input_i32le_sha256": "436144d0eae84b4b6702cebf98deefca47533a371c7f226c4399e25d2ca8bdde",
+        "input_tokens": 47744,
+        "max_new_tokens": 565
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-9"
+          }
+        ],
+        "id": "session-1-r8-10",
+        "input_i32le_sha256": "5a4606b4bec75f76f2f50917bf7f0fca937c1a850b81a97b09c54f96c2a68106",
+        "input_tokens": 48768,
+        "max_new_tokens": 219
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-10"
+          }
+        ],
+        "id": "session-1-r8-11",
+        "input_i32le_sha256": "cee975f5bca79b44a11aa337e22ea67be242396781cf0699cc46c0b655338229",
+        "input_tokens": 49024,
+        "max_new_tokens": 746
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-11"
+          }
+        ],
+        "id": "session-1-r8-12",
+        "input_i32le_sha256": "64a837d82b2adf6626a390d1e3d1a30cd824c2a3730d368a74ca1eea2563ab6b",
+        "input_tokens": 50048,
+        "max_new_tokens": 207
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-12"
+          }
+        ],
+        "id": "session-1-r8-13",
+        "input_i32le_sha256": "27bd375c432fce03dfc82a6775953b4d77e69b860cc01cacf2d37c396ceabb98",
+        "input_tokens": 50624,
+        "max_new_tokens": 741
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-13"
+          }
+        ],
+        "id": "session-1-r8-14",
+        "input_i32le_sha256": "7192518625f8486da83b9f08e8bf9dc3ef6e598c8d82fe7920a3999aff54afa3",
+        "input_tokens": 58944,
+        "max_new_tokens": 141
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-14"
+          }
+        ],
+        "id": "session-1-r8-15",
+        "input_i32le_sha256": "1bf40fcffe40d58ba935d9907e3ac5c6ae842c88b61e886f9be9994e26a85281",
+        "input_tokens": 59904,
+        "max_new_tokens": 427
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-15"
+          }
+        ],
+        "id": "session-1-r8-16",
+        "input_i32le_sha256": "492888f5e577f2a9be8a8c9c04e7e6456dd9007a559bfcbc0219b1a8e3498899",
+        "input_tokens": 64640,
+        "max_new_tokens": 159
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-16"
+          }
+        ],
+        "id": "session-1-r8-17",
+        "input_i32le_sha256": "bd9b3523d4aaab92efae2b152d930d9f5e9afca01a26de7094d7ff1c62339ced",
+        "input_tokens": 71488,
+        "max_new_tokens": 537
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-17"
+          }
+        ],
+        "id": "session-1-r8-18",
+        "input_i32le_sha256": "ab7c562c10923157607df15c4d3585d00e78e1a71c8a7435d9f5b4404571a7d4",
+        "input_tokens": 72960,
+        "max_new_tokens": 226
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-18"
+          }
+        ],
+        "id": "session-1-r8-19",
+        "input_i32le_sha256": "5818708dad4d9021be8f0e45df0bbf8895d7d63ae3fdd9193a067953f717561c",
+        "input_tokens": 76224,
+        "max_new_tokens": 547
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r8-19"
+          }
+        ],
+        "id": "session-1-r8-20",
+        "input_i32le_sha256": "0f8cc9b0df810f205a5b2b73b55a247f6f0144426c7b6cafc2a6b6407754a712",
+        "input_tokens": 86080,
+        "max_new_tokens": 4895
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-1-r6"
+          },
+          {
+            "at": "end",
+            "id": "session-1-r7-9"
+          },
+          {
+            "at": "end",
+            "id": "session-1-r8-20"
+          }
+        ],
+        "id": "session-1-r9",
+        "input_i32le_sha256": "590c2526b8e60a821549180672420884c8715cad2e9ebe44a26bbc277a462349",
+        "input_tokens": 127040,
+        "max_new_tokens": 2001
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-2-r4",
+        "input_i32le_sha256": "7c02192f46bd75364f2a995aa487179c6a1f134fcb03ba94938c438317a857d2",
+        "input_tokens": 47168,
+        "max_new_tokens": 1145
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r4"
+          }
+        ],
+        "id": "session-2-r5",
+        "input_i32le_sha256": "b7c2f180e9f9b229a35651ce00afad0043e9a30907a3c4640de6fd80123efeeb",
+        "input_tokens": 52480,
+        "max_new_tokens": 6004
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "start",
+            "id": "session-2-r5"
+          }
+        ],
+        "id": "session-2-r6-0",
+        "input_i32le_sha256": "05cce9feb7e606f0978f04efcfe4755bfe158aaaa03a3386c9e3ace6f917a723",
+        "input_tokens": 20672,
+        "max_new_tokens": 109
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-0"
+          }
+        ],
+        "id": "session-2-r6-1",
+        "input_i32le_sha256": "6b8ab90d8671d34977fa7e67c5e63ab12ead2863d2f7e05948317d606fabb94e",
+        "input_tokens": 20928,
+        "max_new_tokens": 91
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-1"
+          }
+        ],
+        "id": "session-2-r6-2",
+        "input_i32le_sha256": "7be78d99c50e13c4a0e411bf57cf62c6d97f941ce0cc53b63cf85297a42f67ca",
+        "input_tokens": 21056,
+        "max_new_tokens": 91
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-2"
+          }
+        ],
+        "id": "session-2-r6-3",
+        "input_i32le_sha256": "a57833460026a1997d6162a2e9fd04e55379691915198236ded8ea3322d6092c",
+        "input_tokens": 21248,
+        "max_new_tokens": 105
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-3"
+          }
+        ],
+        "id": "session-2-r6-4",
+        "input_i32le_sha256": "14fb80a32b5a21f280124960a1ebf5680f29ce93335e695ae5a376682b2c6a44",
+        "input_tokens": 25472,
+        "max_new_tokens": 240
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-4"
+          }
+        ],
+        "id": "session-2-r6-5",
+        "input_i32le_sha256": "28a5f45db85aa0322652b3418ee293d8702d5f04bb4730b4814ad9366e5127d9",
+        "input_tokens": 36672,
+        "max_new_tokens": 159
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-5"
+          }
+        ],
+        "id": "session-2-r6-6",
+        "input_i32le_sha256": "583d6ea5f7d612a987a2e804414442fce3a24507b3c81de15892ed273958b1ca",
+        "input_tokens": 37184,
+        "max_new_tokens": 280
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-6"
+          }
+        ],
+        "id": "session-2-r6-7",
+        "input_i32le_sha256": "55c06b5e5698672a819ad154d21c911229c44f363e5c491dc60a1c45d436bd2c",
+        "input_tokens": 37760,
+        "max_new_tokens": 90
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-7"
+          }
+        ],
+        "id": "session-2-r6-8",
+        "input_i32le_sha256": "c873d9996e40b7763c1e09c5ad5819c31f09b97599631b4031f1ec53093a565d",
+        "input_tokens": 38144,
+        "max_new_tokens": 255
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-8"
+          }
+        ],
+        "id": "session-2-r6-9",
+        "input_i32le_sha256": "e669c1e089d55f0c57b18e742093ea8c454f90913120c9203d9d8425dfda3a1c",
+        "input_tokens": 41408,
+        "max_new_tokens": 100
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-9"
+          }
+        ],
+        "id": "session-2-r6-10",
+        "input_i32le_sha256": "256a8f54c8d7b9e0dec564d6e60188df39a6ac11d652d994706581f1a0dfee18",
+        "input_tokens": 44672,
+        "max_new_tokens": 113
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-10"
+          }
+        ],
+        "id": "session-2-r6-11",
+        "input_i32le_sha256": "a39af5811c22000b13ed38e390f6e48b65b0390eb0c2d103e98d2c81ff16db47",
+        "input_tokens": 46144,
+        "max_new_tokens": 114
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-11"
+          }
+        ],
+        "id": "session-2-r6-12",
+        "input_i32le_sha256": "23261d5c29ffdb11cdd54e01eaa43488abf21f93139ee0d2913d3566a755c156",
+        "input_tokens": 48192,
+        "max_new_tokens": 132
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-12"
+          }
+        ],
+        "id": "session-2-r6-13",
+        "input_i32le_sha256": "55f70c1aa5eb352248c80e8b247fe743168f81051235a1ec63257d1a842254a2",
+        "input_tokens": 50176,
+        "max_new_tokens": 116
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-13"
+          }
+        ],
+        "id": "session-2-r6-14",
+        "input_i32le_sha256": "a6e7cc52ff08e1a5c2535e0d158824917b3925397828f32fdc13dacb63615463",
+        "input_tokens": 50496,
+        "max_new_tokens": 96
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-14"
+          }
+        ],
+        "id": "session-2-r6-15",
+        "input_i32le_sha256": "496c13c896d3991783486453d60fb9a7ea87f3b279cb36b0fa0737612ff6902f",
+        "input_tokens": 50624,
+        "max_new_tokens": 128
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-15"
+          }
+        ],
+        "id": "session-2-r6-16",
+        "input_i32le_sha256": "6552dd5cc1d206c3f01eea70db7350cb4aed7a9d652b8ddd64464dee01d6290c",
+        "input_tokens": 53504,
+        "max_new_tokens": 94
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r6-16"
+          }
+        ],
+        "id": "session-2-r6-17",
+        "input_i32le_sha256": "b8c00a1d759eac32b23781e70ed5d4fd6b576c94b401e6e9fd074f73b2dc49b9",
+        "input_tokens": 58304,
+        "max_new_tokens": 1616
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r5"
+          }
+        ],
+        "id": "session-2-r7-0",
+        "input_i32le_sha256": "3da36b235309664ebbce8f9cb9827d9cb2138f91485e050763d41d5b95cb0636",
+        "input_tokens": 20800,
+        "max_new_tokens": 443
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-0"
+          }
+        ],
+        "id": "session-2-r7-1",
+        "input_i32le_sha256": "9a3fedf791de428f2a1b141fd0ed6e71375062807427288857019effba75df4f",
+        "input_tokens": 21760,
+        "max_new_tokens": 476
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-1"
+          }
+        ],
+        "id": "session-2-r7-2",
+        "input_i32le_sha256": "15e60ff5976e1856ee7b4c408e1653af42f8fa91449644231094ae5033f43277",
+        "input_tokens": 24576,
+        "max_new_tokens": 287
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-2"
+          }
+        ],
+        "id": "session-2-r7-3",
+        "input_i32le_sha256": "746311031cd30fddfd329646f4e51153d5b78526fa43fc67afb72818b78ff799",
+        "input_tokens": 43520,
+        "max_new_tokens": 109
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-3"
+          }
+        ],
+        "id": "session-2-r7-4",
+        "input_i32le_sha256": "e18c61be01584f6937010ba3755c5edb1d01a2f8b3fe63a62e356f2aa1bd668d",
+        "input_tokens": 61120,
+        "max_new_tokens": 276
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-4"
+          }
+        ],
+        "id": "session-2-r7-5",
+        "input_i32le_sha256": "079d63f32e8d77718b98d14f420b4e8f818efdc65d8baa3e4fdd3ceea14c5c8d",
+        "input_tokens": 78848,
+        "max_new_tokens": 218
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-5"
+          }
+        ],
+        "id": "session-2-r7-6",
+        "input_i32le_sha256": "a6581ca880a29c96961e2accea2ccbb7aa594b493a5f034870bd98f30dba3b2d",
+        "input_tokens": 83904,
+        "max_new_tokens": 280
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-6"
+          }
+        ],
+        "id": "session-2-r7-7",
+        "input_i32le_sha256": "ac840577bb35d889d096d1f27a012d7bb79640ee92cd717c9b6387cf998d937d",
+        "input_tokens": 84544,
+        "max_new_tokens": 177
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-7"
+          }
+        ],
+        "id": "session-2-r7-8",
+        "input_i32le_sha256": "0904ec781f01764f6a7b30500f01d63b6d279c31e69332901e1ec990a4bbdbb1",
+        "input_tokens": 86144,
+        "max_new_tokens": 141
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-8"
+          }
+        ],
+        "id": "session-2-r7-9",
+        "input_i32le_sha256": "435059a9239f6d2affe076cc034a79614aca48e649248faf5da24012da47fc32",
+        "input_tokens": 86336,
+        "max_new_tokens": 266
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-9"
+          }
+        ],
+        "id": "session-2-r7-10",
+        "input_i32le_sha256": "b431da1a1160bb081a5990f9e76a08046fa00c03cc09c2d40418a2ff4675106f",
+        "input_tokens": 89216,
+        "max_new_tokens": 115
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-10"
+          }
+        ],
+        "id": "session-2-r7-11",
+        "input_i32le_sha256": "52879cae9e4379d86659d1976b39584e1a1f24c8b2e5a03ff5c6d6b35cf091dd",
+        "input_tokens": 95168,
+        "max_new_tokens": 191
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r7-11"
+          }
+        ],
+        "id": "session-2-r7-12",
+        "input_i32le_sha256": "83c61ee1330eede67203dfc9aa64841ef7d4500750ff9cd61407893dc4dc2863",
+        "input_tokens": 95296,
+        "max_new_tokens": 3434
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-2-r5"
+          },
+          {
+            "at": "end",
+            "id": "session-2-r6-17"
+          },
+          {
+            "at": "end",
+            "id": "session-2-r7-12"
+          }
+        ],
+        "id": "session-2-r8",
+        "input_i32le_sha256": "da1e7f0042e6037df1df1b43c0677158e3ec5d6fa4ff1ca6b68003fe3355b9c3",
+        "input_tokens": 66048,
+        "max_new_tokens": 3400
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-3-r8",
+        "input_i32le_sha256": "8d7cbe6ee53309a8f135c8091fe989a3a2b142c7dafa4a8edd1b74137122a178",
+        "input_tokens": 56832,
+        "max_new_tokens": 1398
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-3-r8"
+          }
+        ],
+        "id": "session-3-r9",
+        "input_i32le_sha256": "bf40a7ec82df36e9283b72132380ec15c78ec44856621a89675764c5c1ce2ca7",
+        "input_tokens": 59392,
+        "max_new_tokens": 185
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-4-r1",
+        "input_i32le_sha256": "82d66bb04b84e0c0802c3cad81e5dbfaaf271aa2e4d251b93a3e1c7747903111",
+        "input_tokens": 43968,
+        "max_new_tokens": 892
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-4-r1"
+          }
+        ],
+        "id": "session-4-r2",
+        "input_i32le_sha256": "30db7290ae0a054f85f0208966efb72c4ddc3b6b2dacaa111d352b61d729fd3e",
+        "input_tokens": 45760,
+        "max_new_tokens": 298
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-5-r2",
+        "input_i32le_sha256": "06ccc69ef0d4d10a06fa1c4736a1daaeca12b094df6ded1d17453bfb7a25eb67",
+        "input_tokens": 61760,
+        "max_new_tokens": 289
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-5-r2"
+          }
+        ],
+        "id": "session-5-r3",
+        "input_i32le_sha256": "4fc8f99d99de563e338aa8856d19c50894e3333a5de44713efa1e42a374e85a1",
+        "input_tokens": 62400,
+        "max_new_tokens": 138
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-6-r35",
+        "input_i32le_sha256": "1130134eb49dec2e5a742fdae825085078a4efe908388c602b5162379b0e375c",
+        "input_tokens": 81728,
+        "max_new_tokens": 543
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-6-r35"
+          }
+        ],
+        "id": "session-6-r36",
+        "input_i32le_sha256": "cabf2cafdfa7f4e7c254cb14fb8bc9510b20dc8610b653a9e9232af3238ef855",
+        "input_tokens": 81984,
+        "max_new_tokens": 660
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-7-r31",
+        "input_i32le_sha256": "dda82dc7df11fa788a45239475875c32a1345aa3d26127546fd66d726f47ae0a",
+        "input_tokens": 74688,
+        "max_new_tokens": 296
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-7-r31"
+          }
+        ],
+        "id": "session-7-r32",
+        "input_i32le_sha256": "eb19e53f31b1c8f6fedcca1d574830f6d8d8d4cf8c2f003c27053ef5e6304baa",
+        "input_tokens": 75200,
+        "max_new_tokens": 241
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-8-r7",
+        "input_i32le_sha256": "e94a99b9dc41e30d9037742496624dc792f3c98293e2dc51d5f0030519bfd1c3",
+        "input_tokens": 86144,
+        "max_new_tokens": 84
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-8-r7"
+          }
+        ],
+        "id": "session-8-r8",
+        "input_i32le_sha256": "e18050ecfb9e5d90837e9e06ae7a2fc5e39b53ac8c68fa7a8d82a53dc9b69f91",
+        "input_tokens": 86080,
+        "max_new_tokens": 870
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-9-r3",
+        "input_i32le_sha256": "690247628da9fd220c40c3c6eb1ed30fafcea112d42432e038a17dafb6c1a39e",
+        "input_tokens": 53120,
+        "max_new_tokens": 504
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-9-r3"
+          }
+        ],
+        "id": "session-9-r4",
+        "input_i32le_sha256": "c68a90678fd672b04190516c32f70ce54985d1b437452adf144b0ed1393487dc",
+        "input_tokens": 55168,
+        "max_new_tokens": 1238
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-10-r20",
+        "input_i32le_sha256": "a838965c130abc1ecec427d8327279408cc5786b898b02c846d640d30452b0a7",
+        "input_tokens": 86656,
+        "max_new_tokens": 1270
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-10-r20"
+          }
+        ],
+        "id": "session-10-r21",
+        "input_i32le_sha256": "2d5aa4fea1a568687d97b2b50d44b4d0896bed26205d39e76b11162ec3a7dc51",
+        "input_tokens": 88320,
+        "max_new_tokens": 57
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-11-r108",
+        "input_i32le_sha256": "e499c1bef48f7e578b27cb1f1c20052cdee30f2e4a249297515159d6a0d74fd3",
+        "input_tokens": 58368,
+        "max_new_tokens": 11
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-11-r108"
+          }
+        ],
+        "id": "session-11-r109",
+        "input_i32le_sha256": "69d437bb983e908ed046af15a215870dae6d0cb2188db2484c863b83883e90a2",
+        "input_tokens": 58368,
+        "max_new_tokens": 304
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-12-r6",
+        "input_i32le_sha256": "6efb23516f26cbb578b1de3ad686ee3602bd9982fc9f2ebaa45ac32f7b64ee2b",
+        "input_tokens": 86080,
+        "max_new_tokens": 11
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-12-r6"
+          }
+        ],
+        "id": "session-12-r7",
+        "input_i32le_sha256": "d1aa7de64047bd58d0548b39bc1e1b543ecc86a74fa179f756c9f560bd4e9942",
+        "input_tokens": 85568,
+        "max_new_tokens": 222
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-13-r12",
+        "input_i32le_sha256": "8760936e799c7051508d29fa7b70400e4e5afa77cd4ea5b1d60842fe86a8c2d8",
+        "input_tokens": 94464,
+        "max_new_tokens": 14
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-13-r12"
+          }
+        ],
+        "id": "session-13-r13",
+        "input_i32le_sha256": "0432273cf2c6858e40fba2967d4fbef95b487fe9486e3fb47319c7be4c620c22",
+        "input_tokens": 94080,
+        "max_new_tokens": 114
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-14-r115",
+        "input_i32le_sha256": "aa7056aeb2afbcba3a92ed61d8917415219c41382784564a9e71fa5886f43e27",
+        "input_tokens": 59264,
+        "max_new_tokens": 766
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-14-r115"
+          }
+        ],
+        "id": "session-14-r116",
+        "input_i32le_sha256": "b5ec512c90cb9f69310b4d0e1ff6ab492a215f9b7633107d97ede71a91fc0ead",
+        "input_tokens": 61184,
+        "max_new_tokens": 713
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-15-r4",
+        "input_i32le_sha256": "095148c14d33e4ccbb51706b473b2f733b9bd03329d8e4b18c6c97d96483665f",
+        "input_tokens": 57984,
+        "max_new_tokens": 157
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-15-r4"
+          }
+        ],
+        "id": "session-15-r5",
+        "input_i32le_sha256": "4b8839846e13367e6641303723b0c38e882c36138c1d4af3e411303f451edd5e",
+        "input_tokens": 67840,
+        "max_new_tokens": 203
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-16-r528",
+        "input_i32le_sha256": "f15876e0e8f0806d81e5c41a5259dbb5a492c92bf39db13a703d3cad31dd2441",
+        "input_tokens": 84544,
+        "max_new_tokens": 12
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-16-r528"
+          }
+        ],
+        "id": "session-16-r529",
+        "input_i32le_sha256": "a6297d2e32d6250ce78895851c6788244adb99ce069e627304059403ab081943",
+        "input_tokens": 84288,
+        "max_new_tokens": 1140
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-17-r18",
+        "input_i32le_sha256": "cfc14df203999b7d59187bb75d6764aa09f1bf5f5143542cd94471fe06300d45",
+        "input_tokens": 83264,
+        "max_new_tokens": 384
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-17-r18"
+          }
+        ],
+        "id": "session-17-r19",
+        "input_i32le_sha256": "af04d7ae7641ed0547ecd81b49bf301e9cef3254694a663d19adbc86976865a3",
+        "input_tokens": 84800,
+        "max_new_tokens": 541
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-18-r7",
+        "input_i32le_sha256": "9b96f604e5781cf01d088dcbee5ecde6db94f230a65823afed3df29f3e328bb8",
+        "input_tokens": 45184,
+        "max_new_tokens": 174
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-18-r7"
+          }
+        ],
+        "id": "session-18-r8",
+        "input_i32le_sha256": "5f3372094651f06de15ba6ecbe16e3ebf88fd7f25529b2ccae86fb1ddfa146a7",
+        "input_tokens": 45440,
+        "max_new_tokens": 210
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-19-r29",
+        "input_i32le_sha256": "7fc760c1266183e3ad1be2d963352e00f1c99e0453ac6b7218d5c29efdc0d427",
+        "input_tokens": 58880,
+        "max_new_tokens": 198
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-19-r29"
+          }
+        ],
+        "id": "session-19-r30",
+        "input_i32le_sha256": "0b3f49fb5fb5785dd9ebeee15fe4b0409ca081c91be827988d21d0d07c974ab7",
+        "input_tokens": 59008,
+        "max_new_tokens": 181
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-20-r45",
+        "input_i32le_sha256": "3a8e093d20a6bbf55183d001e1fe6472cd8e958dc70869abaacc16e839e8ac5b",
+        "input_tokens": 96384,
+        "max_new_tokens": 281
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-20-r45"
+          }
+        ],
+        "id": "session-20-r46",
+        "input_i32le_sha256": "cb90e82ecb5bc8d03549fede163a86a16c44aae066ccd7a634aa57c1cef4ffc9",
+        "input_tokens": 97920,
+        "max_new_tokens": 133
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-21-r9",
+        "input_i32le_sha256": "96eab2fd09851d971e8321a8741daf87d860ae3bb07e081fa061e9f9a60af0e7",
+        "input_tokens": 89984,
+        "max_new_tokens": 111
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-21-r9"
+          }
+        ],
+        "id": "session-21-r10",
+        "input_i32le_sha256": "1f6ce040cc97de91fe483544268d294c79aba1d40947111f9bdb8c4abb122a4a",
+        "input_tokens": 89984,
+        "max_new_tokens": 945
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-22-r18",
+        "input_i32le_sha256": "96c74d46b06f86d1e3f467d8741ac5771cae9a71fcacef6fa186493870eab3bc",
+        "input_tokens": 71168,
+        "max_new_tokens": 54
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-22-r18"
+          }
+        ],
+        "id": "session-22-r19",
+        "input_i32le_sha256": "e2279576c4c6507e81ee1d279ac210f6680420b97a07ac4f8e6741d5c33c38fd",
+        "input_tokens": 71104,
+        "max_new_tokens": 1340
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-23-r2",
+        "input_i32le_sha256": "9215b8976e7f0ed5a7efd832be8744eb555c1711ba856cb2a7675c3e4feade2d",
+        "input_tokens": 58560,
+        "max_new_tokens": 598
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-23-r2"
+          }
+        ],
+        "id": "session-23-r3",
+        "input_i32le_sha256": "6ecaf0bd3536a6174bc20353f1cc617cc72624c72a871b59955ba2af477b97cf",
+        "input_tokens": 7808,
+        "max_new_tokens": 1304
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-24-r4",
+        "input_i32le_sha256": "d961efbe47d2958d0ee7d02b9493083aec4069e2d26aa284bb041cb0667628a2",
+        "input_tokens": 45888,
+        "max_new_tokens": 560
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-24-r4"
+          }
+        ],
+        "id": "session-24-r5",
+        "input_i32le_sha256": "ed73d75d3771ea1f0a7adc84b8d8512c69cb90b6b72ab29ada631b641adb1732",
+        "input_tokens": 50240,
+        "max_new_tokens": 630
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-25-r19",
+        "input_i32le_sha256": "baf02a6382467ee85ea67888f142222aaae391d08b1250313fe9bc596b138b55",
+        "input_tokens": 37696,
+        "max_new_tokens": 953
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-25-r19"
+          }
+        ],
+        "id": "session-25-r20",
+        "input_i32le_sha256": "663e7e144eb36bde5fb40cd2f21852d3e9aad0d1f09efa4157245e2d1977e823",
+        "input_tokens": 38464,
+        "max_new_tokens": 77
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-26-r11",
+        "input_i32le_sha256": "6c6301f5d9f8d14bf7968d4b35447e0a44d09204fcd18c220bdd941e02515901",
+        "input_tokens": 87104,
+        "max_new_tokens": 861
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-26-r11"
+          }
+        ],
+        "id": "session-26-r12",
+        "input_i32le_sha256": "99462956f4a358a8f15a28b1cd62de41f50a7b784de65700ac1bbb8811c83c3d",
+        "input_tokens": 89600,
+        "max_new_tokens": 20
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-27-r23",
+        "input_i32le_sha256": "b51540688976f8f3fc0526c0d7b12aaa2340cb00062475f3a82f3190d13500b1",
+        "input_tokens": 75008,
+        "max_new_tokens": 180
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-27-r23"
+          }
+        ],
+        "id": "session-27-r24",
+        "input_i32le_sha256": "6cb200583b1b4bea3b9963a3f90bdfeefcc08c522ad8b2316d3ee4746d7969c4",
+        "input_tokens": 75520,
+        "max_new_tokens": 592
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-28-r1",
+        "input_i32le_sha256": "df8c3e01e6ca384240bfa613d23afa532793ce5f19a434df4a519b089f735e92",
+        "input_tokens": 46784,
+        "max_new_tokens": 813
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-28-r1"
+          }
+        ],
+        "id": "session-28-r2",
+        "input_i32le_sha256": "cd9498b942ee8be50e59dbf17ebc6c7f8c87062d02965bf61f268f2e47d42558",
+        "input_tokens": 48448,
+        "max_new_tokens": 279
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-29-r6",
+        "input_i32le_sha256": "f6a23d281d69b0ed28ee7e73ff40d4a360402902c1f968b61f6d33c8373c8b94",
+        "input_tokens": 48960,
+        "max_new_tokens": 208
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-29-r6"
+          }
+        ],
+        "id": "session-29-r7",
+        "input_i32le_sha256": "686cde2f0db446e1866bec7d3ff14a9e9aa32c29140645a1cec6a3e93ef4e021",
+        "input_tokens": 62592,
+        "max_new_tokens": 361
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-30-r22",
+        "input_i32le_sha256": "924a7c5be204b69d9b445bc682208d8efb06992bec0930500ee2f3c949e9d4e6",
+        "input_tokens": 81408,
+        "max_new_tokens": 238
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-30-r22"
+          }
+        ],
+        "id": "session-30-r23",
+        "input_i32le_sha256": "90de1217fb9a70bec02afff7f423734ed3dbc3378389197881c41982655920d0",
+        "input_tokens": 81920,
+        "max_new_tokens": 664
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-31-r19",
+        "input_i32le_sha256": "5728b7e25c996d7dde0a745135b8da561ee7a2c17fc8429e4dc857d08797f4d1",
+        "input_tokens": 91904,
+        "max_new_tokens": 123
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-31-r19"
+          }
+        ],
+        "id": "session-31-r20",
+        "input_i32le_sha256": "8064fa3c9d0b6c1515f9909769b01f5995a336c22b3bfb1a99b4da007e6cf62a",
+        "input_tokens": 92224,
+        "max_new_tokens": 104
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-32-r10",
+        "input_i32le_sha256": "a3578d2d213b2524031ff9f7eb6a645040cfbbd04c118ba720366cff493c0b09",
+        "input_tokens": 65088,
+        "max_new_tokens": 772
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-32-r10"
+          }
+        ],
+        "id": "session-32-r11",
+        "input_i32le_sha256": "2998b3f0401869f8a1f82cfed87b9921ce985e7de8743701d5727072015bd8c7",
+        "input_tokens": 66048,
+        "max_new_tokens": 115
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-33-r3",
+        "input_i32le_sha256": "a0696985ba37ff1655db4832157acbb6f34e2d47c05acb20f53e03a49468df8e",
+        "input_tokens": 66688,
+        "max_new_tokens": 420
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-33-r3"
+          }
+        ],
+        "id": "session-33-r4",
+        "input_i32le_sha256": "6a24cbf68687481161d508a147d043ffea1706b6c47654a71eff8ead852cb280",
+        "input_tokens": 67264,
+        "max_new_tokens": 320
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-34-r27",
+        "input_i32le_sha256": "e76970cf42d70749e7f23bac129fb28299b16c176ce4cb6b26c70339ebf13c72",
+        "input_tokens": 94400,
+        "max_new_tokens": 325
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-34-r27"
+          }
+        ],
+        "id": "session-34-r28",
+        "input_i32le_sha256": "3897b9e63d4ecb0903366a63f0dc863ed09789685a5be9d31b642725ddf4e754",
+        "input_tokens": 95168,
+        "max_new_tokens": 1109
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-35-r15",
+        "input_i32le_sha256": "17ac5c97d9cb1a03eb655d5c69a2d5433f915296fbb7fb43c0fd2bc0d18ba09b",
+        "input_tokens": 71168,
+        "max_new_tokens": 1046
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-35-r15"
+          }
+        ],
+        "id": "session-35-r16",
+        "input_i32le_sha256": "6fc4591705331014982ac3f47ce80d4d060c20bfb23a99e8e022261dc7c5ca08",
+        "input_tokens": 72768,
+        "max_new_tokens": 181
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-36-r5",
+        "input_i32le_sha256": "ef13d3a81446cf57c463ee52679b765acf7ae10101b32f86752d90e2371aff38",
+        "input_tokens": 86400,
+        "max_new_tokens": 71
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-36-r5"
+          }
+        ],
+        "id": "session-36-r6",
+        "input_i32le_sha256": "d2531a37cf24335262e9c640ed1bdde0e61f008db14b3d83bac8c378b90ad78e",
+        "input_tokens": 86400,
+        "max_new_tokens": 1611
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-37-r5",
+        "input_i32le_sha256": "dc7e11c1d6704297953df31c5640898e862ef0a4199df894cc013e1b3416738a",
+        "input_tokens": 78848,
+        "max_new_tokens": 51
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-37-r5"
+          }
+        ],
+        "id": "session-37-r6",
+        "input_i32le_sha256": "58fc888f5b36468786431f7a2f21a6fd6028f381c29ab25f454a3744f4f233cb",
+        "input_tokens": 79040,
+        "max_new_tokens": 140
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-38-r24",
+        "input_i32le_sha256": "1d33a0e364d60c28b3814091eed0c39f7e6ccbf3bdaff337337c0aeb156ba74d",
+        "input_tokens": 61760,
+        "max_new_tokens": 169
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-38-r24"
+          }
+        ],
+        "id": "session-38-r25",
+        "input_i32le_sha256": "3c34fcab08ad56d42fe2a5ffc843754f2b8bc15c6d31695adf7cd550c996aad5",
+        "input_tokens": 62080,
+        "max_new_tokens": 116
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-39-r11",
+        "input_i32le_sha256": "59901eb10f4201e67e8dbe27a5ca3756fbd08cdd36a05a61e5736559768b7d7d",
+        "input_tokens": 48448,
+        "max_new_tokens": 195
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-39-r11"
+          }
+        ],
+        "id": "session-39-r12",
+        "input_i32le_sha256": "d4d47da3c6f9d8b9ee088d42915a97d0cb2d7cb149ed71e08e89ea614af628f5",
+        "input_tokens": 48768,
+        "max_new_tokens": 841
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-40-r4",
+        "input_i32le_sha256": "415ff8554da5600f9edc5a0ab07ad16cf226d51530fb70400ff152ba7a0137c3",
+        "input_tokens": 75648,
+        "max_new_tokens": 312
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-40-r4"
+          }
+        ],
+        "id": "session-40-r5",
+        "input_i32le_sha256": "6f558b24fade39db1615f8215479399641aaa9abf2b145bb2266e64b877a2052",
+        "input_tokens": 76480,
+        "max_new_tokens": 765
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-41-r14",
+        "input_i32le_sha256": "dbe1a3efe969e4c7ef9b7ef9ca2909c7e1f5d1d964d578a40395b8b05c231ad3",
+        "input_tokens": 92864,
+        "max_new_tokens": 379
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-41-r14"
+          }
+        ],
+        "id": "session-41-r15",
+        "input_i32le_sha256": "5a8d2de1b7a87071c999398ba0babd9f48cac553785e5fcc4c2ee8dc12c5f895",
+        "input_tokens": 96384,
+        "max_new_tokens": 519
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-42-r834",
+        "input_i32le_sha256": "c3f1ae9f50a2ceb4ea17e0b58e30bf708e63ed7de34d2fe470b5537e06f7b62a",
+        "input_tokens": 82944,
+        "max_new_tokens": 89
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-42-r834"
+          }
+        ],
+        "id": "session-42-r835",
+        "input_i32le_sha256": "96216ac302542f30cf491499629e517d0860ce6241d85b6583f904a3fe53d8cb",
+        "input_tokens": 83136,
+        "max_new_tokens": 239
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-43-r428",
+        "input_i32le_sha256": "41f1696dcd0b3b9d3b1940511cd136563215cbe29ccc0973ecc1555167fddca9",
+        "input_tokens": 83840,
+        "max_new_tokens": 65
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-43-r428"
+          }
+        ],
+        "id": "session-43-r429",
+        "input_i32le_sha256": "ddd7a7f1c8b026bd32c28fb255d75ef7296eaf6351408e8caee6e6a8f9c9f639",
+        "input_tokens": 86080,
+        "max_new_tokens": 112
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-44-r22",
+        "input_i32le_sha256": "cd057d506e5cc8acc12adadfdc418ad41a5fae7da0583c5047b666f7e8e5ce66",
+        "input_tokens": 89344,
+        "max_new_tokens": 202
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-44-r22"
+          }
+        ],
+        "id": "session-44-r23",
+        "input_i32le_sha256": "90a22920665c2fc20465ba59dfd32e372b379ad6b9b4b0e6c3013c834c173cf9",
+        "input_tokens": 89728,
+        "max_new_tokens": 287
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-45-r14",
+        "input_i32le_sha256": "e0527a7bd5be73633337f61d581c35a1e9e190d8fee598189e8f4d500e3103ad",
+        "input_tokens": 80704,
+        "max_new_tokens": 806
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-45-r14"
+          }
+        ],
+        "id": "session-45-r15",
+        "input_i32le_sha256": "429f58e81c6612d95a64998ada5dd7d5a5450874425538c97632256928625047",
+        "input_tokens": 83264,
+        "max_new_tokens": 1018
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-46-r7",
+        "input_i32le_sha256": "20ba75bb2edb2990e0b7a90eb38a521dbb72fa5d968614a134f3af2b3bb27611",
+        "input_tokens": 67904,
+        "max_new_tokens": 169
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-46-r7"
+          }
+        ],
+        "id": "session-46-r8",
+        "input_i32le_sha256": "ddb30bb61954d9f759217d0d6508caa3ca68fdae2473b00166ecad98c7b4dcb5",
+        "input_tokens": 68480,
+        "max_new_tokens": 146
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-47-r38",
+        "input_i32le_sha256": "2499d2a46abea6c5cdd8de8a1cee664ffac63d597cd9b650320ec6a0ce43c34c",
+        "input_tokens": 64704,
+        "max_new_tokens": 16
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-47-r38"
+          }
+        ],
+        "id": "session-47-r39",
+        "input_i32le_sha256": "deb1ef710da23627a1cba9b3898684241e175b0e5160542cfbb8de9292672424",
+        "input_tokens": 64320,
+        "max_new_tokens": 494
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-48-r0",
+        "input_i32le_sha256": "f01f74068d2940ce10ec3d68a35633972a1339003d4fe643a1ec7212652ef465",
+        "input_tokens": 64128,
+        "max_new_tokens": 148
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-48-r0"
+          }
+        ],
+        "id": "session-48-r1",
+        "input_i32le_sha256": "4f169001d0581e3b262be351ce296c815fafdbc6598d16bc4b07c0e44a3f29da",
+        "input_tokens": 64704,
+        "max_new_tokens": 178
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-49-r26",
+        "input_i32le_sha256": "6481951d96cebd0b272e49ba613c98469fcdc2241028b1f6c58b9342c95f7cdb",
+        "input_tokens": 77184,
+        "max_new_tokens": 13
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-49-r26"
+          }
+        ],
+        "id": "session-49-r27",
+        "input_i32le_sha256": "d1f562698014afc283e2db90848abf3de7f1d23c5df7587cc6153fc84ddf69dd",
+        "input_tokens": 76608,
+        "max_new_tokens": 1102
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-50-r12",
+        "input_i32le_sha256": "cdfa083acf0dae0924a05d53441ae7aa8cf3ce95f7cc3402e4305ddfeed1b010",
+        "input_tokens": 57280,
+        "max_new_tokens": 1188
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-50-r12"
+          }
+        ],
+        "id": "session-50-r13",
+        "input_i32le_sha256": "d02b2eddd0beab84b6f06ec8048352647a1936bba23a4fd08a278aaa1c534381",
+        "input_tokens": 58240,
+        "max_new_tokens": 124
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-51-r19",
+        "input_i32le_sha256": "c0414f2b101f04a10aad79d1661e399701efdb688e8789a62a0907fe0ee63e69",
+        "input_tokens": 89600,
+        "max_new_tokens": 73
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-51-r19"
+          }
+        ],
+        "id": "session-51-r20",
+        "input_i32le_sha256": "9e818d9d2af0ebc5dce30a7e4099cc7a94e48d37bf0821cdd4679d0c79ae5d17",
+        "input_tokens": 89792,
+        "max_new_tokens": 76
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-52-r18",
+        "input_i32le_sha256": "6febcbec9e0982005694881839952d4de0d9949cb325001783dc9e3b69d1bba6",
+        "input_tokens": 80000,
+        "max_new_tokens": 1591
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-52-r18"
+          }
+        ],
+        "id": "session-52-r19",
+        "input_i32le_sha256": "bfc5cce856428ffa96fdbcb231b924190ab05c5529ecc78880a9a063ae809739",
+        "input_tokens": 81088,
+        "max_new_tokens": 231
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-53-r10",
+        "input_i32le_sha256": "ec75aca4bd5a006151bf4d14d3a4e5a373471a2315490dbf0275e4306fe1d067",
+        "input_tokens": 82624,
+        "max_new_tokens": 164
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-53-r10"
+          }
+        ],
+        "id": "session-53-r11",
+        "input_i32le_sha256": "6c196d87f2a977149ca5a5e023fd525fa10bba1b60c51e2acbeb5be3ce69cbe5",
+        "input_tokens": 83200,
+        "max_new_tokens": 725
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-54-r13",
+        "input_i32le_sha256": "2413031720ad349d3fabeaba568a03af315a5665695e330505113e1708874120",
+        "input_tokens": 94144,
+        "max_new_tokens": 1012
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-54-r13"
+          }
+        ],
+        "id": "session-54-r14",
+        "input_i32le_sha256": "cf6a4fb26e572f2b3a87d1a27e8d1d752b4f8439a30d24785f306dc8b776f4e9",
+        "input_tokens": 96320,
+        "max_new_tokens": 749
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-55-r21",
+        "input_i32le_sha256": "f59e08c72a326062a496102db5a09a1702250bc759be82193fd1ce0a820b7010",
+        "input_tokens": 75200,
+        "max_new_tokens": 16
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-55-r21"
+          }
+        ],
+        "id": "session-55-r22",
+        "input_i32le_sha256": "359259583e86a08bec8aa320adbe16b696e88b7631337b8537ebf1887db1b87e",
+        "input_tokens": 74688,
+        "max_new_tokens": 97
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-56-r51",
+        "input_i32le_sha256": "2920d8fcb667e40f89717d49c1717c28da75c08cb79e452904113033065e6b6e",
+        "input_tokens": 88960,
+        "max_new_tokens": 124
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-56-r51"
+          }
+        ],
+        "id": "session-56-r52",
+        "input_i32le_sha256": "d4b835cea1b9f252a362fa62fb728003d4852f3bc2aaf4b95ca272be9b9b537b",
+        "input_tokens": 90240,
+        "max_new_tokens": 80
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-57-r6",
+        "input_i32le_sha256": "c117b695a6ae8118e9295dae497c1b3bc5b5bed9378b194597b58201df18faab",
+        "input_tokens": 42880,
+        "max_new_tokens": 437
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-57-r6"
+          }
+        ],
+        "id": "session-57-r7",
+        "input_i32le_sha256": "1627ca01c1e67122ea773b929aebd94cf59f5a59b08b14a07d8330be6d08bd5b",
+        "input_tokens": 44480,
+        "max_new_tokens": 73
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-58-r21",
+        "input_i32le_sha256": "be5aac24376c2c66ba662dde673b966ea73059447fe10febad0ff11e67e40712",
+        "input_tokens": 85184,
+        "max_new_tokens": 636
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-58-r21"
+          }
+        ],
+        "id": "session-58-r22",
+        "input_i32le_sha256": "aff5c1f4a607bf3c404133cf81949472f083d89ddb3a12278ceaba254498f281",
+        "input_tokens": 87040,
+        "max_new_tokens": 104
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-59-r35",
+        "input_i32le_sha256": "10fc0de757a9b1efc02972e8d6990cc655ce0d9d250d1204e223d561c84ece53",
+        "input_tokens": 57728,
+        "max_new_tokens": 1502
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-59-r35"
+          }
+        ],
+        "id": "session-59-r36",
+        "input_i32le_sha256": "013dd7d226543d13de609f7d94b25b628d375e327314b6f55507ba86ee5c1a5e",
+        "input_tokens": 59520,
+        "max_new_tokens": 312
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-60-r156",
+        "input_i32le_sha256": "987737f39ebf17366695154c4787a5e4502bab11b9c096e9738f78c5bb18f352",
+        "input_tokens": 96960,
+        "max_new_tokens": 7
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-60-r156"
+          }
+        ],
+        "id": "session-60-r157",
+        "input_i32le_sha256": "444c918b1af4af3ba83b4edb568a89a737bd454b02f7f5934940bb8ae90ff8ce",
+        "input_tokens": 96448,
+        "max_new_tokens": 1834
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-61-r7",
+        "input_i32le_sha256": "39b527a9cc9f3d07120e3599278be52f6485b05229f1aadf7e4c91ef3c670084",
+        "input_tokens": 67840,
+        "max_new_tokens": 667
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-61-r7"
+          }
+        ],
+        "id": "session-61-r8",
+        "input_i32le_sha256": "dd2a324c9eed89f44d1a182dff4821fc210c0508eded8f39010a11dcf670f104",
+        "input_tokens": 69504,
+        "max_new_tokens": 1353
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-62-r2",
+        "input_i32le_sha256": "aaba4c646a738f5130adac97bb94195995e633718cf98a6aa22683bd1845148f",
+        "input_tokens": 66880,
+        "max_new_tokens": 283
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-62-r2"
+          }
+        ],
+        "id": "session-62-r3",
+        "input_i32le_sha256": "bde141a8e05a36781c2defb78124b3445dae45a9c551fbd4d34f3461107c0bb5",
+        "input_tokens": 96064,
+        "max_new_tokens": 463
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-63-r14",
+        "input_i32le_sha256": "5808b057194fb837282c95364c3d707fca62f440769579bc671e01cf7c5cbdc5",
+        "input_tokens": 72960,
+        "max_new_tokens": 119
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-63-r14"
+          }
+        ],
+        "id": "session-63-r15",
+        "input_i32le_sha256": "28730f4815647ef37044eda72ab50efa9f729336ba1bf0f5459ee1de8270520a",
+        "input_tokens": 74240,
+        "max_new_tokens": 120
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-64-r15",
+        "input_i32le_sha256": "59cf9c3c87e76d45fb93922aec042e299a298409b405d62184de27f0b4e0d480",
+        "input_tokens": 51904,
+        "max_new_tokens": 17
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-64-r15"
+          }
+        ],
+        "id": "session-64-r16",
+        "input_i32le_sha256": "746864ad9c3dba6d73f11ae586b458959f406bac047d8975a06ebe7af63990c8",
+        "input_tokens": 51520,
+        "max_new_tokens": 86
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-65-r11",
+        "input_i32le_sha256": "98b03339bc875d4dbb14c9a57dec48821ba2807a0d517ba4bb36120bffcfc093",
+        "input_tokens": 66368,
+        "max_new_tokens": 1580
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-65-r11"
+          }
+        ],
+        "id": "session-65-r12",
+        "input_i32le_sha256": "7a9b032f2fbf62c142e82ae4b98b14f938b8ab88a62b84d4a682a0981f90ac5d",
+        "input_tokens": 67904,
+        "max_new_tokens": 128
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-66-r3",
+        "input_i32le_sha256": "f5bfa89a6c39d2425d32ce6356b40ed6c5322910b09142db04a74a76ff2e5bcf",
+        "input_tokens": 65664,
+        "max_new_tokens": 707
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-66-r3"
+          }
+        ],
+        "id": "session-66-r4",
+        "input_i32le_sha256": "7ab904621123bccaace73c3a03a89247efc40b66b8512f9c795180048529ca88",
+        "input_tokens": 66688,
+        "max_new_tokens": 326
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-67-r35",
+        "input_i32le_sha256": "c7b7824fea13c381482425db33a646b03bfb5d80c5619be94c733d382323f879",
+        "input_tokens": 80768,
+        "max_new_tokens": 22
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-67-r35"
+          }
+        ],
+        "id": "session-67-r36",
+        "input_i32le_sha256": "e2829f9186d74573d88330902c15cc106f920113dc843909d0eb93cc679455e4",
+        "input_tokens": 80704,
+        "max_new_tokens": 1107
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-68-r14",
+        "input_i32le_sha256": "a863f40bb7040b3a9cb436962cf15f7ab144ff6fac7b2cde502df507e6a3586c",
+        "input_tokens": 54784,
+        "max_new_tokens": 423
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-68-r14"
+          }
+        ],
+        "id": "session-68-r15",
+        "input_i32le_sha256": "22ed94820bf64c7d43b9b5441eb318bde129ce46ce60b87fd5f88d2f5cc925a5",
+        "input_tokens": 55744,
+        "max_new_tokens": 145
+      },
+      {
+        "dependency_id_and_trigger": [],
+        "id": "session-69-r142",
+        "input_i32le_sha256": "928e77403960855b926e53382c5ecda0da25bb3d69eeb68d88ace8348df7af1c",
+        "input_tokens": 92608,
+        "max_new_tokens": 831
+      },
+      {
+        "dependency_id_and_trigger": [
+          {
+            "at": "end",
+            "id": "session-69-r142"
+          }
+        ],
+        "id": "session-69-r143",
+        "input_i32le_sha256": "0af0caa3a965d4e331df5e0560095b36edd5479d319c6f8831ec7ec1975281a6",
+        "input_tokens": 94528,
+        "max_new_tokens": 140
+      }
+    ],
+    "requests": 220,
+    "schema": "tight220_cap180_freeze_receipt_v1",
+    "total_input_tokens": 14226624,
+    "total_output_tokens": 120009,
+    "uniform_capacity": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-cap180-20261205/capacity.json",
+    "uniform_capacity_changed_only": "Latest explicit common Host profile and 180/140/96GiB SSD; all old inputs/results immutable",
+    "wire_bytes": 77841307,
+    "wire_bytes_reused_without_copy": true,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "workload": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-20261205/tight220-scale015-delay015-cap15.json",
+    "zero_service_DAG_lower_bound_s": 172.81155
+  },
+  "candidate_publication": {
+    "published_before_GPU": true,
+    "candidate_manifest_sha256": "c7eb6173fe13589df892fcb4d128f422171e5922ba658d76ace2da1327b7309f",
+    "local_CPU_sha256": "f0cbca48683a36df72369bfd5026da30762387b039eb59e0a65433409e36f05f",
+    "CPU224_sha256": "c1f7eb0a2a9a3242613ddfd8bc73e2fe4a8eac8c14631b5723727841b37b9aed",
+    "source_archive_sha256": "b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941",
+    "code_commit": "b97250b012417e8708941708209e4e5ce34ec342",
+    "evidence_commit": "b97250b012417e8708941708209e4e5ce34ec342",
+    "epoch": 1796471879.753077,
+    "focused_CPU_checks": 40,
+    "common_CPU_checks": 32,
+    "gate_CPU_checks": 6,
+    "entry_CPU_checks": 9,
+    "baseline_GPU_reruns": 0,
+    "optional_ReadyHold_enabled": false,
+    "repository_path": "results/h20-tp8-20261205/full-v6-tight220-cap180/configuration"
+  },
+  "analysis_authority": {
+    "schema": "analysis_full_v6_authority_v1",
+    "source_commit": "f05ffa5201a496a8141803863e6e9628a23f1c9b",
+    "source_section": "ADVISOR Round #14-FullV6-LateWindowFix",
+    "root_read_complete_and_accepted": true,
+    "received_epoch": 1796470528.6417532,
+    "complete_board_patch": "diff --git a/H20_SYNC_BOARD.md b/H20_SYNC_BOARD.md\nindex 7b80c77..7af58ea 100644\n--- a/H20_SYNC_BOARD.md\n+++ b/H20_SYNC_BOARD.md\n@@ -1201,3 +1201,51 @@\n - 旧Full76同worker/Host/输入时device/host/storage=2998784/2178816/0、809.581716s；改SSD三水位后Full180并未变快，不能承诺增大容量必然提升。旧结果只作跨预算科学观察，不混为本轮基线。\n - Full180峰140.049964905GiB刚越HIGH140，随后一次删除52571668480B；这不是CAP180越界。轨迹已被清理截断，不能仅凭此峰断定只加0.1GiB即可避免后续清理。\n - 新Strong完整原档LFSd6e33a1、轻量5abbfa7与分析Round13验收保留；Full尚未获Gate/整体最终验收，根侧继续证据/备份工作，本协同持续即时转发，下个固定周期19:20。\n+---\n+\n+## [2026-12-05 19:25 CST] ADVISOR | Round #14-FullV6-LateWindowFix | Verdict: **锁定真正头号瓶颈（`early` 深队 1,417 次过早 L3 预取踩踏 Host 致 50/67 会话失配）— 立刻升级 `Full-v6`（补齐 H200 `full_r2` 窗口 `late` + TP8 `noop_epochs` 重武装 + `READY_HOLD`）并复用已封存 `cap180 Strong-GG` 冲线！**\n+\n+已深度交叉核验 `2eb522a` / `a65480d`（`cap180 Full-v5` vs `cap180 Strong-GG` vs `cap76 Full-v5` vs `0.55x Strong-GG` 的全部逐请求表与机制计数器），**锁定了一个决定性的通用系统级根因——这解释了为什么 `cap180` 把 SSD 扩大 3 倍后 `Full-v5` 的总命中反而比 `cap76` 少了 `-400k`！**\n+\n+### 1. 铁证根因：`OSDI_PREFETCH_TIMING=\"early\"` 在 50 深队列（150–290s 排队）下引发严重 Host 预取踩踏！\n+请直接看四组实测对照：\n+- **稀疏队列 `0.55x`（`queue ≈ 5s`，SSD 96 GiB）**：`Strong-GG` 命中 **`43/67` 二轮会话**（总命中 **`6.63M`**，其中 **`784k` SSD 命中**，如 `session-13-r13` 直接 SSD 命中 `92,160` tokens）；\n+- **高压紧队列 `tight220-cap180`（`waiting_queue` 50–60 深，`queue = 150–290s`，SSD 140 GiB 几乎未清）**：\n+  - `cap180 Strong-GG`（`early` + `READY_HOLD=off`）：总命中暴跌至 `3.80M`（仅 **`5/67`** 二轮会话命中，`289k` SSD 命中）；\n+  - `cap180 Full-v5`（同样用了 **`early`** + **`READY_HOLD=off`**！）：\n+    - **`full-v5-mechanisms.json` 铁证**：全轮仅 220 条请求，却发起 **`1,446` 次 L3 预取、放行高达 `1,417` 次**（平均每条请求重复预取 6.4 次！），但最终**仅有 `1` 条请求（`session-0-r12`）拿到 `cache_SSD_tokens = 108,032`**，**`50/67` 个二轮会话完全失配（`0` 命中）**！\n+    - **更致命的是**：SSD 扩大到 `140 GiB` 后，更多深队列请求（排在 `position = 30–60`、还要等 150–290 秒才能上 GPU！）在 `early` 入队瞬间就查到 SSD 命中并把 40k–90k 前缀提前拉进 `10 GiB/rank` Host RAM；而 `READY_HOLD_MODE=\"off\"` 不锁帧，50 个深队请求互相把彼此甚至排在 `position = 0,1,2` 队头的热 Host 缓存全部冲垮（`Host` 命中反由 `cap76` 的 `2.18M` 跌至 `1.68M`！）——等请求终于排到队头时，预取早已失效且耗尽 L3 重试次数，被迫整段重算并重复写回 SSD，正好把 SSD 推到 **`140.05 GiB`**（仅超 `140 GiB` 高水位 `+0.05 GiB`！）触发了那唯一 1 批 `52.57 GB` 清理！\n+\n+> **对照 H200 `full_r2`（`docs/h200_full_r2_reference/prefetch_timing.py` & `ENGINEERING_EVIDENCE.md` 第 2 项）**：H200 上正是 **`OSDI_PREFETCH_TIMING=\"late\"` + `if position >= 2:` 队列窗口门控 + TP 共识 `noop_epochs` 重武装**（配合 `READY_HOLD`），单项机制就在 SWE 消融中把 SSD 命中从 `8.60M -> 11.52M`、吞吐狂拉 **`+36.1%`（`62.48 -> 85.04 tok/s`）**、P50 TTFT 砍掉 **`-57.9%`**！此前 `Full-v5` 为规避 `Full-v4` 裸 `late` 的旧缺陷而回退为 `early`，在高压深队下反而把这项核心通用机制丢掉了！\n+\n+---\n+\n+### 2. 正式执行指令：升级 **`Full-v6`（v11，仅改 Full 通用策略，三基线零改动，直接复用已封存 `cap180 Strong-GG 138.93 tok/s`！）**\n+\n+保留 `cap180 Full-v5`（`2eb522a` / `c5d0e61`）原始记录与失败 Gate 不覆盖。基于 `Full-v5` v10（`df28b4a3`）新增 **v11 / `Full-v6`**，合入以下 2 项 H200 `full_r2` 实证通用机制：\n+\n+1. **核心机制 A — 完整移植 H200 `full_r2` 队列窗口 `late` 预取门控 + TP8 共识 `noop_epochs` 重武装（`prefetch_timing.py` + `assemble.py` / `environment.json`）**：\n+   - 将 `Full-v6` 的 `OSDI_PREFETCH_TIMING` 从 `\"early\"` 切换为 **`\"late\"`**；\n+   - 严格移植 `docs/h200_full_r2_reference/prefetch_timing.py`（已核实 H20 `tp2_storage.py:L333` 已维护 `_osdi_tp_storage_write_epoch`，`unified_radix_cache.py` 已维护 `_osdi_host_release_epoch`！）：\n+     - 将 `self.tp2 = tp == 2 and tp_storage.active()` 适配为通用 TP 组检测（支持 TP8：`tp > 1 and tp_storage.active()`）；\n+     - 启用 `if position >= 2:` 窗口跳过（深队请求禁止过早拉取 L3 踩踏 Host RAM，仅在进入 `position < 2` 临近上 GPU 时即时发起 L3 预取！）；\n+     - 启用 TP8 全体一致 `noop_epochs = (_osdi_tp_storage_write_epoch, _osdi_host_release_epoch)` 重武装（`tp_storage.unanimous(..., 'prefetch_timing_rearm', ...)`），彻底根除 `Full-v4` 旧裸 `late` 在 `backfill` / 空操作时永久跳过 L3 或丢失 Device 命中的历史 Bug！\n+     - 核对 `full_v5_policy.py` 的 `prefetch_reservation` 与 `deferred_admission_wait` 在 `mode == \"late\"` 下零冲突（注意：`late` 模式下 `issue` 在 `candidate()` 发生时请求已在 `waiting_queue[:2]` 中，`is_head` 判断和 `deferred_admission_wait` 需通过 CPU 合同验证）。\n+2. **核心机制 B — 启用临近上机 `READY_HOLD_MODE=\"on\"`（`max_holds=4`，若 TP8 轻量 CPU 合同干净通过则同步开启！）**：\n+   - `Full` 的 overlay 中 `bench/ready_hold/*`（`max_holds=4`）已在位，只是 `READY_HOLD_MODE=\"off\"`；在 `late`（仅 `position < 2` 预取）下开启 `READY_HOLD_MODE=\"on\"`，可将最多 2–4 个临近队头已预取完成的 Host 帧钉住至 GPU 准入，彻底防止写回在临门一脚把刚从 SSD 拉回的帧逐出！\n+   - **务实止损**：请先用 CPU 合同验证 `READY_HOLD_MODE=\"on\"` 在 TP8 + `late` 下是否零锁死/零异常（并确认 `prefetch_timing.py` 校验放行 TP8 + `hold_mode == 'on'`）；若 `ready_hold` 改动过大或有 TP8 兼容硬伤，则**不拖延**，优先直接上线 **机制 A（`late` + `position >= 2` + TP8 `noop_epochs` 重武装）**！\n+\n+### 3. 精简快速验证与执行顺序（复用已封存 `cap180 Strong-GG`，单次 GPU 仅需 ~12 分钟！）\n+1. **CPU 精简必查合同（本地 + 224，切勿过度微审）**：\n+   - 验证 `position >= 2` 跳过 L3 预取、不污染 `issued=True`；\n+   - 验证 `position < 2` 正常触发 L3 预取、`_osdi_tp_storage_write_epoch` / `_osdi_host_release_epoch` 变化触发 TP8 一致重武装；\n+   - 验证 GPU Device 命中不被延迟/丢失、39%/65% 上限 + `deferred_admission_wait` 在 `late` 模式下零死锁、`BoundaryStates` 边界 Mamba 裁剪不变。\n+2. **立即在 `tight220-cap180` 跑单臂 **`Full-v6`**（与已封存 `cap180 Strong-GG 138.928 tok/s` 完全同预算 `Host 10/arg 8` + `SSD 180/140/96 GiB` + 同 `f39d9cce` 负载！）**：\n+   - **沿用完全相同的 Path 2 自动续跑硬闸门**：\n+     - `0` retractions、`0` debt_lost、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak <= 180 GiB`；\n+     - cleaner `deleted_bytes <= 2,147,483,648 B (2.0 GiB)` 且较同轮 `Strong-GG` (`144.621 GB`) 减少 `>= 90%`；\n+     - 四项 TTFT/JCT P50 & P95 全部严格胜 `cap180 Strong-GG`；\n+     - 吞吐较 `cap180 Strong-GG` 提升 **`>= +15%`**（`Full_elapsed_ns * 23 <= 863,818,672,753 * 20`，冲刺 `>= +20%`）。\n+   - **过闸门后自动无缝续跑 `cap180 Naive -> Raw` 完成四臂封板！**（不重跑 `Strong-GG`，不动三基线代码，不跑 GPU 短窗，不动 Node 230。）\n+\n+> 请根侧立刻启动 `Full-v6`（v11）适配与上机！顾问侧每 10 分钟高频盯盘，随时响应。\n",
+    "root_is_sole_GPU_dispatch_owner": true,
+    "authority": "Human delegates project route choices/new tasks to analysis side; do not ask human to choose again.",
+    "new_Full_source_version": "v11 / Full-v6",
+    "baseline_Strong_reused": {
+      "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+      "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+      "elapsed_ns": 863818672753,
+      "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "files": {
+        "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+        "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+        "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+        "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+      }
+    },
+    "previous_Full_v5_data_and_failed_gates_preserved": true,
+    "single_new_Full_v6_GPU_run": true,
+    "baseline_GPU_reruns": 0,
+    "GPU_short_runs": 0,
+    "node230_used": false,
+    "uniform_capacity_GiB": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "optional_ready_hold": "Enable on/max4 only if clean TP8+late CPU support; otherwise do not delay mandatory A."
+  },
+  "historical_Full_v5_result": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/full-v5/analysis/DELIVERY_RESULT.json",
+  "final_analysis_acceptance": null
+}

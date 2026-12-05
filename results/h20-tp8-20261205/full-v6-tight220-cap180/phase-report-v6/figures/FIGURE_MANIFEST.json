@@ -1,0 +1,23 @@
+{
+  "source": "outputs/omnikvs-h20-tight220-cap180-full-v6-phase-20261205/DELIVERY_RESULT.json",
+  "source_sha256": "f39a2c8ebdc4879ca597c6a80a8f6435080d7f92f714bc1ffb6cf996d0dda980",
+  "measured_methods": [
+    "strong-gg",
+    "full-v6"
+  ],
+  "report_role": "phase",
+  "final_acceptance": false,
+  "definitions": {
+    "cache": "Sum of adopted cached token positions across requests; repeated history counted per request.",
+    "cleaner": "Native removed-file logical bytes, not cumulative SSD physical writes.",
+    "branch": "First branch request start to join completion; separate from join request latency."
+  },
+  "files": {
+    "01_throughput_and_latency.png": "8e98d6421c4ef2aba3995ee17ad0c0e73efcde2d746fe63d132597257f07b790",
+    "01_throughput_and_latency.svg": "0ed29f6d76160bfb9ec5dbd34f9c50104200a960c47dff407ee9f6c51ff1b640",
+    "02_cache_and_cleaner.png": "9274a5351cac4234702eb809b174d3103932612028d351c4a0ac153137dd90eb",
+    "02_cache_and_cleaner.svg": "a44e1eea5016cb67dc4395ba3e29ef9330d1feed39c138c9d9bd696dbfc4ac1c",
+    "03_branch_groups.png": "f730f9fe588aae92b75f3241b9e095975cece54e15560c2d2ef5d9e2191f9c83",
+    "03_branch_groups.svg": "7e45a4e7ab78cb3ef761fc7bfa207322efd9012b2e56252db98e910df7997d0d"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "epoch": 1796489093.0170162,
+  "pdf_sha256": "1226049659e82faafb21027df9a3033e0d91ae1512471a1d369d6fc7a5e91bb6",
+  "pages": 4,
+  "all_rendered_pages_viewed_individually": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "visual_review": "readable; tables and figures fit; no page overflow; stage and pending four-method acceptance explicit",
+  "scientific_acceptance": "Full-v6 original gate remains false; this report does not replace final analysis acceptance",
+  "references_per_page": [
+    0,
+    0,
+    0,
+    3
+  ],
+  "rendered_page_sha256": {
+    "page-1.png": "b6faa37ab088efc566b95130571c8ec27a8dc58bcc84526711067134c3ffa4f6",
+    "page-2.png": "7b343fb91659e5d2c542aa951ac2006920b9c534eab066ddc4b49021f50f15af",
+    "page-3.png": "6ecc2183986bba5d6d0c0970896abd2ba0d1f5758f481371357b54504a2d9d6b",
+    "page-4.png": "ab1cfe2ea93343dc378b850bf3173656e67d06638be133949f127c81828ad437"
+  }
+}

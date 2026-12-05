@@ -1,0 +1,9 @@
+{
+  "report_role": "phase_not_final_acceptance",
+  "pages": 4,
+  "pdf": "outputs/omnikvs-h20-tight220-cap180-full-v6-phase-20261205/OmniKVS-H20-tight220-CAP180-Full-v6-阶段报告.pdf",
+  "sha256": "1226049659e82faafb21027df9a3033e0d91ae1512471a1d369d6fc7a5e91bb6",
+  "generated_at": "2026-12-06T00:41:41.176605+08:00",
+  "source_sha256": "f39a2c8ebdc4879ca597c6a80a8f6435080d7f92f714bc1ffb6cf996d0dda980",
+  "visual_acceptance": "all four rendered pages inspected; phase report only"
+}

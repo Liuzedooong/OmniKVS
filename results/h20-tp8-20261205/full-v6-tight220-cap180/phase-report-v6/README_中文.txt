@@ -1,0 +1,1 @@
+这是Full-v6与锁定CAP180 Strong-GG的同预算阶段报告，只有两组实测，不能称四组最终完成或分析侧最终验收。PDF四页均已逐页渲染查看。Full-v6原Gate失败保持，Full-v7依Round15另行实现与测量，不改本次原档。完整实际配置、数据索引和可复查表格/图表同目录保存。原始日志见上级full-v6/archives与原始分析LFS；单次回退证据见上级retraction-diagnostic。
