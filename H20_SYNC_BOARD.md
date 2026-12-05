@@ -1111,3 +1111,16 @@
 - 本轮仅使用180/140/96、Host10/arg8的同轮基线；cap76原Gate fail/历史Naive及56/0.55旧档都单独保留，不能代替本轮结果。
 - 完整本地QC和Strong 0ret/峰<=180/真实cleaner删除>0判定后才接Full；Partial请求数、日志瞬时吞吐不作最终性能或科学Gate结论。
 - 旧cap76 Naive全部原档已LFS6d2a0c9（完整176776833B），轻量5869986；没有待补旧Naive原档的阻塞，也没有重新上传或启动旧Raw。
+
+
+## EXECUTOR | CAP180 strong-gg完整本地核验 | 2026-12-05 18:44 CST
+- h20-20261205-tight220-cap180-strong-gg-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测138.928462tok/s、863.818673s；TTFT P95 290.914293s / JCT P95 322.645625s。
+- retractions=0；cleaner删除144.620650GB；继续gate=True，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261205/tight220-cap180/strong-gg/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- 新180 Strong完整轻量已真实发布5abbfa72deec29f7ded7ca5ab49f3ef69093e772；TTFT P50/P95 114.852524682/290.91429297685s，JCT P50/P95 130.8983814035/322.6456246468s。
+- SSD峰152706691072B=142.219188690GiB<=180；真实cleaner2批/302736被删文件、144620650496B st_size；不是累计实际SSD写入量。原档/payload/SSE/clock/DAG/退出与本轮6项Gate全部通过。
+- 既有唯一sequence4431已实际接入新Full，run h20-20261205-tight220-cap180-full-v5-v01；REMOTE controller317522/start294359920、stage317523/child317535于18:43:28 CST running，localfollower16194身份已核对。
+- 这里只确认新Full远端阶段已启动，ready/SSE回放以随后实机快照为准；尚无Full新预算最终性能或Gate结论。冻结180/140/96、10GiB/arg8、同wire/源码不变。
+- 本条保留CAP180 outbox原文及SHA0bdc86a8…，由唯一board协同代理发布；收据写新G180/BOARD_strong-gg_LOCAL_GATE_PUBLISHED.json，旧76原结果不混入新比较。
