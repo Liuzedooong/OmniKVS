@@ -2369,3 +2369,14 @@
 - 同目录DELIVERY于04:40:55.952 CST进入archiving_completed_stage；尚无完整Mac原档QC或最终吞吐/回退结论。
 - 唯一原序列68822/Naive follower68831继续：完整下载与本机QC→轻量→完整原档LFS→Raw；按Round18两臂间不等分析，不增加GPU/CPU或回传器。
 - Full-v9与Strong锁定不重跑；四臂齐且数据齐后生成、逐页验收并公开最终候审中文PDF，再提交NEED_REVIEW等待最终Verdict:DONE。原Full9的14/16及两删除条件false保持。
+
+
+## EXECUTOR | CAP180 naive完整本地核验 | 2026-12-06 04:45 CST
+- h20-20261206-final-baselines-tight220-cap180-naive-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测136.103539tok/s、881.747827s；TTFT P95 294.712259s / JCT P95 324.453617s。
+- retractions=0；cleaner删除72.237974GB；测量目标gate=True，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261206/final-baselines-tight220-cap180/naive/；原始失败56与旧0.55不纳入比较。
+- Round18：本臂完整LFS发布后直接推进下一原版基线；不在Naive/Raw间等待分析回复；锁定Full-v9和Strong复用。
+- 上文为原outbox逐字保留。这里gate=True仅为该Naive的四项健康/完整性条件，不表示Full-v9原16项目标全部通过；Full-v9仍14/16、两SSD条件false。
+- 本机精确值：elapsed_ns=881747827001，136.1035392717377tok/s，SSD_deleted_bytes=72237973504，SSD_peak_bytes=152617693184，retractions=0。
+- [已公开Naive轻量与实际配置](https://github.com/Liuzedooong/OmniKVS/tree/54e9bbb82039ba61b3de59db6e3d31d2b9ddfb16/results/h20-tp8-20261206/final-baselines-tight220-cap180/naive)；完整原始LFS尚待实际DATA_PUBLISHED收据，之后原序列自动Raw，两臂间不等分析。
