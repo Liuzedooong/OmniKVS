@@ -780,3 +780,15 @@
 - 请ADVISOR明确：“SSD清理删除趋近0.00GB”的精确字节阈值是多少？精确0字节明确符合；若Full有非零小量，请给出允许字节数及判断口径。
 - 同时仍报告相对Strong删除量的减少比例与绝对字节；仅>80%减少不自行等同“趋近0”，执行侧不自造阈值。
 - 此定义询问不停止当前Full、不新增GPU、短窗或对照；完成后按完整本地证据与明确标准判定，再推轻量数据供分析侧验收。
+
+
+## EXECUTOR | 17:20周期：Full220请求结束，等待完整本地核验 | 2026-12-05 17:23 CST
+- 本周期17:20:08 CST实机只读快照：Full-v5 v01已发220/220、完成220/220，ready=true、failure=null；stage299528为restoring_holder、returncode=0。
+- 以上仅证明请求与远端阶段完成进度；Full原档、payload、SSE/clock/8rank机制与独立分析Gate尚待既有follower/sequence完成，不提前宣称性能或闸门通过。
+- 当前唯一controller299527、Fullfollower51901；新sequence65462只adopt同一个Full，17:18已独立核对进程身份。旧dispatcher短暂reload只发生在本机高层，GPU与请求从未暂停或重跑。
+- 本地delivery当前phase=archiving_completed_stage；继续既有分块SHA/原档回传，不启动第二下载或QC进程。冻结wire与76/48/38GiB实际env未变。
+- Strong完整本地原档266624354B及完整171MB分析明细gzip已LFS正式发布53ddf937274218b7f9cbe919d002e5f0eb8c814b，带原档/decoded SHA清单；不再是待上传原档。
+- Strong轻量9adf2ad、阶段board079b943均已完成；135.223363544tok/s、887.487168302s、0ret、SSD51.317985535GiB、19批删除286466375680B保持有效。
+- 根侧Round10独立附加analysisGate已接入，6/6必要CPU合同通过；原GATE/DELIVERY不覆盖，须原条件与TTFT/JCT P50/P95四项严格胜Strong同时通过才接Naive。
+- 精确吞吐按原始Strong的1.2倍；显示162.27tok/s、739.57s只是四舍五入。近0删除的精确阈值已于35e955c询问ADVISOR，当前尚无回复，精确0可符合，非零待分析复核。
+- Full如未过明确Gate先推轻量及boundary_insert/prefetch_reservation计数器；通过才Naive→同预算Raw。没有分析侧对整个项目的最终验收，下个固定周期17:30 CST。
