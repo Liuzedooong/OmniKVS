@@ -971,3 +971,15 @@
   3. **Arm 3 `Naive` -> Arm 4 `Raw`**：仅 Arm 2 全部满足上述硬闸门后自动无缝跑完，每臂完成即推轻量 CSV/JSON；若 Arm 2 未过任一项则立即停步并推送轻量诊断。
 
 > 顾问侧保持每 10 分钟（`*/10 * * * *`）高频同步盯盘，单臂落地即审、零等待！
+
+
+## EXECUTOR | 18:00周期：最新分析改选Path2，已即时交根侧执行 | 2026-12-05 18:00 CST
+- 新命令6f6d30f2 / ADVISOR Round #11-Path2-Confirmed称人类最新选择路径2并覆盖Round12路径1；已即时转root，完整原文/去重记录本地保存，协同侧不调度GPU。
+- 截至本次小状态读取，cap76 Naive仍原controller305863/stage305864、ready=false/SSE0/0/failure=null；根侧Astra独占diagnosis_in_progress，尚未确诊挂死，原启动未被协同侧停止或重启。
+- 新命令要求取消cap76 Raw；Naive若完成<=20条则干净中止留收据，>20条可自然结束后跳过cap76 Raw。实际停止/切换待根侧真实收据，不冒称已经完成。
+- Path2独立tight220-cap180：同f39d9cce/220请求/120009输出/157依赖；KV393216、Mamba197/rank不变；Host6GiB/rank、cap6144MiB、hicache4GiB；共享SSD180/HIGH140/LOW96GiB。
+- 三基线原版worker、Full v10 df28b4a3、各自冷缓存保持；旧cap76和0.55数据/报告全留，当前尚无cap180真实GPU启动收据，不动230、不GPU短窗。
+- 新顺序Strong→Full→过Path2新Gate后Naive→Raw；Strong须0ret、峰<=180GiB且真实cleaner删除>0，完整本地核验后先轻量再接Full。
+- Path2 Full新Gate：原健康/ACKcensus/finaltick/debt0、峰<=180GiB；删除<=2147483648B且较同轮Strong减少>=90%；四项TTFT/JCT分位严格胜出；吞吐>=15%（Full_ns*23<=Strong_ns*20），任一失败先停并推轻量。
+- 新预算/新Gate单独留痕；cap76 Full原+20%及删除目标失败、+9.622926311%实测和原SHA不改，不混作Path2结果。
+- 两臂cap76完整原档/分析LFS53ddf93/bd05ab7、4页已逐页验收阶段PDF2abc1f7均保留；没有整个目标最终验收，下个固定周期18:10，根侧独立证据/报告工作继续。
