@@ -1,0 +1,26 @@
+[
+  {
+    "run": "h20-20261205-tight220-raw-v01",
+    "archive": "archives/h20-20261205-tight220-raw-v01--tight220-raw-v01-receipts-v01.tar.gz",
+    "sha256": "ebb0e637c54949c12ec4c4b69f8a0437b2a39a4e8ab9f0a50d25cd8594792b40",
+    "bytes": 286926,
+    "payload_files": 21,
+    "role": "excluded_zero_request_start"
+  },
+  {
+    "run": "h20-20261205-tight220-raw-v02",
+    "archive": "archives/h20-20261205-tight220-raw-v02--tight220-raw-v02-receipts-v01.tar.gz",
+    "sha256": "3f50d24ba4ecb19679757e1cad7c731ba29016f1058d3ac49e24cfaa75a0bc3e",
+    "bytes": 313544,
+    "payload_files": 29,
+    "role": "excluded_zero_request_start"
+  },
+  {
+    "run": "h20-20261205-tight220-raw-v03",
+    "archive": "archives/h20-20261205-tight220-raw-v03--tight220-raw-v03-receipts-v01.tar.gz",
+    "sha256": "2a0af2d127338eb0aef7c8269a7c51acd017e45da219585239b6f17611534240",
+    "bytes": 161816089,
+    "payload_files": 498,
+    "role": "completed220_but_failed_physical_budget"
+  }
+]
