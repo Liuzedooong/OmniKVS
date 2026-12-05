@@ -1,0 +1,72 @@
+{
+  "authorization": {
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/ANALYSIS_FULL_V8_DECISION.json",
+    "route_sha256": "a6b3538895bec591468184199d0066e1823b8fb392381379e7edc50e86a468d5",
+    "route_source_commit": "36d33bf4912ed416319354b40b97f0ef18c589b9",
+    "locked_Strong_reference": {
+      "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+      "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+      "elapsed_ns": 863818672753,
+      "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "files": {
+        "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+        "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+        "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+        "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+      }
+    },
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "sequence": [
+      "full-v8"
+    ],
+    "original_Strong_gate_unchanged": true
+  },
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "experiment": "full-v8-tight220-cap180",
+  "uniform_capacity": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "local_Full_CPU_pass": true,
+  "remote_Full_CPU_pass": false,
+  "local_tight_CPU_pass": true,
+  "remote_tight_CPU_pass": false,
+  "precise_gate_CPU_pass": true,
+  "source_and_CPU_published_before_GPU": false,
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "Full_source_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "candidate_manifest_sha256": "4583d772cb766b5afc64de445df40de1a109bba2b0170c68ac163b5ffbde3bea",
+  "source_publication": null,
+  "unchanged_function_reuse": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/UNCHANGED_FUNCTIONS.json",
+    "sha256": "6d116d7dc4f5e86c6d1802daa84483a373df745e285c0ee97678b47d5db66225"
+  },
+  "epoch": 1796494532.759514,
+  "GPU_started": false,
+  "ready": false,
+  "pending": [
+    "remote_Full_CPU_pass",
+    "remote_tight_CPU_pass",
+    "source_and_CPU_published_before_GPU"
+  ]
+}

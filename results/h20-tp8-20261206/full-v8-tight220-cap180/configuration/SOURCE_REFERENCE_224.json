@@ -1,0 +1,6 @@
+{
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261206-v13-full-v8",
+  "source_archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "deployment_required": true,
+  "root_owns_source_deployment": true
+}

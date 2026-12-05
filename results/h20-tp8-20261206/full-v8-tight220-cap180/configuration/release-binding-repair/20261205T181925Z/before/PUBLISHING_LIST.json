@@ -1,0 +1,74 @@
+{
+  "source_files": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v13-full-v8.tar.gz",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V13_FULL_V8_MANIFEST.json"
+  ],
+  "candidate_code_files": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/analyze_local_lane.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/build_candidate.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/cap180_gate.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_cap180_gate.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_cpu_contract.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_deterministic_budget.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_entry_contract.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_live.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_scheduler_v8.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/check_tight_contract.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/continue_sequence.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/counter_report.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/deploy_tight_cpu.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/dev_harness.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/experiment.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/finalize_release.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/formal_arm224.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/full_v5_mechanism_report.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/full_v8_timing_report.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/logical_ack_report.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/node224_driver.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/prepare_arm.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/publish_arm_archives.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/publish_arm_light.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/publish_board.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/qc_arm.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/run_arm.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/summarize_output_clocks.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/tight_capacity.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/tight_harness.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/versioned224.py"
+  ],
+  "candidate_evidence_files": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/ANALYSIS_FULL_V8_DECISION.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/HUMAN_AUTHORIZATION.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/REQUEST.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/SOURCE_REFERENCE_224.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/BOARD_PUBLICATION_DELEGATION.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/OBSERVABILITY_CONTRACT.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/UNCHANGED_FUNCTIONS.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/FULL_V8_SOURCE.patch",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_CONTRACT.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_TIGHT_LOCAL.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_CAP180_GATE.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_ENTRY_CONTRACT.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/PATCH_READY.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/变更说明.txt"
+  ],
+  "actual_remote_receipts_when_created": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_CONTRACT_224.json",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/CPU_TIGHT_224.json"
+  ],
+  "root_entrypoint_files": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/deploy_full_v13_source.py",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/publish_full_v8_release.py"
+  ],
+  "publication_fields": {
+    "published_before_GPU": true,
+    "candidate_manifest_sha256": "4583d772cb766b5afc64de445df40de1a109bba2b0170c68ac163b5ffbde3bea",
+    "local_CPU_sha256": "6776814bdb543ee8f8336e884787c23a2a7d2af98249872dc7cde76b9fd733bc",
+    "CPU224_sha256": "actual CPU_TIGHT_224.json SHA",
+    "focused_CPU224_sha256": "actual CPU_CONTRACT_224.json SHA",
+    "source_archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+    "code_commit": "actual pushed Git commit",
+    "evidence_commit": "actual pushed Git commit"
+  },
+  "note": "Field descriptions only; no publication/remote-CPU/GPU completion is fabricated. Root sole publisher."
+}

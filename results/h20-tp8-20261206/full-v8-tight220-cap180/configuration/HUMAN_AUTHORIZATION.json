@@ -1,0 +1,25 @@
+{
+  "approved": true,
+  "authority": "Latest actual analysis Round16 under human delegated route authority",
+  "source_commit": "36d33bf4912ed416319354b40b97f0ef18c589b9",
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "sequence": [
+    "full-v8"
+  ],
+  "locked_Strong": {
+    "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+    "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+    "elapsed_ns": 863818672753,
+    "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+    "files": {
+      "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+      "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+      "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+      "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+    }
+  },
+  "GPU_short": false,
+  "automatic_retries": false,
+  "after_Full": "always wait for analysis; no automatic Naive or Raw"
+}

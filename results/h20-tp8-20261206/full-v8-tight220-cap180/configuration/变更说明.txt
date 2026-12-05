@@ -1,0 +1,28 @@
+Full-v8 / source v13：实际调度故障修复交接
+
+范围与所有权
+按分析 Round16（36d33bf4912ed416319354b40b97f0ef18c589b9）与 root 对旧 fairness 冲突的明确裁决，只准备一个 Full-v8 正式220请求。Strong-GG复用原 cap180 正式原档；Naive/Raw不会由本入口自动启动，无论Full测量gate真假。根侧唯一部署、发布、GPU和后续跟进；本侧没有GPU、下载或Git写入。
+
+有效运行链
+源模板并非最终worker正文。原 reference.patch_full_scheduler 已带 H200 shadow，full_v2_patches 随后加入6秒/1次bypass公平性，实际assemble配置 BACKFILL=16秒，不能把模板8秒或模板未见shadow当作运行事实。本次独立 full_v8_patches 在 reference、H20 tuning、v2之后做精确锚点变换，backend-patches逐步记录before/after哈希。
+
+实际修改
+1. 近队头窗口由环境OSDI_PREFETCH_WINDOW配置，默认4；noop_epochs重新武装仍只在同一W窗口。非backfill扫描到W直接break。candidate报告具体skip原因，window/GPUfit/活跃数上限跳过不会置soft_wait；真实预取进展/原生异步/预算等待仍按原路径等待，队头NO_TOKEN且没有适配请求可形成hard_sweep。
+2. 越窗必须已有队头NO_TOKEN/OTHER形成的合法backfill，满足deadline或shadow，且没有原生/新chunk。先以O(1)计账比较ceil(prompt)+固定输出页+原每请求overhead与rem_total，再做TP一致决定；失败时无L3查询、issued提交或Host预留。最多2个越窗原生prefetch owner，跟随原生ongoing/retry/loaded-span释放。合适请求继续原issue/progress/add_one_req路径。Host39%/65%原生预留仍执行。
+3. 沿用H200的peer完成释放预测，ignore_eos的head_need和peer pinned按每请求页计入确定剩余输出；普通EOS影子估算保持原函数结果。只有确定输出<=floor(0.8*shadow)、GPUfit、无chunk、TP一致的shadow请求可越过旧fairness；越窗仍受2个owner约束。非shadow保留原fairness。多private时使用原GRAPH_ROWS，而非另加4行限制。head drain日志继续记录。
+4. v7 schedule_policy.py原始字节800ebf...和有效patch_schedule_policy后1b6622...保持原样；确定输出/页取整/TP continuation park修复保留。BoundaryStates、rolling、drain、ACK、Host census、buffered final-tick均按原源SHA复用。ReadyHold仍off。
+
+源码与验证
+v13 archive dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc，671文件；仅backend_integration.py、新full_v8_patches.py、Full environment.json、Full prefetch_timing.py有delta。父v12 ed2768...及原归档/首判/r2全部未改。
+本地CPU64项：既有40项、真实PrefillAdder预算10项、实际装配scheduler/timing/shadow的TP8分支14项。夹具只替代外部cache/allocator/collective传输，执行源函数和实际scheduler循环，不用镜像算法充当证明。
+实际装配38项：同220输入/120009输出/物理预算，三基线有效worker文件与锁定原版字节一致；完整Full装配，精确三目标变换绑定；反例拒绝旧archive身份、任意afterhash、任意mounted policy hash。
+入口14项：隔离v13真实READY绑定、拒绝Strong/Naive/Raw/重复/重试、实际序列在gate假和真时均返回等分析、观测reader校验W4/越窗2/shadow比例。原精确性能门槛CPU6项保留。
+224只运行同脚本CPU，由根侧保存实际收据；本地CPU不冒充224通过或GPU结果。
+
+精确源码审计
+新的OBSERVABILITY_CONTRACT绑定真实v13 archive。source_binding逐一重演scheduler reference→v2→v8、schedule_policy v2、ceiling reference→H20 tuning→v2→v8，要求每一步冻结变换源码、recorded patcher、before/after和最终mounted hash全部相等；其余overlay要求原始哈希相等。不跳过任何哈希，不把0回退当源码证明。
+
+测量与科学边界
+新增真实事件保留W/skip原因、GPUfit需求与可用量、越窗owner数、hard_sweep set/reopen、shadow eligibility和native admission；每rank单列精确事件行计数，TP8重复不乘8当独立请求。源码/CPU可达、实际eligibility、实际native admission分开；没有事件不设正数配额，也不冒充触发。
+吞吐仍Full_ns*23<=863818672753*20；删除<=2147483648且*10<=144620650496；TTFT/JCT P50/P95严格胜锁Strong、0回退、原健康/ACK/census/finaltick/debt/peak全部保留。Gate字段pass_for_next_arm仅保留原目标判定语义；新next_arm=null、automatic_next_arm_authorized=false，测量完成必等分析。
+不把顾问70.7秒残差、吞吐预测或SSD物理下界估算写成测量因果，不承诺零拖头或性能达标；最终结论由唯一正式实测决定。

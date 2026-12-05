@@ -1,0 +1,26 @@
+{
+  "schema": "full_v8_current_v1",
+  "epoch": 1796494663.042163,
+  "phase": "source_local224_CPU_ready_awaiting_publication",
+  "experiment": "full-v8-tight220-cap180",
+  "source_archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "candidate_manifest_sha256": "4583d772cb766b5afc64de445df40de1a109bba2b0170c68ac163b5ffbde3bea",
+  "node": "224",
+  "authorized_sequence": [
+    "full-v8"
+  ],
+  "after_Full": "always wait for analysis",
+  "active_arm": null,
+  "active_224_plan": null,
+  "active_224_delivery": null,
+  "active_224_controller": null,
+  "sequence_owner_pid": null,
+  "remote_GPU_started": false,
+  "root_sole_runtime_owner": true,
+  "original_last_completed_measurement": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v7-tight220-cap180/arms/full-v7/analysis/DELIVERY_RESULT.json",
+  "original_v7_r1_and_r2_retained": true,
+  "Strong_reused": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+  "actual_224_focused_CPU_pass": true,
+  "actual_224_materialization_CPU_pass": true,
+  "remote_source_deployed": true
+}

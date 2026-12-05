@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks_total": 14,
+  "checks": [
+    "Round16 authorizes only Full-v8 and locks original cap180 Strong",
+    "actual isolated v13 Full binding keeps wire budget cold cache and authority",
+    "actual entry rejects strong-gg attempt1",
+    "actual entry rejects full-v8 attempt1",
+    "actual entry rejects full-v8 attempt2",
+    "actual entry rejects naive attempt1",
+    "actual entry rejects raw attempt1",
+    "actual observation reader accepts TP8 W4 bounded outside and shadow rows",
+    "actual reader rejects an outside active count above2",
+    "actual reader rejects output longer than0.8shadow",
+    "actual sequence has exactly one arm",
+    "actual sequence stops for measurement_gate=False",
+    "actual sequence stops for measurement_gate=True",
+    "all new local entry/helper files parse"
+  ],
+  "GPU_runs": 0,
+  "network_calls": 0,
+  "fixture_receipts": "temporary synthetic CPU directory removed; never operational release evidence",
+  "files": {
+    "experiment.py": "c964ebf32e0f2ad000825ca32f6c456219bef989da16fd6ca6a5de71c44bc3cf",
+    "prepare_arm.py": "3ec782f5fd9cc16709060acc7369e0399c745dbbd7e5ba758ec03f17c49f7fc8",
+    "continue_sequence.py": "4c966beb6cc49f4b94859d86641cfd52cf9ae7ad55ff8740681ad0bf99197953",
+    "versioned224.py": "18fba9735702dbc57bd36b3a1535a7c850181f9422e9d6a42139468db142e359",
+    "qc_arm.py": "d92d86d1a2ac374f33c415939331fbffbe0c20b1c52cc1f52fec29e943807bbd",
+    "full_v8_timing_report.py": "0d33b452bd290bc6e54ddf3d5f80d07bf769b1d33d23f46f89b4886c9bbfc107"
+  }
+}

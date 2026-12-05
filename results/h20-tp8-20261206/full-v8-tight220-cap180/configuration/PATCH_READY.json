@@ -1,0 +1,51 @@
+{
+  "schema": "full_v8_patch_ready_v1",
+  "epoch": 1796494663.039074,
+  "local_patch_ready": true,
+  "source_frozen": true,
+  "source_archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "source_manifest_sha256": "1b9d526e327d2f6cf19fbab3b76fa4e9b17f27b0a14108e89987f68393f1d6f2",
+  "candidate_manifest_sha256": "ad5277cb269516c394e6c8629d9ae79488a4cb5ef6dddbccb00e0e2e6112f419",
+  "source_changes": {
+    "backend_integration.py": "55ac488de84536a28ee6cd3d751834c1a7277cfcf8bd5a55e223dd0ca83f7032",
+    "full_v8_patches.py": "53c8fdbeb0b6003db0de8922e990ab71636ca5c3070fbf01265067f83e19ee3a",
+    "runtime/arms/full/environment.json": "6b47d1062bd5c566fb8df3783102d37ce158b7585f14f825381dcddce9759959",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "d1bd1041e8a866d3bf91a21c2b905efba503e003178aac3c1a94f74b85976113"
+  },
+  "local_CPU": {
+    "focused": 64,
+    "actual_materialization": 38,
+    "entry": 14,
+    "unchanged_gate": 6
+  },
+  "source_files": 671,
+  "frozen_controller_files": 38,
+  "new_GPU_runs_by_this_agent": 0,
+  "network_fix_read_only": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/connection-recovery/RECEIPT.json",
+  "remote_CPU_owner": "root",
+  "publication_owner": "root",
+  "runtime_owner": "root",
+  "next_steps": [
+    "deploy_full_v13_source.py",
+    "full-v8-tight220-cap180/deploy_tight_cpu.py",
+    "publish_full_v8_release.py",
+    "full-v8-tight220-cap180/finalize_release.py --require-ready",
+    "full-v8-tight220-cap180/continue_sequence.py"
+  ],
+  "unique_entry": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/continue_sequence.py",
+  "after_measurement": "always stop and wait for analysis; no Naive/Raw auto-start",
+  "pending": [
+    "source_contract_publication"
+  ],
+  "scientific_limit": "CPU validates control behavior and binding, not measured GPU gains",
+  "actual_224_focused_CPU_pass": true,
+  "actual_224_materialization_CPU_pass": true,
+  "remote_source_deployed": true,
+  "remote_GPU_started": false,
+  "actual224_CPU": {
+    "focused64": "4a3213b46d3afe717bdd387ea5c59f82f9b49509b13bef6e31a5644d5b8bb18d",
+    "materialization38": "fc55e8bab56ad70da337b550f04f9cf806ecfaa5dd8fd95a2bffee2b7e9be2d8"
+  },
+  "remote_deployment_receipt_sha256": "f4225523062864530c53c2c0742e03b1bdc4aec5df09c29803d6f198317ad2ad",
+  "release_binding_repair": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/release-binding-repair/20261205T181925Z/RECEIPT.json"
+}

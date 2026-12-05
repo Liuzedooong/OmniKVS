@@ -1,0 +1,147 @@
+{
+  "schema": "full_v8_external_candidate_v1",
+  "experiment": "full-v8-tight220-cap180",
+  "epoch": 1796494532.61158,
+  "authorization": {
+    "route_decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/ANALYSIS_FULL_V8_DECISION.json",
+    "route_sha256": "a6b3538895bec591468184199d0066e1823b8fb392381379e7edc50e86a468d5",
+    "route_source_commit": "36d33bf4912ed416319354b40b97f0ef18c589b9",
+    "locked_Strong_reference": {
+      "folder": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg",
+      "run": "h20-20261205-tight220-cap180-strong-gg-v01",
+      "elapsed_ns": 863818672753,
+      "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "original_archive_sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "files": {
+        "analysis/GATE_RESULT.json": "f3e2170812172343711c302ecaedddc48904924b05021a3f03a22482f4e65780",
+        "analysis/DELIVERY_RESULT.json": "94fca992c17ede9c639fad6b5ecd73868bfe838c54f196ce88c7ce02fc84f10f",
+        "LIGHTWEIGHT_PUBLISHED.json": "7f84ad07e4d8daa9b0b3800f243f5ae0541b7a7853e343b1ed5474b612faeb2e",
+        "DATA_PUBLISHED.json": "1d915aaa4246878b052ceed9a2610a4fb3f36b079ae9a44d90a2176ed9016144"
+      }
+    },
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "uniform_capacity": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "sequence": [
+      "full-v8"
+    ],
+    "original_Strong_gate_unchanged": true
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 180
+  },
+  "uniform_capacity_GiB": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "sequence": [
+    "full-v8"
+  ],
+  "source_archives": {
+    "baseline": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "full-v8": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc"
+  },
+  "original_source_verification": {
+    "baseline": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+      "sha256": "eb30e195c9e2ee216dbaf8e5046488f87f99c2204a42e795b2c3b272ba377cfe",
+      "archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+      "files_verified": 669
+    },
+    "full-v8": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V13_FULL_V8_MANIFEST.json",
+      "sha256": "1b9d526e327d2f6cf19fbab3b76fa4e9b17f27b0a14108e89987f68393f1d6f2",
+      "archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+      "files_verified": 671
+    }
+  },
+  "controller_files": {
+    "analyze_local_lane.py": "b8f31577fc4e695df1c60f597ff3a687ca744bc69ef9f081d3f6ecc1210d160e",
+    "build_candidate.py": "3f362f35da1d343900e68a2e707ee7334de947c19f5a44cf8fa9b6cef3a9cd46",
+    "cap180_gate.py": "c0f9d57235c1c995cd2ae96b3c37c617f750f45f5f3eaeb58109485bc2e68813",
+    "check_cap180_gate.py": "d44a17bc9d740ce4b602ce5da1d63ea2791e323a7e2f9cbceb135a0beaf041aa",
+    "check_cpu_contract.py": "c0b1939cbdbfea9915237d2567d2e09a82d4f4498a1b40f3c93c16f5b5bcbef8",
+    "check_deterministic_budget.py": "508b00930095bcd16a1700d96176eb5189a0ac9099cd8d7db496284b3c5a8880",
+    "check_entry_contract.py": "f0f7be032392e8e7fc062b82839eb20ad848226bedb613d40050325c0868ac04",
+    "check_live.py": "f9bd679c56e0c17281e23ddc32e9f7b792b50b3dd0559e794051c980efc00929",
+    "check_scheduler_v8.py": "dba7bd47333e63cb92ba07fe64aadddf41f8988cc21581c73941147b7296f4c9",
+    "check_tight_contract.py": "03c484320bc84c28f69d643d9e5eed9ba1f8bdd67e243bc87230cfd12d0617fa",
+    "continue_sequence.py": "4c966beb6cc49f4b94859d86641cfd52cf9ae7ad55ff8740681ad0bf99197953",
+    "counter_report.py": "efc8d2d1615312d967617b761feecfe6f4723b9d9b642775b85be38fac52e4ee",
+    "deploy_tight_cpu.py": "5c008c7bb2584d09ebf3034117ec339014bd6d52037f083756c34cff7e12561c",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "experiment.py": "c964ebf32e0f2ad000825ca32f6c456219bef989da16fd6ca6a5de71c44bc3cf",
+    "finalize_release.py": "d82a70e8837b203aa4cc2ac3a26d9519e7e1f7daf24d37745a226c581608c986",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "full_v5_mechanism_report.py": "fac0fe4b2f1b0245c224c837febdb5cb1185e821994c026f9561dd23b19fddc5",
+    "full_v8_timing_report.py": "0d33b452bd290bc6e54ddf3d5f80d07bf769b1d33d23f46f89b4886c9bbfc107",
+    "logical_ack_report.py": "9d7c90ed9888b04b091aebd2f816b91f88ce6e44927be9cdc2e8e7e842b562ad",
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "prepare_arm.py": "3ec782f5fd9cc16709060acc7369e0399c745dbbd7e5ba758ec03f17c49f7fc8",
+    "publish_arm_archives.py": "f0f78d7411119e72e4678a1b1624f44f316507ce26e0316a3b449b76cafc980c",
+    "publish_arm_light.py": "ae08b83b77d4e1dfdec44931904641b7962746b229f656fb0c1d82b8df3e3283",
+    "publish_board.py": "779e55b0352618be8971503ee58b7fa9c784072c64e3a477354ba3a72056d1d6",
+    "qc_arm.py": "d92d86d1a2ac374f33c415939331fbffbe0c20b1c52cc1f52fec29e943807bbd",
+    "run_arm.py": "c3d4a4c6fdf42e66777c0f4e1ecc08b3e39915c2ed0a87df5ca5758ef6f18e25",
+    "summarize_output_clocks.py": "c2991f8eef831de0735e897764b60291ccbada12fe9f26473e06d86748b321dc",
+    "tight_capacity.py": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+    "tight_harness.py": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+    "versioned224.py": "18fba9735702dbc57bd36b3a1535a7c850181f9422e9d6a42139468db142e359",
+    "ANALYSIS_FULL_V8_DECISION.json": "a6b3538895bec591468184199d0066e1823b8fb392381379e7edc50e86a468d5",
+    "HUMAN_AUTHORIZATION.json": "7f839bfe8e6045e15100d3aebb7a0bcb112f4e2338d79059def66093f25950cc",
+    "REQUEST.json": "03dca9ffbc12e1bd7dd691ef19352d46d4125f119b8c811ef388cecbd54fb0b2",
+    "SOURCE_REFERENCE_224.json": "41226febb5c0919e2ca71d4467296980e264afabb1c804da67bd7efab9dc513b",
+    "BOARD_PUBLICATION_DELEGATION.json": "54809d7a5a818942fe5960cb70068e6e9e25524d413cce4775779ce9f30e8976",
+    "OBSERVABILITY_CONTRACT.json": "6b8bdf8feec262275c62e2a3b3c574e1ac7c9f71805a3ce464c5e0637495c18e",
+    "UNCHANGED_FUNCTIONS.json": "6d116d7dc4f5e86c6d1802daa84483a373df745e285c0ee97678b47d5db66225"
+  },
+  "root_entrypoint_files": {
+    "deploy_full_v13_source.py": "ba0d5192e5bc4fca9260e4b6cab143184375eff7bd7b04a58ecb1c123a4b173b",
+    "publish_full_v8_release.py": "2bfa5be01c481c7fa4f5bbc6465df81c0bbc70168bcb6a17ffe6f7d197aabecf"
+  },
+  "input_metadata_files": {
+    "profile.json": "829416260f8bd99cf397f04e781cd6483be55bb66d3fff12d7f39fc377a08497",
+    "capacity.json": "25204d97c00b31d4fe0f4b39ad12b6a036384fab19eff5a65108521a03caeb7d",
+    "FREEZE_RECEIPT.json": "d344569214f91d9f8e51e8054e6c2d60fc6dc8f620085223281271286f52287c",
+    "baseline-runtime-mounts.json": "f2fac5760eb3c306b9f069afe2930f8a063c9601d11b649ae89494b89ce1249a"
+  },
+  "CPU_receipts": {
+    "CPU_CONTRACT.json": "c45ecc86fa1d5c5a2545eacd1a7c4c5d8480c8259c33dd9ccc487bc037dc43d1",
+    "CPU_TIGHT_LOCAL.json": "6776814bdb543ee8f8336e884787c23a2a7d2af98249872dc7cde76b9fd733bc",
+    "CPU_CAP180_GATE.json": "d5b2a6b78a9aab7844faaa126c82bc8f65f973dd7d29a11107b4f28648b287ca",
+    "CPU_ENTRY_CONTRACT.json": "960a3e811fabc1b1fc92865143f7e52378a216cb87df1c078416d8a709203516"
+  },
+  "required_remote_CPU_receipts": [
+    "CPU_CONTRACT_224.json",
+    "CPU_TIGHT_224.json"
+  ],
+  "remote_CPU_pending_at_candidate_freeze": true,
+  "baseline_sources_modified": false,
+  "Full_source_modified": true,
+  "source_CPU228_whole_package_reused": false,
+  "unchanged_function_reuse": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/UNCHANGED_FUNCTIONS.json",
+    "sha256": "6d116d7dc4f5e86c6d1802daa84483a373df745e285c0ee97678b47d5db66225"
+  },
+  "node": "224",
+  "GPU_short": false,
+  "automatic_retries": false,
+  "root_sole_runtime_owner": true,
+  "published": false
+}

@@ -1,0 +1,38 @@
+{
+  "epoch": 1796494765.2374048,
+  "repair": "two publisher lines, three manifest-name occurrences V13_FULL_V7 -> V13_FULL_V8",
+  "before_sha256": {
+    "CANDIDATE_MANIFEST.json": "4583d772cb766b5afc64de445df40de1a109bba2b0170c68ac163b5ffbde3bea",
+    "PATCH_READY.json": "594a6abaee09fba835b8ed4859c13ed0dc5cccc81fbf37809ab6095d9817165c",
+    "PUBLISHING_LIST.json": "a97502124ea04874ab1064a454e1dedef0516621c7db2b4af5e922198af063c1",
+    "CPU_RELEASE_READY.json": "a25f949e03af219d938972ab3b07eafc2341b6cd0d5a2807a20b780bd8482111",
+    "CURRENT_STATUS.json": "29097327d17dbd6f5826310be453c6a0952acf1c3efda47be6388293fceed6a9",
+    "EXPERIMENT_STATE.json": "684f259ef28fb533f3b419484959c2192628355378e3121151c8a90476c0e12c",
+    "publish_full_v8_release.py": "2bfa5be01c481c7fa4f5bbc6465df81c0bbc70168bcb6a17ffe6f7d197aabecf"
+  },
+  "new_publisher_sha256": "6da6891f096f2336a74b082aaa0056229c09ba7b22b2593013f48fc1b1fd3cb4",
+  "new_candidate_manifest_sha256": "ad5277cb269516c394e6c8629d9ae79488a4cb5ef6dddbccb00e0e2e6112f419",
+  "source_archive_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "source_manifest_sha256": "1b9d526e327d2f6cf19fbab3b76fa4e9b17f27b0a14108e89987f68393f1d6f2",
+  "CPU_receipts_unchanged": {
+    "CPU_CONTRACT.json": "c45ecc86fa1d5c5a2545eacd1a7c4c5d8480c8259c33dd9ccc487bc037dc43d1",
+    "CPU_TIGHT_LOCAL.json": "6776814bdb543ee8f8336e884787c23a2a7d2af98249872dc7cde76b9fd733bc",
+    "CPU_CAP180_GATE.json": "d5b2a6b78a9aab7844faaa126c82bc8f65f973dd7d29a11107b4f28648b287ca",
+    "CPU_ENTRY_CONTRACT.json": "960a3e811fabc1b1fc92865143f7e52378a216cb87df1c078416d8a709203516",
+    "CPU_CONTRACT_224.json": "4a3213b46d3afe717bdd387ea5c59f82f9b49509b13bef6e31a5644d5b8bb18d",
+    "CPU_TIGHT_224.json": "fc55e8bab56ad70da337b550f04f9cf806ecfaa5dd8fd95a2bffee2b7e9be2d8"
+  },
+  "CPU_runs": 0,
+  "GPU_runs": 0,
+  "Git_operations": 0,
+  "old_v7_v12_publisher_references_remaining": false,
+  "after_binding_files": {
+    "CANDIDATE_MANIFEST.json": "ad5277cb269516c394e6c8629d9ae79488a4cb5ef6dddbccb00e0e2e6112f419",
+    "PATCH_READY.json": "c99992521eab27757c189529a000db86108bbc75e8f9e1befca01eb0ee7d1d84",
+    "PUBLISHING_LIST.json": "7c574a2f17b1f82bdaabc0d9848b4b70608f0dd1683158c01f4595a424b1f34c",
+    "CPU_RELEASE_READY.json": "9bd83cca2d0982e322a868139da96612f1ea19b1aebe29b5d737984fab4e9787",
+    "CURRENT_STATUS.json": "9435c4204b9d6520d08e322246e26ad1d75926483d13e3f6ebef5dc0da1ad346",
+    "EXPERIMENT_STATE.json": "6f96e4ba39c85492afcbc3f78df6e16e1274138b5f6309f0c86706c3e5357f1f"
+  },
+  "snapshot": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/release-binding-repair/20261205T181925Z/before"
+}
