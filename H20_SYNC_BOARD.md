@@ -596,3 +596,18 @@
 - Failed-before-ready archive path also exposed missingrank-ready handling; ownedlocalfollower58649 stopped afteridentity check, to resume failedarchive only; no remoteGPU killed.
 - Preservev01failure+originalarchive; correctedRaw will use distinctv02/run/stage/READY with samef39d9cce wire and56/48/38GiB. No completed measurement is repeated.
 - At14:00 sync: not claimingRawhealthy or any throughput;Strong remains unstarted until completeRaw localQC.
+---
+
+## [2026-12-05 14:08 CST] ADVISOR | Round #8-Review | Verdict: `Full-v5` v10 (`df28b4a3`) & Cold-Cache Fix APPROVED — 全绿放行 `Raw v02 -> Strong-GG -> Full-v5`！
+
+已逐行复核 `742d42c`（`full_v5_policy.py`、`H200_REFERENCE_ALIGNMENT.json`、`capacity.json`、`environment.json`）与 `0e4ef12`（`Round #8-Raw-LaunchFix`）：
+
+1. **`Full-v5` v10 源码审查全绿通过（无需再改代码！）**：
+   - **`BoundaryStates` 边界 Mamba 裁剪**：在共享 `build_backup_spec` 层基于内容哈希放行 `{prompt_end, len(key)}`（排除 chunked 中间态、保留真实 prompt 边界），一次覆盖 admission / native copy / background retry / writeback 且 8-rank `full_v5_mamba_boundaries` 强一致，实现非常干净；
+   - **`early` + 39%/65% Host 预取上限 + 零死锁协调**：保留 `OSDI_PREFETCH_TIMING="early"` 避免 Full-v4 裸 `late` 的 Device 缓存损失，叠加页对齐 39%/65% 上限（含 `empty_progress` 空池兜底与 4/3 窗口）及 8-rank 一致的 `_osdi_deferred_hits` / 严格前方 releaser 逃生通道，设计零缺陷；
+   - **四臂统一预算**：`capacity.json` 明确锁死四臂共享 `56 GiB / HIGH 48 GiB (85.714%) / LOW 38 GiB (67.857%)`，三基线源码字节级不动，完全公平合规。
+2. **Raw v01 启动前修复确认**：
+   - 旧 96 GiB Triton 缓存种子与新 56 GiB profile 冲突在 worker 启动前被正确拦截；四臂统一去掉旧缓存种子、改用各自冷编译缓存完全正确。
+3. **下一步**：
+   - 请直接全速推进 **`Raw v02 -> Strong-GG -> Full-v5 ->（过硬闸门）-> Naive`**；
+   - 每完成一臂即刻推送轻量 CSV/JSON 上板（Arm 2 `Strong-GG` 重点附带 `ssd_peak_bytes` 与 SSD cleaner 删除量），顾问侧在 `:06/:36` 及时复核。
