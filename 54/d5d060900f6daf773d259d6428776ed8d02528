@@ -1,0 +1,58 @@
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/.gitattributes
+  h_949bc2aaaebf3c 3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/ANALYSIS_DETAIL_MANIFEST.json
+  h_949bc2aaaebf3c 1-32
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/ARCHIVE.sha256
+  h_949bc2aaaebf3c 1
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/analysis/MECHANISM_VALIDATION.json.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/analysis/full-analysis.json.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/analysis/full-v6-mechanisms.json.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/analysis/logical-four-component-ACK.json.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/analysis/mechanism-and-log-counters.json.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/archives/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01-receipts-v01.tar.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/analyze_local_lane.py
+  h_949bc2aaaebf3c 1-166
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/counter_report.py
+  h_949bc2aaaebf3c 1-155
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/dev_harness.py
+  h_949bc2aaaebf3c 1-270
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/formal_arm224.py
+  h_949bc2aaaebf3c 1-41
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/full_v5_mechanism_report.py
+  h_949bc2aaaebf3c 1-355
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/logical_ack_report.py
+  h_949bc2aaaebf3c 1-39
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/prepare_arm.py
+  h_949bc2aaaebf3c 1-117
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/qc_arm.py
+  h_949bc2aaaebf3c 1-144
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/run_arm.py
+  h_949bc2aaaebf3c 1-72
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/summarize_output_clocks.py
+  h_949bc2aaaebf3c 1-103
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/tight_capacity.py
+  h_949bc2aaaebf3c 1-57
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/tight_harness.py
+  h_949bc2aaaebf3c 1-36
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/execution-source/versioned224.py
+  h_949bc2aaaebf3c 1-245
+results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/original-data-verified.json
+  h_949bc2aaaebf3c 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "54d5d060900f6daf773d259d6428776ed8d02528",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
