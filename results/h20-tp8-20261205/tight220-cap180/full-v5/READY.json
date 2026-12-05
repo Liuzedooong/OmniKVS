@@ -1,0 +1,74 @@
+{
+  "arm": "full-v5",
+  "attempt": 1,
+  "lane": "full-v5-replay",
+  "plan": {
+    "node": "224",
+    "root": "/home/shared/moccl/omnikvs-h20-20261202",
+    "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v10-full-v5",
+    "run": "h20-20261205-tight220-cap180-full-v5-v01",
+    "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-cap180-full-v5-v01",
+    "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-full-v5-v01",
+    "stages_role": "Full-v5 cap180 formal",
+    "steps": [
+      {
+        "label": "n224-tight220-cap180-full-v5-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-full-v5-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap180-full-v5-v01/arm-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "full-v5-replay",
+        "archive_snapshot": "tight220-cap180-full-v5-v01"
+      }
+    ]
+  },
+  "files": {
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "tight_harness.py": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+    "tight_capacity.py": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+    "arm-job.json": "54cbe757ceb0595347c15a8f7e8f0552e5632672baece7f018869d742b7f09e0",
+    "node224-plan.json": "483299429dc10ff3679b3fb53bb69a698c344b23eb3c1abde86d2d6f1e214f4f"
+  },
+  "experiment": "tight220-cap180",
+  "compiler_cache": {
+    "protocol": "fresh_cold_per_lane_all_four_arms",
+    "compiler_candidate_reuse": false,
+    "seed": null,
+    "policy": "native_default_strict_without_seed",
+    "first_compile_cost": "included in native startup/first-use measurements; no warmup or subtraction"
+  },
+  "startup_continuation": null,
+  "initial_authorization": null,
+  "role": "Full-v5 cap180 formal",
+  "result_reuse": {
+    "complete_requests": 220,
+    "reuse_complete_results": true,
+    "duplicate_baseline_measurement": false,
+    "new_short_window": false
+  },
+  "candidate_manifest_sha256": "601b08187e924bf540dcc871b28791159ae71ea7eec592940363cc160f3f38cc",
+  "source_receipt": "SOURCE_H20_20261205_V10_FULL_V5.json",
+  "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V10_FULL_V5_MANIFEST.json",
+  "source_local_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v10-full-v5",
+  "ownership_handoff_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/full-v5/bound-v01/OWNERSHIP_HANDOFF.json",
+  "workload_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-20261205/tight220-scale015-delay015-cap15.json",
+  "workload_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "formal_requests": 220,
+  "arrival_scale": 0.15,
+  "prior_arm_gate": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg/analysis/GATE_RESULT.json",
+  "short_explicitly_waived_by_user": true,
+  "one_arm_only": true,
+  "uniform_capacity": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "epoch": 1796467400.186771
+}

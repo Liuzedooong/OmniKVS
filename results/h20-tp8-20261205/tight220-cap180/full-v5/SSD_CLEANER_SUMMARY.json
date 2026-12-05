@@ -1,0 +1,10 @@
+{
+  "ssd_peak_GiB": 140.04996490478516,
+  "ssd_cleaner_delete_batches": 1,
+  "ssd_cleaner_deleted_file_records": 124160,
+  "ssd_cleaner_deleted_logical_bytes": 52571668480,
+  "cleaner_owner_pid": 317626,
+  "deleted_bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical writes",
+  "peak_bytes_basis": "owned-cache du allocated blocks; not logical file sizes",
+  "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-tight220-cap180-full-v5-v01--tight220-cap180-full-v5-v01/runs/h20-20261205-tight220-cap180-full-v5-v01/full-v5-replay/rev18-ssd.jsonl"
+}

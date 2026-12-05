@@ -1,0 +1,17 @@
+rank,event,observed_logical_rows,unit
+0,full_v5_boundary_insert,2582,per-rank observed logical event rows
+0,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+1,full_v5_boundary_insert,2582,per-rank observed logical event rows
+1,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+2,full_v5_boundary_insert,2582,per-rank observed logical event rows
+2,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+3,full_v5_boundary_insert,2582,per-rank observed logical event rows
+3,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+4,full_v5_boundary_insert,2582,per-rank observed logical event rows
+4,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+5,full_v5_boundary_insert,2582,per-rank observed logical event rows
+5,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+6,full_v5_boundary_insert,2582,per-rank observed logical event rows
+6,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
+7,full_v5_boundary_insert,2582,per-rank observed logical event rows
+7,full_v5_prefetch_reservation,1446,per-rank observed logical event rows
