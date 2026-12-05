@@ -1,0 +1,682 @@
+--- a/assemble.py
++++ b/assemble.py
+@@ -26,7 +26,7 @@
+ REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
+               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
+               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
+-PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "late"}
++PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "early"}
+ 
+ 
+ def digest(path):
+@@ -119,7 +119,10 @@
+                    OSDI_HEAD_HOT_CACHE_TOKENS="16384",
+                    OSDI_HEAD_MAX_WAIT_S="6", OSDI_HEAD_MAX_BYPASSES="1",
+                    OSDI_BYPASS_MAX_UNCACHED_TOKENS="32768", OSDI_BYPASS_MAX_INPUT_TOKENS="49152",
+-                   OSDI_BYPASS_MAX_OUTPUT_TOKENS="512")
++                   OSDI_BYPASS_MAX_OUTPUT_TOKENS="512",
++                   OSDI_FULL_V5_BOUNDARY_MAMBA="1",
++                   OSDI_FULL_V5_PREFETCH_PERCENT="39",
++                   OSDI_FULL_V5_PREFETCH_HEAD_PERCENT="65")
+     if arm in {"full", "strong-gg"}:
+         env.update(OSDI_PLACEMENT_OBSERVATION="timing", OSDI_H20_TIMING_DIR=RUN,
+                    OSDI_H20_STORAGE_DIAGNOSTIC="1")
+--- a/full_v2_patches.py
++++ b/full_v2_patches.py
+@@ -92,6 +92,10 @@
+ 
+ 
+ def patch_scheduler(source):
++    source = patch_full_v5_scheduler(source)
++    source = replace(source,
++        "        if self.enable_hicache_storage or self.enable_lmcache:\n            req.init_next_round_input(self.tree_cache, cow_mamba=False)\n",
++        "        if self.enable_hicache_storage or self.enable_lmcache:\n            self.tree_cache._full_v4_scheduler = self\n            req.init_next_round_input(self.tree_cache, cow_mamba=False)\n")
+     source = replace(source, "            self.tree_cache.check_hicache_events()\n",
+         '''            from full_v2_runtime import sync_waiters
+             sync_waiters(self)
+@@ -319,3 +323,51 @@
+         '''        from full_v2_trace import append_raw
+         append_raw(path, data)
+ ''')
++
++
++def patch_full_v5_scheduler(source):
++    source = replace(source,
++        "            req.storage_prefetch_last_match_len = matched_len\n",
++        "")
++    source = replace(source,
++        "                return tree_cache.prefetch_from_storage(\n",
++        "                result = tree_cache.prefetch_from_storage(\n")
++    source = replace(source,
++        "                    storage_hit_end=storage_hit_end,\n                )\n\n    def _process_storage_prefetch_retries(self):\n",
++        "                    storage_hit_end=storage_hit_end,\n                )\n"
++        "                if req.rid not in tree_cache.storage_prefetch_retries._pending:\n"
++        "                    req.storage_prefetch_last_match_len = matched_len\n"
++        "                return result\n"
++        "            req.storage_prefetch_last_match_len = matched_len\n\n"
++        "    def _process_storage_prefetch_retries(self):\n")
++    source = replace(source,
++        "                # Pop the L3-loaded span. Unified cache exposes its absolute\n",
++        "                from full_v5_policy import deferred_admission_wait\n"
++        "                if deferred_admission_wait(self, req, adder.can_run_list):\n"
++        "                    tp2_soft_wait = True\n"
++        "                    continue\n"
++        "                # Pop the L3-loaded span. Unified cache exposes its absolute\n")
++    old = next(n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.FunctionDef) and n.name == "_retry_storage_prefetch")
++    lines = source.splitlines(keepends=True)
++    lines[old.lineno-1:old.end_lineno] = ['''    def _retry_storage_prefetch(
++        self, req: Req, storage_hit_end: Optional[int] = None
++    ) -> None:
++        from full_v5_policy import deferred_retry_ready
++        ready, storage_hit_end = deferred_retry_ready(self, req, storage_hit_end)
++        if not ready:
++            return
++        active = self.tree_cache.ongoing_prefetch
++        before = active.get(req.cache_request_handle)
++        self._prefetch_kvcache(req, storage_hit_end)
++        after = active.get(req.cache_request_handle)
++        if after is None or after is before:
++            return
++        req.storage_prefetch_retry_attempts += 1
++        max_attempts = get_memory().hicache_storage_prefetch_retry_max_attempts
++        if req.storage_prefetch_retry_attempts >= max_attempts:
++            logger.warning(
++                "HiCache storage prefetch reissue cap reached req=%s attempts=%d; "
++                "the request is admitted without further L3 lookups",
++                req.rid, req.storage_prefetch_retry_attempts)
++''']
++    return "".join(lines)
+--- a/runtime/arms/full/environment.json
++++ b/runtime/arms/full/environment.json
+@@ -18,6 +18,9 @@
+   "OSDI_CPU_RESTORE_WORKER_MANIFEST": "{\"base_sha256\":\"31d2dd92ec15fc7e2cc193cd0f199384d0c7287006545bd6fa0318c10facea18\",\"base_source\":\"rev15/backend-a3/experimental/rev15_cpu_workers.py\",\"bind_read_only\":true,\"container_target\":\"/work/rev15/backend-a3/experimental/rev15_cpu_workers.py\",\"effective_sha256\":\"92b133438c5c2400c1f40834da85cc6ec047c7040bb99f20acd7e1ce65db61d9\",\"effective_source\":\"bench/cpu_restore/rev15_cpu_workers.py\",\"patch_sha256\":\"c0efb8ce40eb0cc08b4c5632f02a441e0783a15bd45417f6cf42321bf638f066\",\"patch_source\":\"bench/cpu_restore/rev15_cpu_workers.patch\"}",
+   "OSDI_FINISH_CHECKPOINT_BACKUP": "1",
+   "OSDI_FULL_HISTORY_TP_SIZE": "8",
++  "OSDI_FULL_V5_BOUNDARY_MAMBA": "1",
++  "OSDI_FULL_V5_PREFETCH_HEAD_PERCENT": "65",
++  "OSDI_FULL_V5_PREFETCH_PERCENT": "39",
+   "OSDI_GG_KEEP_FULL_COMPRESSED": "0",
+   "OSDI_GG_RETIRE_PREFILL_OUTPUT": "1",
+   "OSDI_HISTORY_PLAN_MODE": "joint",
+@@ -47,7 +50,7 @@
+   "OSDI_PLACEMENT_STATIC": "default",
+   "OSDI_PLACEMENT_TRACE": "/run/osdi/placement-policy.jsonl",
+   "OSDI_POOL_OBSERVER_MANIFEST": "{\"base_derivation\":{\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"sha256\":\"ff6fb43aad8b4f5c064eb0461291d6eeea3eee42b6187e791c20e8c34695e3c4\",\"source\":\"bench/checkpoint_pool/unified_radix_cache.py\"},\"base_sha256\":\"8969b36f0e56fc6604551f98c5bcfbb4aac16ac301b008cee8774155dcd3945c\",\"bind_read_only\":true,\"container_target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py\",\"effective_sha256\":\"caa4b5488519ffbef376938b01ba96c6e8773e42b13ecb47b86fe4a7d2de1bbf\",\"effective_source\":\"bench/ready_hold/cache.py\",\"helper_sha256\":\"eaf2a0f844cd20ecd1f7d93f83eabc181a5565202114c4df7609c1e4e9f9dbf5\",\"helper_source\":\"bench/checkpoint_pool/pool_observe.py\",\"helper_target\":\"/work/worker/launch-sources/bench/checkpoint_pool/pool_observe.py\",\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"policy\":\"on\",\"tp2_storage_base_sha256\":\"da8ddf5db468caf064c108a1d8c66d7b8d23303deb9b12e2119eef7acdb58b01\"}",
+-  "OSDI_PREFETCH_TIMING": "late",
++  "OSDI_PREFETCH_TIMING": "early",
+   "OSDI_PREFETCH_TIMING_MANIFEST": "{\"active_overlay\":true,\"base_sha256\":\"f86d98b2d05a3d790a64d79a6dd14ac884c51d8415fdc499e703e0119e90d623\",\"base_source\":\"bench/ready_hold/scheduler.py\",\"bind_read_only\":true,\"effective_sha256\":\"1c4ae8aab4a87eb59355dc2a93d23f55de712e3e34495e2b2a6d3ff14c502f5e\",\"effective_source\":\"bench/prefetch_timing/scheduler.py\",\"helper_sha256\":\"9093ca267e4f5cd8a1df6fcf12f28b4d2144a71a7a8ffe9e07ccec39948a0e3e\",\"helper_source\":\"bench/prefetch_timing/prefetch_timing.py\",\"helper_target\":\"/work/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py\",\"lookahead_per_batch\":0,\"patch_sha256\":\"1a56a3097fe088ff1c32b6e42aca622f8db617711151347189d4f835871b6a19\",\"policy\":\"late\",\"target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\",\"window\":2}",
+   "OSDI_PREFETCH_TIMING_TRACE": "/run/osdi/prefetch-timing.jsonl",
+   "OSDI_PREFILL_PLAN": "eager",
+--- a/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py
++++ b/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py
+@@ -395,6 +395,8 @@
+             CacheRequestHandle, int
+         ] = {}
+         self.storage_prefetch_retries = StoragePrefetchRetries()
++        self._osdi_deferred_hits = {}
++        self._osdi_host_release_epoch = 0
+         self.ongoing_backup: dict[int, tuple[NodeId, DecLockRefParams]] = {}
+         if self.buffer_pipeline is not None:
+             self.buffer_pipeline.reset()
+@@ -773,9 +775,14 @@
+             # before freeing device state. If allocation fails, eviction still
+             # proceeds to make room on the device.
+             node_id = result.mamba_backup_node_id
+-            mamba_host_pool = self.host_pool_group.get_pool(PoolName.MAMBA)
+-            if mamba_host_pool is not None and mamba_host_pool.available_size() < 1:
+-                self.evict_host(1, ComponentType.MAMBA)
++            # Periodic states excluded from persistent publication need no
++            # Host state slot. Do not evict a retained checkpoint for a copy
++            # that the common backup-spec policy intentionally omits.
++            _, persistent_components = self.tree_core.build_backup_spec(node_id)
++            if persistent_components.get(ComponentType.MAMBA):
++                mamba_host_pool = self.host_pool_group.get_pool(PoolName.MAMBA)
++                if mamba_host_pool is not None and mamba_host_pool.available_size() < 1:
++                    self.evict_host(1, ComponentType.MAMBA)
+             self.backup_node_for_write_back(node_id)
+             result = self.tree_core.finish_mamba_state_eviction(node_id)
+         elif result.swa_backup_node_id is not None:
+@@ -992,7 +999,9 @@
+     ) -> DecLockRefResult:
+         if self.disable:
+             return DecLockRefResult()
+-        return self.tree_core.dec_host_lock_ref(node_id, params)
++        result = self.tree_core.dec_host_lock_ref(node_id, params)
++        self._osdi_host_release_epoch = getattr(self, "_osdi_host_release_epoch", 0) + 1
++        return result
+ 
+     def claim_kv_row(self, req: Req) -> bool:
+         from host_execution import packed as packed_host
+@@ -1009,6 +1018,7 @@
+ 
+     @rank_consensus(same_params=["req.rid", "inserted"])
+     def on_release(self, req: Req, *, inserted: bool) -> None:
++        getattr(self, "_osdi_deferred_hits", {}).pop(req.rid, None)
+         from host_execution import drop as drop_packed_host, packed as packed_host
+         if packed_host(req):
+             inserted = False
+@@ -1070,6 +1080,12 @@
+         page_aligned_len = len(radix_key)
+         values = kv_indices[:page_aligned_len].to(dtype=torch.int64, copy=True)
+ 
++        # The publication policy consumes only identities. The native Mamba
++        # source, insertion ownership and component cleanup remain unchanged.
++        insert_params._full_v5_boundaries_known = True
++        insert_params._full_v5_prompt_end = len(RadixKey(
++            req.origin_input_ids, req.extra_key, is_bigram=self.tree_core.is_eagle,
++            cache_salt=req.cache_salt).page_aligned(self.page_size))
+         insert_params.key = radix_key
+         insert_params.value = values
+         result = self.insert(insert_params)
+@@ -1249,6 +1265,12 @@
+         page_aligned_len = len(radix_key)
+         values = kv_indices[:page_aligned_len].to(dtype=torch.int64, copy=True)
+ 
++        # The publication policy consumes only identities. The native Mamba
++        # source, insertion ownership and component cleanup remain unchanged.
++        insert_params._full_v5_boundaries_known = True
++        insert_params._full_v5_prompt_end = len(RadixKey(
++            req.origin_input_ids, req.extra_key, is_bigram=self.tree_core.is_eagle,
++            cache_salt=req.cache_salt).page_aligned(self.page_size))
+         insert_params.key = radix_key
+         insert_params.value = values
+         result = self.insert(insert_params)
+@@ -2117,10 +2139,13 @@
+             # spend the re-issue budget the admission-time device-hit-loss
+             # re-query needs once the device match evicts while queued.
+             return
+-        allowed = buffer_mode or not self.cache_controller.prefetch_rate_limited()
++        from full_v5_policy import prefetch_reservation, observe_prefetch, record_prefetch_decision
++        allowed, reservation, reservation_scope = prefetch_reservation(self, request, prefetch_length)
+         if _tp_storage.active(self):
+-            identity = (request.rid, request.attempt_id, storage_start, prefetch_length, storage_hit_end)
++            identity = (request.rid, request.attempt_id, storage_start, prefetch_length, storage_hit_end, reservation_scope)
+             allowed = _tp_storage.unanimous(self, 'native_prefetch_capacity', identity, allowed)
++        observe_prefetch(self, request, allowed, reservation)
++        storage_hit_end = record_prefetch_decision(self, request, allowed, storage_hit_end, reservation["is_head"])
+         if not allowed:
+             stats["declined_rate_limited"] += 1
+             # Paced: the limiter clears as transfers finish, not on the next pass.
+@@ -2700,6 +2725,7 @@
+         self.prefetch_loaded_tokens_by_reqid.pop(request, None)
+         self.prefetch_loaded_storage_start_by_reqid.pop(request, None)
+         self.storage_prefetch_retries.cancel(rid)
++        getattr(self, "_osdi_deferred_hits", {}).pop(rid, None)
+         if (
+             self.buffer_pipeline is not None
+             and self.cache_controller.pp_prefetch_command_group is not None
+--- a/runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py
+@@ -16,6 +16,7 @@
+ class InsertFrontier:
+     tree: object
+     key: object
++    prompt_end: int = 0
+     identity: dict | None = None
+     actions: int = 0
+     skipped: int = 0
+@@ -78,14 +79,25 @@
+     active = ContextVar('native_insert_frontier', default=None)
+     groups = WeakKeyDictionary()
+     unit_cost = WeakKeyDictionary()
++    from full_v5_policy import BoundaryStates
++    boundaries = BoundaryStates(tp, get_storage_hash_str, mamba, emit)
++    RustUnifiedTreeCore.build_backup_spec = boundaries.wrap_spec(RustUnifiedTreeCore.build_backup_spec)
+ 
+     @wraps(original_insert)
+     def insert(tree, params, *args, **kwargs):
++        receipt = boundaries.register(tree, params)
++        try:
++            return frontier_insert(tree, params, *args, **kwargs)
++        finally:
++            boundaries.finish(tree, receipt)
++
++    @wraps(original_insert)
++    def frontier_insert(tree, params, *args, **kwargs):
+         if (params.key is None or params.chunked or params.mamba_value is None
+                 or params.key.is_bigram or not len(params.key)
+                 or (tree.tp_world_size != 1 and not (mode == 'serial' and tp.active(tree)))):
+             return original_insert(tree, params, *args, **kwargs)
+-        ctx = InsertFrontier(tree, params.key)
++        ctx = InsertFrontier(tree, params.key, prompt_end=getattr(params, "_full_v5_prompt_end", 0))
+         token = active.set(ctx)
+         try:
+             return original_insert(tree, params, *args, **kwargs)
+@@ -204,6 +216,8 @@
+         context=current_action_context() or {}
+         emit('osdi_frontier_step',mode=mode,insert_key_tokens=len(ctx.key),action_depths=[p.depth for p in parts],
+              nodes=nodes,free_bytes=free,all_bytes=sum(p.kv_bytes+p.state_bytes for p in parts),
++             prompt_end=ctx.prompt_end,persistent_state_depths=[p.depth for p in parts if p.state_bytes],
++             persistent_state_policy='request_prompt_boundaries',
+              suffix_and_terminal_bytes=remaining,skipped_state_nodes=sorted(mask),producer_rid=context.get('producer_rid'),observer_action_id=context.get('action_id'))
+         admission.round3_capacity_refused = False
+         if mask:
+@@ -252,7 +266,9 @@
+     def reset(tree, *args, **kwargs):
+         if getattr(tree, '_osdi_spill_pins', None):
+             raise RuntimeError('drain protected publication debt before resetting cache')
+-        return original_reset(tree, *args, **kwargs)
++        result = original_reset(tree, *args, **kwargs)
++        boundaries.reset(tree.tree_core)
++        return result
+ 
+     @wraps(original_poll)
+     def poll(tree,*args,**kwargs):
+--- /dev/null
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py
+@@ -0,0 +1,247 @@
++"""Full-only persistent checkpoint selection and L3 reservation policy.
++
++Neither policy owns device/Host allocations. Native insertion, copy, commit,
++ACK, retry and release paths retain that ownership.
++"""
++from dataclasses import dataclass, field
++from functools import wraps
++import os
++from weakref import WeakKeyDictionary
++
++
++@dataclass
++class BoundaryState:
++    allowed: set = field(default_factory=set)
++    spec_calls: int = 0
++    state_specs_kept: int = 0
++    state_specs_pruned: int = 0
++
++
++class BoundaryStates:
++    """Content identities outlive node splits/reuse, and never own state slots."""
++    def __init__(self, tp, hashes, mamba, emit):
++        self.tp, self.hashes, self.mamba, self.emit = tp, hashes, mamba, emit
++        self.cores = WeakKeyDictionary()
++
++    def register(self, tree, params):
++        key = params.key
++        if (key is None or not len(key) or key.is_bigram
++                or not getattr(params, '_full_v5_boundaries_known', False)):
++            return None
++        page = tree.page_size
++        hashes = self.hashes(key, page_size=page)
++        if not isinstance(hashes, list) or len(hashes) * page != len(key):
++            raise RuntimeError('Full-v5 boundary key is not page aligned')
++        prompt_end = int(params._full_v5_prompt_end)
++        # Chunked inserts are intermediate work, not a request endpoint. A
++        # prompt boundary that actually exists in this key is still retained.
++        depths = {prompt_end}
++        if not params.chunked:
++            depths.add(len(key))
++        depths = sorted(d for d in depths if 0 < d <= len(key) and d % page == 0)
++        identities = tuple((d, hashes[d // page - 1]) for d in depths)
++        state = self.cores.get(tree.tree_core)
++        # Include previous boundaries: a later insert may revisit a historical
++        # endpoint whose first publication is still waiting for Host capacity.
++        allowed = set() if state is None else set(state.allowed)
++        allowed.update(h for _, h in identities)
++        self.tp.uniform(tree, 'full_v5_mamba_boundaries',
++                        (len(key), prompt_end, bool(params.chunked), identities,
++                         sorted(allowed)), True)
++        if state is None:
++            state = self.cores[tree.tree_core] = BoundaryState()
++        state.allowed = allowed
++        return dict(key_tokens=len(key), prompt_end=prompt_end,
++                    chunked=bool(params.chunked), boundary_depths=depths,
++                    boundary_hashes=[h for _, h in identities],
++                    before=(state.spec_calls, state.state_specs_kept,
++                            state.state_specs_pruned))
++
++    def finish(self, tree, receipt):
++        if receipt is None:
++            return
++        state = self.cores[tree.tree_core]
++        before = receipt.pop('before')
++        counts = (state.spec_calls, state.state_specs_kept, state.state_specs_pruned)
++        self.emit('full_v5_boundary_insert', **receipt,
++                  known_boundary_count=len(state.allowed),
++                  spec_calls=counts[0] - before[0],
++                  state_specs_kept=counts[1] - before[1],
++                  state_specs_pruned=counts[2] - before[2],
++                  cumulative_spec_calls=counts[0],
++                  cumulative_state_specs_kept=counts[1],
++                  cumulative_state_specs_pruned=counts[2],
++                  counts_are_planner_probes_not_physical_writes=True)
++
++    def wrap_spec(self, original):
++        @wraps(original)
++        def build(core, node):
++            device, transfers = original(core, node)
++            state = self.cores.get(core)
++            if state is None:
++                return device, transfers
++            state.spec_calls += 1
++            if transfers.get(self.mamba):
++                if core.get_last_hash_value(node) in state.allowed:
++                    state.state_specs_kept += 1
++                else:
++                    state.state_specs_pruned += 1
++                    # Return a new map. Keep both the exact native source and
++                    # its transfer objects untouched; no dangling slot/pointer.
++                    transfers = {k: v for k, v in transfers.items() if k != self.mamba}
++            return device, transfers
++        return build
++
++    def reset(self, core):
++        self.cores.pop(core, None)
++
++
++def handle_identity(handle):
++    return None if handle is None else (handle.rid, handle.attempt_id)
++
++
++def prefetch_reservation(tree, request, requested_tokens):
++    """Bound requested-span reservations; never gate prefix matching or backup.
++
++    Cache-mode native occupancy is measured in the anchor Host pool's token
++    slots, including enqueued queries. The prospective span is counted before
++    admission. Like H200 full_r2, an otherwise empty reservation permits one
++    larger request to make progress, still subject to native physical allocation.
++    """
++    cc = tree.cache_controller
++    scheduler = tree._full_v4_scheduler
++    head = next((r.cache_request_handle for r in scheduler.waiting_queue
++                 if not r.finished()), None)
++    # Early enqueue calls prefetch before appending the new request.
++    is_head = head is None or head == request
++    percent = int(os.environ.get('OSDI_FULL_V5_PREFETCH_HEAD_PERCENT' if is_head
++                                 else 'OSDI_FULL_V5_PREFETCH_PERCENT',
++                                 '65' if is_head else '39'))
++    if not 0 < percent < 100 or requested_tokens < 0:
++        raise ValueError('invalid Full-v5 prefetch reservation')
++    capacity = int(cc.mem_pool_host.size)
++    occupied = int(cc.prefetch_tokens_occupied)
++    page = int(tree.page_size)
++    limit = capacity * percent // 100 // page * page
++    holders = getattr(tree, '_ready_holds', None)
++    holds = {} if holders is None else holders.holds
++    held_tokens = sum(h.loaded_tokens for h in holds.values())
++    inflight = len(tree.ongoing_prefetch)
++    empty_progress = held_tokens == 0 and occupied == 0
++    token_ok = held_tokens + occupied + requested_tokens <= limit or empty_progress
++    window_limit = 4 if is_head else 3
++    allowed = token_ok and len(holds) + inflight < window_limit
++    detail = dict(queue_head=handle_identity(head), is_head=is_head,
++                  percent=percent, host_token_capacity=capacity,
++                  occupied_tokens=occupied, requested_tokens=requested_tokens,
++                  held_tokens=held_tokens, held_requests=len(holds), inflight_requests=inflight,
++                  window_limit=window_limit, empty_progress_exception=empty_progress and requested_tokens > limit,
++                  limit_tokens=limit, prospective_tokens=held_tokens + occupied + requested_tokens,
++                  local_allowed=allowed)
++    # Occupancy can differ while native ACKs are in flight; readiness is MIN
++    # reduced by the existing native_prefetch_capacity vote. Identity fields
++    # (head/config/span) must agree before any rank submits an operation.
++    scope = (handle_identity(head), is_head, percent, capacity, requested_tokens)
++    return allowed, detail, scope
++
++
++def observe_prefetch(tree, request, allowed, detail):
++    from prefetch_timing import _trace
++    _trace('full_v5_prefetch_reservation', rid=request.rid,
++           attempt_id=request.attempt_id, allowed=bool(allowed), **detail)
++
++
++def record_prefetch_decision(tree, request, allowed, storage_hit_end, priority):
++    pending = getattr(tree, '_osdi_deferred_hits', None)
++    if pending is None:
++        pending = tree._osdi_deferred_hits = {}
++    if allowed:
++        pending.pop(request.rid, None)
++        return storage_hit_end
++    old = pending.get(request.rid)
++    if storage_hit_end is None and old is not None:
++        storage_hit_end = old[0]
++    pending[request.rid] = (storage_hit_end, getattr(tree, '_osdi_host_release_epoch', 0), bool(priority))
++    return storage_hit_end
++
++
++def releaser_state(scheduler, req, admitted=()):
++    tree = scheduler.tree_cache
++    queue = list(scheduler.waiting_queue)
++    pos = next((i for i, r in enumerate(queue) if r is req), len(queue))
++    ahead = {r.cache_request_handle for r in queue[:pos] if not r.finished()}
++    holders = getattr(tree, '_ready_holds', None)
++    held_ahead = bool(holders and any(h in ahead for h in holders.holds))
++    batch = getattr(scheduler, 'running_batch', None)
++    running = bool(batch and any(not r.finished() for r in batch.reqs))
++    chunked = getattr(scheduler, 'chunked_req', None)
++    running = running or (chunked is not None and not chunked.finished())
++    ready = bool(tree.ongoing_prefetch or getattr(tree, 'ongoing_write_through', None)
++                 or running or admitted or held_ahead)
++    return ready, pos == 0, tuple(sorted(handle_identity(h) for h in ahead))
++
++
++def deferred_retry_ready(scheduler, req, storage_hit_end):
++    import tp2_storage as tp
++    tree = scheduler.tree_cache
++    record = getattr(tree, '_osdi_deferred_hits', {}).get(req.rid)
++    tp.uniform(tree, 'full_v5_deferred_retry_present', handle_identity(req.cache_request_handle), record is not None)
++    if record is None:
++        return True, storage_hit_end
++    end, epoch, priority = record
++    if storage_hit_end is None:
++        storage_hit_end = end
++    releaser, head, ahead = releaser_state(scheduler, req)
++    changed = getattr(tree, '_osdi_host_release_epoch', 0) != epoch
++    ready = changed or (head and not priority) or not releaser
++    scope = (handle_identity(req.cache_request_handle), end, priority, head, ahead)
++    ready = tp.unanimous(tree, 'full_v5_deferred_retry_ready', scope, ready)
++    if not ready:
++        tree.storage_prefetch_retries.poll_miss(req.rid, storage_hit_end)
++    return ready, storage_hit_end
++
++
++def deferred_admission_wait(scheduler, req, admitted=()):
++    """Keep known delayed hits while a real predecessor can free capacity.
++
++    Native poll_miss deliberately drops speculative head retries. Under early
++    timing, this admission hook therefore rechecks the deferred head explicitly
++    using the same epoch/priority guard instead of adding a late-timing policy.
++    """
++    import tp2_storage as tp
++    from prefetch_timing import _trace
++    tree = scheduler.tree_cache
++    deferred = getattr(tree, '_osdi_deferred_hits', {})
++    record = deferred.get(req.rid)
++    retries = tree.storage_prefetch_retries
++    pending = record is not None or (retries is not None and req.rid in retries._pending)
++    identity = handle_identity(req.cache_request_handle)
++    tp.uniform(tree, 'full_v5_deferred_admission_present', identity, pending)
++    if not pending:
++        return False
++    tp.uniform(tree, 'full_v5_deferred_admission_record', identity, record is not None)
++    if record is not None:
++        scheduler._retry_storage_prefetch(req, record[0])
++        active = req.cache_request_handle in tree.ongoing_prefetch
++        tp.uniform(tree, 'full_v5_deferred_admission_operation', identity, active)
++        if active:
++            return True
++    releaser, head, ahead = releaser_state(scheduler, req, admitted)
++    # One rank still owning a true releaser keeps every rank in the wait path.
++    wait = not tp.unanimous(tree, 'full_v5_deferred_admission_releaser',
++                            (identity, head, ahead), not releaser)
++    if wait:
++        return True
++    # H200's no-forward-releaser escape owns no prefetch operation or Host
++    # frame. Disclose the unissued endpoint instead of claiming a cache hit.
++    deferred.pop(req.rid, None)
++    if retries is not None:
++        retries.cancel(req.rid)
++    req.storage_prefetch_last_match_len = len(req.prefix_indices) + req.host_hit_length
++    _trace('full_v5_deferred_native_progress', rid=req.rid,
++           attempt_id=req.cache_request_handle.attempt_id,
++           storage_hit_end=None if record is None else record[0],
++           release_epoch=getattr(tree, '_osdi_host_release_epoch', 0),
++           reason='no_forward_releaser_no_operation', owned_prefetch_frames_dropped=0,
++           unissued_known_endpoint_abandoned=record is not None and record[0] is not None)
++    return False
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py
+@@ -294,6 +294,10 @@
+ 
+     def init(controller, *args, **kwargs):
+         old_init(controller, *args, **kwargs)
++        if config.compressed and getattr(controller, "enable_storage", False) and getattr(controller, "host_memory_mode", None) != "buffer_only":
++            page = getattr(controller, "page_size", 256)
++            percent = int(os.environ.get("OSDI_FULL_V5_PREFETCH_PERCENT", "39"))
++            controller.prefetch_capacity_limit = controller.mem_pool_host.size * percent // 100 // page * page
+         if set(str(getattr(name, "value", name)) for name in controller.mem_pool_host.entry_map) != {"kv", "mamba"}:
+             raise RuntimeError("TP2 storage requires the native four-component KV/Mamba pool pair")
+         if config.host_total_cap_bytes != int(os.getenv("OSDI_HOST_CAP_MIB", "32768")) * 1024**2:
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py
+@@ -16,6 +16,7 @@
+ class InsertFrontier:
+     tree: object
+     key: object
++    prompt_end: int = 0
+     identity: dict | None = None
+     actions: int = 0
+     skipped: int = 0
+@@ -78,14 +79,25 @@
+     active = ContextVar('native_insert_frontier', default=None)
+     groups = WeakKeyDictionary()
+     unit_cost = WeakKeyDictionary()
++    from full_v5_policy import BoundaryStates
++    boundaries = BoundaryStates(tp, get_storage_hash_str, mamba, emit)
++    RustUnifiedTreeCore.build_backup_spec = boundaries.wrap_spec(RustUnifiedTreeCore.build_backup_spec)
+ 
+     @wraps(original_insert)
+     def insert(tree, params, *args, **kwargs):
++        receipt = boundaries.register(tree, params)
++        try:
++            return frontier_insert(tree, params, *args, **kwargs)
++        finally:
++            boundaries.finish(tree, receipt)
++
++    @wraps(original_insert)
++    def frontier_insert(tree, params, *args, **kwargs):
+         if (params.key is None or params.chunked or params.mamba_value is None
+                 or params.key.is_bigram or not len(params.key)
+                 or (tree.tp_world_size != 1 and not (mode == 'serial' and tp.active(tree)))):
+             return original_insert(tree, params, *args, **kwargs)
+-        ctx = InsertFrontier(tree, params.key)
++        ctx = InsertFrontier(tree, params.key, prompt_end=getattr(params, "_full_v5_prompt_end", 0))
+         token = active.set(ctx)
+         try:
+             return original_insert(tree, params, *args, **kwargs)
+@@ -204,6 +216,8 @@
+         context=current_action_context() or {}
+         emit('osdi_frontier_step',mode=mode,insert_key_tokens=len(ctx.key),action_depths=[p.depth for p in parts],
+              nodes=nodes,free_bytes=free,all_bytes=sum(p.kv_bytes+p.state_bytes for p in parts),
++             prompt_end=ctx.prompt_end,persistent_state_depths=[p.depth for p in parts if p.state_bytes],
++             persistent_state_policy='request_prompt_boundaries',
+              suffix_and_terminal_bytes=remaining,skipped_state_nodes=sorted(mask),producer_rid=context.get('producer_rid'),observer_action_id=context.get('action_id'))
+         admission.round3_capacity_refused = False
+         if mask:
+@@ -252,7 +266,9 @@
+     def reset(tree, *args, **kwargs):
+         if getattr(tree, '_osdi_spill_pins', None):
+             raise RuntimeError('drain protected publication debt before resetting cache')
+-        return original_reset(tree, *args, **kwargs)
++        result = original_reset(tree, *args, **kwargs)
++        boundaries.reset(tree.tree_core)
++        return result
+ 
+     @wraps(original_poll)
+     def poll(tree,*args,**kwargs):
+--- a/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py
+@@ -395,6 +395,8 @@
+             CacheRequestHandle, int
+         ] = {}
+         self.storage_prefetch_retries = StoragePrefetchRetries()
++        self._osdi_deferred_hits = {}
++        self._osdi_host_release_epoch = 0
+         self.ongoing_backup: dict[int, tuple[NodeId, DecLockRefParams]] = {}
+         if self.buffer_pipeline is not None:
+             self.buffer_pipeline.reset()
+@@ -773,9 +775,14 @@
+             # before freeing device state. If allocation fails, eviction still
+             # proceeds to make room on the device.
+             node_id = result.mamba_backup_node_id
+-            mamba_host_pool = self.host_pool_group.get_pool(PoolName.MAMBA)
+-            if mamba_host_pool is not None and mamba_host_pool.available_size() < 1:
+-                self.evict_host(1, ComponentType.MAMBA)
++            # Periodic states excluded from persistent publication need no
++            # Host state slot. Do not evict a retained checkpoint for a copy
++            # that the common backup-spec policy intentionally omits.
++            _, persistent_components = self.tree_core.build_backup_spec(node_id)
++            if persistent_components.get(ComponentType.MAMBA):
++                mamba_host_pool = self.host_pool_group.get_pool(PoolName.MAMBA)
++                if mamba_host_pool is not None and mamba_host_pool.available_size() < 1:
++                    self.evict_host(1, ComponentType.MAMBA)
+             self.backup_node_for_write_back(node_id)
+             result = self.tree_core.finish_mamba_state_eviction(node_id)
+         elif result.swa_backup_node_id is not None:
+@@ -992,7 +999,9 @@
+     ) -> DecLockRefResult:
+         if self.disable:
+             return DecLockRefResult()
+-        return self.tree_core.dec_host_lock_ref(node_id, params)
++        result = self.tree_core.dec_host_lock_ref(node_id, params)
++        self._osdi_host_release_epoch = getattr(self, "_osdi_host_release_epoch", 0) + 1
++        return result
+ 
+     def claim_kv_row(self, req: Req) -> bool:
+         from host_execution import packed as packed_host
+@@ -1009,6 +1018,7 @@
+ 
+     @rank_consensus(same_params=["req.rid", "inserted"])
+     def on_release(self, req: Req, *, inserted: bool) -> None:
++        getattr(self, "_osdi_deferred_hits", {}).pop(req.rid, None)
+         from host_execution import drop as drop_packed_host, packed as packed_host
+         if packed_host(req):
+             inserted = False
+@@ -1070,6 +1080,12 @@
+         page_aligned_len = len(radix_key)
+         values = kv_indices[:page_aligned_len].to(dtype=torch.int64, copy=True)
+ 
++        # The publication policy consumes only identities. The native Mamba
++        # source, insertion ownership and component cleanup remain unchanged.
++        insert_params._full_v5_boundaries_known = True
++        insert_params._full_v5_prompt_end = len(RadixKey(
++            req.origin_input_ids, req.extra_key, is_bigram=self.tree_core.is_eagle,
++            cache_salt=req.cache_salt).page_aligned(self.page_size))
+         insert_params.key = radix_key
+         insert_params.value = values
+         result = self.insert(insert_params)
+@@ -1249,6 +1265,12 @@
+         page_aligned_len = len(radix_key)
+         values = kv_indices[:page_aligned_len].to(dtype=torch.int64, copy=True)
+ 
++        # The publication policy consumes only identities. The native Mamba
++        # source, insertion ownership and component cleanup remain unchanged.
++        insert_params._full_v5_boundaries_known = True
++        insert_params._full_v5_prompt_end = len(RadixKey(
++            req.origin_input_ids, req.extra_key, is_bigram=self.tree_core.is_eagle,
++            cache_salt=req.cache_salt).page_aligned(self.page_size))
+         insert_params.key = radix_key
+         insert_params.value = values
+         result = self.insert(insert_params)
+@@ -2117,10 +2139,13 @@
+             # spend the re-issue budget the admission-time device-hit-loss
+             # re-query needs once the device match evicts while queued.
+             return
+-        allowed = buffer_mode or not self.cache_controller.prefetch_rate_limited()
++        from full_v5_policy import prefetch_reservation, observe_prefetch, record_prefetch_decision
++        allowed, reservation, reservation_scope = prefetch_reservation(self, request, prefetch_length)
+         if _tp_storage.active(self):
+-            identity = (request.rid, request.attempt_id, storage_start, prefetch_length, storage_hit_end)
++            identity = (request.rid, request.attempt_id, storage_start, prefetch_length, storage_hit_end, reservation_scope)
+             allowed = _tp_storage.unanimous(self, 'native_prefetch_capacity', identity, allowed)
++        observe_prefetch(self, request, allowed, reservation)
++        storage_hit_end = record_prefetch_decision(self, request, allowed, storage_hit_end, reservation["is_head"])
+         if not allowed:
+             stats["declined_rate_limited"] += 1
+             # Paced: the limiter clears as transfers finish, not on the next pass.
+@@ -2700,6 +2725,7 @@
+         self.prefetch_loaded_tokens_by_reqid.pop(request, None)
+         self.prefetch_loaded_storage_start_by_reqid.pop(request, None)
+         self.storage_prefetch_retries.cancel(rid)
++        getattr(self, "_osdi_deferred_hits", {}).pop(rid, None)
+         if (
+             self.buffer_pipeline is not None
+             and self.cache_controller.pp_prefetch_command_group is not None

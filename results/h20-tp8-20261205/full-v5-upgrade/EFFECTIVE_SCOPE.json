@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "source_files": 670,
+  "parent_files": 669,
+  "changed_files": 9,
+  "unchanged_files": 661,
+  "source_changes": [
+    {
+      "path": "assemble.py",
+      "before_sha256": "e40d4c947da53e7ad7ba7a9d921840a85bcf9dca7baeab3ead48bc90ddf15854",
+      "after_sha256": "fc8bcf838f0c52e3e521d740961b39b385ec8a9427e682b73726a57a45586605"
+    },
+    {
+      "path": "full_v2_patches.py",
+      "before_sha256": "9f0d9b2d00393183c8a914288690eacd1b99080b8f4acce3829f38c8952f4574",
+      "after_sha256": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837"
+    },
+    {
+      "path": "runtime/arms/full/environment.json",
+      "before_sha256": "b1253a3831865a8bb83fe78b7ec7074d8d3dbd8262461614082a6897de59100a",
+      "after_sha256": "a5cf8778f3544b16cab7c0ac40f5f112a7cffbcd84f4aff9db9562e856dc81eb"
+    },
+    {
+      "path": "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py",
+      "before_sha256": "caa4b5488519ffbef376938b01ba96c6e8773e42b13ecb47b86fe4a7d2de1bbf",
+      "after_sha256": "2be7e98fe9bb018cae38f30165ac25d1f5600cbb15664543b4970356527af16f"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py",
+      "before_sha256": "a4d7afc241b47f9f3cf57696b4bc83bf67a7136c08dbb2734ccbf581562979bd",
+      "after_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py",
+      "before_sha256": null,
+      "after_sha256": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py",
+      "before_sha256": "f15f0001783cbf1dd35cc29039537bfdbb3797c5bd10d48a8ee6e1ea609a8671",
+      "after_sha256": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py",
+      "before_sha256": "a4d7afc241b47f9f3cf57696b4bc83bf67a7136c08dbb2734ccbf581562979bd",
+      "after_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py",
+      "before_sha256": "bfe6c6a96babcdcfc2bbe9e912566eaa9477129a2ed450430d472d5b6be03e14",
+      "after_sha256": "605927139c7f01079e8923b627870496f9a1d0e7e55fc6962de2a726666de29c"
+    }
+  ],
+  "baseline_runtime_shared_config_backends_unchanged": true,
+  "assembly_AST_outside_Full_unchanged": true,
+  "parent_manifest_verified": true,
+  "full_v4_v3_files_unchanged": {
+    "runtime/arms/full/overlay/analysis/osdi-natural-agent-critical-path-20261124/missing_suffix/execution.py": "3db83036cb9458d11c23353cb322d9d0a4c09cddb7f909ad480bad9a350f69fe",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "0918ebf40dff5330864366a586aa55e65adc8d9dc0192db0bd2289f0d5320614",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py": "13362e7565a307ac0f79fb7e247327c1d4facf373ab0d7676da6a56b44283e05",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py": "3a2dc279956d9c5667509093c74f763df92cdf55fbac14ed90d824fbc5d7b6f9",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py": "af3d8c9d82e30f456916ae94669c4d9800ad575f895b0252f0da75211712c19f",
+    "runtime/arms/full/overlay/worker/launch-sources/resident/missing_suffix/execution.py": "798746d8a6ede4bfea9d5f355de9195aa628d7a06cf7590e82a4a235aacd1ffc",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/prefetch_timing.py": "43c76763f831bb5af4748293b7d6964f1e5f9344a2f50a3075212cbe705379bb",
+    "runtime/arms/naive/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "adbfe022ab54f20e13244347df41b7f2b0acf1efe273e3ba4ab7293cd770e91f",
+    "runtime/arms/naive/overlay/worker/launch-sources/tp2-storage/prefetch_timing.py": "677b765b54381252cf048cd1691537a1b95d4ec4c939130475795d336f38b1b7",
+    "runtime/arms/raw/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "adbfe022ab54f20e13244347df41b7f2b0acf1efe273e3ba4ab7293cd770e91f",
+    "runtime/arms/raw/overlay/worker/launch-sources/tp2-storage/prefetch_timing.py": "677b765b54381252cf048cd1691537a1b95d4ec4c939130475795d336f38b1b7",
+    "runtime/arms/strong-gg/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": "adbfe022ab54f20e13244347df41b7f2b0acf1efe273e3ba4ab7293cd770e91f",
+    "runtime/shared/bench/prefetch_timing/prefetch_timing.py": "eb36e9b733aeabf5a246c9d002a2890974556e3c3dd16fb8838b52198aa9b702"
+  },
+  "source_frozen": true
+}

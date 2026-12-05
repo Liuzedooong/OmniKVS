@@ -1,0 +1,35 @@
+Full-v5 源码与 CPU 交接（2026-12-05）
+
+已授权范围
+以封存 Full-v4 为父本，新建 source-h20-v10-full-v5。仅实现三个 Full 改动：持久 Mamba 检查点保留请求/提示边界，Full prefetch 恢复 early，Host/L3 预取预留采用非队头 39%、队头 65%。没有远端操作、GPU 短窗、正式实验、环境安装或 Git 发布。
+
+Mamba 的真实路径
+实际 insert_req / cache_unfinished_req 把页对齐后的提示端点交给发布策略；原生 insertion key 端点只在非 chunked 插入时登记为请求端点。chunked 中间点不成为请求边界。登记使用已有 namespace-aware 内容哈希；旧真实请求端点继续允许，避免容量拒绝后的后台补写丢掉先前的请求端点。节点 ID 复用不会继承旧内容的资格。
+
+同一个 RustUnifiedTreeCore.build_backup_spec 包装入口同时服务 admission 预算、Host 实际备份、后台 serial debt 重试和设备驱逐前写回。因此裁剪不会在后台被重新写回，也不会给不需要的 Mamba 状态挂未完成 debt。KV 仍按原有方式完整保留。设备状态、张量、传输对象及原生 COW/释放所有权不改；不创建任何新状态值。不保留的周期状态被原生设备驱逐时，也不再为省略的 Host 副本驱逐一个已有 Host 状态。真实请求/提示边界仍沿原生预留、复制、ACK 与释放路径。
+
+“边界”指本次原生可缓存、页对齐的 key / prompt 端点。没有现成状态的非对齐位置或尚未追踪到的位置不会凭空产生 checkpoint；本次改动不声称所有原始 token 长度都有精确可用状态。
+
+提前匹配与预取额度
+Full 的装配和运行环境均显式 early。实际 scheduler._prefetch_kvcache 先执行 req.init_next_round_input，保留 Device / Host 前缀匹配，再调用 prefetch_from_storage。额度只管后者的请求跨度预留。
+
+额度单位沿用原生 prefetch_tokens_occupied 和 mem_pool_host.size，即 anchor Host 池的 token 槽位；不是把整个 10 GiB Host 实际字节占用宣称为同一百分比。以 ready holds 已占用跨度 + inflight occupied + 本次 requested_span 不超过按页向下取整的百分比额度判定，非队头 39%，队头 65%；同时保留 H200 的非头 3 个、队头 4 个 held+inflight 资源窗口。held 与 occupied 均为零时保留 H200 单请求进展例外，允许单个大跨度超过百分比额度，但仍由原生物理分配约束。它不是永不越过的硬物理字节上限。没有排队者时，early enqueue 中尚未 append 的请求按队头计算。使用原 native_prefetch_capacity unanimous，身份中纳入队头、角色、百分比、容量与跨度；单 rank 不可用会让所有 rank 拒绝本次预取。
+
+受限时保存已知 SSD 端点、Host release epoch 与优先身份。只有 Host 释放、请求成为队头或没有真正前方释放者时重判；空操作不消耗 retry 次数。真正释放者包括在跑/已录入请求、进行中的预取或写回、严格位于当前请求之前的 ready hold，后方 hold 不算。early 下原生 speculative retry 会删去队头，因此准入处显式用同一规则重试已保存的 deferred 端点，不增加另一套 late 策略。若没有前方释放者且仍无预取 operation，按参考语义转原生计算，显式记录可能放弃的尚未发起的已知 SSD 端点；这不能宣称为无损命中。没有已拥有的预取帧在此丢弃。GPU 与 Host 前缀匹配仍先执行，原写回与完成释放路径保留。
+
+保留机制与公平性
+逐文件确认父本未变。新源 670 个文件，仅 9 个文件变化（含 1 个新 Full helper），661 个文件原样。Raw/Naive/Strong-GG、runtime/shared、config、backend-study 与 backend_integration 全部原样；assemble 的变化仅限 Full 的 PREFETCH 值和显式 Full 环境。v3 的逐请求分页 reserve / 短 rolling 自然释放，v4 的 graph 入口、热头排空、follower 限额、持久缓冲/5秒心跳/最终 census，Host 四件套 ACK 与 logical reader 全保留。
+
+新的 tight220 和四臂共同 56 GiB / HIGH 48 / LOW 38 参数由 root 外部 launch 层管理；本源码不修改单臂容量，也不改公共 profile。
+
+验证与界限
+228 项本地 CPU 合同通过，包括原 132 项以及多轮边界集合、八 rank 策略一致/分叉拒绝、实际 native publication / serial debt / pin 释放、byte-valued 状态槽 COW / ping-pong / cleanup、39%/65% 精确临界值、释放后恢复与队头晋升、early 匹配在 L3 拒绝之前执行。脚本只依赖标准库，可用 --source 与 --output 在 224 原样运行。
+
+CPU 使用受控物理状态槽、哈希与 collective 夹具。它证明选择/所有权/发布和释放合同，不等同于真实 Qwen 模型的 GPU 位一致性或性能证据。已完整核对用户补齐的 H200 full_r2 权威参考 commit 7749575d99b4babd89baa0205854064afeb2ce05：README、工程证据相关章节及实际 publication/Host/retry/lifecycle/pipeline 函数。H200_REFERENCE_ALIGNMENT.json 逐项记录对应关系和 H20 TP8/early 必要适配；不是字节相同的 H200 源码，也不移用 H200 的 GPU 数值或吞吐结论。
+
+观测口径
+full_v5_boundary_insert 给出每次边界身份、已知边界数和 spec 探测计数。计数明确标记为 planner probes，不是物理写入次数或节省字节。真实 MAMBA/CONV 帧、ACK、SSD 写入/清理使用原始机制日志。full_v5_prefetch_reservation 记录 held/inflight/本次跨度、实际额度、空占用例外及最终 TP 准入结果；full_v5_deferred_native_progress 报告无前方释放者时的未发起端点放弃。新事件使用现有缓冲和最终覆盖规则，不放宽原 ACK/census/排空。
+
+交付
+SOURCE_V10_FULL_V5_MANIFEST.json、source-h20-v10-full-v5.tar.gz、Full-v5.patch / FULL_V5.patch（相同内容）、check_cpu_contract.py、CPU_CONTRACT.json、SOURCE_CHANGES.json、EFFECTIVE_SCOPE.json、OBSERVABILITY_CONTRACT.json、H200_REFERENCE_ALIGNMENT.json、PATCH_READY.json / READY.json。
+源码已经冻结；后续由 root 在 224 运行同一 CPU 合同、发布候选和执行用户授权的正式流程。没有性能承诺，也没有新增实验门槛。

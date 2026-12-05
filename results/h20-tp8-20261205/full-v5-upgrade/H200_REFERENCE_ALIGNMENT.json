@@ -1,0 +1,89 @@
+{
+  "schema": "full_v5_H200_reference_alignment_v1",
+  "commit": "7749575d99b4babd89baa0205854064afeb2ce05",
+  "bundle": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/h200-full-r2-reference-7749575",
+  "files": {
+    "ENGINEERING_EVIDENCE.md": "34eb1bba8f5769e8d26c88de975796bb1248756ba3e3d86849a0acc5808f520f",
+    "MASTER_TABLE.md": "0a2d30c86227f14d72f79b0d842db7aced7836f0c3607191ab9fdf33827e69fc",
+    "README.md": "b3e92e3516337504dbe099e560083eb42a3b12c23df01225bfde932114d0e260",
+    "REFERENCE_RECEIPT.json": "09f95309f700858d3c74c82c666e6cd1ede9d72e6c07b99870a1bbae5d365398",
+    "launch.json": "fdcd6e91194dc0a7a4b1025b696589f4512db9c63ed822a1f65ac52472dbbf79",
+    "prefetch_timing.py": "04dd8433e4e03de613b6536038a298f14790d6bf50d3aab0971ba2fe2349b72f",
+    "publish_frontier.py": "7b65a85868f40693f5505ed0f518530211dcbf869359d9798209611e396d72db",
+    "rev15_lifecycle.py": "09194e27d1739b86c4b67a1f0a9a93fb56e0c2cf2fb40364de6ff977f27dca7d",
+    "rev15_pipeline.py": "aa19988c15d23b87d33df86fe0316eff094b7a4dcbb0ab00e97c46c6e086cec9",
+    "scheduler.py": "4400c280022ff09dba402c727e4b7ce50f9e6804c16e5c6a34ec5e24d14bf1a5",
+    "tp2_storage.py": "76894ae9f27d2e07478eeced4fa6f1b0fd2d560969b67145e0d6dd2cbde7fe2b",
+    "unified_radix_cache.py": "442c1ac7bb9bfa06547ab4f2a32bbafa057b79466075b75d3c04c7448b39c61d"
+  },
+  "actual_functions_reviewed": {
+    "publish_frontier.py": [
+      "install",
+      "insert",
+      "demand",
+      "backup",
+      "debt",
+      "poll",
+      "reset"
+    ],
+    "unified_radix_cache.py": [
+      "insert_req",
+      "dec_host_lock_ref",
+      "prefetch_from_storage",
+      "_prefetch_window_available"
+    ],
+    "scheduler.py": [
+      "_prefetch_kvcache",
+      "_retry_storage_prefetch",
+      "get_new_batch_prefill deferred-admission branch"
+    ],
+    "tp2_storage.py": [
+      "init controller"
+    ],
+    "rev15_lifecycle.py": [
+      "NativeCoordinator final ACK/conflict/release hooks"
+    ],
+    "rev15_pipeline.py": [
+      "capture plan exact frame claim/transfer coverage"
+    ]
+  },
+  "alignment": [
+    {
+      "mechanism": "Mamba request/prompt boundary",
+      "reference": "floor(origin_input_ids/page)*page plus len(native insert key)",
+      "implementation": "same native page-aligned request/prompt boundary; params-scoped metadata avoids mutable tree context; prior real content identities retained across pending publication"
+    },
+    {
+      "mechanism": "persistent state publication",
+      "reference": "active action mask + zero state debt for interior nodes",
+      "implementation": "same selection intent applied at shared build_backup_spec for admission/native copy/background retry/writeback; device bytes and original ownership unchanged; chunk intermediates never become request endpoints"
+    },
+    {
+      "mechanism": "early prefetch",
+      "reference": "bundle late/window/TP no-op epochs; README explicitly permits H20 early",
+      "implementation": "early retained; no late-window gate or no-op timing policy added; native matching occurs before L3 reservation"
+    },
+    {
+      "mechanism": "Host39/65",
+      "reference": "page-aligned anchor Host tokens; ready holds + inflight reserved span + request; single empty-reservation progress exception;3/4 operation window",
+      "implementation": "all retained;65 head ceiling also directly applies to inflight occupancy, rather than silently retaining old global39 rate gate for head; actual physical allocation/aux checks unchanged"
+    },
+    {
+      "mechanism": "release/deferred coordination",
+      "reference": "Host unlock epoch; deferred known endpoint/epoch/priority; strictly-ahead holders; no-op retry uncharged",
+      "implementation": "all retained with native TP8 presence/identity/readiness agreement; early admission explicitly rechecks deferred head because native speculative retry pop removes head entries"
+    },
+    {
+      "mechanism": "no-forward-releaser escape",
+      "reference": "drops deferred marker and progresses native",
+      "implementation": "same progress intent; cancel no-op retry and update match marker to avoid infinite requery; explicit event records unissued known endpoint abandonment,zero owned prefetch frames dropped; never report this as lossless SSD adoption"
+    },
+    {
+      "mechanism": "lifecycle/pipeline",
+      "reference": "frame-scoped full claim coverage before final native ACK",
+      "implementation": "original H20 v4 lifecycle/pipeline/logical reader/ACK schema all unchanged; existing four-component contracts still pass"
+    }
+  ],
+  "GPU_numerical_claim": false,
+  "performance_claim": false
+}

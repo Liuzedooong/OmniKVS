@@ -1,0 +1,80 @@
+{
+  "schema": "Full_v5_tight220_direct_user_authorization_v1",
+  "epoch": 1796444503.659316,
+  "advisor_commit": "f0d3c93",
+  "source_parent": "source-h20-v09-full-v4",
+  "new_source": "source-h20-v10-full-v5",
+  "node": "224",
+  "node230_used": false,
+  "no_GPU_short": true,
+  "preserve_old220_scale055": true,
+  "baseline_code_unchanged": [
+    "raw",
+    "naive",
+    "strong-gg"
+  ],
+  "Full_changes": [
+    "request/prompt boundary Mamba persistent checkpoints only",
+    "prefetch timing early",
+    "Host prefetch reservation39%, head65%"
+  ],
+  "preserve_Full_v4": [
+    "graph-aware rolling",
+    "hotKV head0bypass",
+    "follower limits",
+    "buffered logging/final exact census",
+    "v3 page reserve/natural release"
+  ],
+  "CPU_contract_local_and224_required": true,
+  "new_workload": "tight220",
+  "allowed_arrival_scale_range": [
+    0.15,
+    0.2
+  ],
+  "max_dependency_delay_s": 15,
+  "requests": 220,
+  "profile": {
+    "native_slots": 393216,
+    "host_cap_mib_per_rank": 10240,
+    "ssd_gib": 56,
+    "ssd_high_gib": 48,
+    "ssd_low_gib": 38
+  },
+  "arm_sequence": [
+    "raw",
+    "strong-gg",
+    "full-v5",
+    "naive_if_Full_gate_passed"
+  ],
+  "gates": {
+    "raw": "health/noOOM",
+    "strong-gg": "0retractions and actualSSDcleaner deleted>0",
+    "full-v5": {
+      "retractions": 0,
+      "ACK_and_census_all8": true,
+      "SSD_deleted_GB": "near0; report actual bytes",
+      "throughput_over_strong_min_percent": 20,
+      "target_percent": [
+        25,
+        50
+      ],
+      "SSD_near_zero_and_reference_alternative": "Report exactdeletedbytes/GB; Round7 permits0.00GB or>80%less thanStrong"
+    },
+    "if_Full_gate_fails": "stop; publish lightweight evidence and board; noNaive/no target-driven retries"
+  },
+  "publication_order": [
+    "eachstage_light_CSV_JSON_and_board",
+    "large_original_LFS_later",
+    "reviewedPDF_later"
+  ],
+  "sole_GPU_and_repository_owner": "root",
+  "code_owner": "existing Astra max agent; no remote orGPU",
+  "H200_reference_commit": "7749575d99b4babd89baa0205854064afeb2ce05",
+  "new_wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "selected_arrival_scale": 0.15,
+  "dependency_delay_multiplier": 0.15,
+  "latency_targets_reported_separately": [
+    "TTFT P50/P95",
+    "JCT P50/P95"
+  ]
+}

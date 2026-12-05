@@ -1,0 +1,121 @@
+{
+  "phase": "source_frozen_local_CPU_passed_ready_for_root_224_CPU",
+  "passed": true,
+  "source_frozen": true,
+  "epoch": 1796449648.998328,
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V10_FULL_V5_MANIFEST.json",
+  "source_archive": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v10-full-v5.tar.gz",
+  "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "source_changes": {
+    "assemble.py": "fc8bcf838f0c52e3e521d740961b39b385ec8a9427e682b73726a57a45586605",
+    "full_v2_patches.py": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837",
+    "runtime/arms/full/environment.json": "a5cf8778f3544b16cab7c0ac40f5f112a7cffbcd84f4aff9db9562e856dc81eb",
+    "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py": "2be7e98fe9bb018cae38f30165ac25d1f5600cbb15664543b4970356527af16f",
+    "runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+    "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/helper/tp2_storage.py": "fd191c41da5acd81ea6b357fc9e81d3c2aa373d11994e6c2d84a3594ccaf1c1b",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+    "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/unified_radix_cache.py": "605927139c7f01079e8923b627870496f9a1d0e7e55fc6962de2a726666de29c"
+  },
+  "CPU_contract": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/CPU_CONTRACT.json",
+  "CPU_checks": 228,
+  "CPU_script": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/check_cpu_contract.py",
+  "CPU_script_sha256": "925999a425fbeff3179b2bb16ff18f40908144edde5b030a27c89f4cef9810cc",
+  "CPU_usage": "python -B check_cpu_contract.py --source /path/to/source-h20-v10-full-v5 --output /path/to/CPU_CONTRACT.json",
+  "GPU_validation": false,
+  "baseline_replay": false,
+  "short_window": false,
+  "sole_remote_operator": "root",
+  "h200_reference_available": true,
+  "policy_summary": {
+    "activation_env": {
+      "OSDI_FULL_V5_BOUNDARY_MAMBA": "1",
+      "OSDI_FULL_V5_PREFETCH_PERCENT": "39",
+      "OSDI_FULL_V5_PREFETCH_HEAD_PERCENT": "65",
+      "OSDI_PREFETCH_TIMING": "early"
+    },
+    "boundary_policy": {
+      "file": "host-compression.jsonl",
+      "logical_reader": "unchanged expand_events",
+      "events": [
+        "full_v5_boundary_insert",
+        "osdi_frontier_step"
+      ],
+      "insert_fields": [
+        "key_tokens",
+        "prompt_end",
+        "chunked",
+        "boundary_depths",
+        "boundary_hashes",
+        "known_boundary_count",
+        "spec_calls",
+        "state_specs_kept",
+        "state_specs_pruned",
+        "cumulative_spec_calls",
+        "cumulative_state_specs_kept",
+        "cumulative_state_specs_pruned",
+        "counts_are_planner_probes_not_physical_writes"
+      ],
+      "step_fields": [
+        "prompt_end",
+        "persistent_state_depths",
+        "persistent_state_policy"
+      ],
+      "selection": "known request/prompt content identities; current key endpoint only when not chunked; page-aligned native insertion endpoint, no fabricated checkpoint for unavailable/untracked tokens",
+      "historic_boundaries": "content hashes from earlier real endpoints remain eligible for pending retries and later revisit; node-id reuse does not transfer eligibility",
+      "physical_evidence": "actual MAMBA/CONV sealed frame identities/bytes and SSD writes from unchanged original physical logs; probe counters are never physical writes or saved bytes",
+      "rank_agreement": "full_v5_mamba_boundaries native TP uniform on current endpoint/prompt/chunked and the complete known boundary hash set before registry mutation",
+      "lifetime": "native device state stays unchanged; only persistent transfer map is filtered. Native component cleanup, write ACK, spill debt retirement remain owners.",
+      "debt": "describe/admission and background original backup see the same filtered spec; omitted state has state=False debt while KV remains required; no debt_lost relaxation"
+    },
+    "prefetch_reservation": {
+      "file": "prefetch-timing.jsonl",
+      "event": "full_v5_prefetch_reservation",
+      "fields": [
+        "rid",
+        "attempt_id",
+        "allowed",
+        "queue_head",
+        "is_head",
+        "percent",
+        "host_token_capacity",
+        "occupied_tokens",
+        "requested_tokens",
+        "limit_tokens",
+        "prospective_tokens",
+        "local_allowed",
+        "held_tokens",
+        "held_requests",
+        "inflight_requests",
+        "window_limit",
+        "empty_progress_exception"
+      ],
+      "units": "native prefetch_tokens_occupied and mem_pool_host.size anchor Host-pool token slots, not a claim about exact physical bytes in all Host pools",
+      "limit_formula": "floor(floor(host_token_capacity * (65 if head else39)/100)/page)*page; held+occupied+requested <=limit, or empty held/occupied single-request exception; held+inflight <4 forhead/<3 otherwise",
+      "TP": "existing native_prefetch_capacity unanimous vote with request/span and head/role/percent/capacity identity; differing local occupancy can only reduce readiness",
+      "progress": "Deferred endpoint/epoch/priority survives paced no-op retries; only real operation increments attempts; actual early admission rearms head after release or priority promotion. No-forward-releaser native escape explicitly discloses any unissued known endpoint abandonment.",
+      "matching": "actual scheduler req.init_next_round_input runs before L3 prefetch reservation; Device and Host matching never gated",
+      "logging": "event is exact, uncoalesced, using unchanged v4 buffered trace and final census infrastructure"
+    },
+    "Host_coordination": {
+      "ready_held_tokens_included": true,
+      "Host_release_epoch": "dec_host_lock_ref increments after native unlock",
+      "deferred_record": "RID -> (known storage_hit_end,release epoch,priority); retained while real forward releasers exist",
+      "releasers": "ongoing prefetch/write-through, unfinished running/chunked, already-admitted batch, strictly earlier held request; never a later held waiter",
+      "retry": "epoch changed/becominghead/no forward releaser; only actual new operation increments count; deferred admission explicitly retries head under early",
+      "native_escape_event": "full_v5_deferred_native_progress",
+      "native_escape_fields": [
+        "storage_hit_end",
+        "release_epoch",
+        "reason",
+        "owned_prefetch_frames_dropped",
+        "unissued_known_endpoint_abandoned"
+      ],
+      "native_escape_claim": "unissued endpoint can be abandoned for native progress; never report as a consumed cache hit"
+    },
+    "CPU_limit": "228 actual-function contracts use controlled CPU physical-slot/hash/collective fixtures. No actual model GPU state/output numerical claim; reference-aligned H20 implementation, not byte-identical H200 source.",
+    "H200_reference_alignment": "H200_REFERENCE_ALIGNMENT.json; commit7749575d99b4babd89baa0205854064afeb2ce05"
+  },
+  "H200_reference_commit": "7749575d99b4babd89baa0205854064afeb2ce05",
+  "H200_alignment": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/H200_REFERENCE_ALIGNMENT.json"
+}
