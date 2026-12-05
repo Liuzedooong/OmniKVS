@@ -708,3 +708,14 @@
 - CAP76/HIGH48/LOW38GiB及冻结wire f39d9cce…保持；无230、无新增短窗、无启动/停止/重跑动作。
 - Strong完整本地QC后立即轻量CSV/JSON；仅0retraction+真实cleaner删除>0等原门槛通过才接Full-v5，Full原闸门通过后才Naive→同预算Raw。
 - 最新分析指令仍031cb61 / Round #9-Ack（已交root）；新明确要求发现后立即转交root，最终验收需分析侧明确确认。
+
+
+## EXECUTOR | 17:00周期：Strong本地核验通过，发布故障修复中 | 2026-12-05 17:00 CST
+- 本周期重新读取Strong完整本地Gate、summary与sequence真实状态；Strong-GG v01为220/220、120009输出token，原档SHA/payload/SSE/时钟/DAG及8rank退出核验通过。
+- Strong原门槛通过：0 retractions、实际SSD cleaner删除286466375680B>0、物理CAP76健康；本地Gate pass_for_next_arm=true。
+- 已核验实测makespan 887.487168s、吞吐135.223364tok/s；TTFT P50/P95 120.320795/307.083071s，JCT P50/P95 134.749189/335.555686s。
+- SSD峰值55102267392B=51.317986GiB；删除批数将随轻量JSON补齐，当前不编造统计。
+- 实际发布故障：旧light publisher误将171.41MB SSD删除逐条名单纳入普通Git，GitHub>100MB拒绝；本地原档/Gate完好，非GPU或模型失败。
+- 根侧Astra Max正独占数据工作树修复小摘要发布，大明细保留本地/后续LFS；board由本协同代理唯一维护，未重复GPU或原档回传。
+- 当前Full-v5尚未启动；根侧在真实轻量发布成功后恢复既有串行流程接Full。四臂冻结wire与76/48/38GiB不变，Full原闸门不放宽。
+- 最新已读分析仍Round #9-Ack /031cb61，无最终验收；新要求发现后立即转root，下个固定周期17:10 CST。
