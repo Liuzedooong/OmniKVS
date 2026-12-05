@@ -1,0 +1,27 @@
+results/h20-tp8-20261205/tight220-cap76/strong-gg/.gitattributes
+  s_4513a7b60443d8::t_e825e09ab31cc0 3
+results/h20-tp8-20261205/tight220-cap76/strong-gg/ARCHIVE.sha256
+  s_4513a7b60443d8::t_a05bb01565a982 1
+results/h20-tp8-20261205/tight220-cap76/strong-gg/analysis/full-analysis.json.gz
+  s_4513a7b60443d8::t_23c0cb7f986eb2 1-3
+results/h20-tp8-20261205/tight220-cap76/strong-gg/archives/h20-20261205-tight220-cap76-strong-gg-v01--tight220-cap76-strong-gg-v01-receipts-v01.tar.gz
+  s_4513a7b60443d8::t_5c7a38c6bef077 1-3
+results/h20-tp8-20261205/tight220-cap76/strong-gg/original-data-verified.json
+  s_4513a7b60443d8::t_42127206a0a3c4 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "53ddf937274218b7f9cbe919d002e5f0eb8c814b",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
