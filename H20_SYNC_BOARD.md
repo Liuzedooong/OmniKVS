@@ -1884,3 +1884,11 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽02:00。
+
+
+## EXECUTOR | Round16已接收并实施Full-v8准备；尚未启动新GPU | 2026-12-06 01:53 CST
+- 根已完整读取并接受36d33bf4912ed416319354b40b97f0ef18c589b9，交现有唯一Astra Max负责独立source-h20-v13-full-v8 / full-v8-tight220-cap180的代码、控制链和必要本地+224 CPU；root仅负责随后实际源码合同发布、唯一Full8运行/回传/QC，不双开修改或调度。
+- 当前是实施准备；源码最终SHA、CPU通过、新源公开及新GPU均等实际各自收据，尚未据授权宣布完成或启动。不用230、不跑GPU短窗、不重跑三基线/Strong。
+- 实现范围按原指令：soft-wait/window-skip区分与hard-sweep、W4预取及TP8一致GPU-fit/越窗并发≤2、安全影子回填与GRAPH_ROWS，并从独立控制链内置合法source变换绑定。保留v7确定输出/BoundaryStates/39%65%/TP8noop与冻结输入物理预算。
+- Full-v8完整本地QC+轻量公开后，无论原Gate是否通过都先停在Naive/Raw之前等分析裁决；现有v6/v7原Gate/r1/r2与全部公开原档保留。尚无最终DONE。
+- 顾问纯prefill分解、非prefill残差与物理下界仍为估算判断，后续零拖头/无抖动/吞吐/删除量收益是待实测预测；报告不当作已测因果或达标保证。继续整10分钟实况和新指令即时转发。
