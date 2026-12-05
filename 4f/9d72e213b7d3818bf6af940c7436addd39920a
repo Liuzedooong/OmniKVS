@@ -1,0 +1,46 @@
+H20_FULL_V4_RESULTS_20261205.md
+  h_949bc2aaaebf3c 1-11
+results/h20-tp8-20261205/full-v4-report/.gitattributes
+  h_949bc2aaaebf3c 1-4
+results/h20-tp8-20261205/full-v4-report/ARTIFACT_MANIFEST.json
+  h_949bc2aaaebf3c 1-102
+results/h20-tp8-20261205/full-v4-report/CPU_CONTRACT_224.json
+  h_949bc2aaaebf3c 1-196
+results/h20-tp8-20261205/full-v4-report/CPU_CONTRACT_LOCAL.json
+  h_949bc2aaaebf3c 1-185
+results/h20-tp8-20261205/full-v4-report/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-1288
+results/h20-tp8-20261205/full-v4-report/DOCUMENT_BUILD.json
+  h_949bc2aaaebf3c 1-13
+results/h20-tp8-20261205/full-v4-report/FULL_V4.patch
+  h_949bc2aaaebf3c 1-600
+results/h20-tp8-20261205/full-v4-report/INITIAL_224_STATUS.json
+  h_949bc2aaaebf3c 1-160
+results/h20-tp8-20261205/full-v4-report/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-37013
+results/h20-tp8-20261205/full-v4-report/POLICY_RUNTIME_DIAGNOSTICS.json
+  h_949bc2aaaebf3c 1-1326
+results/h20-tp8-20261205/full-v4-report/REPORT_ACCEPTANCE.json
+  h_949bc2aaaebf3c 1-50
+results/h20-tp8-20261205/full-v4-report/RESOURCE_RETURN_CONFIRMED.json
+  h_949bc2aaaebf3c 1-169
+results/h20-tp8-20261205/full-v4-report/actual_configurations_full.json
+  h_949bc2aaaebf3c 1-29778
+results/h20-tp8-20261205/full-v4-report/build_report.py
+  h_949bc2aaaebf3c 1-204
+results/h20-tp8-20261205/full-v4-report/local_data_index.json
+  h_949bc2aaaebf3c 1-34408
+results/h20-tp8-20261205/full-v4-report/policy_runtime_diagnostics.py
+  h_949bc2aaaebf3c 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4f9d72e213b7d3818bf6af940c7436addd39920a",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
