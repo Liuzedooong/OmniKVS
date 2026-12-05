@@ -1,0 +1,18 @@
+results/h20-tp8-20261205/full-v4-upgrade/.gitattributes
+  h_949bc2aaaebf3c 1
+results/h20-tp8-20261205/full-v4-upgrade/ARCHIVE.sha256
+  h_949bc2aaaebf3c 1
+results/h20-tp8-20261205/full-v4-upgrade/archives/source-h20-v09-full-v4.tar.gz
+  h_949bc2aaaebf3c 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eb90c36c7f2d7d6134fd710b65b83753a8aeb687",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
