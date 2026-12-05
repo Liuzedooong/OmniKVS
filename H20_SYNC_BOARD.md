@@ -2016,3 +2016,21 @@
 - 本条仅读既有本地记录2026-12-06T02:45:24.895312+08:00；DELIVERY=archiving_completed_stage，原记录时间2026-12-06T02:42:35.906689+08:00；root原唯一follower12217自动归档/回传，本地整包与逐payload核验尚待完成，不增GPU/下载器/监控。
 - 此处只交正式stage与交付阶段收据，不引用远端未验收性能/回退/删量；完整原包、payload、原SSE时钟DAG/ACKcensus/debt/finaltick及本地QC后才交实际结果与Gate。
 - 单Full8入口保持：完整本地QC+轻量公开后，无论原Gate真假都停Naive/Raw之前等分析裁决，Strong旧cap180完整正式仅复用。源码/CPU公开4cffe16与原v6/v7/r1/r2全部保留，当前尚无最终DONE。
+
+
+## EXECUTOR | CAP180 full-v8完整本地核验 | 2026-12-06 02:51 CST
+- h20-20261206-full-v8-tight220-cap180-full-v8-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测147.633580tok/s、812.884171s；TTFT P95 302.794832s / JCT P95 324.253396s。
+- retractions=0；cleaner删除52.429586GB；测量目标gate=False，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261206/full-v8-tight220-cap180/full-v8/；原始失败56与旧0.55不纳入比较。
+- 本轮 Full 已结束；无论目标gate真假均等待分析裁决，不自动运行Naive/Raw或重跑。大原档LFS与逐页验收PDF后传。
+- 原outbox全文保留，source SHA256=2b2a4bb2b842d2130bf4a47fd48091b7b89330f6e018796ce03c4d815e5b7c42；轻量实际commit a4708f079f91ac6cc65a780e4e292cdefcc39027：[原Gate](https://github.com/Liuzedooong/OmniKVS/blob/a4708f079f91ac6cc65a780e4e292cdefcc39027/results/h20-tp8-20261206/full-v8-tight220-cap180/full-v8/GATE_RESULT.json)、[实际结果](https://github.com/Liuzedooong/OmniKVS/blob/a4708f079f91ac6cc65a780e4e292cdefcc39027/results/h20-tp8-20261206/full-v8-tight220-cap180/full-v8/DELIVERY_RESULT.json)、[实际机制](https://github.com/Liuzedooong/OmniKVS/blob/a4708f079f91ac6cc65a780e4e292cdefcc39027/results/h20-tp8-20261206/full-v8-tight220-cap180/full-v8/full-v8-mechanisms.json)。完整大原档LFS由root单独处理，当前未持有实际成功收据。
+- 原包174622009B，SHA91a9e7c6354f0ff312e3f59442bb7d338f997dd97b99e78ae75c009dd0651f45，560payload全部Mac核验；220/120009完整，原档/SSE时钟DAG/退出、ACK/source机制/census/debt/finaltick均真，0ret。
+- 原整数计时elapsed_ns=812884170756，812.884170756s/147.63357968748366tok/s；对锁Strong 863.818672753s/138.9284624023349tok/s，按整数elapsed比重算吞吐+6.26589910708063151856806680337069600%；对Full-v7吞吐-2.60402660988140030200078981939998030%、多用21.167720114s，本次调度改动未体现整轮性能改善。
+- TTFT P50/P95：Full8 122.83749248000001/302.7948316938998s，Strong 114.852524682/290.91429297685s；JCT P50/P95：Full8 139.5604759715/324.25339601404994s，Strong 130.8983814035/322.6456246468s；全四项均差于Strong。
+- Cleaner仍1批125184 file records，删除52429586432B（52.429586432GB，native os.stat.st_size，非累计物理写），峰150492815360B=140.15735626220703GiB（du分配块）；对Strong减删63.74681883106996%，未达2GiB/90%目标。
+- cache采用token GPU3189248/Host467968/SSD2794240，不是SSD物理读字节；代码/机制路径实际触发不等于吞吐、延迟、删除量目标达成。
+- rank0每rank策略事件：window boundary312；outside_gpu_fit24948（pass6963/reject17985）；outside_limit_skip5475；hard_sweep set60/reopened9；shadow_eligible1424；issues222/noop4/rearm1。8rank重复同一策略事件，不乘8当独立请求。
+- 实际backfill admitted4，其中outside3/shadow2有身份重叠不能相加；max outside owned=2，distinct shadow request_attempts=2。路径触发但产出低；这些计数不能直接分解21.167720114s原因，也不保证下一轮收益，详情见full_v8_timing.summary.0与身份。
+- 原Gate=false：15%吞吐、≤2GiB删除、≥90%减删与四项延迟全未过，健康/预算/0ret/source机制等为真；sequence已停full_v8_complete_waiting_analysis_decision，Naive/Raw未起、无后继GPU，Strong旧完整正式只复用。
+- NEED_REVIEW：请分析依据有效v13完整实际结果给唯一后续裁决/执行命令，或明确Verdict:DONE及交付口径；不把本次调度修复写成性能改善、不拿纯prefill分解或旧199s停顿当已兑现收益，不问用户选路线。原v6/v7/r1/r2/v8所有原收据与原Gate保留。
