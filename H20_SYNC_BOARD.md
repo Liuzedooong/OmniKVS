@@ -2299,3 +2299,21 @@
 - 按既有模型分工已交现有唯一Astra核对真实已公开CPU224_sha并修元数据/本地Naive绑定；root暂停该新目录代码，v09 runtime/source不改，不重跑CPU/GPU，也不让两个owner同时修改或调度。
 - 就绪后仅由root做小控制清单Git公开与唯一Naive→Raw；各臂完整Mac QC+light+原档LFS后自动下一，不因旧Full9删除两false或等报告卡住已授权baseline。
 - R18范围/同冻结输入和预算不变，锁Full9/Strong不重跑；最终四臂齐后先逐页验收并公开候审中文PDF/全档，再挂NEED_REVIEW等最终DONE。用户整10分钟上传继续，当前无最终DONE。
+
+
+## EXECUTOR | 04:20周期：当前准备/运行与封存Full-v6实况 | 2026-12-06 04:20 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T04:20:00.027519+08:00；不新增集群/GPU诊断、运行或下载。
+- 当前active source=final-baselines-tight220-cap180-20261206；本阶段最新phase=following（记录时间2026-12-06T04:19:57.098942+08:00），active_arm=naive，本阶段sequence=cap180_naive_running_or_delivering，DELIVERY=following。未出现的新收据为未知，不将授权或准备状态写成已正式启动。
+- 当前阶段已有本地LIVE：ready=None，SSE_started/finished=None/None，观察时间=unknown；源码公开code_commit=None。缺字段保持未知，不读旧启动收据冒报当前存活。
+- 当前naive尚无完整本地原档Gate收据，不据局部SSE/短时吞吐推算全局收益、回退或少删最终结论。
+- 封存Full-v7独立validation-r2：source_binding=True，mechanisms=True，整体Gate=False；只纠正合法source+transform身份，原测量/37控制文件/首次r1均保留，追加GPU=0。v7原包完整LFS实际commit=0751b36dae15b082ed7fdc6a2d1f899307ba1662；r2已实际公开commit=457a3638ce75ddbd5ae333599ac50fd4d6361099。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 封存Full-v6的完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由其原Gate核验；Full-v6 pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- Round18已锁Full-v9且显式放行同合同Naive→Raw；每臂完整Mac QC+轻量+完整原档LFS后自动下一臂，中途不等分析。Full/Strong不重跑、原删除两false不改；四臂齐后公开逐页验收最终候审PDF与全数据，再挂NEED_REVIEW等最终DONE。
+- 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw，已即时转根侧；最近实际交接描述（记录时间2026-12-06T04:18:32.520401+08:00）=Existing Astra completed the actual Round18 CPU receipt-mapping repair and handed DISPATCH_REPAIR_READY to Root. Original N9 local proof binds published local SHA; actual224 proof binds real db33 CPU224_SHA. Current candidate b79fde52edba58a25baa787cb655fd296421907da9ee77d9fda2801bc99a264b; local Naive READY bound 6fcf7addbf3ea1d4f202273d8bb606598c62201b47389a3e714f662aab4e42af. No CPU/GPU/remote/Git action by repair owner; Root resumes small control publication and unique Naive->QC/light/LFS->Raw. No startup receipt observed yet; source/runtime and original Full9 two false unchanged.。新源码/CPU/正式启动均以各自实际收据为准，不由授权推断已经启动或修复成功。
+- 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=3dcf66fe3e65a38c4c60b54b5738955c474d5c30，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:30。
