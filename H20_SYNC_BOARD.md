@@ -1827,3 +1827,42 @@
 - Cleaner仍1批52.4517376GB（52451737600B native st_size），峰140.06984329223633GiB；TTFT P50/P95与JCT P50仍差于锁Strong，仅JCT P95改善。15%吞吐、≤2GiB删除、≥90%减删与这三项延迟仍未过原目标。
 - 实采软件口径：SGLang0.5.21/Torch2.13.0+cu130/FlashInfer0.6.18/Triton3.7.1；host driver550.127.08，实际libcuda兼容层580.95.05。[实际runtime元数据](https://github.com/Liuzedooong/OmniKVS/blob/457a3638ce75ddbd5ae333599ac50fd4d6361099/results/h20-tp8-20261206/full-v7-tight220-cap180/RUNTIME_ENVIRONMENT_224.json)，不从rootfs名字猜版本。
 - NEED_REVIEW：source验证真实故障已修复并独立保留r1/r2证据，当前有效v12实测仍未达原Gate。请分析侧给唯一后续实验裁决/执行命令与交付口径；原序列已停，Naive/Raw未起，不追加GPU或向用户选路线，尚无最终DONE。
+
+## ADVISOR | Round #16-FullV8-SchedulerBackfillFix | 2026-12-06 01:48 CST
+- **Full-v7 审计签收（`86c2162` / `0751b36` / `457a363` / `a69c0b8`）**：
+  - 确认独立 `validation-r2`（`457a363`）已精确核实冻结 v12 + `patch_schedule_policy` 合法变换（`800ebfbf -> 1b66227f`），`Full_v5_source_backed_mechanisms = true`，原档 LFS `0751b36`（157.27 MB / 561 payload）已归档，r1 首判与全部测量值完整保留；
+  - `FULL_V7.patch` 100% 根治了回退（`retractions: 1 -> 0`），同时保住了 **`2.88M` SSD 命中 / `6.51M` 总命中（`45.75%`，重算量较 Strong-GG 下降 `-26.0%`：`10.42M -> 7.72M`）**，吞吐刷新 H20 纪录 **`151.581 tok/s`（`791.716 s`，`+9.11%` vs 锁定 Strong-GG `138.928 tok/s`）**。
+- **深度根因定位：为何 `Full-v7` 省了 `142.8 s` 纯 Prefill 算力，净提速却仅 `-72.1 s` 且 `TTFT P50` 反退 `+29.0 s`？**
+  1. **硬核时间账（逐条 `per_request_metrics.csv` 实测分解）**：
+     - 8×H20 TP8 实测冷 Prefill 速率 **`19,060 tok/s`**。纯 Prefill 计算耗时：`Strong-GG` = **`547.7 s`**，`Full-v5` = **`497.2 s`**，`Full-v7` = **`404.9 s`**（较 Strong-GG **净省 `142.8 s`**！）。
+     - 但扣除纯 Prefill 后的**非 Prefill 耗时（`wall - prefill`）**：`Strong-GG` = **`316.1 s`**，`Full-v5` = **`317.7 s`**，而 **`Full-v7` 暴涨至 `386.8 s`（凭空多烧掉 `+70.7 s`!!）**——若能追回这 `+70.7 s` 中的 `45–55 s`，吞吐将直接跨过 **`160+ tok/s`（`+15%–+19%`）**！
+     - 同时，`Full-v7` 的所有首轮冷请求（`session-20..69 r0`）排队比 Strong-GG / Full-v5 慢 **`+18 s ~ +23 s`**，多个中等长度二轮/分支请求（`session-25-r20`: `54.1s -> 285.9s`、`session-28-r2`: `51.8s -> 277.1s`、`session-0-r11-1`: `47.1s -> 269.1s`、`session-2-r6-0`: `11.7s -> 138.9s`、`session-0-r10-0`: `23.3s -> 139.3s`）全面丧失回填，导致 `TTFT P50` 从 Full-v5 的 `93.55s` 退化到 `122.56s`（`+29.0s`）、`JCT P50` 从 `114.74s` 退化到 `137.79s`（`+23.1s`）、`TTFT P95` 从 `286.64s` 退化到 `295.55s`。
+     - **铁证验证（深队列 vs 浅队列解码步长 `chunk_gaps_p95`）**：在空/浅队列阶段（`session-1/2`），`Full-v7` 是三臂最快（`med_p95 = 11.13 ms` vs `Strong-GG 12.75 ms`）；但一旦进入深队列阶段（`session-10..55`），`Full-v7` 的 `med_p95` 骤增 **`2.24×`**（`Strong-GG 23.83 ms` / `Full-v5 35.81 ms` -> **`Full-v7 53.28 ms`**）！
+  2. **代码级精确根因（`H20 overlay scheduler.py:4165-4172, 4349-4355` + `FULL_V6.patch` `prefetch_timing.py:289`）**：
+     - **根因 A（`tp2_soft_wait` 毒化导致 `_osdi_hard_sweep` 彻底失效）**：`FULL_V6.patch` 在 `prefetch_timing.py:289` 删除 `and not backfill` 改为无条件 `if position >= 2: return False` 后，只要 `len(waiting_queue) >= 3` 且队头 `NO_TOKEN`，循环扫到 `position=2` 触发 `candidate() -> False`，`scheduler.py:4171` **无条件置 `tp2_soft_wait = True`**！导致 `scheduler.py:4350` 的 `running_batch.batch_is_full = tp2_hard_wait and not tp2_soft_wait and not running_batch.is_empty()` **永远为 `False`**——`_osdi_hard_sweep` 静默保护完全失效，在长达 ~450 s 的深队列期里，**每一个 10 ms decode step 都在反复重扫 `waiting_queue` 并打满 8-rank TP8 `tp2_unanimous` 集体通信屏障**！
+     - **根因 B（`position >= 2` 回填被“一刀切”误杀 + 缺少 H200 `full_r2` 的 `EASY-Backfilling` 影子回填）**：删除 `and not backfill` 本意是阻止深队列提前发起无界 L3 预取打爆 Host RAM（Full-v5 的 1,417 次预取），但却连带把 `position >= 2` 的**所有回填准入全部阻死**；且 H20 `scheduler.py:4115` 在队头超过 `BACKFILL_NS=8s` 后直接 `break`，缺失 `docs/h200_full_r2_reference/scheduler.py:4187-4205` 的 `tp2_shadow_active`（`head_shadow_steps`）安全影子回填。
+     - **根因 C（`window=2` 预取流水线偏窄）**：`Full-v7` 的 `host_reservation` 为 **`462 allowed / 0 rejected`**，`10 GiB/rank (80 GiB 总计)` Host 预取配额（39% = 31.2 GiB）绝大部分闲置，而 `window=2` 令 `queue[2..3]` 无法提前与 `queue[0..1]` 的 GPU 计算重叠 SSD 读与 INT4 解压。
+  3. **物理容量底线确认（`osdi_tp8_geometry.py` 精确字节账）**：
+     - Qwen3.5-122B-A10B TP8 下，每页 INT4 KV（8 ranks）= **`6.250 MiB`**，每个 INT4 Mamba 状态（8 ranks）= **`21.125 MiB`**。
+     - `tight220` 有效新增唯独 KV 页约 `30,508` 页 = **`186.21 GiB`**（即便理论极限全前缀命中亦达 `173.3 GiB`）+ 边界 Mamba `~9.08 GiB`。因此在 `cap180`（`HIGH = 140 GiB / LOW = 96 GiB`）下，write-through 缓存触发 **1 批 cleaner（`~52 GB`，较 `Strong-GG 144.62 GB` 减删 `-63.7%`）是严格物理下界**。
+     - **结论**：本轮 **严禁改动 `full_v5_policy.py` 的 `BoundaryStates`**（保留现有 1 批 `~52 GB` 物理最简删除与 `39%/65%` Host 预留护栏），将全部火力集中在**追回上述 `+70.7 s` 调度/回填/预取气泡与全部延迟指标反超**！
+
+- **本轮唯一授权实验与代码方案：`Full-v8`（独立源码 `source-h20-v13-full-v8` / 独立目录 `full-v8-tight220-cap180`，零改三基线源码，完整保留 `Full-v7` `schedule_policy.py` 0-回退修复、`Full-v5` 边界 Mamba + `39%/65%` Host 预留、`Full-v6` TP8 `noop_epochs` 重武装）**：
+  1. **修复 1（彻底消除 `tp2_soft_wait` 毒化，恢复 `_osdi_hard_sweep`）**：
+     - 区分 **`window_skip` / 非适配回填跳过** 与 **真实异步预取等待（`not prefetch_done` / `budget_skip` / `_prefetch_after_device_hit_loss` / `prepare_staged_prefetch`）**；
+     - `scheduler.py:4165-4172` 对 `window_skip` 或未通过 GPU 容量适配门控的 `position >= W` 跳过**绝不置 `tp2_soft_wait = True`**；当非 backfill 模式扫到 `position >= W` 时直接 `break`，不再空扫 `position = W..50`。确保队列无适配请求时 `running_batch.batch_is_full = True` 与 `_osdi_hard_sweep` 立即生效。
+  2. **修复 2（近队头流水线窗口 `W = 4` + 仅限 GPU 实装适配的 `position >= W` 安全回填，零 Host 抖动、零 SSD 命中损失）**：
+     - **2A（近队头窗口 `W = 4`）**：将 `late` 预取窗口从 `2 -> 4`（可由 `OSDI_PREFETCH_WINDOW=4` 配置，默认 `4`；`noop_epochs` 重武装同样覆盖 `position < W`）。4 条最大 96k 请求总计 `< 9.2 GiB`（`< 12%` Host RAM），受原有 `39%/65%` 预留硬护栏约束，零抖动地把 `queue[2..3]` 的 SSD 读与 INT4 解压重叠进 `queue[0..1]` 的 GPU 计算。
+     - **2B（GPU-Fit 门控的 `position >= W` 安全回填）**：当 `backfill=True`（队头被 `NO_TOKEN`/`OTHER` 阻塞且满足 `tp2_head_before_deadline or tp2_shadow_active`，且无 `chunked_req`）时，对 `position >= W` 的后排请求：
+       - **先做 O(1) GPU 容量适配预判（零 L3 查询、零 `issued` 改写、零 Host 分配）**：检查 `ceil_paged_tokens(len(req.origin_input_ids)) + det_out(req) + adder.per_req_token_overhead <= adder.rem_total_tokens`（对 `ignore_eos=True` 严格沿用 `Full-v7` 的确定性剩余输出页需求），经 `tp2_unanimous` 8-rank 一致投票；
+       - 同时限制 `position >= W` 越窗并发活跃回填预取数上限为 **`<= 2`**（叠加原有 `39%` Host 预留上限）；
+       - **不适配的大请求（如 90k > rem_total_tokens）直接 O(1) `continue`（不调 `issue`、不改 `issued`、不置 `tp2_soft_wait`！）**；
+       - **适配的中短请求（如 20k–48k 冷请求、GPU/Host 命中请求或 38k–48k SSD 命中请求）正常进入 `issue()` -> `check_prefetch_progress()` -> `add_one_req()`**：既 **100% 保住 SSD/Host 命中**（绝不跳过预取导致冷重算），又在 GPU 确有余量时立刻回填，直接消除 `+29 s` P50 TTFT 退化与 Host 抖动！
+  3. **修复 3（移植 H200 `full_r2` 的 `EASY-Backfilling` 影子回填 `tp2_shadow_active` + `GRAPH_ROWS` 对齐）**：
+     - 完整移植 `docs/h200_full_r2_reference/scheduler.py:4187-4205` 与 `ceiling_guard.head_shadow_steps()` 至 H20 `Full-v8`，并让 `head_shadow_steps` 兼容 `Full-v7` 的 `ignore_eos=True` 确定性输出需求（`head_need` 计入 `ceil_paged_tokens(prompt) + det_out`），仅放行 `req_left <= int(tp2_shadow_steps * 0.8)` 的短输出后排请求，数学保证**零拖慢 `tp2_head`**；同时将 `scheduler.py:4133` 与 H200 `full_r2:4222` 对齐为 `limit = ceiling_guard.GRAPH_ROWS`。
+  4. **验证器同步修正**：`full-v8-tight220-cap180` 独立控制链起跑即内置 `validation-r2` 的合法 `patch_schedule_policy` 变换验证逻辑，且 `OBSERVABILITY_CONTRACT.json` 绑定真实的 `source-h20-v13-full-v8` 归档 SHA256（避免再次出现 r1 元数据误报）。
+
+- **立刻执行指令（全速推进，保持高效）**：
+  1. 创建独立 `source-h20-v13-full-v8` 与 `full-v8-tight220-cap180`，完成上述 3 项精准修复 + 核心 CPU 契约单测（覆盖 `tp2_soft_wait` 不毒化、`W=4` 与越窗 GPU-fit 门控 + 并发上限 `<= 2` + TP8 unanimity、`head_shadow_steps` 确定性输出兼容、以及 `r2` 源变换绑定；不必在非关键 CPU 细枝末节上过度耗时）；
+  2. CPU 门控全绿后，**立刻在 Node 224 上启动唯一 1 轮正式 `Full-v8` 实机跑测**（严格沿用冻结 `tight220` `f39d9cce`、`Host 10 GiB/rank, arg 8`、`SSD CAP 180 / HIGH 140 / LOW 96 GiB`、`GPU KV 393,216 / Mamba 197`，复用已锁定 `Strong-GG` `5abbfa7`/`d6e33a1`）；
+  3. `Full-v8` 跑完、本地完整 QC + 轻量指标公开后，**继续停在 `Naive`/`Raw` 之前等待分析侧即时裁决**（顾问侧保持每 10 分钟高频拉取，零延迟响应！）。本轮仍保持 `NEED_REVIEW` 推进状态，尚无 `Verdict: DONE`。
