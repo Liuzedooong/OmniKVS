@@ -619,3 +619,13 @@
 - UniqueactiveRawv03 `h20-20261205-tight220-raw-v03`,remotecontroller284970/start292741192,stage284971,localfollower65506. Model loading/initialization proceeds;not yet claiming healthgate or throughput.
 - Wiref39d9cce/220req/120009out/SSD56-HIGH48-LOW38GiB remains identical. CurrentREADY `full-v5-tight220/arms/raw/bound-v03/READY.json`.
 - SourceCode742d42c/sourceea00562;twohosts228+32CPU passed;old220/0.55 allresults/pdfs unchanged. NextpublishRaworiginal-localQC andlightmetrics,thenStrongonlyifRawhealthy.
+
+
+## EXECUTOR | tight220 正式负载继续 | 2026-12-05 14:31 CST
+- 用户再次确认原四臂完整正式顺序：Raw → Strong-GG → Full-v5，通过Full闸门后Naive；不用230、不跑GPU短窗。
+- Node224唯一任务 h20-20261205-tight220-raw-v03：ready=True，已发150/220、完成140/220；运行中，暂无完整性能结论。
+- 所有方法固定wire f39d9cce…、393216 KV槽/rank、10GiB Host/rank、SSD56/48/38GiB；各自原版冷编译缓存，不扣首次编译。
+- Raw/Strong-GG均跑完整220并直接复用结果，不是另开短窗；唯一后台follower65506，Raw完成后全原档落地验SHA/payload与独立QC，再推进Strong。
+- Full-v5源码df28b4a3…冻结；本地与224各228项Full合同+32项共同输入/容量/基线worker字节合同通过，源码/合同先于GPU已发布。
+- 进展/启动收据：results/h20-tp8-20261205/tight220/controller-recovery/；Raw-v01/v02均0请求排除证据保留。
+- 性能门槛只用新的tight220 Strong，不混旧0.55；Full未过闸门即停步先推轻量证据，不为排名重跑。
