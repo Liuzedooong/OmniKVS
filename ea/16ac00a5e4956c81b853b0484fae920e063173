@@ -1,0 +1,40 @@
+results/h20-tp8-20261205/tight220/raw-budget-failure/ORIGINAL_ARCHIVE_INDEX.json
+  h_949bc2aaaebf3c 1-26
+results/h20-tp8-20261205/tight220/raw-budget-failure/archives/h20-20261205-tight220-raw-v01--tight220-raw-v01-receipts-v01.tar.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/tight220/raw-budget-failure/archives/h20-20261205-tight220-raw-v02--tight220-raw-v02-receipts-v01.tar.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/tight220/raw-budget-failure/archives/h20-20261205-tight220-raw-v03--tight220-raw-v03-receipts-v01.tar.gz
+  h_949bc2aaaebf3c 1-3
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/analyze_local_lane.py
+  h_949bc2aaaebf3c 1-166
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/diagnose_failed_raw.py
+  h_949bc2aaaebf3c 1-126
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/formal_arm224.py
+  h_949bc2aaaebf3c 1-41
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/prepare_arm.py
+  h_949bc2aaaebf3c 1-142
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/qc_arm.py
+  h_949bc2aaaebf3c 1-126
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/run_arm.py
+  h_949bc2aaaebf3c 1-72
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/summarize_output_clocks.py
+  h_949bc2aaaebf3c 1-103
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/tight_capacity.py
+  h_949bc2aaaebf3c 1-56
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/tight_harness.py
+  h_949bc2aaaebf3c 1-36
+results/h20-tp8-20261205/tight220/raw-budget-failure/execution-source/versioned224.py
+  h_949bc2aaaebf3c 1-228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ea16ac00a5e4956c81b853b0484fae920e063173",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
