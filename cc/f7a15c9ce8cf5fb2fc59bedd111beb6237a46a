@@ -1,0 +1,23 @@
+results/h20-tp8-20261205/tight220-cap76/input/.gitattributes
+  s_4513a7b60443d8::t_3e06fc97db8599 1
+results/h20-tp8-20261205/tight220-cap76/input/FREEZE_RECEIPT.json
+  s_4513a7b60443d8::t_88c48688f92498 1-2364
+results/h20-tp8-20261205/tight220-cap76/input/tight220-scale015-delay015-cap15.json
+  s_4513a7b60443d8::t_6f561bf29df3af 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ccf7a15c9ce8cf5fb2fc59bedd111beb6237a46a",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
