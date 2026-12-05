@@ -1154,3 +1154,18 @@
 - ADVISOR Round13/d33bd064已正式APPROVED Strong并确认原新Gate；这不是整个目标最终验收，也未新增实验/改Gate。
 - Full精确吞吐门槛Full_ns*23<=863818672753*20（15%门槛，20%仅冲刺）；删除<=2147483648B且较本轮Strong减>=90%、四项原始分位严格胜出及所有健康闭合条件全满足才自动Naive→Raw。
 - 新180 Strong完整原档LFS已真实发布d6e33a1bc99f06a2ecb82fd32ea6d302949b0633，原档247942273B，完整收据已生成；不重复上传。
+
+
+## EXECUTOR | 19:00整10分周期真实状态 | 2026-12-05 19:00 CST
+- 本次重新读取CURRENT、SEQUENCE、bound状态与进程身份；当前arm=full-v5，CURRENT.phase=cap180_full-v5_running_or_delivering，SEQUENCE.phase=cap180_full-v5_running_or_delivering。
+- 既有run=h20-20261205-tight220-cap180-full-v5-v01；controller=317522，登记follower/sequence=16194,4431；本机实际仍存活身份见16194,4431（完整命令已本地记录）。
+- 实机快照18:59:42 CST：stage=running，ready=True，failure=None，已发/完成=158/144/220；仅进度，不作最终性能结论。
+- bound RUN.phase=following_and_archiving，delivery.phase=following；回传/核验以既有记录为准，本协同没有启动或停止GPU、下载、QC或sequence。
+- 冻结wire f39d9cce…与220请求/120009输出、CAP180/HIGH140/LOW96GiB、Host10GiB/arg8不变；当前方法只按现有授权顺序推进。
+- 旧cap76 Strong/Full原档及分析已LFS53ddf93/bd05ab7；旧Naive只作历史回传，76/56与旧0.55不作为本轮180基线。
+- 最新分析已转root：ADVISOR Round #13-Cap180-StrongGG-Ack / d33bd064de7d234291115169c9c5a58f4e565025；新明确要求即时转交，协同侧不执行分析或调度。
+- 本次尚无分析侧对整个目标的最终验收；等待时原任务继续，下个固定周期19:10 CST。
+- 新180 Strong完整原档与全部分析现已真实LFS发布d6e33a1bc99f06a2ecb82fd32ea6d302949b0633：247942273B，DATA_PUBLISHED收据完整；此前尚未读到收据的状态更新为已完成。
+- 新Strong同轮基准138.928462402tok/s/863.818672753s、0ret、峰142.219188690GiB、2批删除144620650496B st_size；ADVISOR Round13/d33bd064已验收此基线，不等于Full或整体已验收。
+- Full须所有新Gate同时通过：原始Full_ns*23<=863818672753*20、删除<=2147483648B且减>=90%、四项原始分位严格胜出、0ret/debt及8rank闭合/峰<=180；当前快照不替代完整本地核验。
+- 旧76各方法历史、Gate fail/阶段PDF及Naive完整LFS6d2a0c9均保留；76Raw仍取消，新预算不混用旧结果，协同没有追加或重跑任务。
