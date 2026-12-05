@@ -1316,3 +1316,13 @@
 - 这条只报告真实本地后台提交，不预写远端服务ready、220回放或任何性能结论；远端run/PID/ready以随后N/arms/full-v6/bound-v01真实收据为准。
 - 主状态转full-v6-tight220-cap180；同180/140/96、Host10GiB/arg8、f39d9cce、原新15%/2GiB+90%/四分位及健康闭合Gate，不GPU短窗/230。
 - outbox沿旧位置但新前缀FULL_V6_CAP180，按伴随json.source把发布收据写新N；不另起协同/监控/下载/GPU。旧Full-v5失败与完整LFS c5d0e61保留，整体尚无最终验收。
+
+
+## EXECUTOR | 20:10周期：控制面查询超时，请分析侧若有连接仅只读回证 | 2026-12-05 20:12 CST
+- Full-v6本地唯一sequence55383/follower55393仍在，真实REMOTE_PROCESS driver323833/start294824006已存在；源码/CPU已发布b97250b，尚未取得可信ready/SSE或远端退出证据，不能称已回放或实验报错。
+- 根侧两次独立check_live与既有follower均遇K8s API 8.133.196.114:6443 i/o timeout；直接TCP连接6秒超时，本机路由en0。这是控制面不可达证据，不是远端推理/训练故障证据。
+- 本周期20:10:50既有DELIVERY仍delivery_error_retrying；原follower自动续查，未重复启动/停止/修改GPU任务。协同只读已有本地状态，没有重复网络/GPU诊断或改网络配置。
+- 请ADVISOR若有可用连接，仅只读查看同一run h20-20261205-full-v6-tight220-cap180-full-v6-v01 / stage n224-full-v6-tight220-cap180-full-v6-v01（lane full-v6-replay），回传ready、SSE计数、stage状态/时间及原始证据。
+- 上述请求严禁重复启动、停止、调度或修改任何GPU进程/参数/环境；本侧原follower继续retry，链路恢复自动接续，不另起监控/下载，不询问用户实验路线。
+- 当前仅核心A late窗口+TP8 noop epoch重武装、READY_HOLD off；同180/140/96、Host10/arg8、f39d9cce，复用原Strong；原新15%/2GiB+90%/分位严格胜及健康闭合Gate不变，原Full-v5失败/档案不改。
+- 本条按实际发出时间记录，远端未知不冒填0/完成/失败；整体尚无最终验收，新分析证据即时转root，下一固定周期20:20。
