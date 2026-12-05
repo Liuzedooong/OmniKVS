@@ -1,0 +1,157 @@
+{
+  "epoch": 1796458999.6119905,
+  "resource": {
+    "state": "holding",
+    "root": "/home/local/coccl/task38/gpu_memory_reservations/reserve-224-wave14-1796452473175164642",
+    "receipt": {
+      "state": "holding_allocated_project_memory",
+      "pid": 290547,
+      "start_ticks": 292867112,
+      "nvml_pid": "307603",
+      "sid": 290547,
+      "ppid": 284971,
+      "argv": [
+        "/opt/conda/bin/python3",
+        "-B",
+        "-u",
+        "/home/local/coccl/task38/gpu_memory_reservations/reserve-224-wave14-1796452473175164642/reserve_memory_224.py"
+      ],
+      "source_sha256": "dd136780ebdaf7538eed00788e4abc6b88133e9aed0c23af4506eed8e69af879",
+      "allocations": [
+        {
+          "gpu_uuid": "GPU-75597c23-2b45-99a7-3fed-0125e99ce98a",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-9af063b9-273a-70c9-27f9-58d69512a3b2",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-be62fe41-1047-eb63-1e04-0242307ac317",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-452d25de-25de-7e97-1c2a-3215ba67900c",
+          "allocated_bytes": 101357453312
+        },
+        {
+          "gpu_uuid": "GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b",
+          "allocated_bytes": 101357453312
+        }
+      ],
+      "physical": {
+        "cards": [
+          [
+            "0",
+            "GPU-75597c23-2b45-99a7-3fed-0125e99ce98a",
+            "96990",
+            "0"
+          ],
+          [
+            "1",
+            "GPU-9af063b9-273a-70c9-27f9-58d69512a3b2",
+            "96990",
+            "0"
+          ],
+          [
+            "2",
+            "GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e",
+            "96990",
+            "0"
+          ],
+          [
+            "3",
+            "GPU-be62fe41-1047-eb63-1e04-0242307ac317",
+            "96990",
+            "0"
+          ],
+          [
+            "4",
+            "GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132",
+            "96990",
+            "0"
+          ],
+          [
+            "5",
+            "GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe",
+            "96990",
+            "0"
+          ],
+          [
+            "6",
+            "GPU-452d25de-25de-7e97-1c2a-3215ba67900c",
+            "96990",
+            "0"
+          ],
+          [
+            "7",
+            "GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b",
+            "96990",
+            "0"
+          ]
+        ],
+        "apps": [
+          [
+            "GPU-75597c23-2b45-99a7-3fed-0125e99ce98a",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-9af063b9-273a-70c9-27f9-58d69512a3b2",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-be62fe41-1047-eb63-1e04-0242307ac317",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-452d25de-25de-7e97-1c2a-3215ba67900c",
+            "307603",
+            "96982 MiB"
+          ],
+          [
+            "GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b",
+            "307603",
+            "96982 MiB"
+          ]
+        ]
+      },
+      "compute_kernels_launched": 0,
+      "node": "10.13.3.224",
+      "node2_9_untouched": true,
+      "node77_untouched": true,
+      "created_unix": 1796452479.4646184
+    }
+  },
+  "gpu": "0, GPU-75597c23-2b45-99a7-3fed-0125e99ce98a, NVIDIA H20, 97871, 96990, 0\n1, GPU-9af063b9-273a-70c9-27f9-58d69512a3b2, NVIDIA H20, 97871, 96990, 0\n2, GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e, NVIDIA H20, 97871, 96990, 0\n3, GPU-be62fe41-1047-eb63-1e04-0242307ac317, NVIDIA H20, 97871, 96990, 0\n4, GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132, NVIDIA H20, 97871, 96990, 0\n5, GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe, NVIDIA H20, 97871, 96990, 0\n6, GPU-452d25de-25de-7e97-1c2a-3215ba67900c, NVIDIA H20, 97871, 96990, 0\n7, GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b, NVIDIA H20, 97871, 96990, 0\n",
+  "compute": "307603, [Not Found], 96982, GPU-75597c23-2b45-99a7-3fed-0125e99ce98a\n307603, [Not Found], 96982, GPU-9af063b9-273a-70c9-27f9-58d69512a3b2\n307603, [Not Found], 96982, GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e\n307603, [Not Found], 96982, GPU-be62fe41-1047-eb63-1e04-0242307ac317\n307603, [Not Found], 96982, GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132\n307603, [Not Found], 96982, GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe\n307603, [Not Found], 96982, GPU-452d25de-25de-7e97-1c2a-3215ba67900c\n307603, [Not Found], 96982, GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b\n"
+}

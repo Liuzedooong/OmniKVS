@@ -1,0 +1,22 @@
+{
+  "schema": "cap76_local_preparation_ready_v1",
+  "local_preparation_complete": true,
+  "phase": "awaiting_owner_224_CPU_and_publication",
+  "candidate_manifest_sha256": "432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c",
+  "actual_common_CPU32_pass": true,
+  "controller_CPU_pass": true,
+  "controller_checks": 16,
+  "source228_CPU_reused": true,
+  "root_owner": "/root",
+  "GPU_runs_by_this_subtask": 0,
+  "remote_calls_by_this_subtask": 0,
+  "new_arm_READY_created": false,
+  "required_owner_receipts": [
+    "CPU_TIGHT_224.json",
+    "CANDIDATE_PUBLISHED.json"
+  ],
+  "release_entry": "finalize_release.py --require-ready",
+  "first_prepare": "prepare_arm.py --arm strong-gg",
+  "old56_unchanged": true,
+  "epoch": 1796458917.1753469
+}

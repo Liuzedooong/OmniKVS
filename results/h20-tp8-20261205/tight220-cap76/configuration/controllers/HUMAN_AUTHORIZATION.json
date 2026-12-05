@@ -1,0 +1,28 @@
+{
+  "schema": "human_cap76_authorization_v1",
+  "epoch": 1796458694.557021,
+  "source": "Direct human reply relayed by root /root to /root/full_v3_astra_max in this conversation",
+  "human_quote": "开始跑吧",
+  "authorized_context": "Advisor plan A: four arms CAP76/HIGH48/LOW38, original baseline source unchanged; root has explicitly told user this interpretation",
+  "approved": true,
+  "node": "224",
+  "sequence": [
+    "strong-gg",
+    "full-v5",
+    "naive",
+    "raw"
+  ],
+  "conditional_suffix": "Naive then Raw only after Full passes its original hard gate against new cap76 Strong; each intervening arm must complete and pass original health gate",
+  "uniform_capacity_GiB": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "old56_results_preserved": true,
+  "old_Raw56_is_not_cap76_baseline": true,
+  "auto_retry": false,
+  "GPU_short": false,
+  "node230": false,
+  "root_sole_runtime_and_publication_owner": true
+}

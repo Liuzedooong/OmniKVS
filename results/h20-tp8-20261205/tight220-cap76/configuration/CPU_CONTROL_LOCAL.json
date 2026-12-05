@@ -1,0 +1,75 @@
+{
+  "schema": "cap76_controller_local_CPU_v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual_remote_CPU_and_publication_remain_pending",
+      "passed": true
+    },
+    {
+      "name": "Full_cannot_precede_Strong",
+      "passed": true
+    },
+    {
+      "name": "Strong_initial_scope_uses_human_not_old_Raw_gate",
+      "passed": true
+    },
+    {
+      "name": "only_v01_no_automatic_retry",
+      "passed": true
+    },
+    {
+      "name": "old_budget_gate_rejected",
+      "passed": true
+    },
+    {
+      "name": "Naive_stops_if_Full_gate_fails",
+      "passed": true
+    },
+    {
+      "name": "Raw_waits_for_Naive",
+      "passed": true
+    },
+    {
+      "name": "strong-gg_isolated_names_budget_and_cold_cache",
+      "passed": true
+    },
+    {
+      "name": "strong-gg_new_bound_immutable",
+      "passed": true
+    },
+    {
+      "name": "full-v5_isolated_names_budget_and_cold_cache",
+      "passed": true
+    },
+    {
+      "name": "full-v5_new_bound_immutable",
+      "passed": true
+    },
+    {
+      "name": "naive_isolated_names_budget_and_cold_cache",
+      "passed": true
+    },
+    {
+      "name": "naive_new_bound_immutable",
+      "passed": true
+    },
+    {
+      "name": "raw_isolated_names_budget_and_cold_cache",
+      "passed": true
+    },
+    {
+      "name": "raw_new_bound_immutable",
+      "passed": true
+    },
+    {
+      "name": "actual_candidate_has_no_arm_READY_or_GPU_process",
+      "passed": true
+    }
+  ],
+  "checks_total": 16,
+  "GPU_runs": 0,
+  "remote_calls": 0,
+  "fixture_only": true,
+  "actual_candidate_modified": false
+}

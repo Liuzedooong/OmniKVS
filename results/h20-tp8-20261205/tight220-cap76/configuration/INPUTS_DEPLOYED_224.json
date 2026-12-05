@@ -1,0 +1,40 @@
+{
+  "destination": "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-cap76-v01",
+  "wire_reference": "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-cap76-v01/tight220-scale015-delay015-cap15.json",
+  "original_wire": "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-v01/tight220-scale015-delay015-cap15.json",
+  "wire_bytes": 77841307,
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "wire_copied": false,
+  "original_wire_unchanged": true,
+  "profile": {
+    "context": 262144,
+    "cpu_threads_per_rank": 4,
+    "hbm_headroom_mib_per_rank": 8192,
+    "host_cap_mib_per_rank": 10240,
+    "host_pool_arg_gb_per_rank": 8,
+    "max_running_requests": 64,
+    "native_slots": 393216,
+    "recurrent_slots": 197,
+    "shm_gib": 16,
+    "ssd_gib": 76
+  },
+  "capacity": {
+    "apply_to_arms": [
+      "raw",
+      "strong-gg",
+      "full",
+      "naive"
+    ],
+    "host_total_mib_per_rank": 10240,
+    "mamba_slots_per_rank": 197,
+    "native_slots_per_rank": 393216,
+    "schema": "tight220_uniform_capacity_v1",
+    "source_policy": "external uniform launch input; no baseline algorithm or worker source change",
+    "ssd_backend_high_percent": 63.1578947368421,
+    "ssd_backend_low_percent": 50.0,
+    "ssd_cap_gib": 76,
+    "ssd_high_gib": 48,
+    "ssd_low_gib": 38
+  },
+  "epoch": 1796458999.8188312
+}

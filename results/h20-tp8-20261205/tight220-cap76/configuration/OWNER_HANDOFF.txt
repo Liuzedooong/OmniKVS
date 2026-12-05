@@ -1,0 +1,31 @@
+CAP76 独立候选交接（只本地准备，root唯一正式运行者）
+
+新目录：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76
+新输入元数据：/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-cap76-20261205
+请求wire仍 f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd，220请求/120009输出/157依赖。77MB文件未复制、未改写；local symlink和remote待部署symlink均指向原已验证wire。
+统一cap76/HIGH48/LOW38 GiB；backend百分比63.1578947368421/50.0。Host10GiB、GPU393216KVslots/197Mambaslots、模型/FA3+FlashInfer/所有原版worker固定。
+
+顺序：Strong-GG → Full-v5 → Full原硬门槛通过后Naive → 同76预算Raw。
+Strong绑定新HUMAN_AUTHORIZATION与Raw56已完成220的原档健康事实；Raw56预算失败仍false，不当作76合格基线。Full吞吐>=20%仅比较新目录Strong；原SSD近零条件原式保留；每阶段仍须完整归档、所有SHA/真实8PID退出/排空/ACK+census/debt。所有新臂仅v01、cold-cache、无自动retry/短窗/230。
+
+已完成：实际装配CPU32/32；16项本地控制入口/顺序/拒绝旧budget/immutable-v01夹具检查。既有228 Full本地和224源码CPU因源码SHA不变而引用，未重做。
+CANDIDATE_MANIFEST SHA256：432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c
+CPU_RELEASE_READY当前按真实证据生成；尚待224同32项与新发布收据，不能手写true冒充完成。
+
+由root执行（以下前两步只部署元数据并跑CPU，不启动GPU）：
+/Users/maomaohpp/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B /Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/deploy_inputs.py
+/Users/maomaohpp/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B /Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/deploy_tight_cpu.py
+
+224实际CPU命令（由deploy_tight_cpu封装，CUDA_VISIBLE_DEVICES=''且PYTHONDONTWRITEBYTECODE=1）：
+/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python -B /home/shared/moccl/omnikvs-h20-20261202/cpu-contracts/tight220-cap76-v01/check_tight_contract.py --source /home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v10-full-v5 --inputs /home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-cap76-v01 --baseline-mounts /home/shared/moccl/omnikvs-h20-20261202/cpu-contracts/tight220-cap76-v01/baseline-runtime-mounts.json --output /home/shared/moccl/omnikvs-h20-20261202/cpu-contracts/tight220-cap76-v01/CPU_TIGHT_224.json
+
+root实际发布候选和两机CPU后，写CANDIDATE_PUBLISHED.json，字段：published_before_GPU:true、candidate_manifest_sha256、local_CPU_sha256(CPU_TIGHT_LOCAL.json)、CPU224_sha256(CPU_TIGHT_224.json外层完整收据)、source_archive_sha256(df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a)、code_commit、evidence_commit。
+随后：
+/Users/maomaohpp/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B /Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/finalize_release.py --require-ready
+/Users/maomaohpp/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B /Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/prepare_arm.py --arm strong-gg
+root确认224既有资源协调完成后，沿原方式只启动唯一run_arm --arm strong-gg（它先获取新ONE_ACTIVE_ARM.lock，然后复用全局follow-node224.lock）。
+后续各臂prepare命令依次 --arm full-v5 / --arm naive / --arm raw；没有前臂新cap76实际pass gate不能prepare/启动。READY写到各arms/<arm>/bound-v01且不可覆盖。
+
+所有run名 h20-20261205-tight220-cap76-<arm>-v01；stage n224-tight220-cap76-<arm>-v01；snapshot tight220-cap76-<arm>-v01。原56所有目录、状态、归档和报告只读保留。
+
+容量76只是新授权预算与验收上限；仍使用原异步清理，没有承诺必不越界或Full全指标胜出。当前未产生cap76 GPU结果。

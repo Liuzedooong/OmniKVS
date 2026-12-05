@@ -1,0 +1,46 @@
+"""Run the same common input/budget/runtime-file contract on224, CPU only."""
+import base64
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parent
+sys.path.insert(0,str(ROOT));import ops
+
+
+def main():
+    source=json.loads((HERE/'SOURCE_REFERENCE_224.json').read_text())['source']
+    files={}
+    for name,p in {'check_tight_contract.py':HERE/'check_tight_contract.py',
+                   'tight_capacity.py':HERE/'tight_capacity.py',
+                   'baseline-runtime-mounts.json':ROOT/'inputs-v10-tight220-cap76-20261205/baseline-runtime-mounts.json'}.items():
+        raw=p.read_bytes();files[name]=dict(data=base64.b64encode(raw).decode(),sha256=sha256(raw).hexdigest())
+    payload=dict(source=source,files=files,root=ops.ROOTS['224'],
+        python='/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python')
+    result=json.loads(ops.remote('224','''from pathlib import Path
+import base64,hashlib,json,os,subprocess,time
+r=Path(PAYLOAD['root']);d=r/'cpu-contracts/tight220-cap76-v01';d.mkdir(parents=True,exist_ok=True)
+for name,item in PAYLOAD['files'].items():
+ raw=base64.b64decode(item['data']);assert hashlib.sha256(raw).hexdigest()==item['sha256']
+ p=d/name
+ if p.exists():assert p.read_bytes()==raw,str(p)
+ else:p.write_bytes(raw)
+env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']='';env['PYTHONDONTWRITEBYTECODE']='1'
+out=d/'CPU_TIGHT_224.json'
+p=subprocess.run([PAYLOAD['python'],'-B',str(d/'check_tight_contract.py'),'--source',PAYLOAD['source'],
+ '--inputs',str(r/'inputs/h20-20261205-tight220-cap76-v01'),'--baseline-mounts',str(d/'baseline-runtime-mounts.json'),
+ '--output',str(out)],cwd=d,env=env,capture_output=True,text=True,timeout=180)
+(d/'stdout.log').write_text(p.stdout);(d/'stderr.log').write_text(p.stderr)
+contract=json.loads(out.read_text()) if out.exists() else None
+print(json.dumps(dict(returncode=p.returncode,contract=contract,stdout=p.stdout[-2500:],stderr=p.stderr[-3000:],
+ source=PAYLOAD['source'],GPU_used=False,node='224',epoch=time.time())))
+''',payload,timeout=220))
+    result['passed']=result['returncode']==0 and (result['contract'] or {}).get('passed') is True
+    (HERE/'CPU_TIGHT_224.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(dict(passed=result['passed'],returncode=result['returncode'],
+        checks=(result['contract'] or {}).get('checks_total'),stdout=result['stdout'],stderr=result['stderr'])))
+    assert result['passed']
+
+
+if __name__=='__main__':main()
