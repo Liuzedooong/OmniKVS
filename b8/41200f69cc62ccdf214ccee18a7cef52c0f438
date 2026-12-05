@@ -1,0 +1,87 @@
+results/h20-tp8-20261205/tight220-cap76/configuration/.gitattributes
+  s_afd3c8d2d9c111::t_f8881d1d796532 1
+results/h20-tp8-20261205/tight220-cap76/configuration/CANDIDATE_MANIFEST.json
+  s_afd3c8d2d9c111::t_cab6bcea2324da 1-156
+results/h20-tp8-20261205/tight220-cap76/configuration/CPU_CONTROL_LOCAL.json
+  s_afd3c8d2d9c111::t_8e6719be36a71f 1-75
+results/h20-tp8-20261205/tight220-cap76/configuration/HUMAN_AUTHORIZATION.json
+  s_afd3c8d2d9c111::t_4f0b9f7decfabf 1-28
+results/h20-tp8-20261205/tight220-cap76/configuration/INITIAL_224_STATUS.json
+  s_afd3c8d2d9c111::t_d7a22a1be569a2 1-157
+results/h20-tp8-20261205/tight220-cap76/configuration/INPUTS_DEPLOYED_224.json
+  s_afd3c8d2d9c111::t_0362e16c392981 1-40
+results/h20-tp8-20261205/tight220-cap76/configuration/LOCAL_PREPARATION_READY.json
+  s_afd3c8d2d9c111::t_b8d7b0346c0064 1-22
+results/h20-tp8-20261205/tight220-cap76/configuration/OWNER_HANDOFF.txt
+  s_afd3c8d2d9c111::t_0cf3d5a92b4ae7 1-31
+results/h20-tp8-20261205/tight220-cap76/configuration/README_中文.md
+  s_afd3c8d2d9c111::t_94fc79918c9711 1-7
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/HUMAN_AUTHORIZATION.json
+  s_afd3c8d2d9c111::t_f031ae7ecdcc45 1-28
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/REQUEST.json
+  s_afd3c8d2d9c111::t_eb42abd7eb62fc 1-34
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/SOURCE_REFERENCE_224.json
+  s_afd3c8d2d9c111::t_838931ca5671a0 1-7
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/analyze_local_lane.py
+  s_afd3c8d2d9c111::t_8130645db16243 1-166
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/check_live.py
+  s_afd3c8d2d9c111::t_f4aee756c758b5 1-27
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/check_tight_contract.py
+  s_afd3c8d2d9c111::t_ebc0a5e4c1ad41 1-87
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/counter_report.py
+  s_afd3c8d2d9c111::t_6e9a784e4740c0 1-155
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/deploy_inputs.py
+  s_afd3c8d2d9c111::t_7b59b1a480358d 1-40
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/deploy_tight_cpu.py
+  s_afd3c8d2d9c111::t_dc05a7670813d6 1-46
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/dev_harness.py
+  s_afd3c8d2d9c111::t_920a6b47296b00 1-270
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/finalize_release.py
+  s_afd3c8d2d9c111::t_d9443c6ddfed7f 1-71
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/formal_arm224.py
+  s_afd3c8d2d9c111::t_b9ee0734e97220 1-41
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/full_v5_mechanism_report.py
+  s_afd3c8d2d9c111::t_9c9b954f724990 1-352
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/logical_ack_report.py
+  s_afd3c8d2d9c111::t_2f39743b13e209 1-39
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/node224_driver.py
+  s_afd3c8d2d9c111::t_e215db31c36f66 1-76
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/prepare_arm.py
+  s_afd3c8d2d9c111::t_4b55ea0e6a979d 1-125
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/qc_arm.py
+  s_afd3c8d2d9c111::t_94ea9c8c30bea2 1-128
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/run_arm.py
+  s_afd3c8d2d9c111::t_ffa4c4f19edfa7 1-72
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/summarize_output_clocks.py
+  s_afd3c8d2d9c111::t_5e18c2a04d4641 1-103
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/tight_capacity.py
+  s_afd3c8d2d9c111::t_053d03d32e32ff 1-56
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/tight_harness.py
+  s_afd3c8d2d9c111::t_dc24ea471f6dbb 1-36
+results/h20-tp8-20261205/tight220-cap76/configuration/controllers/versioned224.py
+  s_afd3c8d2d9c111::t_456a8f3a37f1d0 1-237
+results/h20-tp8-20261205/tight220-cap76/configuration/inputs/FREEZE_RECEIPT.json
+  s_afd3c8d2d9c111::t_e073fef6f28dcc 1-2364
+results/h20-tp8-20261205/tight220-cap76/configuration/inputs/baseline-runtime-mounts.json
+  s_afd3c8d2d9c111::t_403b1b86ea60bd 1-15532
+results/h20-tp8-20261205/tight220-cap76/configuration/inputs/capacity.json
+  s_afd3c8d2d9c111::t_eb429dc9b76465 1-18
+results/h20-tp8-20261205/tight220-cap76/configuration/inputs/profile.json
+  s_afd3c8d2d9c111::t_aa6ba496b4eb80 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b841200f69cc62ccdf214ccee18a7cef52c0f438",
+  "prompts": {},
+  "sessions": {
+    "s_afd3c8d2d9c111": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a78c-fd58-71c0-a06e-836e6accdff8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
