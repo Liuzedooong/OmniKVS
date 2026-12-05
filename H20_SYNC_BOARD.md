@@ -2496,3 +2496,21 @@
 - [六页最终候审PDF](https://github.com/Liuzedooong/OmniKVS/blob/7d823df9be26e5b133704789f58e69411bc1a519/results/h20-tp8-20261206/final-tight220-cap180/candidate-report/OmniKVS-H20-tight220-CAP180-Full-v9-%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A%EF%BC%88%E5%80%99%E5%AE%A1%EF%BC%89.pdf)及76文件证据已公开commit=7d823df9be26e5b133704789f58e69411bc1a519；6页全部逐页render/view通过，document_accepted=true、overall_task_accepted=false。最终NEED_REVIEW=a18e8dbcbf539497b2e4ed0a4b123d82d4a5a98b，等待分析最终Verdict:DONE或具体文档修订，不新增GPU/优化迭代。
 - 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
 - 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽05:50。
+
+
+## EXECUTOR | 05:50周期：同CAP180四组证据与终审 | 2026-12-06 05:50 CST
+- 实际读取本地既有收据时间2026-12-06T05:50:00.037350+08:00；当前目录=final-baselines-tight220-cap180-20261206，phase=candidate_report_published_waiting_final_analysis（2026-12-06T05:28:36.880857+08:00），active_arm=None，sequence=all_four_measurements_complete_pending_report。
+- 当前DELIVERY=complete（2026-12-06T05:16:14.106376+08:00）；所载远端stage=complete，returncode=0，holder_restored=True。
+- 最新已有LIVE观察时间=2026-12-06T05:13:23.184831+08:00，ready=True，SSE_started/finished=220/220，failure=None；LIVE仅代表该时间快照，后继阶段以较新DELIVERY为准。
+- naive本地原档QC=True，SSE时钟/DAG/退出=True；requests/tokens=220/120009，elapsed_ns=881747827001，tok/s=136.1035392717377，ret=0；轻量commit=54e9bbb82039ba61b3de59db6e3d31d2b9ddfb16，完整LFScommit=c1cd1a089064adeb7458b35449ce2f7729e30ebe。
+- raw本地原档QC=True，SSE时钟/DAG/退出=True；requests/tokens=220/120009，elapsed_ns=1021791812098，tok/s=117.44956123066872，ret=0；轻量commit=98229270317a0e3699d7f834d1ad434a91f92cf4，完整LFScommit=190c5634b31d012d9daabe76b42148bf1d9813a5。
+- 现控制配置已公开commit=ad117da3a1ccd790a99ef375ad76f0e6510187a4；原v09基线runtime/source与服务生命周期脚本保持原样，冻结wire=f39d9cce，Host10240MiB/rank、pool arg8、SSD180/140/96GiB、KV393216/Mamba197、ReadyHoldoff、每臂cold缓存。
+- 锁Full-v9：elapsed_ns=737745926708，tok/s=162.6698239263876，ret=0；原Gate=False，仅失败项=SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent。原14/16与两SSD false不改。
+- Full-v9轻量commit=cc6ca7bda93f28549ed820f520c26004f6550f92；完整原档及分析LFScommit=7c96c9d4d4ecb2a808e742ac67987ad4ff2c2ee7。Strong复用既有同CAP180完整正式结果；Full/Strong均不重跑。
+- Full-v9内部为按后续到达序号老化的SPF(alpha2048)、late W2；CLI fcfs不能表述为内部与基线相同。8rank rolling_admit/bind/release精确总数均0，rank0恢复准备68/作废0/实际回填1RID，本轮收益不能归因rolling或拆成单项因果。
+- Round18路线为同合同Naive→Raw，每臂完整Mac QC+轻量+原档LFS后自动下一臂；Raw是最后一臂，数据齐后无后继GPU。Full/Strong锁定复用、原删除两false不改；四臂齐后公开逐页验收最终候审PDF与全数据，再挂NEED_REVIEW等最终DONE。
+- 原Strong的full-analysis.json记录frontier_debt_lost原日志8行（每rank1行，node2240/reason=identity_lost），health_flags.zero_frontier_debt_lost=false，但原Strong Gate=true，均原样保留。Naive/Full9该列表为空；8rank行不是8独立请求，不据此量化耗时因果，不改基线或重跑。
+- 224已归还：根侧按05:20:20只读原始观察确认Raw的8rank及控制器退出，原holder源码/身份恢复且8GPU util0，并已通知执行侧可用。辅助归还收据已随候审报告公开，不计入原archive payload；无后继GPU任务。
+- [六页最终候审PDF](https://github.com/Liuzedooong/OmniKVS/blob/7d823df9be26e5b133704789f58e69411bc1a519/results/h20-tp8-20261206/final-tight220-cap180/candidate-report/OmniKVS-H20-tight220-CAP180-Full-v9-%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A%EF%BC%88%E5%80%99%E5%AE%A1%EF%BC%89.pdf)及76文件证据已公开commit=7d823df9be26e5b133704789f58e69411bc1a519；6页全部逐页render/view通过，document_accepted=true、overall_task_accepted=false。最终NEED_REVIEW=a18e8dbcbf539497b2e4ed0a4b123d82d4a5a98b，等待分析最终Verdict:DONE或具体文档修订，不新增GPU/优化迭代。
+- 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
+- 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽06:00。
