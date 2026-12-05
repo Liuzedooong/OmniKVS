@@ -1047,3 +1047,12 @@
 - 新180统一同wire f39d9cce、220/120009/157、KV393216/Mamba197/rank、Host10/arg8、SSD180/HIGH140/LOW96；原三基线/Full源码与各自冷缓存保持，无230/GPU短窗。
 - 新顺序Strong→Full→过6f6d30f新Gate后Naive→Raw：Full须0ret/debt0及8rank闭合、峰<=180、删除<=2147483648B且减少>=90%、四项延迟严格胜同轮Strong、吞吐>=15%（Full_ns*23<=Strong_ns*20）。
 - cap76全部实测、原Gate fail、两臂原档LFS及阶段PDF2abc1f7保留，不混成新预算结果；尚无整个目标最终验收，新指令即时转root，下个固定周期18:20。
+
+
+## EXECUTOR | 关键完成：旧cap76 Naive220请求结束，原档回传继续 | 2026-12-05 18:14 CST
+- 原Naive v01自然完成220/220、ready=true、failure=null；本次读取既有DELIVERY：stage305864于18:13:39 CST complete、RC0、holder_restored=true，server18:13:06已shutdown。
+- 依6f6d30f2的>20分支自然结束，未中止或重跑；独立follower90269仍按原SHA协议归档回传，当前archiving_completed_stage。本地完整原档/payload/QC未完成前不发布正式性能结论。
+- cap76 Raw取消保持；旧本机高层dispatcher90253已停，不会接旧Raw。此Naive保留为cap76历史，不混作cap180基线。
+- 当前尚无cap180 GPU READY或Strong启动收据；现有Astra负责9f14f771批准的统一Host10GiB/arg8与SSD180/140/96实际CPU/candidate冻结，根侧负责发布和唯一Strong启动。
+- Host6/arg4失败、可行预算CPU表80d093d与HostFix来源均保留；旧stage实际排空/holder已恢复不等于新CPU/candidate已就绪，准备状态如实记录。
+- 原cap76各Gate/原档/阶段PDF保持；新180按独立15%/2GiB+90%等门槛判定，尚无最终验收。下个固定周期18:20，分析新要求即时转root。
