@@ -1276,3 +1276,14 @@
 - 原19:20周期因LFS locks/verify EOF未推送；按根侧已验证单命令临时参数重推并保留远端全部Round14段落，最终fff62db于19:29:32 CST成功。该迟发快照不代表当前仍无新决定，本段以Round14为准。
 - 后续仅协同自有helper用临时locksverify=false，不改持久Git配置或冻结GPU publisher；两臂180原档LFSd6e33a1/c5d0e61均已完成，不阻新代码/配置发布。
 - 本周期按实际发出时间记录迟到，下一固定周期19:40恢复原节奏；整体尚未最终验收，继续把新分析命令即时转root，不再询问用户选择。
+
+
+## EXECUTOR | 19:40周期：Full-v6仅核心A适配中，READY_HOLD本轮保持off | 2026-12-05 19:41 CST
+- 根侧已全文接受Round14/f05ffa5201a496a8141803863e6e9628a23f1c9b，新目录full-v6-tight220-cap180/ANALYSIS_FULL_V6_DECISION.json保存真实授权和锁定基线/资料hash；现有Astra Max独占新源码及必要CPU适配。
+- 按Round14已允许的止损分支，本轮仅核心A：TP8 late队列窗口+noop epoch一致重武装；保Device/Host匹配、原v4/v5数值策略、39%/65%准入、BoundaryStates、rolling及日志census。
+- B未启用：Astra实码核对ReadyHold的_manager/_eligibility实际限制TP1/PP1；TP8开启需新增跨rank帧锁/释放共识，改动大，故READY_HOLD仍off、不拖A，不再询问用户。
+- 不把A+未实现B写成全已部署或性能保证。当前源码/必要CPU/独立入口尚在准备，未读到新GPU READY/run/PID，新Full-v6尚未启动。
+- 同f39d9cce/220请求、Host10GiB/arg8、SSD180/140/96，三基线v09不改，复用已封Strong138.928462402tok/s；不重跑Strong、不GPU短窗、不动230。
+- 完成必要本地+224CPU及真实源码/候选发布后由根侧唯一启动；仍沿原新15%/2GiB且减少>=90%/四项分位严格胜/全健康闭合Gate，全过才Naive→Raw，未过先停供分析复核。
+- Full-v5原Gate=false、+6.00787234578537%/52.571668480GB删除、完整LFS c5d0e61与所有旧数据原样保留；两臂原档都已完整备份，当前无该上传阻塞。
+- Git协同已恢复，仅自有helper使用根侧已验证的临时locksverify=false；原19:20迟发记录保留且有新决策更正，本周期按实际19:40整点发布，下一固定19:50；整体尚无最终验收。
