@@ -1,0 +1,29 @@
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/ANALYSIS_POLICY_ROUND10.json
+  s_4513a7b60443d8::t_71397037228b02 1-36
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/CPU_ANALYSIS_GATE_ROUND10.json
+  s_4513a7b60443d8::t_6e728cc824b0a2 1-37
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/README_中文.md
+  s_4513a7b60443d8::t_41e7f264186138 1-5
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/SEQUENCE_OWNER_ROUND10_POLICY_RELOAD.json
+  s_4513a7b60443d8::t_c33a98138d9473 1-15
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/apply_analysis_gate.py
+  s_4513a7b60443d8::t_b2438506f45c4c 1-134
+results/h20-tp8-20261205/tight220-cap76/analysis-policy-round10/continue_sequence.py
+  s_4513a7b60443d8::t_f35d4babe74874 1-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a6ccd0a61fb8a07207b66085174ec71eaf8c2c94",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
