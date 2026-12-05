@@ -1,0 +1,110 @@
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/.gitattributes
+  h_949bc2aaaebf3c 1-4
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/ARTIFACT_MANIFEST.json
+  h_949bc2aaaebf3c 1-314
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/COUNTER_SCOPE_NOTE.json
+  h_949bc2aaaebf3c 1-38
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-35050
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/FINAL_REPORT_AUTHORIZATION.json
+  h_949bc2aaaebf3c 1-9
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/HISTORICAL_FULL_VERSIONS.json
+  h_949bc2aaaebf3c 1-68
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-2413
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/METHOD_CONFIGURATION_SUMMARY.json
+  h_949bc2aaaebf3c 1-38
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/ORIGINAL_LOG_HEALTH_OBSERVATIONS.json
+  h_949bc2aaaebf3c 1-227
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/PDF_GENERATED.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/PDF_TEXT.txt
+  h_949bc2aaaebf3c 1-249
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/README_中文.md
+  h_949bc2aaaebf3c 1-22
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/REPORT_ACCEPTANCE.json
+  h_949bc2aaaebf3c 1-38
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/RUNTIME_ENVIRONMENT_224.json
+  h_949bc2aaaebf3c 1-177
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/SOURCE_METADATA_NOTE.json
+  h_949bc2aaaebf3c 1-28
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/actual_configurations_full.json
+  h_949bc2aaaebf3c 1-33770
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/figures/01_throughput_and_latency.svg
+  h_949bc2aaaebf3c 1-3429
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/figures/02_cache_and_cleaner.svg
+  h_949bc2aaaebf3c 1-3498
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/figures/03_branch_groups.svg
+  h_949bc2aaaebf3c 1-2507
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/figures/04_full_vs_strong_paired_requests.svg
+  h_949bc2aaaebf3c 1-3137
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/figures/FIGURE_MANIFEST.json
+  h_949bc2aaaebf3c 1-27
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/local_data_index.json
+  h_949bc2aaaebf3c 1-2888
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/operational_receipts/node224_return.json
+  h_949bc2aaaebf3c 1-7842
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/operational_receipts/raw_query_recovery.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/paired_request_summary.json
+  h_949bc2aaaebf3c 1-258
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-9027
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-37
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-2267
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/full-v9-mechanisms.json
+  h_949bc2aaaebf3c 1-1368
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/full-v9/logical-four-component-ACK.json
+  h_949bc2aaaebf3c 1-311202
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/naive/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-8617
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/naive/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/naive/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/naive/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/raw/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-8615
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/raw/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/raw/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/raw/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/strong-gg/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-8634
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/strong-gg/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-25
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/strong-gg/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/per_arm/strong-gg/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/assemble_four_arm.py
+  h_949bc2aaaebf3c 1-339
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/build_report.py
+  h_949bc2aaaebf3c 1-398
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/package_reviewed_report.py
+  h_949bc2aaaebf3c 1-77
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/plot_four_arm.py
+  h_949bc2aaaebf3c 1-141
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/publish_four_arm_report.py
+  h_949bc2aaaebf3c 1-86
+results/h20-tp8-20261206/final-tight220-cap180/candidate-report/report_code/run_with_git_transport.py
+  h_949bc2aaaebf3c 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d823df9be26e5b133704789f58e69411bc1a519",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
