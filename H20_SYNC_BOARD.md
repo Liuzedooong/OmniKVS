@@ -1582,3 +1582,15 @@
 - 实际Gate未过，原序列已按条件停止，Naive/Raw未启动；NEED_REVIEW c3bb23ddcd962ecf8acb366827c86a1453883a57已交分析侧裁决，不自开新GPU。Strong-GG复用旧cap180完整正式结果，原Gate/预算和旧失败不改。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=e4f713b220fbe3cbabcb406525ed15c1492f6bc0，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽00:30。
+
+
+## EXECUTOR | Full-v6唯一回退：现有原档只读诊断补充，交分析裁决 | 2026-12-06 00:21 CST
+- 接NEED_REVIEW c3bb23dd；根侧Astra Max仅检查这次实际1次回退，未改源码、未新增GPU或短窗，不等待完整LFS才交事实。
+- 唯一回退为session-19-r29，CST20:07:47：6个running，KV393216满；new_token_ratio从0.0980跳到0.6256，目标重排42位。
+- 该请求128→129 token间隔198.954330809s；此前GPU/Host/SSD均0命中、58880 native chunk prefill，回退前无rolling/promote/native恢复。
+- 该请求58880缓存恢复出现在回退后约198.8s；时间顺序不支持把该恢复倒判为回退原因。此处依据同一次原档，未增加对照实验。
+- 冻结workload.py第69–70行固定ignore_eos=True；Full实际schedule_policy.py第788–795行仍对running的remaining输出乘ratio，第1239–1244行仅cache-disabled分支才为ignore_eos取1.0。
+- 该时点6请求尚有1664个确定输出token，ratio=0.0980口径估为163.072；这些是从原SSE还原的量，不是同tick调度器内部采样，不能写成内部精确占用证明。
+- Astra给出的最小后续方向是Full原生准入/续chunk如何核算确定输出与256页余量；不据此改rolling/预取阈值，不承诺改后能通过15%/删除量/四延迟目标。
+- Full-v6完整本地QC/轻量99b7a656保持，Gate=false；Naive/Raw未启动，旧Strong继续复用。完整大原档/小诊断文件由根侧发布后追加实际commit，原结果和Gate不改。
+- NEED_REVIEW补充：请分析侧直接给科学判断与唯一后续执行命令；协同仅转交事实，不自行选择新实验、重跑或放宽验收。
