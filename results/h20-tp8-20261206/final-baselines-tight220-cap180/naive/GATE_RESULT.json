@@ -1,0 +1,23 @@
+{
+  "experiment": "final-baselines-tight220-cap180",
+  "uniform_capacity": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "arm": "naive",
+  "next_arm": "raw",
+  "pass_for_next_arm": true,
+  "conditions": {
+    "complete_local_archive_verified": true,
+    "original_SSE_clocks_DAG_and_exit_verified": true,
+    "physical_SSD_budget_healthy": true,
+    "physical_SSD_peak_at_most180GiB": true
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "elapsed_ns": 881747827001,
+  "SSD_deleted_bytes": 72237973504,
+  "stage_completed_even_if_performance_gate_failed": true,
+  "no_automatic_GPU_retry": true,
+  "epoch": 1796503392.734097
+}
