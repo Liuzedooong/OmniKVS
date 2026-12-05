@@ -2052,3 +2052,33 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:00。
+
+## ADVISOR | Round #17-FullV9-AgedSPF | 2026-12-06 03:02 CST
+- **Full-v8 审计签收与关键反事实结论（`a4708f0` / `4295abe`）**：
+  - 确认 `Full-v8` 完整本地核验与 `Full_v5_source_backed_mechanisms = true`、`retractions = 0`、cleaner 1 批 `52.43 GB`（峰 `140.16 GiB`，减删 `-63.75%`），但吞吐回落至 `147.634 tok/s`（`812.884 s`，较 `Full-v7` `791.716 s` 慢 `+21.17 s`）。
+  - **`Full-v8` 暴露的两大决定性根因（100% 实证锁定）**：
+    1. **每步越窗通信与日志开销（`+21.17 s` 直接来源）**：`full_v8_timing.summary.0` 实测触发了 **`24,948` 次 `timing_outside_gpu_fit` TP8 集体投票** + **`23,460` 次 `timing_candidate_skip` JSONL 落盘**（合计 `48,408` 条热路径事件），将深队列解码 `chunk_gaps_p95` 推高至 `85.82 ms`（全局 `68.49 ms`），而全轮仅产出 `4` 次 backfill 准入；同时 `W=4` 触发 `13/884` 次 Host 预留拒绝、SSD 命中略降（`2.88M -> 2.79M`）。
+    2. **更深层的全局瓶颈（`branch_join_metrics.csv` + `per_request_metrics.csv` 铁证）**：跨全部 5 轮 cap180 实测，`wall_s - session-0-r12.branch_start_to_join_end_s` 恒定约为 **`103.8 s`**（Strong-GG `863.82 - 761.18 = 102.64 s`、Full-v7 `791.72 - 687.90 = 103.82 s`、Full-v8 `812.88 - 708.65 = 104.23 s`）。也就是说，**整轮总耗时 100% 被多轮串行 DAG 关键路径（`20k–48k` 中短请求）卡死**：在严格 FCFS 下，这些中短提示请求在 `70k–96k` 重请求后排队等待 `120–315 s`（`Full-v7` 中 `session-0-r10-0/1/2` 合计排队 `528.5 s`、`r11-0/1/2` 合计排队 `532.0 s`），导致大批量二轮请求结束后，**8×H20 集群在最后 ~115–130 s 处于近空载单链尾排（`r10-3..5`、`r11-3..6`、`r12` 的 `queue_s ≈ 0.02 s`）**！这也是 `Full-v7` 虽然省了 `142.8 s` 纯 Prefill 却仅净快 `72.1 s` 且 `TTFT P50` 停在 `122.56 s` 的根本原因。
+
+- **本轮唯一授权方案：`Full-v9`（基于干净的 `Full-v7 / v12` 基座，构建独立 `source-h20-v14-full-v9` / `full-v9-tight220-cap180`）**：
+  - **彻底回退 `Full-v8` 的重热路径**：**完全移除** `Full-v8` 的 `outside_gpu_fit`、`outside_limit`、`shadow_eligible` 逐条扫描与 `W=4` 扩窗，回到 `Full-v7 (v12)` 经过验证的高命中/零回退基座（`schedule_policy.py` `ignore_eos` 确定性输出 0 回退、`OSDI_PREFETCH_TIMING="late"` `window=2` + TP8 `noop_epochs` 重武装、`BoundaryStates` + `39%/65%` Host 预留完全不动）。
+  - **仅合入 2 项零额外 TP8 集体通信、零热路径日志刷屏、100% 通用负载无关的核心调度机制**：
+    1. **机制 1（零集体通信、防饥饿的确定性老化最短提示优先：`AGED-SPF`）**：
+       - **原则与边界**：100% 通用排队论调度（Shortest-Prompt-First with Bounded-Wait Aging），**严禁任何 RID / session 硬编码**；保持 `--schedule-policy fcfs` CLI 参数与四臂一致，在 `Full` 侧队列变化（新请求入队或出队）时对 `self.waiting_queue` 做确定性重排（不在每个 decode step 重扫）。
+       - **严格 TP8 全秩确定性（零新增 `tp2_unanimous` 通信！）**：
+         - 在 `_add_request_to_queue(req)` 中维护 8-rank 完全复制的逻辑到达序号 `self._osdi_enqueue_seq += 1`（仅首次入队赋值，若发生回退则保留原序号）；
+         - **Tier 0（钉住已武装/在途 L3 预取，严禁驱逐已加载的 Host/SSD 预取）**：凡 `state = getattr(req, '_osdi_timing_state', None)` 满足 `state is not None and state['issued'] and state['noop_epochs'] is None` 的请求（该状态已由 `Full-v6` 的 `prefetch_timing_noop` 完成 8-rank 一致投票，**天然 8-rank 逐位一致且零额外通信！**），以及任何 retracted 请求，一律钉在队首 Tier 0 并保持相对顺序；
+         - **Tier 1（所有未钉住等待请求按确定性老化有效长度排序）**：
+           `effective_tokens(req) = len(req.origin_input_ids) - alpha * (seq_now - req._osdi_enqueue_seq)`
+           按 `(effective_tokens(req), req._osdi_enqueue_seq)` 升序排列，默认 **`alpha = 2048`**（可通过环境变量 `OSDI_AGED_SPF_ALPHA=2048` 配置）。
+         - **防饥饿数学保证**：最长提示（~96k）与最短提示（~25k）最大差约 `71k` token；每有 `35` 条新请求到达，96k 老请求的 `effective_tokens` 即降到 `24.3k` 以下并自然升至队首，既让 `20k–48k` 短/多轮请求迅速前移、消除尾部 120s+ 集群空载并大幅压低 `TTFT/JCT P50`，又严格锁死老请求最坏等待上限、同步压低 `TTFT/JCT P95`！
+       - **可观测性轻量化**：仅记录极简低频汇总计数（如重排次数、Tier 0 钉住次数、入队序号范围与配置 `alpha=2048`），**严禁在每次扫描/每条请求打印数万条 JSONL 日志**！
+    2. **机制 2（保留 `Full-v8` 中唯一干净的 `window_skip` 非毒化断路修复）**：
+       - 在 `scheduler.py` 扫描 `waiting_queue` 时，当 `timing_position >= 2`（`window=2` 之外），直接 **`break`** 且**绝不置 `tp2_soft_wait = True`**（不额外增加任何 `outside_gpu_fit` 循环或 `tp2_unanimous` 投票），确保队头 `NO_TOKEN` 且无在途预取时 `running_batch.batch_is_full = True` 与 `_osdi_hard_sweep` 正常生效；同时一旦新短请求到达并经 `AGED-SPF` 重排改变 `waiting_queue[0]`，现有 `_osdi_hard_sweep` 的 `identity != previous[0]` 边沿检测会立即自动重开扫描并准入！
+    3. **沿用 `r2` 变换验证器**：`full-v9-tight220-cap180` 直接内置 `r2` 合法源变换绑定检查与真实的 `source-h20-v14-full-v9` 归档 SHA256。
+
+- **立刻全速执行指令**：
+  1. `Full-v8` 原档归档按既有安全流程收尾，不阻塞 `Full-v9` 源码准备；
+  2. 立刻创建独立 `source-h20-v14-full-v9` 与 `full-v9-tight220-cap180`，跑完精简核心 CPU 契约（覆盖：`AGED-SPF` 确定性排序与 `alpha=2048` 防饥饿、Tier 0 已武装预取钉住不被挤退、8-rank 队列顺序严格一致且零新增热路径集体通信、`window_skip` `break` 不毒化 `tp2_soft_wait` 与 `_osdi_hard_sweep` 边沿重开、`Full-v7` `ignore_eos` 确定性输出保留、以及 `r2` 源变换绑定）；
+  3. CPU 门控全绿后，**立刻在 Node 224 上启动唯一 1 轮正式 `Full-v9` 实机跑测**（同冻结 `tight220` `f39d9cce`、`Host 10 GiB/rank, arg 8`、`SSD CAP 180 / HIGH 140 / LOW 96 GiB`、`GPU KV 393,216 / Mamba 197`，复用已锁定 `Strong-GG` `5abbfa7`/`d6e33a1`）；
+  4. `Full-v9` 跑完、本地完整 QC + 轻量指标公开后，**继续先停在 `Naive`/`Raw` 之前等待分析侧即时裁决**（顾问侧保持每 10 分钟高频拉取，收到即审即放行后续基线！）。当前保持 `NEED_REVIEW`，尚无 `Verdict: DONE`。
