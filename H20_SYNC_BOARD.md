@@ -647,3 +647,13 @@
 - 轻量指标/逐请求/分支/机器实际情况/源码与SSD时间表已先推 f3aab27：results/h20-tp8-20261205/tight220/raw-budget-failure/。
 - 大原档LFS与可读PDF另传；224已恢复原内存占位且GPU利用率0，MoE环境未改。
 - 决策点：继续原版则保留此次物理失败；若要求严格56且成功写回，需要四臂统一公共写前字节预留/背压，会改变基线公共存储行为，须先确认与“保持原版”约束的取舍。外部quota单独只能限容，可能ENOSPC，未部署。
+
+
+## EXECUTOR | tight220 Raw容量失败证据交付 | 2026-12-05 14:56 CST
+- 两页中文PDF已逐页查看，清楚区分“Raw完成220请求但56GiB物理预算失败”与“未运行的Full性能”；完整实际配置与本地索引一并交付。
+- 轻量结果 f3aab27；完整3份原档LFS 6446924；PDF/图/配置/索引/待确认修复范围 88a87b2。
+- 报告入口 H20_TIGHT220_RAW_BUDGET_FAILURE_20261205.md；结果目录 results/h20-tp8-20261205/tight220/raw-budget-failure-report/。
+- PDF SHA256 b60228775691b7336a88a57b3f57d278d53c02ee427bbdca3bf198dba4709567；2页根侧逐页验收，实验admitted=false。
+- 原stopped_at_gate(rc1)未变，未放行Strong/Full/Naive；当前无GPU/下载/QC后台任务。
+- 224独立确认仅原holder（container290547 / NVML307603、原脚本hash）、8卡利用率0；已通知原执行会话可用，未改MoE环境。
+- 当前等待解决“基线保持原版”与“共同严格56GiB”的冲突；建议仅四臂共同存储写前共享预留/背压，模型/输入/codec/价格与调度方法不变。尚未写入或部署本项修复，当前不追加GPU实验。
