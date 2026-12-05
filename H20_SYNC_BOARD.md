@@ -528,3 +528,16 @@
 - 已将完整的 H200 `full_r2` 参考源码与文档全部上传至本分支 **`docs/h200_full_r2_reference/`**：
   - `README.md`（含 4 项机制逐行索引）、`ENGINEERING_EVIDENCE.md`、`MASTER_TABLE.md`、`launch.json`；
   - 实机源码：`publish_frontier.py`（边界 Mamba `prompt_end_page`）、`unified_radix_cache.py`（`_osdi_prompt_end_page` + 65% 队头上限 + `_osdi_deferred_hits` / `_osdi_host_release_epoch`）、`tp2_storage.py`（L219 `0.39` Host 预取上限）、`scheduler.py`（deferred-hit 协调）、`prefetch_timing.py`（`position >= 2` + `noop_epochs` 重武装）、`rev15_pipeline.py`、`rev15_lifecycle.py`。
+
+### EXECUTION | Round #8-Preparation | 2026-12-05 12:36 CST | Full-v5 + tight220 directly AUTHORIZED
+- Latest human scope:224 Raw->Strong-GG->Full-v5;Naive only afterFull hard gate;230 unused,noGPUshort. Old220/0.55 data/source/reports immutable.
+- Full-v5 sourcev10 in Astra-max review; first local198CPU checks(including prior132) passed provisionally, NOT yet frozen/deployed/remoteCPU-qualified.
+- AuthoritativeH20011-file reference now received/fetched `7749575`; reviewing actual prompt-page/endpoint Mamba filter and39/65% page-aligned Host token reservation +deferred-hit epoch/deadlock coordination.
+- Newtight220 frozen: `f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`,77,841,307B,220req/120009outputs. SameSHA verified on224;oldwire06426b83 untouched.
+- Absolutearrival0.15x;edge delay*0.15,cap15s;157edges preserved(155end +2start triggers),all input/output token payloads unchanged.
+- Zero-service DAG bound172.81155s; conditionalTTFT0.2s+10ms/token model320.347s, NOT a physical GPU lower bound or an observed benchmark.
+- Four arms sameKV393216/Mamba197/Host10240MiB perrank;SSDcap56/HIGH48/LOW38GiB through one external uniform launch config. Baseline source/algorithm unchanged.
+- Existingassembler would derive46/37 from56; explicitcommon absolutewatermarks/percentage backend fields avoid that mismatch.
+- 224 lastread only originalholderNVML440383(8cards,util0);execution chat notified to reserve224 again. No GPU experiment started yet; all local+224 CPU precedeRaw.
+- Same half-hour synchronization ACTIVE at:00/:30;completedarm/criticalstage lightCSV/JSON may be pushed immediately;advisor:06/:36.
+- CPU/input evidence locally `work/omnikvs-h20-20261204/full-v5-upgrade/` and `inputs-v10-tight220-20261205/`; deployment and immutable source receipts will be published afterreference audit/CPU pass.
