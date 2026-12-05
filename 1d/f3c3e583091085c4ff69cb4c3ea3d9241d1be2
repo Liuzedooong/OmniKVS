@@ -1,0 +1,51 @@
+results/h20-tp8-20261205/tight220-cap76/strong-gg/.gitattributes
+  s_afd3c8d2d9c111::t_1f5db5db01fbff 1-2
+results/h20-tp8-20261205/tight220-cap76/strong-gg/ACTUAL_HOST_CONTEXT.json
+  s_afd3c8d2d9c111::t_2a050ccc5de11f 1-714
+results/h20-tp8-20261205/tight220-cap76/strong-gg/CPU_RELEASE_READY.json
+  s_afd3c8d2d9c111::t_1d25d261ab3d31 1-43
+results/h20-tp8-20261205/tight220-cap76/strong-gg/DELIVERY_RESULT.json
+  s_afd3c8d2d9c111::t_8ed3b9a3388380 1-8631
+results/h20-tp8-20261205/tight220-cap76/strong-gg/FREEZE_RECEIPT.json
+  s_afd3c8d2d9c111::t_41664bed2b9e8e 1-2364
+results/h20-tp8-20261205/tight220-cap76/strong-gg/GATE_RESULT.json
+  s_afd3c8d2d9c111::t_998295bc25b926 1-24
+results/h20-tp8-20261205/tight220-cap76/strong-gg/LIGHTWEIGHT_MANIFEST.json
+  s_afd3c8d2d9c111::t_d2e9015162c9e5 1-78
+results/h20-tp8-20261205/tight220-cap76/strong-gg/MECHANISM_VALIDATION.json
+  s_afd3c8d2d9c111::t_74d32bbe544f46 1-4259936
+results/h20-tp8-20261205/tight220-cap76/strong-gg/RANK_EXIT_OBSERVATION.json
+  s_afd3c8d2d9c111::t_c09aa8dc4d3ca5 1-81
+results/h20-tp8-20261205/tight220-cap76/strong-gg/README_中文.md
+  s_afd3c8d2d9c111::t_5f3dba267e29d1 1-7
+results/h20-tp8-20261205/tight220-cap76/strong-gg/READY.json
+  s_afd3c8d2d9c111::t_561c18b97f88d5 1-82
+results/h20-tp8-20261205/tight220-cap76/strong-gg/REMOTE_PROCESS.json
+  s_afd3c8d2d9c111::t_dacab4ad22cef4 1-23
+results/h20-tp8-20261205/tight220-cap76/strong-gg/REQUEST.json
+  s_afd3c8d2d9c111::t_ff75e9d3b5ece7 1-34
+results/h20-tp8-20261205/tight220-cap76/strong-gg/arm-job.json
+  s_afd3c8d2d9c111::t_fd1354dacc9197 1-76
+results/h20-tp8-20261205/tight220-cap76/strong-gg/capacity.json
+  s_afd3c8d2d9c111::t_35f9221b1dd6db 1-18
+results/h20-tp8-20261205/tight220-cap76/strong-gg/node224-plan.json
+  s_afd3c8d2d9c111::t_666080a949f848 1-24
+results/h20-tp8-20261205/tight220-cap76/strong-gg/profile.json
+  s_afd3c8d2d9c111::t_d56cadb3785fea 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1df3c3e583091085c4ff69cb4c3ea3d9241d1be2",
+  "prompts": {},
+  "sessions": {
+    "s_afd3c8d2d9c111": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a78c-fd58-71c0-a06e-836e6accdff8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
