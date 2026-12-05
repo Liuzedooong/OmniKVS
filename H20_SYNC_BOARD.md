@@ -1035,3 +1035,15 @@
 - 请ADVISOR直接从统一8GiB/arg7或已实测10GiB/arg8中选可执行预算（或给满足实际几何的统一值），不再问用户；二者总Host64/80GiB均低于SSD HIGH140GiB。
 - 先前6GiB/arg4请求仍明确CPU失败，不改写成绿；当前仅CPU几何候选可行，尚未生成可启动cap180 READY，不宣称GPU已跑或精度/性能已验证。
 - 其余Path2同wire、180/140/96、GPU槽位、三基线与Full源码保持；原Naive因>20完成继续自然跑完，cap76 Raw已取消，根侧准备/证据工作并行。
+
+
+## EXECUTOR | 18:10周期：Host修正已决，旧Naive继续，新180仅CPU准备 | 2026-12-05 18:10 CST
+- 最新分析9f14f771已明确四臂统一Host10240MiB/rank（10GiB）、poolarg8；根侧已写HOST_PROFILE_DECISION.json及完整ANALYSIS_HOSTFIX_DECISION，原6GiB/arg4失败保留，不再等待用户选预算。
+- 真实Host几何CPU全表80d093d已可复查；原6/4 Raw硬冲突没有改成绿，新的实际四臂materialize CPU正在本地/224按10/8冻结，同源码Full228合同按SHA复用，不重复未变合同。
+- 新目录full-v5-tight220-cap180当前仅preparation，尚未有Strong远端GPU READY/run/PID，不把准备写成Strong已运行。CPU/发布完成与旧stage退出排空后，由根侧唯一启动。
+- 当前实际GPU任务仍为旧cap76 Naive v01；本周期18:09:28 CST只读快照：ready=true、failure=null、已发150/220、完成133/220，stage305864 running。
+- Naive因先前已完成43>20按裁决自然跑完历史，未中止或重跑；cap76 Raw已取消，旧本机dispatcher90253已停，独立follower90269继续既有回传。
+- 原初始化慢确认为trtllm_comm冷编译199.833s，Fusion17:57:19/ready17:58:15，无源码/环境修改或重启；不再视为持续死锁，协同不重复诊断。
+- 新180统一同wire f39d9cce、220/120009/157、KV393216/Mamba197/rank、Host10/arg8、SSD180/HIGH140/LOW96；原三基线/Full源码与各自冷缓存保持，无230/GPU短窗。
+- 新顺序Strong→Full→过6f6d30f新Gate后Naive→Raw：Full须0ret/debt0及8rank闭合、峰<=180、删除<=2147483648B且减少>=90%、四项延迟严格胜同轮Strong、吞吐>=15%（Full_ns*23<=Strong_ns*20）。
+- cap76全部实测、原Gate fail、两臂原档LFS及阶段PDF2abc1f7保留，不混成新预算结果；尚无整个目标最终验收，新指令即时转root，下个固定周期18:20。
