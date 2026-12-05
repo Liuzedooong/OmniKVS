@@ -1,0 +1,48 @@
+results/h20-tp8-20261205/tight220-cap180/strong-gg/.gitattributes
+  h_949bc2aaaebf3c 1-2
+results/h20-tp8-20261205/tight220-cap180/strong-gg/ACTUAL_HOST_CONTEXT.json
+  h_949bc2aaaebf3c 1-714
+results/h20-tp8-20261205/tight220-cap180/strong-gg/CPU_RELEASE_READY.json
+  h_949bc2aaaebf3c 1-75
+results/h20-tp8-20261205/tight220-cap180/strong-gg/DELIVERY_RESULT.json
+  h_949bc2aaaebf3c 1-8634
+results/h20-tp8-20261205/tight220-cap180/strong-gg/FREEZE_RECEIPT.json
+  h_949bc2aaaebf3c 1-2386
+results/h20-tp8-20261205/tight220-cap180/strong-gg/GATE_RESULT.json
+  h_949bc2aaaebf3c 1-25
+results/h20-tp8-20261205/tight220-cap180/strong-gg/LIGHTWEIGHT_MANIFEST.json
+  h_949bc2aaaebf3c 1-82
+results/h20-tp8-20261205/tight220-cap180/strong-gg/MECHANISM_VALIDATION.json
+  h_949bc2aaaebf3c 1-48
+results/h20-tp8-20261205/tight220-cap180/strong-gg/RANK_EXIT_OBSERVATION.json
+  h_949bc2aaaebf3c 1-81
+results/h20-tp8-20261205/tight220-cap180/strong-gg/README_中文.md
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/tight220-cap180/strong-gg/READY.json
+  h_949bc2aaaebf3c 1-101
+results/h20-tp8-20261205/tight220-cap180/strong-gg/REMOTE_PROCESS.json
+  h_949bc2aaaebf3c 1-23
+results/h20-tp8-20261205/tight220-cap180/strong-gg/REQUEST.json
+  h_949bc2aaaebf3c 1-53
+results/h20-tp8-20261205/tight220-cap180/strong-gg/SSD_CLEANER_SUMMARY.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261205/tight220-cap180/strong-gg/arm-job.json
+  h_949bc2aaaebf3c 1-76
+results/h20-tp8-20261205/tight220-cap180/strong-gg/capacity.json
+  h_949bc2aaaebf3c 1-19
+results/h20-tp8-20261205/tight220-cap180/strong-gg/node224-plan.json
+  h_949bc2aaaebf3c 1-24
+results/h20-tp8-20261205/tight220-cap180/strong-gg/profile.json
+  h_949bc2aaaebf3c 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5abbfa72deec29f7ded7ca5ab49f3ef69093e772",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
