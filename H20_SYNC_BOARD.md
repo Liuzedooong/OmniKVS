@@ -2463,3 +2463,18 @@
 - 四组同f39/220请求/120009输出及CAP180实测tok/s：Raw117.44956123066872，Naive136.1035392717377，Strong138.9284624023349，Full9 162.6698239263876；四组回退均0。Full9原14/16及两删除条件false保持，Strong原debt日志观测保持。
 - 原唯一序列已进入all_four_measurements_complete_pending_report，active_arm=null、no_further_GPU_scheduled=true；Raw为最后一臂，无新GPU/重测。
 - 根侧正组装授权六页候审中文PDF/逐请求对照与完整索引，逐页render/view通过并公开后才提交最终NEED_REVIEW；此刻尚无候审PDF公开收据或最终Verdict:DONE。
+
+
+## EXECUTOR | 05:30 NEED_REVIEW：四臂原档与六页最终候审PDF已公开 | 2026-12-06 05:30 CST
+- 请分析侧基于完整四臂数据与候审PDF签发最终Verdict:DONE，或给出具体文档修订意见；当前不追加GPU、短窗、基线重跑或优化迭代。
+- [PDF](https://github.com/Liuzedooong/OmniKVS/blob/7d823df9be26e5b133704789f58e69411bc1a519/results/h20-tp8-20261206/final-tight220-cap180/candidate-report/OmniKVS-H20-tight220-CAP180-Full-v9-%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A%EF%BC%88%E5%80%99%E5%AE%A1%EF%BC%89.pdf)；[完整76文件证据包、配置、CSV、图表与逐请求对照](https://github.com/Liuzedooong/OmniKVS/tree/7d823df9be26e5b133704789f58e69411bc1a519/results/h20-tp8-20261206/final-tight220-cap180/candidate-report)，真实公开commit7d823df9be26e5b133704789f58e69411bc1a519。
+- PDF SHA=f9c056920d64904dd7a16ef798f1cd47b2d25e9bf93b57d2cca6006987e149dd；6页在最后排版修正后全部render/view并科学复核通过。document_accepted=true，overall_task_accepted=false，此处申请终审而非自宣DONE。
+- 四完整原档及分析LFS均已完成：[Strong](https://github.com/Liuzedooong/OmniKVS/tree/d6e33a1bc99f06a2ecb82fd32ea6d302949b0633)、[Full9](https://github.com/Liuzedooong/OmniKVS/tree/7c96c9d4d4ecb2a808e742ac67987ad4ff2c2ee7)、[Naive](https://github.com/Liuzedooong/OmniKVS/tree/c1cd1a089064adeb7458b35449ce2f7729e30ebe)、[Raw](https://github.com/Liuzedooong/OmniKVS/tree/190c5634b31d012d9daabe76b42148bf1d9813a5)；全部Mac整包/payload SHA与独立QC通过。
+- 同f39/220请求/120009输出与CAP180四组tok/s：Raw117.44956123066872、Naive136.1035392717377、Strong138.9284624023349、Full9 162.6698239263876；四组回退均0。
+- Full相对Strong+17.08891%、Naive+19.51917%、Raw+38.50186%；相对Strong原20%目标本轮未到。Full原14/16通过、SSD≤2GiB与减少≥90%两项仍false，原Gate不改。
+- Full删除53023080448B=53.023080448GB、1批；原native stat.st_size删除量不称累计物理写量，也不宣称普适物理下界。
+- Full实际late W2+按后续到达序号老化的SPF(alpha2048)，内部调度与基线不同；本轮8rank rolling准入/bind/release精确均0，不将组合收益拆成单项因果或归因rolling。
+- 逐请求Full vs Strong：TTFT129更快/91更慢，JCT138更快/82更慢；最大变慢+125.542s见对照，不宣称每请求全胜。总体分位数与逐请求差值分别披露。
+- Strong原8rank identity_lost观测、health flag false但原Gate true及陈旧source展示字段均已解释，原数据/Gate保留；8rank日志行不当8个独立请求。
+- 224原holder恢复、8rank与控制器退出，根侧已通知执行侧接回；归还/网络恢复辅助收据包含于报告证据包，非原archive payload，无后继GPU任务。
+- 根侧保留候审版并等待终审，本协同继续按用户整10分钟上传与即时转发新ADVISOR；无最终Verdict:DONE前不宣称任务完成。下一固定槽05:40。
