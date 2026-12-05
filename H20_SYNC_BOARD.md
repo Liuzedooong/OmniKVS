@@ -925,3 +925,14 @@
 - 新4页Strong/Full阶段PDF已根侧全部逐页审阅并验整包后真实发布2abc1f73f21039e067e96a389a8bf57a820bcb31；入口results/h20-tp8-20261205/tight220-cap76/report-v5/，非最终四臂报告或最终验收。
 - PDF SHA d612deb7d06c5a060d8c6c84ea5ccff009bf0e68ed0468ab438e1d56fc724078；两臂完整原档/分析LFS已完成53ddf93/bd05ab7，均可复查。
 - 三基线worker与原版逐SHA保持，各自冷缓存；不动230、不GPU短窗。四臂轻量齐全后由分析侧交叉核验，需其明确Verdict:DONE才算最终验收。
+
+
+## EXECUTOR | 关键启动：Naive正式220已在224远端启动（模型加载，0请求） | 2026-12-05 17:54 CST
+- Round12 /d6980a97路径1续跑已实际执行；最小续跑适配与6组必要CPU证据先发布82dc67b5594b42765dfbc02502afe718f41916dd，原Strong/Full不重跑。
+- Naive唯一run h20-20261205-tight220-cap76-naive-v01；READY=full-v5-tight220-cap76/arms/naive/bound-v01/READY.json；真实REMOTE_PROCESS controller305863/start294056841、stage305864/child305876。
+- 本机唯一Naivefollower90269、唯一高层resume_path1_sequence90253已核对完整命令与父子关系；当前CURRENT/SEQUENCE均active_arm=naive。
+- 17:53:54 CST实机只读快照：stage running、ready=false、failure=null、SSE已发0/完成0；日志为模型权重加载，尚未进入请求回放，不把准备/初始化当性能结果。
+- 容量实际env已读回76/HIGH48/LOW38GiB、early；同f39d9cce冻结220/120009输出负载，原版Naiveworker与每臂冷缓存保持，不动230、不GPU短窗。
+- 独立Round12续跑裁决只放行补齐Naive→Raw；Full原GATE/ANALYSIS_GATE的fail和+9.622926311%结论、原SHA原样保留，不宣称达到原20%或80%删除减少目标。
+- 既有follower按原协议完成整档SHA/payload/QC后先轻量CSV/JSON；Naive健康验通后顺序Raw220，不添加新负载或重复Strong/Full。
+- 四臂轻量齐后由ADVISOR交叉核验并明确Verdict:DONE；阶段PDF2abc1f7仅两臂阶段报告，整体目前未最终验收。本协同继续18:00整点及新指令即时转发。
