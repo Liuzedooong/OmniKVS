@@ -1,0 +1,48 @@
+{
+  "epoch": 1796501831.763832,
+  "fault": "initialize_dispatch KeyError: remote CPU_TIGHT_224.json was incorrectly indexed under pre-remote CPU_receipts",
+  "correction": "local CPU SHA binds frozen N9 candidate and published local_CPU_sha256; remote CPU SHA binds actual published CPU224_sha256; prior candidate identity and v09 baseline source also match",
+  "candidate_manifest_sha256": "b79fde52edba58a25baa787cb655fd296421907da9ee77d9fda2801bc99a264b",
+  "Naive_READY": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/arms/naive/bound-v01/READY.json",
+  "Naive_READY_sha256": "6fcf7addbf3ea1d4f202273d8bb606598c62201b47389a3e714f662aab4e42af",
+  "reused_CPU_proofs_sha256": "1ed8feb6244396be1f3f6a9f7316e6158914d70d808c435ddc3140e76c76966b",
+  "baseline_source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+  "operational_local_actions": [
+    "initialize_dispatch.py succeeded",
+    "prepare_arm.py --arm naive succeeded; authorize(naive,READY) succeeded"
+  ],
+  "common_runtime_controller_hashes": {
+    "node224_driver.py": {
+      "actual": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+      "prior": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a"
+    },
+    "formal_arm224.py": {
+      "actual": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+      "prior": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56"
+    },
+    "dev_harness.py": {
+      "actual": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+      "prior": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4"
+    },
+    "tight_harness.py": {
+      "actual": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+      "prior": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b"
+    },
+    "tight_capacity.py": {
+      "actual": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+      "prior": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2"
+    }
+  },
+  "raw_predecessor": "same canonical Naive result and gate, verified original archive, matching light gate/archive and complete_original_receipts LFS publication",
+  "sequence": "Naive actual Mac QC -> light -> complete LFS -> Raw actual Mac QC -> light -> complete LFS -> final report; no analysis wait between arms",
+  "failed_actual_QC": "publish complete original LFS before stopping; never auto-start Raw from a failed Naive QC",
+  "Full_Strong_reruns": 0,
+  "baseline_runtime_source_modified": false,
+  "new_CPU_runs": 0,
+  "GPU_runs": 0,
+  "remote_actions": 0,
+  "Git_operations": 0,
+  "publication_entry": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/publish_dispatch.py",
+  "sequence_entry": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/continue_sequence.py",
+  "root_sole_runtime_owner": true
+}
