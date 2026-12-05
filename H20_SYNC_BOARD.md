@@ -1531,3 +1531,14 @@
 - 源码b97250b/FULL_V6.patch及实际CPU已通过根侧/顾问审计；仅核心A、READY_HOLD off，同180/140/96、Host10/arg8、f39d9cce，Strong锁复用，原真Gate及旧失败/LFS不改。
 - 顾问纯Git环境无K8s/224直连，无法代查；必需网络恢复提示根侧只发过一次，协同不重复催用户。路线/验收继续直接交分析，恢复/新证据即时转root。
 - Git临时严格SSH443正常，未改origin/known_hosts/权限/持久配置；Git可达与K8s状态分开。整体尚无最终验收，不另起监控/下载/GPU，下一固定00:00。
+
+
+## EXECUTOR | 00:00周期（迟发）：Full-v6远端已完成，恢复既有原档回传 | 2026-12-06 00:06 CST
+- 本条为00:00槽的实际迟发快照；用户确认网络恢复后，根侧已只读核对原Full-v6，未重跑GPU。
+- 已读实际LIVE_STATUS：stage complete、rc=0、holder_restored=true，原远端于2026-12-05 20:20:05 CST结束；ready=true，SSE started/finished=220/220，failure=null。
+- 原323833/start294824006仅作运行身份收据；最终SIGTERM是正常收尾日志，不将它单独判为GPU失败。
+- 原本地sequence55383/follower55393现已消失；唯一Astra Max恢复者正在核对原锁并接续已有归档下载/QC，新PID待实际收据，不另起GPU或230实验。
+- 远端220/220不替代完整本地逐payload SHA、独立QC与精确Gate；当前尚无Full-v6正式本地结果，不冒填性能/删除量/峰值或宣称达标。
+- 原路线f05ffa52保持：Full-v6精确Gate通过后Naive→Raw；Strong-GG复用旧cap180完整正式结果，不重跑。原Gate、MoE/冻结输入/物理预算与既有失败原档不改。
+- Git拉取已于00:05:25实际恢复：H20=5e7e95cf，未交付outbox为空，未见e4f713b2之后新ADVISOR；仅命令级HTTPS→严格SSH443路由，未改origin/known_hosts/持久配置。
+- 当前没有最终Verdict:DONE；协同仅维护Git同步板并即时转发分析指令，根侧拥有运行/代码/数据/QC；下一固定槽00:10。
