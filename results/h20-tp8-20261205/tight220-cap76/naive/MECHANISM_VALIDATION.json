@@ -1,0 +1,48 @@
+{
+  "arm": "naive",
+  "Full_only_ACK_and_census": "not applicable",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    305972
+  ],
+  "SSD_deleted_bytes": 279194763264,
+  "SSD_deleted_GB": 279.194763264,
+  "SSD_deleted_files": 593168,
+  "SSD_peak_allocated_bytes": 55680864256,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 593168,
+    "local_complete_json": {
+      "path": "work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/naive/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 175189342,
+      "sha256": "c898ee1ece77eaab8bcf789c8f507502c931d0f40560eaf18ddb6d38f558d36f",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261205-tight220-cap76-naive-v01/naive-replay/rev18-ssd.jsonl",
+      "bytes": 145709378,
+      "sha256": "5e0bf58418b307232ded045e4875702e88686d6427d13c2e114e8b4b709f441f",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261205-tight220-cap76-naive-v01--tight220-cap76-naive-v01-receipts-v01.tar.gz",
+      "bytes": 176776833,
+      "sha256": "fdaab2862f3be0539b7182a2e03177792842678399bc9abc2690d2c381a2aabe",
+      "payload_verified_locally": true,
+      "publication_status": "pending_LFS_upload",
+      "publication_commit": null
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "c898ee1ece77eaab8bcf789c8f507502c931d0f40560eaf18ddb6d38f558d36f",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

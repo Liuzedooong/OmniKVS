@@ -1,0 +1,43 @@
+{
+  "experiment": "tight220-cap76",
+  "uniform_capacity": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "local_Full_CPU_pass": true,
+  "remote_Full_CPU_pass": true,
+  "local_tight_CPU_pass": true,
+  "remote_tight_CPU_pass": true,
+  "source_and_CPU_published_before_GPU": true,
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "Full_source_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "candidate_manifest_sha256": "432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c",
+  "reused_Full_CPU": {
+    "local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-upgrade/CPU_CONTRACT.json",
+    "local_sha256": "1e77fdb7dbcd9bc5b3496e099e8064aad341d56b53041ca7e608e0400d2813a0",
+    "remote": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/CPU_CONTRACT_224.json",
+    "remote_sha256": "3cb868170c442c9ffc4a548ce8899046f368b93dc46e1685cca18ccdf3fd9dce",
+    "reason": "Full source and algorithm unchanged; reuse original228 actual-function CPU contracts"
+  },
+  "source_publication": {
+    "published_before_GPU": true,
+    "candidate_manifest_sha256": "432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c",
+    "local_CPU_sha256": "f3513b46c0a70ad827541aad41e8e4133892a44defd5ec59e4976f66ca3e605f",
+    "CPU224_sha256": "8e4abded6bef924f16a157689abce7f9b85e21218e5b314707a91142ccfb6abd",
+    "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+    "code_commit": "b841200f69cc62ccdf214ccee18a7cef52c0f438",
+    "evidence_commit": "b841200f69cc62ccdf214ccee18a7cef52c0f438",
+    "epoch": 1796459116.782284,
+    "source_algorithm_changed": false,
+    "budget_GiB": {
+      "cap": 76,
+      "high": 48,
+      "low": 38
+    }
+  },
+  "epoch": 1796459124.456413,
+  "GPU_started": false,
+  "ready": true,
+  "pending": []
+}

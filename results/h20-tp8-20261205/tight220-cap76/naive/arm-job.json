@@ -1,0 +1,76 @@
+{
+  "arm": "naive",
+  "attempt": 1,
+  "replay_argv": [
+    "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap76-naive-v01/tight_harness.py",
+    "replay",
+    "--source",
+    "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v09-full-v4",
+    "--model",
+    "/home/shared/moccl/models/Qwen3.5-122B-A10B",
+    "--out",
+    "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-cap76-naive-v01",
+    "--ssd",
+    "/home/shared/moccl/omnikvs-h20-20261202/ssd",
+    "--profile",
+    "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-cap76-v01/profile.json",
+    "--runtime-env",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/omnikvs-h20-20261202",
+    "--isolated-rootfs",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404",
+    "--port",
+    "32970",
+    "--prices",
+    "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261204-v01/prices-224.json",
+    "--preflight",
+    "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-cap76-naive-v01/preflight/preflight.json",
+    "--arm",
+    "naive",
+    "--workload",
+    "/home/shared/moccl/omnikvs-h20-20261202/inputs/h20-20261205-tight220-cap76-v01/tight220-scale015-delay015-cap15.json",
+    "--lane",
+    "naive-replay",
+    "--purpose",
+    "development"
+  ],
+  "compiler_cache": {
+    "protocol": "fresh_cold_per_lane_all_four_arms",
+    "compiler_candidate_reuse": false,
+    "seed": null,
+    "policy": "native_default_strict_without_seed",
+    "first_compile_cost": "included in native startup/first-use measurements; no warmup or subtraction"
+  },
+  "formal_input": {
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "requests": 220,
+    "arrival_scale": 0.15,
+    "dependency_delay_multiplier": 0.15,
+    "dependency_delay_cap_s": 15,
+    "profile": {
+      "context": 262144,
+      "cpu_threads_per_rank": 4,
+      "hbm_headroom_mib_per_rank": 8192,
+      "host_cap_mib_per_rank": 10240,
+      "host_pool_arg_gb_per_rank": 8,
+      "max_running_requests": 64,
+      "native_slots": 393216,
+      "recurrent_slots": 197,
+      "shm_gib": 16,
+      "ssd_gib": 76
+    }
+  },
+  "role": "Naive cap76 conditional comparison",
+  "result_reuse": {
+    "complete_requests": 220,
+    "reuse_complete_results": true,
+    "duplicate_baseline_measurement": false,
+    "new_short_window": false
+  },
+  "uniform_SSD_GiB": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "no_automatic_performance_rerun": true
+}
