@@ -1,0 +1,57 @@
+{
+  "schema": "full_v8_round16_request_v1",
+  "source_commit": "36d33bf4912ed416319354b40b97f0ef18c589b9",
+  "decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v8-tight220-cap180/ANALYSIS_FULL_V8_DECISION.json",
+  "sequence": [
+    "Full-v8 once",
+    "wait for analysis regardless of measured gate"
+  ],
+  "Strong": "reuse immutable full-v5-tight220-cap180/arms/strong-gg; never rerun",
+  "unchanged": {
+    "wire": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "requests": 220,
+    "output_tokens": 120009,
+    "dependencies": 157,
+    "host_mib_per_rank": 10240,
+    "host_pool_arg": 8,
+    "SSD_GiB": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "native_slots": 393216,
+    "mamba_slots": 197,
+    "compiler": "original fresh cold per lane",
+    "backends": "FA3 + FlashInfer"
+  },
+  "Full_hard_gate": {
+    "throughput": "Full_ns*23 <= 863818672753*20",
+    "deletion": "Full_deleted<=2147483648 and Full_deleted*10<=144620650496",
+    "latency": "TTFT/JCT P50 and P95 all strictly less than locked Strong",
+    "health": "all original archive/SSE/DAG/realPIDexit/ACK/census/debt/finaltick;0retractions;peak<=180GiB"
+  },
+  "parent_source_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "source_sha256": "dbc3846947a7bc08fa4d0c127970b37770c28c617159b04e136909350b8733cc",
+  "no_GPU_short": true,
+  "no_node230": true,
+  "no_automatic_retry": true,
+  "changes": [
+    "W=4; nonbackfill window break and nonsoft policy/GPUfit skips",
+    "O(1) outside GPUfit before L3 or Host mutation, TP consensus, at most2 active outside prefetch",
+    "H200 shadow forecast with deterministic output pages; only safe short shadow bypasses old6s fairness",
+    "GRAPH_ROWS and exact v13 source/mounted-transform identity"
+  ],
+  "preserved_v6_mechanisms": [
+    "TP8 noop_epochs within W",
+    "BoundaryStates",
+    "Host39/65",
+    "rolling/drain/buffered census"
+  ],
+  "ReadyHold_enabled": false,
+  "scientific_limits": [
+    "Actual BACKFILL16s and fairness6s differ from the unassembled source template; shadow eligibility is checked on actual assembled control flow.",
+    "CPU reachability does not establish a measured performance gain or zero head delay.",
+    "Advisor70.7s decomposition and SSD physical-bound estimates are not measured causality.",
+    "Original performance thresholds remain; Full-v8 completion never starts Naive/Raw."
+  ]
+}

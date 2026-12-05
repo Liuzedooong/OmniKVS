@@ -1,0 +1,23 @@
+{
+  "pid": 340324,
+  "start_ticks": "297117470",
+  "argv": [
+    "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "-B",
+    "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261206-full-v8-tight220-cap180-full-v8-v01/node224_driver.py",
+    "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261206-full-v8-tight220-cap180-full-v8-v01/node224-plan.json"
+  ],
+  "epoch": 1796494976.7529445,
+  "node": "224",
+  "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261206-v13-full-v8",
+  "controller": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261206-full-v8-tight220-cap180-full-v8-v01",
+  "files_sha256": {
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "tight_harness.py": "9b65cad85ca6651f975dafc1c61491cb38bde25423726346f1032ae892c2b31b",
+    "tight_capacity.py": "d6adf681204f72271bd3bf6ec19f39a26b7f8b8c71692ba0d6f0e647bf3476a2",
+    "arm-job.json": "263034e3c3072ee9ab514ca2e705fc7074d9e960da446f20a66fbb0f5b939beb",
+    "node224-plan.json": "19d308eda4aeb82390f1449733a37703cd222a8a759fa1f4baf2b379fb144006"
+  }
+}
