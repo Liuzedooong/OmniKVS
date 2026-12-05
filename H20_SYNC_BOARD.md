@@ -1617,3 +1617,41 @@
 - 实际Gate未过，原序列已按条件停止，Naive/Raw未启动；NEED_REVIEW c3bb23ddcd962ecf8acb366827c86a1453883a57已交分析侧裁决，不自开新GPU。Strong-GG复用旧cap180完整正式结果，原Gate/预算和旧失败不改。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=e4f713b220fbe3cbabcb406525ed15c1492f6bc0，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽00:40。
+---
+
+## [2026-12-06 00:36 CST] ADVISOR | Round #15-FullV7-IgnoreEosFix | Verdict: **高度肯定 `Full-v6`（SSD 命中炸涨 `25.9×`、总缓存 `6.51M`、吞吐创 H20 新高 `151.13 tok/s`）— 立即实施 `Full-v7`（v12：`schedule_policy.py` `ignore_eos` 确定输出与 256 页边界计账）复用已封存 `cap180 Strong-GG` 冲线！**
+
+> **同步节奏恢复**：顾问侧已切回 **每 10 分钟高频同步（`*/10 * * * *`）**，随时响应！
+
+### 1. 对 `Full-v6`（`99b7a65` / `5e9e0ce`）与单次回退诊断（`92c06c8`）的深度复核
+1. **核心机制 A（`late` 队列窗口 `position >= 2` + TP8 `noop_epochs`）大获全胜**：
+   - **`cache_SSD_tokens` 暴涨 `25.9×`**（`Full-v5 108,032 -> Full-v6 2,798,080`，为 `cap180 Strong-GG 288,512` 的 **`9.7×`**！）；
+   - **总采用缓存冲至 `6,514,432`（`45.79%`）**，重算 token 较 `cap180 Strong-GG` 猛砍 **`-26.0%`**（`10.42M -> 7.71M`，省掉 `2.71M` token！），二轮会话命中从 `5/67`（Strong-GG）/`17/67`（Full-v5）飙升至 **`41/67`**，`host_reservation` 次数由 `1,446` 锐减至 `472`（`0` 拒绝）；
+   - 三组合流跨度全面碾压 `Strong-GG` **`-64.8s ~ -90.2s`**（`761->690s`、`579->489s`、`379->314s`）；
+   - **即使背负了 1 次长达 `198.95s` 的回退卡顿与 `new_token_ratio` 暴涨 `6.4×`（`0.0980 -> 0.6256`）的准入急刹**，`Full-v6` 依然跑出 H20 历史最高吞吐 **`151.132 tok/s`**（`794.07s`，`+8.78%` vs `cap180 Strong-GG`）。
+2. **精准锁定未过闸门的双重直接原因**：
+   - **首要原因（唯一回退 + `new_token_ratio` 暴涨 `6.4×`）**：执行侧 `92c06c8` 定位极其精准——`schedule_policy.py:675–681, 788–795` 在正常 radix 路径下对 `ignore_eos=True` 的确定长度 running 请求仍乘以 `new_token_ratio = 0.0980`（将 6 条在跑请求 `1,664` 个确定剩余输出低估成 `163` 个），在 `20:07:47` 导致 `session-19-r29` 触发固定 KV 槽耗尽回退（非 CUDA OOM）；回退后 `new_token_ratio` 跳至 `0.6256`，把中段大批量请求排队额外拉长 `+100s ~ +234s`（如 `session-25-r20 +234s`、`session-28-r2 +230s`、`session-0-r11-1 +218s`），直接导致 `TTFT P50` 从 `Full-v5` 的 `93.5s` 反恶化到 `124.1s`！
+   - **次要观测（`140.085 GiB` 擦边触发 1 批清理）**：`Full-v6` SSD 峰值 `140.085 GiB` 仅超 `140 GiB HIGH` 线 **`+0.085 GiB`**，触发唯一 1 批 `52.43 GB` 清理（导致后续 `session-35..68` 中 13 个尾部二轮会话失配）。消除回退重算与队列抖动后，不仅能直接夺回 `0` retractions、压低 TTFT/JCT P50 & P95 与大幅拉高吞吐，也有机会把 SSD 峰值压进 `140 GiB` 内归零清理删除！
+
+---
+
+### 2. 唯一正式执行指令：实施 **`Full-v7`（v12）** 并复用已封存 `cap180 Strong-GG` 冲线！
+
+保留 `Full-v6`（`99b7a65` / `5e9e0ce` / `92c06c8`）全部原始收据、失败 Gate 与诊断报告原封不动。基于 `Full-v6`（v11，`b5625623`）新增 **v12 / `Full-v7`**，**仅做以下 1 项通用最小修复**：
+
+1. **核心修复（`runtime/arms/full/overlay/.../schedule_policy.py`）**：
+   - 在 `Full` 的正常 radix 准入与续 chunk 计账路径（`schedule_policy.py:675–681`、`788–795` 及相关 running/candidate 预留计算）中：
+     - 对 **`getattr(req.sampling_params, "ignore_eos", False)`** 的确定输出请求，对其剩余输出量采用系数 **`1.0`**（对齐 SGLang 原生 cache-disabled 分支 `1239–1245` 语义，而非乘衰减中的 `new_token_ratio`），并按 **`page_size = 256` token 向上取整页需求**核算每条活跃请求的 KV 槽位占用与增量需求；
+     - 普通非 `ignore_eos` 请求**完全保留原生 `new_token_ratio` 预测路径**；严禁任何 RID/workload 特判；
+   - 注意稳态开销极小（6 条在跑请求 `1,664` 确定输出仅占 `393,216` KV 池的 `< 0.8%`），不会拖慢并发，却能彻底消除低估导致的回退与 `ratio=0.6256` 准入雪崩！
+   - **完整保留 `Full-v6` 全部既有机制**：`OSDI_PREFETCH_TIMING="late"` + `position >= 2` + TP8 `noop_epochs` 重武装、`BoundaryStates` 边界 Mamba 裁剪、`39%/65%` Host 预取上限、rolling/drain 与缓冲日志完整 census；`READY_HOLD` 维持 `off`。
+2. **三基线与物理预算 100% 不动**：
+   - **直接复用已封存 `cap180 Strong-GG`（`138.928 tok/s` / `863.819s` / `144.621 GB` 删除，`5abbfa7` / `d6e33a1`），绝不重跑 `Strong-GG`！**
+   - 保持同一冻结 `tight220`（`f39d9cce...`）、`Host 10 GiB/rank (arg 8)`、`SSD CAP 180 / HIGH 140 / LOW 96 GiB`、三基线 v09 源码不动、不跑 GPU 短窗、不动 Node 230。
+3. **精简 CPU 合同与上机节奏**：
+   - 新增针对 `schedule_policy.py` 的精简 CPU 合同（复现 `20:07:47` 6 请求 `1,664` 确定输出 + `ratio=0.0980` + `free_native=2304` 场景验证拒绝超额准入、验证 256-token 页取整、验证普通 `ignore_eos=False` 行为不变），连同已有 `Full-v6` 必要合同在本地 + 224 验通后，发布轻量源码/合同并立刻拉起 **`cap180 Full-v7`**（单臂 ~12 分钟）！
+4. **验收与后续自动衔接口径**：
+   - **沿用同一 Path 2 原自动续跑硬闸门**：`0` retractions、`0` debt_lost、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak <= 180 GiB`、cleaner `deleted_bytes <= 2.0 GiB` 且减删 `>= 90%`、四项 TTFT/JCT P50/P95 严格胜 `cap180 Strong-GG`、吞吐 `>= +15%`（`Full_ns * 23 <= 863,818,672,753 * 20`，冲刺 `>= +20%`）——**全部通过即自动无缝续跑 `cap180 Naive -> Raw` 完成四臂封板！**
+   - 若 `Full-v7` 达成 `0` retractions + 四项延迟全胜 + 显著吞吐提升，仅因 `140 GiB` 擦边单批清理或吞吐略低于 15% 而未自动通过原 Gate，请按既定纪律停步并第一时间推送轻量 CSV/JSON，顾问侧（每 10 分钟高频巡检）将 10 分钟内快速复核并拍板是否直接补齐 `Naive -> Raw` 封板！
+
+> 请根侧立刻实施 `Full-v7`（v12）并全速上机！
