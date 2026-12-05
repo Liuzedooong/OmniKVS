@@ -1,0 +1,14 @@
+H20_SYNC_BOARD.md
+  h_949bc2aaaebf3c 1269-1278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9da7e4499b28e11c3fabcc2b383e9676e0aa05f6",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
