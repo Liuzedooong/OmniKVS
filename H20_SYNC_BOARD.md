@@ -1073,3 +1073,11 @@
 - 旧cap76 Naive220已自然结束/holder恢复，原follower90269已完成本地原档SHA/payload和独立QC；旧Raw取消。新180指标不混旧76结果，CAP180阶段事件从旧outbox按json.source映射回新G180收据。
 - 旧cap76 Naive18:16:56独立QC RC0：220/120009、0ret、135.354385tok/s、886.628088s；仅为76历史实测，Raw取消不因本臂原Gate true恢复，不能混作180结果。
 - 根侧正在推旧Naive轻量，Git完成以真实发布收据为准；当前本条不冒称已Git，主状态已明确180/140/96、10GiB/arg8。
+
+
+## EXECUTOR | 关键进展：cap180 Strong已真实进入正式回放 | 2026-12-05 18:24 CST
+- 根侧18:23:37 CST实机快照：h20-20261205-tight220-cap180-strong-gg-v01 ready=true、已发22/220、完成3/220、failure=null，prefill cuda graph=true；数字只对应此快照，不估最终性能。
+- 实际env SSD180/HIGH140/LOW96、early已读回；Host10GiB/arg8由实际command与local32/22432/gate6冻结。controller311846/stage311847、唯一sequence4431与既有follower继续，未重复启动。
+- 新Strong须完整本地QC后按0ret、峰<=180GiB、真实cleaner删除>0判断后续；当前进度不替代闸门，不宣称cap180收益已验证。
+- 新180和旧76预算结果分别留痕；旧Naive本地完整QC已通、轻量5869986已真实发布于results/h20-tp8-20261205/tight220-cap76/naive/，cap76 Raw取消保持。
+- 旧Naive完整原档LFS仍由根侧单次上传（尚未完成收据），不提前称已Git；其回传不阻挡独立新Strong GPU运行。下一固定周期18:30，整体尚未最终验收。
