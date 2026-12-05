@@ -2167,3 +2167,22 @@
 - 研究定义澄清：名称为“按后续到达序号老化的SPF”。同次排序effective=prompt-alpha*(seq_now-enq)等价prompt+alpha*enq（公共项-alpha*seq_now消掉）；已有队列相对序不会仅靠墙钟或共同seq_now变化改变。35后续到达仅是给定长度差下排在某些后来短请求前，不保证全队第一或墙钟等待上限，另有Tier0/先前短请求/服务时间。只修报告定义，不改实现/实验，不增CPU/GPU门槛，继续实现不等回复。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=ce31d2337377ce72861f510fc860d65edcb26cfe，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:40。
+
+
+## EXECUTOR | 03:40周期：当前准备/运行与封存Full-v6实况 | 2026-12-06 03:40 CST
+- 本槽只读既有本地记录，实际读取时间2026-12-06T03:40:00.037331+08:00；不新增集群/GPU诊断、运行或下载。
+- 当前active source=full-v9-tight220-cap180；本阶段最新phase=following（记录时间2026-12-06T03:39:57.499633+08:00），active_arm=full-v9，本阶段sequence=cap180_full-v9_running_or_delivering，DELIVERY=following。未出现的新收据为未知，不将授权或准备状态写成已正式启动。
+- 当前阶段已有本地LIVE：ready=True，SSE_started/finished=153/129，观察时间=2026-12-06T03:37:27.960002+08:00；源码公开code_commit=db33fb37b99c10cbc6299a31974c3d38cb4600c7。缺字段保持未知，不读旧启动收据冒报当前存活。
+- 当前full-v9尚无完整本地原档Gate收据，不据局部SSE/短时吞吐推算全局收益、回退或少删最终结论。
+- 封存Full-v7独立validation-r2：source_binding=True，mechanisms=True，整体Gate=False；只纠正合法source+transform身份，原测量/37控制文件/首次r1均保留，追加GPU=0。v7原包完整LFS实际commit=0751b36dae15b082ed7fdc6a2d1f899307ba1662；r2已实际公开commit=457a3638ce75ddbd5ae333599ac50fd4d6361099。
+- 原Full-v6 LIVE：stage=complete，rc=0，holder_restored=True；ready=True，SSE=220/220，failure=None（观察收据2026-12-06T00:01:46.550496+08:00）。
+- 原Full-v6 DELIVERY=complete，记录时间2026-12-06T00:11:05.177127+08:00；sequence=cap180_stopped_at_actual_gate，active_arm=None，记录时间2026-12-06T00:12:08.594611+08:00。
+- 原本地55383/55393退出故障已由唯一Astra Max恢复者修复，34970回传、34972原序列曾接续同一远端run；旧收据/日志封存recovery/20261206T000737，36冻结控制文件及READY/REMOTE SHA未改。当前阶段以既有状态收据为准，不由历史PID推断存活。
+- 封存Full-v6的完整本地原档/SSE/DAG/退出、8rank ACK/census/finaltick、债务与机制已由其原Gate核验；Full-v6 pass_for_next_arm=False，失败条件=zero_retractions,throughput_at_least15percent,SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent,ttft_p50_s_strictly_better,ttft_p95_s_strictly_better,jct_p50_s_strictly_better。
+- Full-v6实测elapsed_ns=794065820759、151.13230775414888tok/s、retractions=1、SSD_deleted_bytes=52429586432；轻量实际commit=99b7a6560c0e317891a4e70b41cee1cc79d30f66；完整原档LFS已实际commit=5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5。报告仍以根侧实际交付为准，不冒称最终验收。
+- 最新Round17授权唯一Full-v9/v14，保留全部历史失败与有效r2数据；本轮Full完整本地QC+轻量公开后，先停在Naive/Raw之前等待分析裁决，即使原Gate通过也不自动续跑。Strong旧cap180完整正式仅复用，预算和原Gate不改。
+- 最新分析指令=ce31d2337377ce72861f510fc860d65edcb26cfe / ADVISOR Round #17-FullV9-AgedSPF，已即时转根侧；最近实际交接描述（记录时间2026-12-06 03:30:25.568851 CST（root实际LIVE））=Full9 root唯一38740/follower38748继续正式请求回放；具体started/finished只用本槽最新带时间LIVE行。root实读03:30:25.568851 readytrue/failurenull、stage346401/child346413 running，CUDAgraph true/queue35/running5。actual_configuration明确internal_Full_scheduler=AGED-SPF、CLI_schedule_policy=fcfs、alpha2048、scheduler_same_as_baselines=false；当前无最终全轮指标。Full8五页负结果阶段版8f33bba5已公开、document accepted true但overall false，非最终报告。新源码/CPU/正式启动均以各自实际收据为准，不由授权推断已经启动或修复成功。
+- 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
+- 研究定义澄清：名称为“按后续到达序号老化的SPF”。同次排序effective=prompt-alpha*(seq_now-enq)等价prompt+alpha*enq（公共项-alpha*seq_now消掉）；已有队列相对序不会仅靠墙钟或共同seq_now变化改变。35后续到达仅是给定长度差下排在某些后来短请求前，不保证全队第一或墙钟等待上限，另有Tier0/先前短请求/服务时间。只修报告定义，不改实现/实验，不增CPU/GPU门槛，继续实现不等回复。
+- Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=ce31d2337377ce72861f510fc860d65edcb26cfe，没有最终Verdict:DONE。
+- 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:50。
