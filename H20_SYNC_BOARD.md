@@ -2186,3 +2186,10 @@
 - 研究定义澄清：名称为“按后续到达序号老化的SPF”。同次排序effective=prompt-alpha*(seq_now-enq)等价prompt+alpha*enq（公共项-alpha*seq_now消掉）；已有队列相对序不会仅靠墙钟或共同seq_now变化改变。35后续到达仅是给定长度差下排在某些后来短请求前，不保证全队第一或墙钟等待上限，另有Tier0/先前短请求/服务时间。只修报告定义，不改实现/实验，不增CPU/GPU门槛，继续实现不等回复。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=ce31d2337377ce72861f510fc860d65edcb26cfe，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:50。
+
+
+## EXECUTOR | Full-v9 SSE220/220完成，原流程排空/恢复与归档中 | 2026-12-06 03:43 CST
+- 既有LIVE实际观察2026-12-06T03:41:43.514840+08:00：ready=True，SSE_started/finished=220/220，failure=None；220/220为已完成回放，不替代完整原包和本地QC。
+- 本条实际读既有本地记录2026-12-06T03:43:18.602093+08:00；最新stage=complete，returncode=0，error=None，holder_restored=True，stage原时间=2026-12-05T19:41:47.571716+00:00；只有实际true收据才称占位恢复完成。
+- 原follower38748继续既有排空/归档/回传，DELIVERY=archiving_completed_stage（记录2026-12-06T03:42:03.729961+08:00）；末尾SIGTERM/子进程-15/SIGQUIT按原收尾路径，不凭这些静态日志误判新故障或启动新流程。
+- 当前不引用远端未经完整本地QC的性能/回退/删除指标；原包逐payload与原SSE时钟DAG/ACK/source机制/census/debt/finaltick完成后交实际Gate。Full9 QC+light后先停Naive/Raw前等分析，Strong复用/预算不变，无新增GPU/下载/监控、无最终DONE。
