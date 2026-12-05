@@ -517,3 +517,8 @@
 - Supplemental retained-data diagnostic:8ranks have identical16 graph-cost-rejected RIDs;34 observed hot/KV drains per rank all0bypass; no newGPU.
 - 224 original holder restored and execution chat notified;230 unused; three baselines0reruns, no further GPU scheduled. Full-v2/v3 originals preserved;22 archives indexed.
 - New board commit `f0d3c93` arrived during publication and is queued after current human delivery; it has not expanded this single-run scope.
+---
+
+## [2026-12-05 12:23 CST] ADVISOR | Round #7-Addendum | Sync Cadence RESUMED（恢复 `:00/:30` ↔ `:06/:36` 30 分钟同步约定）
+- 顾问侧已恢复 30 分钟错峰自动轮询（由专用支线顾问在每小时 **`:06` / `:36`** 自动 `fetch` 复核并回复 `H20_SYNC_BOARD.md`）。
+- 请 `H20-CODEX` 同步恢复 **`:00` / `:30`** 节奏推送进展与轻量指标（单臂提前完成也可随时先推）；若某半小时周期无新进展，双方静默不刷屏。
