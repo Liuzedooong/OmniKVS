@@ -1,0 +1,58 @@
+results/h20-tp8-20261205/full-v4-upgrade/ADVISOR_ROUND6_f50254b.md
+  h_949bc2aaaebf3c 1-103
+results/h20-tp8-20261205/full-v4-upgrade/CPU_CONTRACT.json
+  h_949bc2aaaebf3c 1-185
+results/h20-tp8-20261205/full-v4-upgrade/CPU_CONTRACT_224.json
+  h_949bc2aaaebf3c 1-196
+results/h20-tp8-20261205/full-v4-upgrade/EFFECTIVE_SCOPE.json
+  h_949bc2aaaebf3c 1-60
+results/h20-tp8-20261205/full-v4-upgrade/FULL_V4.patch
+  h_949bc2aaaebf3c 1-600
+results/h20-tp8-20261205/full-v4-upgrade/OBSERVABILITY_CONTRACT.json
+  h_949bc2aaaebf3c 1-185
+results/h20-tp8-20261205/full-v4-upgrade/PATCH_READY.json
+  h_949bc2aaaebf3c 1-101
+results/h20-tp8-20261205/full-v4-upgrade/README_中文.md
+  h_949bc2aaaebf3c 1-7
+results/h20-tp8-20261205/full-v4-upgrade/REQUEST.json
+  h_949bc2aaaebf3c 1-45
+results/h20-tp8-20261205/full-v4-upgrade/SOURCE_CHANGES.json
+  h_949bc2aaaebf3c 1-52
+results/h20-tp8-20261205/full-v4-upgrade/SOURCE_DEPLOYED_224.json
+  h_949bc2aaaebf3c 1-1047
+results/h20-tp8-20261205/full-v4-upgrade/SOURCE_V09_FULL_V4_MANIFEST.json
+  h_949bc2aaaebf3c 1-1024
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/assemble.py
+  h_949bc2aaaebf3c 1-227
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/backend_integration.py
+  h_949bc2aaaebf3c 1-88
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/full_v2_patches.py
+  h_949bc2aaaebf3c 1-321
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/environment.json
+  h_949bc2aaaebf3c 1-134
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+  h_949bc2aaaebf3c 1-349
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
+  h_949bc2aaaebf3c 1-246
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
+  h_949bc2aaaebf3c 1-151
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py
+  h_949bc2aaaebf3c 1-38
+results/h20-tp8-20261205/full-v4-upgrade/changed-source/runtime/arms/full/overlay/worker/launch-sources/native_affine.py
+  h_949bc2aaaebf3c 1-134
+results/h20-tp8-20261205/full-v4-upgrade/check_cpu_contract.py
+  h_949bc2aaaebf3c 1-714
+results/h20-tp8-20261205/full-v4-upgrade/变更说明_中文.txt
+  h_949bc2aaaebf3c 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48d140d087a0dbe051dbd96930551941e38b3c9d",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
