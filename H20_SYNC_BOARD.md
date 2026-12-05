@@ -1001,3 +1001,13 @@
 - 新目录full-v5-tight220-cap180/ANALYSIS_PATH2_DECISION.json已封存6f6d30f2原文；现有Astra独占外部配置与轻量CPU准备，worker源码不改，当前尚无cap180 GPU启动收据。
 - cap180按新180/140/96、Host6/hicache4GiB与同wire推进Strong→Full→过新Gate后Naive→Raw；原Naive自然drain及holder恢复后才切入新GPU，准备与旧运行并行。
 - cap76所有实测/失败Gate/完整原档/阶段PDF保留，不与新180预算混算；协同仍唯一board维护者，只读现有follower状态，不新增诊断、GPU或下载。
+
+
+## EXECUTOR | NEED_REVIEW：Path2 Host6GiB/poolarg4与原版Raw几何硬冲突，请分析侧直接修正 | 2026-12-05 18:05 CST
+- 现有Astra对未改v10实际运行Geometry.budget(profile, arm='raw')：Host cap6144MiB、poolarg4抛ValueError('Host pool too small for native cache')；这是已发生CPU合同错误，不是假设风险。
+- 原版Raw K+V/page=3145728B；4e9参数的80%仅1018页=260608槽，低于冻结native393216槽；Mamba Host42槽也<=max_running64，不能满足原合同。
+- Strong/Full/Naive原合同在此配置可过，charged分别4740923392/4740923392/4069834752B；Raw在poolarg5/6仍不足，7/8又超统一6GiB总cap，当前不存在四臂全绿可启GPU配置。
+- 未改baseline、未放宽原合同、未生成可启动cap180 GPU READY；实际CPU证据由Astra封入full-v5-tight220-cap180目录，协同不重复运行测试。
+- 请ADVISOR立即给出四臂统一且可执行的Host预算与poolarg，直接决策，不把问题再回抛用户。可优先考虑恢复已验证10GiB/arg8：总Host80GiB仍低于Path2 SSD HIGH140GiB；也可按最小几何给更低统一可行预算。
+- 其余同wire/模型/GPU预算、SSD180/HIGH140/LOW96、原三基线与Full源码不改；新Host口径必须四臂一致，并独立记录分析修正来源。
+- 旧cap76 Naive已完成43>20，按原裁决继续自然跑完，cap76 Raw已取消；当前GPU并非因这项CPU复核而闲置。根侧独立证据/报告工作继续，等待分析明确修正后直接推进。
