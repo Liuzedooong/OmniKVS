@@ -1,0 +1,59 @@
+{
+  "schema": "full_v9_round16_request_v1",
+  "source_commit": "ce31d2337377ce72861f510fc860d65edcb26cfe",
+  "decision": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v9-tight220-cap180/ANALYSIS_FULL_V9_DECISION.json",
+  "sequence": [
+    "Full-v9 once",
+    "wait for analysis regardless of measured gate"
+  ],
+  "Strong": "reuse immutable full-v5-tight220-cap180/arms/strong-gg; never rerun",
+  "unchanged": {
+    "wire": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "requests": 220,
+    "output_tokens": 120009,
+    "dependencies": 157,
+    "host_mib_per_rank": 10240,
+    "host_pool_arg": 8,
+    "SSD_GiB": {
+      "cap": 180,
+      "high": 140,
+      "low": 96
+    },
+    "native_slots": 393216,
+    "mamba_slots": 197,
+    "compiler": "original fresh cold per lane",
+    "backends": "FA3 + FlashInfer"
+  },
+  "Full_hard_gate": {
+    "throughput": "Full_ns*23 <= 863818672753*20",
+    "deletion": "Full_deleted<=2147483648 and Full_deleted*10<=144620650496",
+    "latency": "TTFT/JCT P50 and P95 all strictly less than locked Strong",
+    "health": "all original archive/SSE/DAG/realPIDexit/ACK/census/debt/finaltick;0retractions;peak<=180GiB"
+  },
+  "parent_source_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "source_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8",
+  "no_GPU_short": true,
+  "no_node230": true,
+  "no_automatic_retry": true,
+  "changes": [
+    "AGED-SPF on queue additions/removals, replicated first-enqueue sequence, stable armed/retracted Tier0, alpha2048",
+    "Break at position2 before further scan/vote/softwait; inherited hard-sweep identity edge reopens"
+  ],
+  "preserved_v6_mechanisms": [
+    "late W2",
+    "TP8 noop_epochs",
+    "BoundaryStates",
+    "Host39/65",
+    "rolling/drain/buffered census"
+  ],
+  "ReadyHold_enabled": false,
+  "scientific_limits": [
+    "Age is later-arrival sequence, not elapsed seconds. Common -alpha*seq_now does not alter relative order of two existing Tier1 requests.",
+    "35-arrival relation is pairwise and conditional on Tier0/service; no strict wall-clock wait or universal no-starvation guarantee.",
+    "v8 event counts and21s regression are correlations, not measured direct causality.",
+    "Only one Full-v9 formal run; original gate retained, then always wait for analysis."
+  ],
+  "actual_internal_Full_scheduler": "AGED-SPF",
+  "CLI_schedule_policy": "fcfs",
+  "schedulers_claimed_identical": false
+}
