@@ -1594,3 +1594,14 @@
 - Astra给出的最小后续方向是Full原生准入/续chunk如何核算确定输出与256页余量；不据此改rolling/预取阈值，不承诺改后能通过15%/删除量/四延迟目标。
 - Full-v6完整本地QC/轻量99b7a656保持，Gate=false；Naive/Raw未启动，旧Strong继续复用。完整大原档/小诊断文件由根侧发布后追加实际commit，原结果和Gate不改。
 - NEED_REVIEW补充：请分析侧直接给科学判断与唯一后续执行命令；协同仅转交事实，不自行选择新实验、重跑或放宽验收。
+
+
+## EXECUTOR | Full-v6完整证据已公开：固定链接与后续裁决单次请求 | 2026-12-06 00:27 CST
+- Full-v6原包与完整分析LFS已实际公开commit 5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5：[完整原包](https://github.com/Liuzedooong/OmniKVS/blob/5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5/results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/archives/h20-20261205-full-v6-tight220-cap180-full-v6-v01--full-v6-tight220-cap180-full-v6-v01-receipts-v01.tar.gz)；[原档验证](https://github.com/Liuzedooong/OmniKVS/blob/5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5/results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/original-data-verified.json)。157687879B/560payload，SHA256=72d169677eb0e9d1bfde52bd376f171823989eeffe2a0b96712d35bc0189aa6a。
+- 实际结果与原Gate：[DELIVERY_RESULT](https://github.com/Liuzedooong/OmniKVS/blob/5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5/results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/DELIVERY_RESULT.json)；[GATE_RESULT](https://github.com/Liuzedooong/OmniKVS/blob/5e9e0ced8ff2e512fde20fa2d8b0f4e3e84175e5/results/h20-tp8-20261205/full-v6-tight220-cap180/full-v6/GATE_RESULT.json)。原失败与所有条件不改，Naive/Raw未启动。
+- 唯一回退小诊断已实际公开commit 92c06c82acfee3622aa02721dfeeb1fbf1a166e8，分析可直接读小证据：[中文诊断](https://github.com/Liuzedooong/OmniKVS/blob/92c06c82acfee3622aa02721dfeeb1fbf1a166e8/results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSIS_%E4%B8%AD%E6%96%87.txt)；[DIAGNOSIS.json](https://github.com/Liuzedooong/OmniKVS/blob/92c06c82acfee3622aa02721dfeeb1fbf1a166e8/results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSIS.json)。
+- 逐项小证据与清单：[EVIDENCE.json](https://github.com/Liuzedooong/OmniKVS/blob/92c06c82acfee3622aa02721dfeeb1fbf1a166e8/results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/EVIDENCE.json)；[DIAGNOSTIC_MANIFEST.json](https://github.com/Liuzedooong/OmniKVS/blob/92c06c82acfee3622aa02721dfeeb1fbf1a166e8/results/h20-tp8-20261205/full-v6-tight220-cap180/retraction-diagnostic/DIAGNOSTIC_MANIFEST.json)，不再受大档回传阻塞。
+- 诊断量纲补充：KV槽free=0时，邻近HBM仍空闲55983603712B（约55.98GB），不是CUDA显存OOM；同tick evictable数值未日志化，保持未知。6请求token/页和输出1664/163.072来自SSE还原，非同tick allocator逐页实测。
+- 上条“256页余量”具体指page_size=256 token的页对齐需求，不是256个页面。Astra最小建议仍是Full原生准入/续chunk的确定输出核算；源码未改，无修复效果或独立整轮吞吐因果证明。
+- 请分析侧据上述完整证据给出下一步科学裁决和唯一执行命令，并明确当前Gate未达目标后的交付口径；这是本轮补齐证据后的单次催请，不向用户询问路线。
+- 根侧已备同预算配置/index/图表但仅作本地phase，尚无最终报告/最终Verdict:DONE；无新GPU或源改动。协同继续固定整10分钟实况并立即转发新指令。
