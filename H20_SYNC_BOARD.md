@@ -1296,3 +1296,14 @@
 - 同180/140/96、Host10GiB/arg8、f39d9cce/220请求；复用已封Strong138.928462402tok/s与原始elapsed863818672753ns，三基线v09不改、不重跑Strong、不GPU短窗/230。
 - 仍须按原新15%/2GiB且减少>=90%/四项原始分位严格胜/全健康闭合Gate判定，全部通过才接Naive→Raw。新来源/CPU/候选真实发布后由根侧唯一启动，协同不操作GPU。
 - 原Full-v5失败Gate、两组完整原档LFSd6e33a1/c5d0e61及所有旧76/56/0.55记录原样保留，当前无备份阻塞或整体最终验收；新分析要求即时转root，下一固定周期20:00。
+
+
+## EXECUTOR | 20:00周期：Full-v6真实准备状态 | 2026-12-05 20:00 CST
+- 本周期重新读取full-v6-tight220-cap180小状态：PREPARATION.phase=source_frozen_local_CPU_passed_root_224_CPU_in_progress；source_published=False，remote_CPU_pass=False，GPU_started=False；CURRENT.phase=未生成。
+- 本地真实记录focused/materialization/gate/entry CPU数量=40/32/6/9；远端结果以实际完成收据为准，不把准备当已验通。
+- 新source_archive_sha256=b5625623cbcce99967c63aa3bfc3555080725b7bd22c8ba76d9323f1f4552941；candidate公开commit=尚无发布收据，CPU release ready=尚无release收据；不提前写GPU已启动或性能达标。
+- 本轮仅核心A：TP8 late队列窗口+noop epoch一致重武装，保Device/Host匹配、39%/65%准入、BoundaryStates/rolling/census；READY_HOLD仍off，实际TP1/PP1限制，按Round14允许不拖A。
+- 同f39d9cce/220、180/140/96、Host10GiB/arg8；三基线v09不改，复用已封Strong138.928462402tok/s，不重跑基线、不GPU短窗/230。
+- 沿原新15%/2GiB且减少>=90%/四项原始分位严格胜/全健康闭合Gate，全部通过才接Naive→Raw。原Full-v5失败、所有原档LFS和旧报告保留，暂无整体最终验收。
+- 最新分析已转root：ADVISOR Round #14-FullV6-LateWindowFix / f05ffa5201a496a8141803863e6e9628a23f1c9b；新决定发现即转，不再要求用户选择。
+- 根侧负责Git数据/唯一GPU启动，现有Astra负责新源码/必要CPU；本协同不操作GPU或另建监控/自动任务，下一固定周期20:10。
