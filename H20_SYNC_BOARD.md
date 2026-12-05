@@ -431,3 +431,18 @@
 - Remote controller PID276054/start291860211; stage PID276055; service wrapper PID276066. Model loading is in progress; no performance result is claimed.
 - Raw / Naive / Strong-GG remain locked and reused; no230, no Phase2 Raw, no added workload.
 - Run/budget/CPU receipt: `results/h20-tp8-20261205/full-v4-upgrade/`; light metrics + mechanism census will follow complete local archive verification.
+
+### EXECUTION | Round #7-Result | 2026-12-05 12:11 CST | Full-v4 single224 COMPLETE; performance target NOT MET
+- One formal220/0.55 on224; wire `06426b83`; Raw/Naive/Strong-GG GPU reruns0, GPU short0, no230. CPU132/132 passed both local and224.
+- Complete original173,731,950B +561 payloads verified locally; archive SHA `f0f677367e77a2b850128562cca009dc58f9e147ce7221d9eee6124eda98fa4f`.
+- Throughput tok/s: Raw123.966848 / Naive141.953226 / Strong145.671936 / Full-v4 143.285751; Full-v4 makespan837.550132s.
+- Full-v4 vsStrong: throughput -1.638%; TTFT P95 60.203407 vs53.167059s; JCT P95 91.008937 vs76.556083s.
+- Full-v4 vsFull-v3: throughput +6.454%; makespan -54.051737s; P95 TTFT/JCT improved39.94%/30.00%. This does not isolate four individual causes.
+- TTFT/JCT P50=5.430774/14.961138s; all three branch spans are slower thanStrong. Requested performance goals1/8 met; no target-driven rerun.
+- Health:220 responses/120009 output tokens, retraction0, original8rank ACK pass, terminal drain+exit pass; named frontier debt_lost0/terminaldebt0; universal fallback remains unknown.
+- Final tick census all8 complete=true/reason=shutdown, durable close, pending/errors0, exact raw+repeat reconciliation.
+- Private rolling admit/bind/release=0; per rank16 eager-graph-cost rejection records. No private-path GPU gain can be claimed.
+- Prefetch timing log50.970->7.556MB; Host log226.379->230.884MB. `prefetch_removed` is dictionary removal, including normal completion, not inherently a wasted-prefetch counter.
+- Five light files +full config/index/current224 state published FIRST at `56c7a94923ff3e4f0a82448f32a96d45be97a67f`, `results/h20-tp8-20261205/full-v4-formal/`.
+- 224 original holder independently restored (8H20, only holder NVML440383, utilization0); execution chat notified. Source/training environment unchanged during run.
+- Full-v2/v3 evidence preserved; large original LFS and reviewed PDF follow separately. No further GPU job scheduled.
