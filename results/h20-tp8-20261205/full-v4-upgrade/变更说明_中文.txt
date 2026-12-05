@@ -1,0 +1,37 @@
+Full-v4 四合一变更说明与交接
+
+范围与来源
+用户直接授权 f50254b 的 H20_SYNC_BOARD.md ADVISOR Round #6 全文四项改造，以及224唯一正式220/0.55。未执行2fa1001 Addendum新Raw探针，未新增短窗、基线或其他GPU任务。以已冻结v08 Full-v3完整源为基础创建独立v09；v2/v3保留。ADVISOR对性能因果与预期排名的判断作为设计依据，不视为本次已验证结论。
+
+1. 按图批大小与真实剩余输出估算 rolling 代价
+rolling_fit现在显式接收running_bs。实际allow_rolling_shape调用点从adder持有的当前running_batch中统计未finished请求，通过原full_tp.agreed确认8rank一致，再执行原unanimous准入票决。b=running_bs+1；OSDI_NATIVE_DECODE_PAGE_BATCHES默认1,2。
+图内保留物理cap、剩余输出<=256、mapped估计额外时间<=6.0秒。图外仍保留物理cap与输出上限，wall_extra=remaining*(0.075+missing*loaded_price)，batch_extra=wall_extra*max(1,b)；同时满足wall<=1.5与batch<=2.5才准入，否则eager_graph_break_cost。系数和门槛都显式出现在装配环境与价格收据。
+这是准入时快照规则。没有新增禁止后续native成员加入的第五项调度规则，不声称准入图内就保证全生命周期图内。原mixed_step、batch和graph证据保留，正式结论按实际记录。
+Full-v3 execution.py逐字节保留：逐请求分页reserve、至少活动数*2页总余量、finished排除、<=384短owner不驱逐晋升并自然released均未修改。
+
+2. 热队头立即排空、合法绕行收紧与跟随请求体量限制
+在实际native _select_prefill_admission的osdi_observe_native分支记录当前attempt/当前prefix/Host长度/完整输入长度对应的真实GPU KV预算可否准入。热队头只在这个真实预算拒绝仍匹配当前状态时被识别为等待KV，避免凭缓存命中直接认定只缺GPU槽。
+热条件为Device+Host缓存>=16384，或持有匹配原full_v2_match、future完成无错误的Host票据；bytes=0的parked票据仍算就绪。对应attempt的ongoing SSD/retry或尚未完成CPU prepare被识别为I/O气泡，仍可按受限规则绕行。旧attempt/过期来源票据不作为热头凭据。原票据get/reap/release、CRC、park/reacquire实现没有改动。
+队头首次真实probe后执行原TP unanimous类型的共同判定；若热且只等KV，立即在所有rank锁存draining并发射原full_v2_drain_for_head，admitted_bypasses=0。此处补在真实probe之后，避免首次拒绝时尚未获得原因而漏记drain。原6秒/1次绕行在真正I/O气泡与其他合法场景生效，参数范围1<=wait<=20、0<=bypasses<=3。
+实际init_next_round_input之后、add_one_req之前，对合法绕行候选按当前匹配计算uncached<=32768、total input<=49152、remaining output<=512，并经TP同步判定。任何一rank不合格均共同跳过。候选前沿预取继续复用原状态机；不改请求到达、依赖、冻结输入和输出定义。
+
+3. 仅Full改为late预取
+assemble.PREFETCH['full']与Full environment.json显式改late，使用原两请求队列前沿以及合法backfill路径。原prefetch_timing_budget unanimous与prefetch_timing_inherited uniform均保留，CPU覆盖8rank预算不一致共同拒绝、继承状态分叉报错、已有操作保活、前沿之外只允许backfill。
+Raw保持late、Naive/Strong-GG保持early。三条基线运行树、runtime/shared、config与FA3/FlashInfer backend源逐SHA不变；assemble和backend_integration在Full分支以外的AST完全相同。无三基线运行。
+
+4. Full日志缓冲和最终覆盖闭环
+新增Full overlay专用full_v4_trace_io：每个PID/文件路径一个128KiB append缓冲，保留原事件生成时刻，不逐行open/write/close。prefetch重复诊断仍只过滤timing_adder_break与timing_head_bypass_opportunity的相同状态，只忽略scan流水号；状态变化、错误、准入、drain都保留。心跳改5秒并由实际scheduler tick触发。
+每次实际trace调用递增trace_sequence并记录last_event_monotonic_ns。最终timing_tick_census包含全部原计数、pending、write_errors、PID、sequence、last_event、coverage及buffer_commit。实际rev15_observability.emit_snapshot复用原evidence.drain_ok，并额外要求无waiting/chunked/未finished running、last、cur batch；真正clean时显式flush_tick_trace(final=True,reason='shutdown')，完成flush+fsync+close，再写带full_v4_timing_clean_drain=true的排空收据。scheduler graceful shutdown也显式flush；atexit仅补充。
+若final之后又有任何trace调用，即便将被去重，也先冲刷complete=false/reason=activity_resumed，撤销旧final覆盖，再追加新事件。新的clean drain写新的最终序号。核验必须选当前ready PID的最后census并比对后续事件/序号/覆盖时间，不得因文件里存在过complete=true就认定覆盖全部。字段、计数公式和逐PID完整性条件均在OBSERVABILITY_CONTRACT.json。
+
+Host日志与backup_action核查
+实际发现Full materialization中的rev3_host_compressed_pool原raw trace逐行open/write/close；rev15_observability虽已持久fd，仍逐行write；full_v2_trace compact frame批也逐批open/write/close。三者仅在Full改为同一个按PID/路径缓冲，避免相互次序分裂，事件和原时间/身份/大小字段不删。Host原full-v2-summary格式、logical reader与四件套ACK判据不改；每次Host census生成前冲刷对应缓冲，只有clean drain/shutdown执行fsync，不在活跃期每行fsync。
+Full独有native_affine原每次事件TRACE.open也改同缓冲，所有plan/quality/forward事实保留并在最终排空冲刷。h20_timing的backup_action原本已用持久fd，且是完整动作耗时证据，继续保留；没有根据日志体积把20.87ms全部归因到写盘，也未删机制所需记录。
+
+CPU验证与边界
+132项合同通过。直接装配实际Full源码、执行实际函数与实际snapshot/after-probe分支；复用v3页预留、短owner释放、v2票据守恒和fairness合同。新增覆盖图b边界/图外wall与batch成本边界、原8rank一致判定与分叉拒绝、热头KV与SSD/CPU区分、ready/parked票据、三项follower边界、late前沿/backfill、5秒心跳、持久buffer重开、真实clean snapshot最终覆盖与后续撤销、两条实际Host writer经原logical reader/ACK验证器保持身份和时间以及原缺组件/提前ACK拒绝。
+未导入Torch，未联网、安装包或操作远端，GPU作业为0。CPU通过不表示正式性能目标已达标，不预先承诺零回退或全面胜出。
+
+部署交接
+root是唯一远端/正式/Git/报告执行者。先在224运行同一check_cpu_contract.py --source ... --output ...，全绿后按用户顺序发布源码和CPU收据，再立即唯一正式Full-v4。源码已冻结；669文件，9项变化（8修改+1新增helper），其余660不变。变更说明不阻塞正式运行。
+冻结220/0.55输入SHA256：06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076

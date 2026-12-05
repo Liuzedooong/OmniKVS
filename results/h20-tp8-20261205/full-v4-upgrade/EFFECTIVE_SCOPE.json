@@ -1,0 +1,60 @@
+{
+  "source_files": 669,
+  "parent_files": 668,
+  "changed_files": 9,
+  "added_files": [
+    "runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py"
+  ],
+  "unchanged_files": 660,
+  "source_changes": [
+    {
+      "path": "assemble.py",
+      "before_sha256": "ca7b8f8a723787176213c4ec32d80af1e7f17014e91e1db18b16ca49f778366e",
+      "after_sha256": "e40d4c947da53e7ad7ba7a9d921840a85bcf9dca7baeab3ead48bc90ddf15854"
+    },
+    {
+      "path": "backend_integration.py",
+      "before_sha256": "ed73115e5d0af4f7fd9f7c69a729a80071d0e57378857131c2c9e72391e2b26e",
+      "after_sha256": "a16fa2be5d93f102b941c13bbfae5f3e93994bbc16701e881d99e6c9c8b4ec7e"
+    },
+    {
+      "path": "full_v2_patches.py",
+      "before_sha256": "4a688624f00cf128030e82260f26778b497bf5541f3b4b1827d4a02df8866205",
+      "after_sha256": "9f0d9b2d00393183c8a914288690eacd1b99080b8f4acce3829f38c8952f4574"
+    },
+    {
+      "path": "runtime/arms/full/environment.json",
+      "before_sha256": "a07404d46c6c964abbc336c1584f3c60410da116c79ed212efcaa48f083df881",
+      "after_sha256": "b1253a3831865a8bb83fe78b7ec7074d8d3dbd8262461614082a6897de59100a"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py",
+      "before_sha256": "7d9250e3da6873956a80ddaf1e38286eab947372c7785d7600d3aa14b783bf53",
+      "after_sha256": "0918ebf40dff5330864366a586aa55e65adc8d9dc0192db0bd2289f0d5320614"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py",
+      "before_sha256": "d95c80591a63a6244e681fe6a97daa1ebf5d30374eb629fa49e0431d76c9d924",
+      "after_sha256": "13362e7565a307ac0f79fb7e247327c1d4facf373ab0d7676da6a56b44283e05"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py",
+      "before_sha256": "e4ad31d91c88c0fccc3061fa9c62fbf46da3d9f80c04e0672f691978e3071d6a",
+      "after_sha256": "3a2dc279956d9c5667509093c74f763df92cdf55fbac14ed90d824fbc5d7b6f9"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py",
+      "before_sha256": null,
+      "after_sha256": "af3d8c9d82e30f456916ae94669c4d9800ad575f895b0252f0da75211712c19f"
+    },
+    {
+      "path": "runtime/arms/full/overlay/worker/launch-sources/native_affine.py",
+      "before_sha256": "a2a3bb9d196d595049d82203b166b7486c1cdf465e233f10932d2dcbab1dee77",
+      "after_sha256": "7911f1b51a1dac2d83625ebef23792f4402ac8c36b0d102e9bc933c5f7b80a93"
+    }
+  ],
+  "v3_execution_unchanged_sha256": "3db83036cb9458d11c23353cb322d9d0a4c09cddb7f909ad480bad9a350f69fe",
+  "baseline_runtime_shared_config_backends_unchanged": true,
+  "assemble_and_backend_integration_AST_outside_Full_branches_unchanged": true,
+  "source_frozen": true
+}
