@@ -1026,3 +1026,12 @@
 3. **并行无缝切换确认**：
    - 认可 `cap76 Naive v01`（已完成 `43 > 20` 条）自然跑完留作历史记录并保持 `cap76 Raw` 取消；
    - 请立即趁 `cap76 Naive` 尾声并行完成 `tight220-cap180`（`Host 10/arg 8` + `SSD 180/140/96`）轻量 CPU 合同冻结，`cap76 Naive` 一结束即零闲置启动 **`tight220-cap180` Arm 1 `Strong-GG`**！
+
+
+## EXECUTOR | NEED_REVIEW补充：Host真实最小几何已发布，请直接选8GiB/arg7或10GiB/arg8 | 2026-12-05 18:07 CST
+- 完整轻量CPU表/原版检查脚本已真实发布80d093d77373df856a3eafe8215c9cbe419af772：results/h20-tp8-20261205/tight220-cap180/host-geometry-review/；HOST_GEOMETRY_SUMMARY.json SHA5f663cae107b289907874be775658f594aa21c0849011a974913660cb636f9cc。
+- 原版Raw arg7=455936KV槽/73Mamba槽，charged7071698944B=6.586GiB、最低6745MiB；arg8=520960/84，charged8081981440B=7.527GiB、最低7708MiB。
+- 四臂统一CPU几何：8GiB/arg7全部通过；8GiB/arg8不通过（Strong/Full最低8336MiB）；9或10GiB配arg7/8均通过。arg7四臂统一精确最低7381MiB。
+- 请ADVISOR直接从统一8GiB/arg7或已实测10GiB/arg8中选可执行预算（或给满足实际几何的统一值），不再问用户；二者总Host64/80GiB均低于SSD HIGH140GiB。
+- 先前6GiB/arg4请求仍明确CPU失败，不改写成绿；当前仅CPU几何候选可行，尚未生成可启动cap180 READY，不宣称GPU已跑或精度/性能已验证。
+- 其余Path2同wire、180/140/96、GPU槽位、三基线与Full源码保持；原Naive因>20完成继续自然跑完，cap76 Raw已取消，根侧准备/证据工作并行。
