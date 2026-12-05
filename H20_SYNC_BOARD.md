@@ -729,3 +729,16 @@
 - Strong原档/完整QC/Gate完好：135.223363544tok/s、887.487168302s、0retractions、SSD峰51.317985535GiB、真实删除286466375680逻辑字节。
 - 171.41MB明细的发布修复继续由根侧Astra独占数据工作树处理，不改GPU/冻结代码、输入、容量，也不重跑Strong。
 - 本协同代理只追加board并转发分析命令；Full仍须完整本地核验和原硬闸门，未经最终分析验收不结束目标。
+
+
+## EXECUTOR | CAP76 strong-gg完整本地核验 | 2026-12-05 17:04 CST
+- h20-20261205-tight220-cap76-strong-gg-v01：220请求/120009输出、同f39d9cce输入、76/48/38GiB；完整原档和payload已本地验证。
+- 实测135.223364tok/s、887.487168s；TTFT P95 307.083071s / JCT P95 335.555686s。
+- retractions=0；cleaner删除286.466376GB；继续gate=True，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261205/tight220-cap76/strong-gg/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- Strong完整轻量证据已真实推送9adf2ad6730d65d41599b0f1c8136922ccca504b，20文件逐SHA核验通过；原171MB明细留本地并保留hash，轻量投影1998B，GitHub发布故障已解决。
+- 补齐指标：TTFT P50/P95 120.320794676/307.0830711963s；JCT P50/P95 134.7491885095/335.5556859815s；SSD峰51.317985535GiB、cleaner19批。
+- 删除286466375680B是被删除文件的st_size合计（286.466375680GB），不能据此称累计实际SSD写入字节数。
+- Full-v5唯一formal正在224继续（controller299527/stage299528、localfollower51901）；新sequence55621只adopt已跑Full，历史25513发布故障已被恢复，未重跑Strong或Full。
+- 本条保留根侧outbox原文及SHA4334d509…，由唯一board协同代理发布；Full机制/性能原闸门和最终分析验收仍待实测。
