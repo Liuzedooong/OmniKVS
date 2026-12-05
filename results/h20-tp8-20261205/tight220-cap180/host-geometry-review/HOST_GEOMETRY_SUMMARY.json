@@ -1,0 +1,165 @@
+{
+  "schema": "cap180_Host_geometry_rejection_summary_v1",
+  "epoch": 1796465131.377163,
+  "source_commit": "6f6d30f205d5620f3aecdf5e328b5606d6d70d25",
+  "ready_for_GPU": false,
+  "requested_configuration_pass": false,
+  "requested_Host6GiB_pool4": {
+    "raw": {
+      "host_pool_arg_gb_per_rank": 4,
+      "Host_KV_pages": 1018,
+      "Host_token_slots": 260608,
+      "Host_Mamba_slots": 42,
+      "charged_bytes_per_rank": 4076118016,
+      "charged_GiB_per_rank": 3.7961807250976562,
+      "minimum_integer_host_cap_MiB": 3888,
+      "KV_geometry_pass": false,
+      "state_geometry_pass": false,
+      "original_contract_pass": false,
+      "error": "Host pool too small for native cache"
+    },
+    "strong-gg": {
+      "host_pool_arg_gb_per_rank": 4,
+      "Host_KV_pages": 4200,
+      "Host_token_slots": 1075200,
+      "Host_Mamba_slots": 203,
+      "charged_bytes_per_rank": 4740923392,
+      "charged_GiB_per_rank": 4.4153289794921875,
+      "minimum_integer_host_cap_MiB": 4522,
+      "KV_geometry_pass": true,
+      "state_geometry_pass": true,
+      "original_contract_pass": true,
+      "error": null
+    },
+    "full": {
+      "host_pool_arg_gb_per_rank": 4,
+      "Host_KV_pages": 4200,
+      "Host_token_slots": 1075200,
+      "Host_Mamba_slots": 203,
+      "charged_bytes_per_rank": 4740923392,
+      "charged_GiB_per_rank": 4.4153289794921875,
+      "minimum_integer_host_cap_MiB": 4522,
+      "KV_geometry_pass": true,
+      "state_geometry_pass": true,
+      "original_contract_pass": true,
+      "error": null
+    },
+    "naive": {
+      "host_pool_arg_gb_per_rank": 4,
+      "Host_KV_pages": 4200,
+      "Host_token_slots": 1075200,
+      "Host_Mamba_slots": 203,
+      "charged_bytes_per_rank": 4069834752,
+      "charged_GiB_per_rank": 3.7903289794921875,
+      "minimum_integer_host_cap_MiB": 3882,
+      "KV_geometry_pass": true,
+      "state_geometry_pass": true,
+      "original_contract_pass": true,
+      "error": null
+    }
+  },
+  "Raw_pool7_and8_under6GiB_cap": {
+    "7": {
+      "host_pool_arg_gb_per_rank": 7,
+      "Host_KV_pages": 1781,
+      "Host_token_slots": 455936,
+      "Host_Mamba_slots": 73,
+      "charged_bytes_per_rank": 7071698944,
+      "charged_GiB_per_rank": 6.586032867431641,
+      "minimum_integer_host_cap_MiB": 6745,
+      "KV_geometry_pass": true,
+      "state_geometry_pass": true,
+      "original_contract_pass": false,
+      "error": "Host charged backing exceeds cap"
+    },
+    "8": {
+      "host_pool_arg_gb_per_rank": 8,
+      "Host_KV_pages": 2035,
+      "Host_token_slots": 520960,
+      "Host_Mamba_slots": 84,
+      "charged_bytes_per_rank": 8081981440,
+      "charged_GiB_per_rank": 7.5269317626953125,
+      "minimum_integer_host_cap_MiB": 7708,
+      "KV_geometry_pass": true,
+      "state_geometry_pass": true,
+      "original_contract_pass": false,
+      "error": "Host charged backing exceeds cap"
+    }
+  },
+  "uniform_alternatives_CPU_only": [
+    {
+      "host_cap_GiB_per_rank": 8,
+      "host_pool_arg_gb_per_rank": 7,
+      "all_four_original_contracts_pass": true,
+      "minimum_uniform_host_cap_MiB": 7381,
+      "selected_or_authorized": false
+    },
+    {
+      "host_cap_GiB_per_rank": 8,
+      "host_pool_arg_gb_per_rank": 8,
+      "all_four_original_contracts_pass": false,
+      "minimum_uniform_host_cap_MiB": 8336,
+      "selected_or_authorized": false
+    },
+    {
+      "host_cap_GiB_per_rank": 9,
+      "host_pool_arg_gb_per_rank": 7,
+      "all_four_original_contracts_pass": true,
+      "minimum_uniform_host_cap_MiB": 7381,
+      "selected_or_authorized": false
+    },
+    {
+      "host_cap_GiB_per_rank": 9,
+      "host_pool_arg_gb_per_rank": 8,
+      "all_four_original_contracts_pass": true,
+      "minimum_uniform_host_cap_MiB": 8336,
+      "selected_or_authorized": false
+    },
+    {
+      "host_cap_GiB_per_rank": 10,
+      "host_pool_arg_gb_per_rank": 7,
+      "all_four_original_contracts_pass": true,
+      "minimum_uniform_host_cap_MiB": 7381,
+      "selected_or_authorized": false
+    },
+    {
+      "host_cap_GiB_per_rank": 10,
+      "host_pool_arg_gb_per_rank": 8,
+      "all_four_original_contracts_pass": true,
+      "minimum_uniform_host_cap_MiB": 8336,
+      "selected_or_authorized": false
+    }
+  ],
+  "original_budget_source_sha256": {
+    "baseline": "62290146df72d3b63facf59ea83327e6bd75dcb40123142f5fe371a91ddcadae",
+    "full": "62290146df72d3b63facf59ea83327e6bd75dcb40123142f5fe371a91ddcadae"
+  },
+  "source_lines": {
+    "profile_positive_integers": "osdi_tp8_geometry.py:139",
+    "argument_decimal_GB": "osdi_tp8_geometry.py:151",
+    "KV_and_state_allocation": "osdi_tp8_geometry.py:152",
+    "native_and_state_guard": "osdi_tp8_geometry.py:157",
+    "total_Host_cap_guard": "osdi_tp8_geometry.py:158"
+  },
+  "full_CPU_receipt": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_GEOMETRY_CPU.json",
+    "sha256": "4dc9d0efc3f46669f0ac0e21079bf2007c376b59df56e56d40aaaccedfdb9257",
+    "bytes": 46625
+  },
+  "checker": {
+    "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/check_host_geometry.py",
+    "sha256": "310a69d9a5eecd2c188ef2f14823c71ab9f929fd0afe928a07133572076f0be1"
+  },
+  "decisions": {
+    "no_worker_or_guard_edits": true,
+    "no_GPU_started": true,
+    "no_alternative_budget_selected": true,
+    "explanation": "Current integer-profile schema requires Raw poolarg>=7; at total Host6GiB that already exceeds cap. Uniform8GiB/arg7 passes original geometry; uniform8GiB/arg8 fails Strong/Full total charge. Uniform9GiB/arg8 and previously verified10GiB/arg8 both pass; analysis must select final common budget."
+  },
+  "limits": [
+    "Host pool argument uses decimal 10^9 bytes, not 2^30 GiB.",
+    "Raw KV+Mamba frames are uncompressed; other arms use their original compressed frame sizes.",
+    "Budgets are CPU source calculations, not GPU allocations or performance measurements.",
+    "No alternative profile selected; analysis side must revise the common requested budget."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "cap180_requested_common_budget_not_released_v1",
+  "host_total_mib_per_rank": 6144,
+  "host_pool_arg_gb_per_rank": 4,
+  "native_slots_per_rank": 393216,
+  "mamba_slots_per_rank": 197,
+  "ssd_cap_gib": 180,
+  "ssd_high_gib": 140,
+  "ssd_low_gib": 96,
+  "ssd_backend_high_percent": 77.77777777777777,
+  "ssd_backend_low_percent": 53.333333333333336,
+  "apply_to_arms": [
+    "raw",
+    "strong-gg",
+    "full",
+    "naive"
+  ],
+  "CPU_release": false,
+  "reason": "Original Raw Host geometry rejects requested common Host6GiB/arg4"
+}

@@ -1,0 +1,10 @@
+{
+  "epoch": 1796465131.378287,
+  "phase": "awaiting_analysis_Host_budget_correction",
+  "ready": false,
+  "GPU_started": false,
+  "requested_Host6GiB_pool4_rejected": true,
+  "original_source_and_contract_unchanged": true,
+  "summary": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/HOST_GEOMETRY_SUMMARY.json",
+  "summary_sha256": "5f663cae107b289907874be775658f594aa21c0849011a974913660cb636f9cc"
+}
