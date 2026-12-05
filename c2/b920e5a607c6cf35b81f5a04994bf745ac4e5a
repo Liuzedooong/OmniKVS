@@ -1,0 +1,19 @@
+H20_SYNC_BOARD.md
+  s_4513a7b60443d8::t_055659315b6f56 1573-1584
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2b920e5a607c6cf35b81f5a04994bf745ac4e5a",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
