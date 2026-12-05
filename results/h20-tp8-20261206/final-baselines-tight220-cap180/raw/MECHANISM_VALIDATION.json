@@ -1,0 +1,48 @@
+{
+  "arm": "raw",
+  "Full_only_ACK_and_census": "not applicable",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    357501
+  ],
+  "SSD_deleted_bytes": 202292822016,
+  "SSD_deleted_GB": 202.292822016,
+  "SSD_deleted_files": 97328,
+  "SSD_peak_allocated_bytes": 151645138944,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 97328,
+    "local_complete_json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/arms/raw/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 28840084,
+      "sha256": "e8e1124584632e77ebe7235e26a0cf31a433efff0cc4e9ea430cb680e08fd2f9",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261206-final-baselines-tight220-cap180-raw-v01/raw-replay/rev18-ssd.jsonl",
+      "bytes": 24044235,
+      "sha256": "80d171b145ce8182ed53c458c9f51a2d3f9429909d6ca48199c1d4d661338c1c",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261206-final-baselines-tight220-cap180-raw-v01--final-baselines-tight220-cap180-raw-v01-receipts-v01.tar.gz",
+      "bytes": 94566098,
+      "sha256": "1b755276d2d1ff3c49ab850bf59d913990c7b9af7ae056885e044b9aa24344aa",
+      "payload_verified_locally": true,
+      "publication_status": "pending_LFS_upload",
+      "publication_commit": null
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "e8e1124584632e77ebe7235e26a0cf31a433efff0cc4e9ea430cb680e08fd2f9",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

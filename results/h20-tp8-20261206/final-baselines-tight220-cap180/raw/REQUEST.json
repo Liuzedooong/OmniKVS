@@ -1,0 +1,26 @@
+{
+  "epoch": 1796501192.220143,
+  "analysis_commit": "3dcf66fe3e65a38c4c60b54b5738955c474d5c30",
+  "root_read_complete_and_accepted": true,
+  "scope": [
+    "naive",
+    "raw"
+  ],
+  "node": "224",
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "uniform_capacity": {
+    "cap": 180,
+    "high": 140,
+    "low": 96
+  },
+  "host_cap_mib_per_rank": 10240,
+  "host_pool_arg_gb_per_rank": 8,
+  "naive_to_raw_waits_for_complete_local_QC_light_and_LFS": true,
+  "analysis_reply_between_baselines_required": false,
+  "baseline_runtime_source_modified": false,
+  "locked_Full": "full-v9",
+  "locked_Strong": "strong-gg",
+  "no_new_Full_or_Strong": true,
+  "final_PDF_authorized_before_DONE": true,
+  "final_DONE_still_pending": true
+}

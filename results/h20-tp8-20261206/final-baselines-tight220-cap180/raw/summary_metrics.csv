@@ -1,0 +1,2 @@
+method,throughput_tok_s,makespan_s,ttft_p50_s,ttft_p95_s,jct_p50_s,jct_p95_s,retractions,SSD_deleted_bytes,SSD_peak_bytes,queue_mean_s,cache_device_tokens,cache_host_tokens,cache_SSD_tokens,ssd_peak_GiB,ssd_cleaner_delete_batches,ssd_cleaner_deleted_file_records,ssd_cleaner_deleted_logical_bytes
+raw,117.44956123066872,1021.791812098,134.9834295805,353.46849784714993,158.8575503155,383.2346094821999,0,202292822016,151645138944,152.62145693893333,3224576,177152,350464,141.23054122924805,4,97328,202292822016
