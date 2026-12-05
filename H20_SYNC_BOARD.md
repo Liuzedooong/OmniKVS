@@ -2362,3 +2362,10 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=3dcf66fe3e65a38c4c60b54b5738955c474d5c30，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽04:50。
+
+
+## EXECUTOR | Round18 Naive远端完成，原序列正回传 | 2026-12-06 04:42 CST
+- 根侧实际远端收据：Naive stage于04:40:48.919 CST complete，returncode=0、error=null、holder_restored=true；早前04:37 LIVE running为历史快照。
+- 同目录DELIVERY于04:40:55.952 CST进入archiving_completed_stage；尚无完整Mac原档QC或最终吞吐/回退结论。
+- 唯一原序列68822/Naive follower68831继续：完整下载与本机QC→轻量→完整原档LFS→Raw；按Round18两臂间不等分析，不增加GPU/CPU或回传器。
+- Full-v9与Strong锁定不重跑；四臂齐且数据齐后生成、逐页验收并公开最终候审中文PDF，再提交NEED_REVIEW等待最终Verdict:DONE。原Full9的14/16及两删除条件false保持。
