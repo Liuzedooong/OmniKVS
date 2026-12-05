@@ -1,0 +1,18 @@
+{
+  "pid": 65506,
+  "argv": [
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/task38-next/analysis-venv/bin/python",
+    "-u",
+    "-B",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/run_arm.py",
+    "--arm",
+    "raw",
+    "--ready",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/bound-v03/READY.json"
+  ],
+  "epoch": 1796451209.192467,
+  "arm": "raw",
+  "attempt": 3,
+  "role": "health_probe_full220_reusable_not_a_duplicate_baseline",
+  "ready": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/bound-v03/READY.json"
+}

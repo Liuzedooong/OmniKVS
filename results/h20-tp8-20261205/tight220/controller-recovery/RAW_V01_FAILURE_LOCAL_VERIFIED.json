@@ -1,0 +1,15 @@
+{
+  "schema": "tight220_raw_startup_failure_v01_v1",
+  "phase": "failed_before_worker",
+  "requests_executed": 0,
+  "failure": "compiler candidate profile mismatch: source96GiB vs new56GiB",
+  "worker_exit_status": "unknown_not_ready; no fabricated rank exits",
+  "archive_bytes": 286926,
+  "payload_files": 21,
+  "archive_sha256": "ebb0e637c54949c12ec4c4b69f8a0437b2a39a4e8ab9f0a50d25cd8594792b40",
+  "local_all_payloads_verified": true,
+  "repair": "all4 use original fresh cold per-lane caches; no profile guard bypass or baseline source edits",
+  "repair_CPU_checks": 22,
+  "continuation_ready": "work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/bound-v02/READY.json",
+  "epoch": 1796450769.379319
+}

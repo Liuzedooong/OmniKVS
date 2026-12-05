@@ -1,0 +1,98 @@
+{
+  "epoch": 1796450635.6820865,
+  "ranks": {
+    "0": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "1": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "2": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "3": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "4": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "5": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "6": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    },
+    "7": {
+      "pid": null,
+      "exists": null,
+      "state": null,
+      "live": null,
+      "start_ticks": null,
+      "status": "unknown_not_ready",
+      "exit_observed": false,
+      "reason": "ready_record_missing"
+    }
+  },
+  "stage_phase": "failed",
+  "after_holder_restored": true,
+  "unknown_ranks": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "all_rank_exit_observed": false
+}

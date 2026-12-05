@@ -1,0 +1,13 @@
+{
+  "schema": "tight220_uniform_external_capacity_v1",
+  "arm": "raw",
+  "capacity_bytes": 60129542144,
+  "high_bytes": 51539607552,
+  "low_bytes": 40802189312,
+  "backend_high_percent": 85.71428571428571,
+  "backend_low_percent": 67.85714285714286,
+  "launcher": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v02/tight_capacity.py",
+  "launcher_sha256": "c037eeb178436e45143f8fd965e10c0e483e696271fb71b2755fb4539d246af6",
+  "baseline_worker_source_modified": false,
+  "other_command_and_policy_parameters_unchanged": true
+}

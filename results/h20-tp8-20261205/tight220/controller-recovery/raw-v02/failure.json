@@ -1,0 +1,46 @@
+{
+  "error": "owned stage terminated",
+  "pass": false,
+  "ranks": {
+    "0": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "1": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "2": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "3": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "4": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "5": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "6": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    },
+    "7": {
+      "readiness": {
+        "status": "\u5931\u8d25"
+      }
+    }
+  }
+}

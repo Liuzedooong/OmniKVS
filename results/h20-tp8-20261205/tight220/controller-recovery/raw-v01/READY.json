@@ -1,0 +1,55 @@
+{
+  "arm": "raw",
+  "lane": "raw-replay",
+  "plan": {
+    "node": "224",
+    "root": "/home/shared/moccl/omnikvs-h20-20261202",
+    "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v09-full-v4",
+    "run": "h20-20261205-tight220-raw-v01",
+    "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-raw-v01",
+    "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v01",
+    "stages_role": "One gated tight220 arm raw",
+    "steps": [
+      {
+        "label": "n224-tight220-raw-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v01/arm-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "raw-replay",
+        "archive_snapshot": "tight220-raw-v01"
+      }
+    ]
+  },
+  "files": {
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "tight_harness.py": "17883d174557ffcf20db7ff76aeb7257a36320384a372b11d82bd79e422da9db",
+    "tight_capacity.py": "c037eeb178436e45143f8fd965e10c0e483e696271fb71b2755fb4539d246af6",
+    "arm-job.json": "76052dc64eefc4fc45ccb609eda29fed1e91aa781067acee3248f63eedfe943c",
+    "node224-plan.json": "616f12d9a2c87ac74bb7f33beba4eda2f6914ce59fe6ca0ca4fedbc41132ecd1"
+  },
+  "source_receipt": "SOURCE_H20_20261205_V09_FULL_V4.json",
+  "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+  "source_local_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v09-full-v4",
+  "ownership_handoff_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/OWNERSHIP_HANDOFF.json",
+  "workload_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-20261205/tight220-scale015-delay015-cap15.json",
+  "workload_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "formal_requests": 220,
+  "arrival_scale": 0.15,
+  "prior_arm_gate": null,
+  "short_explicitly_waived_by_user": true,
+  "one_arm_only": true,
+  "uniform_capacity": {
+    "cap": 56,
+    "high": 48,
+    "low": 38
+  },
+  "epoch": 1796450180.973119
+}

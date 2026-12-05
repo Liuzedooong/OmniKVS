@@ -1,0 +1,22 @@
+{
+  "local_Full_CPU_pass": true,
+  "remote_Full_CPU_pass": true,
+  "local_tight_CPU_pass": true,
+  "remote_tight_CPU_pass": true,
+  "source_and_CPU_published_before_GPU": true,
+  "source_publication": {
+    "code_commit": "742d42c38dac2d1a188138f3c629ccd865aeccd1",
+    "source_commit": "ea005626ec9815ee49d50655eaa014f123926bdc",
+    "source_archive_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+    "CPU224_passed": true,
+    "local_CPU_passed": true,
+    "common_CPU260_each_host": true,
+    "published_before_GPU": true,
+    "GPU_pass_claimed": false,
+    "epoch": 1796450110.067853
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "Full_source_sha256": "df28b4a3f5ffa3d8dfd1b60e20b5cda74510ca781a638479664766db8265a24a",
+  "H200_reference_commit": "7749575d99b4babd89baa0205854064afeb2ce05",
+  "epoch": 1796450180.637291
+}

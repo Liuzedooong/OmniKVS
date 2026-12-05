@@ -1,0 +1,11 @@
+{
+  "epoch": 1796451261.2545412,
+  "user_verbatim": "还是照这个原计划进行，跑正式负载；Raw->Strong-GG->Full-v5，Full>=20%等硬闸门通过后Naive，否则停步推轻量复盘",
+  "scope": "original4arm_full220_formal_load_and_gates",
+  "Raw_current_attempt": "v03_continue_without_restart",
+  "restart_current_Raw": false,
+  "keep_wire": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "no230": true,
+  "no_GPU_short": true,
+  "Naive_conditional_on_Full_gate": true
+}

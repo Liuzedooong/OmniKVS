@@ -1,0 +1,25 @@
+{
+  "reason": "latest_human_scope_onlyFull_stopRaw",
+  "stage_pid": 283138,
+  "start_ticks": "292690444",
+  "verified_argv": [
+    "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "-B",
+    "/home/shared/moccl/omnikvs-h20-20261202/gpu_stage_v3.py",
+    "/home/shared/moccl/omnikvs-h20-20261202/stages/n224-tight220-raw-v02/job.json"
+  ],
+  "stage_before": {
+    "phase": "running",
+    "pid": 283138,
+    "time": "2026-12-05T06:05:13.968680+00:00",
+    "child_pid": 283150,
+    "argv": [
+      "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+      "-B",
+      "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v02/formal_arm224.py",
+      "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-raw-v02/arm-job.json"
+    ]
+  },
+  "SSE_files_before_stop": 0,
+  "epoch": 1796450896.567231
+}

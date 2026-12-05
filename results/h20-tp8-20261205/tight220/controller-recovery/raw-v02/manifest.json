@@ -1,0 +1,157 @@
+{
+  "run": "h20-20261205-tight220-raw-v02",
+  "stages": [
+    "n224-tight220-raw-v02"
+  ],
+  "lanes": [
+    "raw-replay"
+  ],
+  "snapshot": "tight220-raw-v02",
+  "files": [
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/ACTUAL_HOST_CONTEXT.json",
+      "bytes": 24365,
+      "sha256": "6ba310b9335f3af88aeed8524b4e4ac34ee00557122c3e2477da4443bf190ad5"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/TIGHT220_CAPACITY.json",
+      "bytes": 558,
+      "sha256": "21b7938f08bbf0d74de7ea69711183b75367f584d5ea22fd2bce99bc5e2c38fc"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/backend-patches.json",
+      "bytes": 2488,
+      "sha256": "13d339e6f529a2400e60fa01b2f760aee17227e818cf6c9846879ed86fa958eb"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/command.json",
+      "bytes": 17216,
+      "sha256": "69ce61a42cf4b5f30ffb7a3a55a7ae05a55673a99430723f8a1ca5afde2b6e84"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/failure.json",
+      "bytes": 714,
+      "sha256": "dfae62876d8917f46dce7ec42d6a5a153bba3126103a0af3e4185b4c34708725"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/host-compression.jsonl",
+      "bytes": 81020,
+      "sha256": "5d5a632ba08466d68cf1a481e834abcb46ea3d76555f14e1363425e66a703e37"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/isolated-launch.json",
+      "bytes": 16345,
+      "sha256": "7de33b8580a878aafbe8115e1023ed8386146360dd660f87f691beebf5182793"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/launch.json",
+      "bytes": 2516,
+      "sha256": "89bd263ed8298343714acdd876612dcb9bea2cdda4aac2a852bcddaa800ffadd"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/mode-control.json",
+      "bytes": 88,
+      "sha256": "9fd2a992506e24b61bad45d08c4949629b8a5c6c80a2f4a0d17e55ff7ff0987c"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/mounts.json",
+      "bytes": 896479,
+      "sha256": "ccfd1de271cb87f82255d21ec13ad161b915b2ec863d31ef8b6841747f2a9382"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/profile.json",
+      "bytes": 274,
+      "sha256": "b31f26481932ffef39bc1fce03495b63c26cdb389d8067a2e3f8fe61a7293dd8"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/rank-process-exit.json",
+      "bytes": 2106,
+      "sha256": "2107913ab90e0ace3c68a73406152617b71a49c9669dfed8c7dd45838270bbc6"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/rev16-metrics.jsonl",
+      "bytes": 1276,
+      "sha256": "094e96e167957529353397bc49c532fad7a61f9179f000516cfd8b664c94fff4"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/rev17-telemetry.jsonl",
+      "bytes": 5313,
+      "sha256": "769dcfbb23e2071b475a5b99c4e881e761f8f4563e6a9d75d282205494116cdd"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/rev19-scheduler.jsonl",
+      "bytes": 1760,
+      "sha256": "7d73fd0a45c3aae2e707afb84ff1a5a030dc592bd5fd9221c27ac615216cbab8"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v02/raw-replay/server.log",
+      "bytes": 202903,
+      "sha256": "edf763bb5f8c1c23235abbc96eac8b8e501af690ae18876ffb2e2f0865ee5e00"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/HOLDER_BEFORE.json",
+      "bytes": 5881,
+      "sha256": "e6f2ea8eee02085af9482d1ba24eda32fd54c1fefcf17344c04660e62d4603c7"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/HOLDER_RELEASED.json",
+      "bytes": 4709,
+      "sha256": "b1548550479aa51255a762f2b611e0d91cae19c1266593ed8360100019928ea9"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/HOLDER_RESTORED.json",
+      "bytes": 5891,
+      "sha256": "f4ff551f665fe5808eb8852ab51e85c4d6da33d7b80cb0d69528e55e7d8dca75"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/HOLDER_RESTORE_IDLE_STABILITY.json",
+      "bytes": 4711,
+      "sha256": "9cd738b2e96f0aa0c8bf97417fbd4ed74972c881994a583ce7843e9476507cb5"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/HOLDER_RESTORE_SPAWN.json",
+      "bytes": 282,
+      "sha256": "0de048c8e7a5a13144f57eec50e4c3754c75b6d7d9f384734668fe1ae228afd1"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/STATUS.json",
+      "bytes": 1008,
+      "sha256": "17d46ca534a2486f6d4070f8f255ce36f2cabe05c54ee4d3902f50dc16ce7c84"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/USER_STOP_REQUEST.json",
+      "bytes": 976,
+      "sha256": "0a653fd726bd57ec15fe357f7e2c29b0ade09e1a3a53f93a826a33a46ba145c6"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/child-process.json",
+      "bytes": 453,
+      "sha256": "9ce621dff9ab52ec575cb1c84e44b51e15958b7ead7a50335e76a614099dac35"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/controller-process.json",
+      "bytes": 374,
+      "sha256": "741c2c8b697061ee02756f2934cb9bc8ee8b25cbfa949d94d825fedd8eaee46a"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/controller.log",
+      "bytes": 946,
+      "sha256": "8669b55456ff216559d78cea409b42adc7f2b7351271bb27cd0f103bc7604438"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/job.json",
+      "bytes": 478,
+      "sha256": "070a14bd6b84fe5427f3bc05fdec938c05eefbd2032ab4d67e33ca60ea61ac64"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/stage-status.json",
+      "bytes": 199,
+      "sha256": "7ab4f9608e3c2bd3f6bf235145d6a5fc54d6bf6f32e16264780c9d38de975b1a"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v02/stage.log",
+      "bytes": 3724,
+      "sha256": "247f3dc68acfad2781cb49f55948171c9c1ed43f0a81a52324cb439573bd6ce9"
+    }
+  ]
+}

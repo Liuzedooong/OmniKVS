@@ -1,0 +1,117 @@
+{
+  "run": "h20-20261205-tight220-raw-v01",
+  "stages": [
+    "n224-tight220-raw-v01"
+  ],
+  "lanes": [
+    "raw-replay"
+  ],
+  "snapshot": "tight220-raw-v01",
+  "files": [
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/ACTUAL_HOST_CONTEXT.json",
+      "bytes": 24365,
+      "sha256": "952838c710e8dce8ad8b103d71eceac930d9571c3aea662e18960d5995d97f39"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/TIGHT220_CAPACITY.json",
+      "bytes": 558,
+      "sha256": "4c4e185d9a2acf4b2a5289827a910cb888d2500d8fd67558dc8fba375b01af74"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/backend-patches.json",
+      "bytes": 2488,
+      "sha256": "13d339e6f529a2400e60fa01b2f760aee17227e818cf6c9846879ed86fa958eb"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/command.json",
+      "bytes": 17216,
+      "sha256": "69ce61a42cf4b5f30ffb7a3a55a7ae05a55673a99430723f8a1ca5afde2b6e84"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/failure.json",
+      "bytes": 727,
+      "sha256": "5517d16d735422e1411f97fb882cf7521d4bf634f6545c4cd6340f18fd32a807"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/mode-control.json",
+      "bytes": 88,
+      "sha256": "9fd2a992506e24b61bad45d08c4949629b8a5c6c80a2f4a0d17e55ff7ff0987c"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/mounts.json",
+      "bytes": 896479,
+      "sha256": "ccfd1de271cb87f82255d21ec13ad161b915b2ec863d31ef8b6841747f2a9382"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/profile.json",
+      "bytes": 274,
+      "sha256": "b31f26481932ffef39bc1fce03495b63c26cdb389d8067a2e3f8fe61a7293dd8"
+    },
+    {
+      "path": "runs/h20-20261205-tight220-raw-v01/raw-replay/rank-process-exit.json",
+      "bytes": 2107,
+      "sha256": "3b50d335669bb48c6c5750baa113983a5c6ac9f15ff2fc488e7f6551629e0c99"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/HOLDER_BEFORE.json",
+      "bytes": 5881,
+      "sha256": "69b02e104bcefbb89c67d049ba82b09d8532444f1a5c8ab4b859f31964681f62"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/HOLDER_RELEASED.json",
+      "bytes": 4707,
+      "sha256": "43258f856d1dcb4ebfa2b81d8279b1d826d677a94d60ab6bb215995fefcf0f30"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/HOLDER_RESTORED.json",
+      "bytes": 5907,
+      "sha256": "831557e3cab2e221a7bd92afc4a90c54fe4829501abcdae0cc06f7e8e41d3118"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/HOLDER_RESTORE_IDLE_STABILITY.json",
+      "bytes": 4712,
+      "sha256": "87ed5aa4c15178fab6b12f057543b8287ac3b4c463148b8446700a2c79f5dc57"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/HOLDER_RESTORE_SPAWN.json",
+      "bytes": 282,
+      "sha256": "c8df38c0dab6483c759262e68a6050a4b26a6fc806a5e2d12e36f257a948957c"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/STATUS.json",
+      "bytes": 1008,
+      "sha256": "4bc43baeee68ad51ede828246d666608397b463d67826d8c905793f24a8196e3"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/child-process.json",
+      "bytes": 453,
+      "sha256": "161cdf753bd014be4646be57356460164d9433cff6b9cefcfc17113044d47cd9"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/controller-process.json",
+      "bytes": 375,
+      "sha256": "d303b76723a21bd4fc610270f18573d33f2dc909676c91ea9f7c24e654ca01f8"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/controller.log",
+      "bytes": 283,
+      "sha256": "b6e0cd346609e1f6e754f9c725945c48d0ec28c4410e69c197357c70c2566aa4"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/job.json",
+      "bytes": 478,
+      "sha256": "bcc0021c1b536b3ac84bb11ca7544e43da4131d0128fbc4eec0aa4a5071fd149"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/stage-status.json",
+      "bytes": 186,
+      "sha256": "a628a0f6b4e19c15e2dc662d67de37dc658761fcc21afc9e227f76769b34fb78"
+    },
+    {
+      "path": "stages/n224-tight220-raw-v01/stage.log",
+      "bytes": 3425,
+      "sha256": "6f2e86e447bbddebc5716a49792e4ae276c47fe395c6b2991f253604f966bb71"
+    }
+  ]
+}
