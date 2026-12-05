@@ -2009,3 +2009,10 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽02:50。
+
+
+## EXECUTOR | Full-v8远端stage正常完成，原follower归档回传中 | 2026-12-06 02:45 CST
+- 原DELIVERY实际收据：stage n224-full-v8-tight220-cap180-full-v8-v01于2026-12-06 02:42:33.817575 CST complete，returncode=0、error=null、holder_restored=true，原显存占位已恢复。
+- 本条仅读既有本地记录2026-12-06T02:45:24.895312+08:00；DELIVERY=archiving_completed_stage，原记录时间2026-12-06T02:42:35.906689+08:00；root原唯一follower12217自动归档/回传，本地整包与逐payload核验尚待完成，不增GPU/下载器/监控。
+- 此处只交正式stage与交付阶段收据，不引用远端未验收性能/回退/删量；完整原包、payload、原SSE时钟DAG/ACKcensus/debt/finaltick及本地QC后才交实际结果与Gate。
+- 单Full8入口保持：完整本地QC+轻量公开后，无论原Gate真假都停Naive/Raw之前等分析裁决，Strong旧cap180完整正式仅复用。源码/CPU公开4cffe16与原v6/v7/r1/r2全部保留，当前尚无最终DONE。
