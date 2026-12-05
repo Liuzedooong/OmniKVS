@@ -1,0 +1,82 @@
+{
+  "arm": "strong-gg",
+  "attempt": 1,
+  "lane": "strong-gg-replay",
+  "plan": {
+    "node": "224",
+    "root": "/home/shared/moccl/omnikvs-h20-20261202",
+    "python": "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+    "source": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v09-full-v4",
+    "run": "h20-20261205-tight220-cap76-strong-gg-v01",
+    "output": "/home/shared/moccl/omnikvs-h20-20261202/runs/h20-20261205-tight220-cap76-strong-gg-v01",
+    "controllers": "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap76-strong-gg-v01",
+    "stages_role": "Strong-GG cap76 high-pressure baseline",
+    "steps": [
+      {
+        "label": "n224-tight220-cap76-strong-gg-v01",
+        "argv": [
+          "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+          "-B",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap76-strong-gg-v01/formal_arm224.py",
+          "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261205-tight220-cap76-strong-gg-v01/arm-job.json"
+        ],
+        "timeout_s": 14400,
+        "archive_lane": "strong-gg-replay",
+        "archive_snapshot": "tight220-cap76-strong-gg-v01"
+      }
+    ]
+  },
+  "files": {
+    "node224_driver.py": "a6ee7603e10150db1e1717b34e70273f2a2ac30e60a6739b2adc9916417c3d2a",
+    "formal_arm224.py": "269c8ad6b76aa4204f9c6496f49aa9704c0e3b1bab87b395170ba6d89d0a3d56",
+    "dev_harness.py": "9b4c373945ba052e0a1ec659f78fa29ff2cb503edae5dde1996eb1ac858921c4",
+    "tight_harness.py": "86ced4de95e0942bb9a8704b55bd89b6b5801c363e91c196b2f47da2b9d07070",
+    "tight_capacity.py": "4c30db1c6688acf3c67668dfad6ff08db6a35c4ba09af17a1922295d2eb55e00",
+    "arm-job.json": "0bce593f28a2bb029ffc8f3c1eaefef7ae758c22e4f2bfeaab58ef28d98acbf6",
+    "node224-plan.json": "7eb710178003cb1660a975d933c38d3e583e767f8360170d176b3c17bac6e140"
+  },
+  "experiment": "tight220-cap76",
+  "compiler_cache": {
+    "protocol": "fresh_cold_per_lane_all_four_arms",
+    "compiler_candidate_reuse": false,
+    "seed": null,
+    "policy": "native_default_strict_without_seed",
+    "first_compile_cost": "included in native startup/first-use measurements; no warmup or subtraction"
+  },
+  "startup_continuation": null,
+  "initial_authorization": {
+    "human_authorization": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/HUMAN_AUTHORIZATION.json",
+    "human_authorization_sha256": "8bbd6489a38342024d004ff8ad295aaf788aa0dc22c34828a98ce1dfddd9e59a",
+    "completed_Raw56_runtime_evidence": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220/arms/raw/failure-analysis/RAW_MEASUREMENT_DIAGNOSTIC.json",
+    "completed_Raw56_runtime_evidence_sha256": "7678f73bba233da76a9bd4733a6abe49cfa10b13b31eed1a8d4846df28c55e75",
+    "old_Raw56_budget_pass": false,
+    "old_Raw56_accepted_as_cap76_baseline": false,
+    "distinction": "Same-wire completed runtime facts only; new cap76 Strong starts by explicit human authorization"
+  },
+  "role": "Strong-GG cap76 high-pressure baseline",
+  "result_reuse": {
+    "complete_requests": 220,
+    "reuse_complete_results": true,
+    "duplicate_baseline_measurement": false,
+    "new_short_window": false
+  },
+  "candidate_manifest_sha256": "432ab5bee47554403337ea39bca4eeb8b57fe9c73d69819d063209ec924f710c",
+  "source_receipt": "SOURCE_H20_20261205_V09_FULL_V4.json",
+  "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+  "source_local_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v09-full-v4",
+  "ownership_handoff_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/strong-gg/bound-v01/OWNERSHIP_HANDOFF.json",
+  "workload_local": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/inputs-v10-tight220-20261205/tight220-scale015-delay015-cap15.json",
+  "workload_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "formal_requests": 220,
+  "arrival_scale": 0.15,
+  "prior_arm_gate": null,
+  "short_explicitly_waived_by_user": true,
+  "one_arm_only": true,
+  "uniform_capacity": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "epoch": 1796459124.7955031
+}

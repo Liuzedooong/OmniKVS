@@ -1,0 +1,4 @@
+method,rid,ttft_s,jct_s,last_dependency_ready_to_first_s,branch_start_to_join_end_s
+strong-gg,session-0-r12,6.417563469,9.417597657,6.431529275,778.637574479
+strong-gg,session-1-r9,7.419185762,23.801407876,7.434076904,594.498777246
+strong-gg,session-2-r8,1.056638924,21.80070738,1.064362279,388.100791802

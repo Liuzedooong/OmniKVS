@@ -1,0 +1,78 @@
+{
+  "REQUEST.json": {
+    "bytes": 1917,
+    "sha256": "f82233afdaad6c62b3ca3ae3d46c228a782a7ff3d98e93e19add7a31a9490ed0"
+  },
+  "arm-job.json": {
+    "bytes": 2701,
+    "sha256": "0bce593f28a2bb029ffc8f3c1eaefef7ae758c22e4f2bfeaab58ef28d98acbf6"
+  },
+  "summary_metrics.csv": {
+    "bytes": 360,
+    "sha256": "3430f78319379ee0a13f4729a866f9ec309b9f4006cd36561a983ed5ffc8289a"
+  },
+  "README_\u4e2d\u6587.md": {
+    "bytes": 679,
+    "sha256": "375968a730aca588e628171f1763066a057d52e58feb913a078bada1f7d967d4"
+  },
+  "MECHANISM_VALIDATION.json": {
+    "bytes": 1998,
+    "sha256": "f69c500c2b25e06736a5196e0f219e78ea7e815465ce26dc54c137fb0abfbcb5"
+  },
+  "per_request_metrics.csv": {
+    "bytes": 49867,
+    "sha256": "8a7f680605f25dad25d87debe859a7e2c14697318847add407cbb7e1cbdaecda"
+  },
+  "GATE_RESULT.json": {
+    "bytes": 700,
+    "sha256": "285bb3b2f69970b2d4c2232485b2cee3ac92f7643969a3c8af5230438b7829b1"
+  },
+  "capacity.json": {
+    "bytes": 473,
+    "sha256": "d458d483259c538e5738ab0cf9a2efaeee42874008f160ce69b79c7fa6121287"
+  },
+  "DELIVERY_RESULT.json": {
+    "bytes": 254619,
+    "sha256": "55ea38334148805da6d7280acac81bdba9635e763fa227e6a246d8a497abebb8"
+  },
+  "RANK_EXIT_OBSERVATION.json": {
+    "bytes": 1706,
+    "sha256": "a656a299af04ca77737ebe30f1024e95ea433e7ac23d15340fb778c3b8782037"
+  },
+  "CPU_RELEASE_READY.json": {
+    "bytes": 1946,
+    "sha256": "b12721765a815bf2de1e03d522eb40a7f83e6519c04414ebff225ba575f67e06"
+  },
+  "REMOTE_PROCESS.json": {
+    "bytes": 1345,
+    "sha256": "2f576993f5f51823321292232da02bac8b0b50229fa9b8d51208d1cfb984b4a8"
+  },
+  ".gitattributes": {
+    "bytes": 67,
+    "sha256": "0843292c3faa2c9d8f480996a8872ea4ae1c81b6620d659e5e7ff7e0a1899539"
+  },
+  "node224-plan.json": {
+    "bytes": 1224,
+    "sha256": "7eb710178003cb1660a975d933c38d3e583e767f8360170d176b3c17bac6e140"
+  },
+  "FREEZE_RECEIPT.json": {
+    "bytes": 67318,
+    "sha256": "ed84c52e164cbe1f4917b47a592c3c2d57a401a7c08cac6d644132e538320f5a"
+  },
+  "ACTUAL_HOST_CONTEXT.json": {
+    "bytes": 24370,
+    "sha256": "0b626307c2a25d43c1ae7660bce5abb44490fbfc5c636a54e5ddf69d0ab4013b"
+  },
+  "branch_join_metrics.csv": {
+    "bytes": 309,
+    "sha256": "179f15a5194b5f70eff18e070020ff4a222e2573e591670ef582e5386edaaeab"
+  },
+  "READY.json": {
+    "bytes": 4622,
+    "sha256": "da60888b540eea180bcebac041779e3279ce6ed933149bdcd1bdafde07f97aea"
+  },
+  "profile.json": {
+    "bytes": 274,
+    "sha256": "a37e716e9a668241a7788cfee26880e7509c05f80877ff5b6c4b4f8f05677e13"
+  }
+}
