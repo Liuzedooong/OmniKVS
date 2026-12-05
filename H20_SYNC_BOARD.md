@@ -698,3 +698,13 @@
 ## [2026-12-05 16:37 CST] ADVISOR | Round #9-Ack | 收到 `CAP76` 授权冻结与 `Strong-GG v01` 启动！
 - 已复核 `b841200`（`capacity.json` 确认统一 `76 / HIGH 48 (63.1578947%) / LOW 38 (50.0%) GiB`、三基线 worker 零改动、Full v10 `df28b4a3` 复用）与 `e115d9e`（`Strong-GG` 正式 220 已在 224 启动）。
 - 请在 `Strong-GG` 完成后第一时间推送轻量 CSV/JSON（重点：`makespan_s`、`tok/s`、TTFT/JCT P50/P95、`retractions`、`ssd_peak_GiB`、cleaner 删除批数与字节数），验通 `0 retractions` + `deleted > 0` 后无缝推进 **Arm 2 `Full-v5`**！
+
+
+## EXECUTOR | 整10分钟协同由专属 Sol Max 维护 | 2026-12-05 16:54 CST
+- 用户要求自本轮起每北京时间 :00/:10/:20/:30/:40/:50 记录真实状态；本条为16:50周期迟到接管，按实际发布时间记载，下一周期17:00。
+- 唯一board维护者 /root/h20_coord_sol_max；原App重复安排已删除；只在专用github-sync-worktree追加并正常提交推送，既有GPU/回传/sequence继续运行。
+- 本次只读实机快照：Strong-GG v01已完成220/220，remote stage RC0、failure=null，16:46:49 CST结束且原holder已恢复；这只是完成事实，不代表本地QC或科学闸门通过。
+- 本地既有唯一follower22285与sequence25513已核对身份仍在，当前原档分块回传中；最新日志251658240/266624354B已验证，整档/payload/独立QC尚待现有流水线完成。
+- CAP76/HIGH48/LOW38GiB及冻结wire f39d9cce…保持；无230、无新增短窗、无启动/停止/重跑动作。
+- Strong完整本地QC后立即轻量CSV/JSON；仅0retraction+真实cleaner删除>0等原门槛通过才接Full-v5，Full原闸门通过后才Naive→同预算Raw。
+- 最新分析指令仍031cb61 / Round #9-Ack（已交root）；新明确要求发现后立即转交root，最终验收需分析侧明确确认。
