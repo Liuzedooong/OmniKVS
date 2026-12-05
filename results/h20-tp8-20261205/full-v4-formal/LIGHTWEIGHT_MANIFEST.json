@@ -1,0 +1,90 @@
+{
+  "REQUEST.json": {
+    "bytes": 1602,
+    "sha256": "506cca47acc68278a2596480fd60b3ee3951c12f79d598256054222954cbf202"
+  },
+  "RESOURCE_RETURN_NOTIFIED.json": {
+    "bytes": 171,
+    "sha256": "6afeecff41b82e598789905fa60b0a8595ef5f364704bdee32d8d0c91dc0f55b"
+  },
+  "summary_metrics.csv": {
+    "bytes": 1195,
+    "sha256": "5a8c92ca0a0c511d1c1d7c860c5d96df95d576cd627fd9bb088911403876f897"
+  },
+  "README_\u4e2d\u6587.md": {
+    "bytes": 840,
+    "sha256": "55732f4533973ad00c2a0fec81f60eb47d91de4b369c05824e7322052e3c1dae"
+  },
+  "OWNERSHIP_HANDOFF.json": {
+    "bytes": 1240,
+    "sha256": "282448234e8677b3b07ec3ac57cb81efdb692d9dd028155a11d46c65a145f161"
+  },
+  "MECHANISM_VALIDATION.json": {
+    "bytes": 1166985,
+    "sha256": "57bfcee3de80f59eb10c58149c9a9fe517ce81f711f29ba78c1c2c57064fe6a4"
+  },
+  "CPU_CONTRACT_224.json": {
+    "bytes": 10335,
+    "sha256": "04376e1956fe0440a263f428e94614414df248c316446fc3831060de94282cdb"
+  },
+  "local_data_index.json": {
+    "bytes": 1549251,
+    "sha256": "64c2ba444f7d9f0faac6c8e35a6e43f3e9c9cf023b9ddf1ee072db54d1c02f9c"
+  },
+  "RESOURCE_RETURN_CONFIRMED.json": {
+    "bytes": 5453,
+    "sha256": "dd6b9fae8af3dcbff21221b75d1bb72ee646fc6290df0f57c857afb6f71acb50"
+  },
+  "per_request_metrics.csv": {
+    "bytes": 407548,
+    "sha256": "553f61d0990f4f90a6b62f7257e9845b4f7101d59315ed571f7d416fca887283"
+  },
+  "DELIVERY_RESULT.json": {
+    "bytes": 35241,
+    "sha256": "645e8aa54ce7ca78b00d59bcd5852434a1159853f6d6344806baede20fe95189"
+  },
+  "RANK_EXIT_OBSERVATION.json": {
+    "bytes": 1124,
+    "sha256": "b6c51c0d65a391ae2697e4ffdacf412f8e7120ca4a68a602d76d01c68cb97dc5"
+  },
+  "actual_configurations_full.json": {
+    "bytes": 2090893,
+    "sha256": "225a28d1aa2a768b6d1abef6f1f4119c67301d93cc1d77f3dd7946d5bbfe29bc"
+  },
+  "REMOTE_PROCESS.json": {
+    "bytes": 1136,
+    "sha256": "a8e22f4d06b1a349ede2beaa2f492341849e88db076c95ed1a0ae73778f7a5df"
+  },
+  ".gitattributes": {
+    "bytes": 67,
+    "sha256": "0843292c3faa2c9d8f480996a8872ea4ae1c81b6620d659e5e7ff7e0a1899539"
+  },
+  "INITIAL_224_STATUS.json": {
+    "bytes": 4701,
+    "sha256": "81aa19bb27bb559283c7ca93e07698db5b2451282e1c1a856d9c525fbbd528d0"
+  },
+  "node224-plan.json": {
+    "bytes": 1175,
+    "sha256": "b652143dbda7377d2cdc01e626b4da690f2e09bc90d83d492dd582ccecc965e4"
+  },
+  "RUN_STATUS.json": {
+    "bytes": 311,
+    "sha256": "acf0005b2c4b9c5009efe31a75040d6dcf41014f204bcbb50477275878e4399e"
+  },
+  "branch_join_metrics.csv": {
+    "bytes": 1381,
+    "sha256": "35b4cbd94198019d25c8b9f4fd42112360e4b599586ce056f30e9e86e52b1ded"
+  },
+  "LOCAL_QC_COMPACT.json": {
+    "bytes": 3855,
+    "sha256": "07c6468cfc31120ea9833b65f37534e079da9a6bfc68c82f7040a9260493d02e"
+  },
+  "READY.json": {
+    "bytes": 3001,
+    "sha256": "42e09bdc639877dfbf82ad623dfeb6bb6bcdb3d87a37be4faa522926ee5c23aa"
+  },
+  "full-job.json": {
+    "bytes": 2225,
+    "sha256": "22d1ac04a15af750d7a3b2e30a966d2062e35ebbd923c1c07383a0e08c48b5f4"
+  }
+}

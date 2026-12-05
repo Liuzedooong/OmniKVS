@@ -1,0 +1,23 @@
+{
+  "node": "224",
+  "ownership_transferred": true,
+  "cpu_contract_224_passed": true,
+  "skip_GPU_short_by_explicit_user_request": true,
+  "cpu_contract_receipt": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v4-formal/CPU_CONTRACT_224.json",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+  "source_local_directory": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/source-h20-v09-full-v4",
+  "source_remote_path": "/home/shared/moccl/omnikvs-h20-20261202/repo-h20-20261205-v09-full-v4",
+  "observability_contract": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v4-upgrade/OBSERVABILITY_CONTRACT.json",
+  "logical_event_reader": {
+    "module": "full_v2_trace_format",
+    "function": "expand_events",
+    "input_kind": "decoded_json_rows",
+    "files": [
+      "host-compression.jsonl"
+    ],
+    "ack_module": "ack_witnesses",
+    "ack_function": "ack_witnesses"
+  },
+  "user_request": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v4-formal/REQUEST.json",
+  "epoch": 1796442307.3158898
+}

@@ -1,0 +1,45 @@
+{
+  "user_directly_authorized": true,
+  "epoch": 1796441578.2973619,
+  "scope": "Full-v4 four changes combined; local and224 full targeted CPU contracts; publish source/contracts then exactly one224 Full-v4 formal220/0.55; no GPU short/no230/no baseline reruns",
+  "advisor_commit": "f50254b5cef85afbaad392b5d26dfd9692bbcea0",
+  "source_base": "source-h20-v08-full-v3",
+  "parent_archive_sha256": "82e8bfad4cb402071326ff09b8b456b85b12528e18045bf296d63ea49abac611",
+  "node": "224",
+  "debug_model": "gpt-6-astra/max",
+  "formal_model": "gpt-6.1-sol/max",
+  "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+  "requests": 220,
+  "arrival_scale": 0.55,
+  "baseline_reuse_only": [
+    "raw",
+    "naive",
+    "strong-gg"
+  ],
+  "new_formal_runs": 1,
+  "GPU_short_runs": 0,
+  "phase2_tighter_arrival_Raw_probe_authorized": false,
+  "no_automatic_performance_rerun": true,
+  "parameters": {
+    "graph_batches": "1,2",
+    "eager_fixed_s": 0.075,
+    "max_eager_wall_s": 1.5,
+    "max_batch_extra_s": 2.5,
+    "head_hot_cache_tokens": 16384,
+    "head_max_wait_s": 6,
+    "head_max_bypasses": 1,
+    "bypass_max_uncached": 32768,
+    "bypass_max_input": 49152,
+    "bypass_max_output": 512,
+    "prefetch": "late",
+    "diagnostic_heartbeat_s": 5.0,
+    "clean_drain_final_census_required": true
+  },
+  "delivery_order": [
+    "source and CPU contracts",
+    "single224 GPU formal and original holder return",
+    "complete local raw archive and payload SHA verification",
+    "lightweight CSV/JSON and board Round7",
+    "original LFS archive and reviewed final PDF"
+  ]
+}

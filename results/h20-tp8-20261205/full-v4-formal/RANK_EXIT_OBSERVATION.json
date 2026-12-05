@@ -1,0 +1,62 @@
+{
+  "epoch": 1796443616.8554766,
+  "ranks": {
+    "0": {
+      "pid": 276158,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "1": {
+      "pid": 276159,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "2": {
+      "pid": 276160,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "3": {
+      "pid": 276161,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "4": {
+      "pid": 276162,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "5": {
+      "pid": 276163,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "6": {
+      "pid": 276164,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    },
+    "7": {
+      "pid": 276165,
+      "exists": false,
+      "state": null,
+      "live": false,
+      "start_ticks": null
+    }
+  },
+  "after_holder_restored": true
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "omnikvs_full_v4_formal_local_qc_v1",
+  "archive_sha256": "f0f677367e77a2b850128562cca009dc58f9e147ce7221d9eee6124eda98fa4f",
+  "whole_archive_and_payloads_verified": true,
+  "all_220_SSE_and_clock_and_dependency_records_verified": true,
+  "eight_fresh_physical_drains": true,
+  "all_eight_rank_exits_observed": true,
+  "holder_restored": true,
+  "fixed_physical_profile_verified": true,
+  "retractions": 0,
+  "debt_lost_exact": null,
+  "fallback_exact": null,
+  "private_admit_exact": 0,
+  "private_bind_exact": 0,
+  "log_counter_problems": [],
+  "policy_environment_comparison": {
+    "OSDI_ROLLING_MAX_EXTRA_S": {
+      "expected": "6.0",
+      "actual": "6.0",
+      "equal": true
+    },
+    "OSDI_ROLLING_MAX_OUTPUT_TOKENS": {
+      "expected": "256",
+      "actual": "256",
+      "equal": true
+    },
+    "OSDI_ROLLING_EAGER_FIXED_S": {
+      "expected": "0.075",
+      "actual": "0.075",
+      "equal": true
+    },
+    "OSDI_ROLLING_MAX_EAGER_WALL_S": {
+      "expected": "1.5",
+      "actual": "1.5",
+      "equal": true
+    },
+    "OSDI_ROLLING_MAX_BATCH_EXTRA_S": {
+      "expected": "2.5",
+      "actual": "2.5",
+      "equal": true
+    },
+    "OSDI_HEAD_MAX_WAIT_S": {
+      "expected": "6",
+      "actual": "6",
+      "equal": true
+    },
+    "OSDI_HEAD_MAX_BYPASSES": {
+      "expected": "1",
+      "actual": "1",
+      "equal": true
+    },
+    "OSDI_HEAD_HOT_CACHE_TOKENS": {
+      "expected": "16384",
+      "actual": "16384",
+      "equal": true
+    },
+    "OSDI_BYPASS_MAX_UNCACHED_TOKENS": {
+      "expected": "32768",
+      "actual": "32768",
+      "equal": true
+    },
+    "OSDI_BYPASS_MAX_INPUT_TOKENS": {
+      "expected": "49152",
+      "actual": "49152",
+      "equal": true
+    },
+    "OSDI_BYPASS_MAX_OUTPUT_TOKENS": {
+      "expected": "512",
+      "actual": "512",
+      "equal": true
+    }
+  },
+  "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+  "source_manifest": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/SOURCE_V09_FULL_V4_MANIFEST.json",
+  "baseline_rows_reused_without_GPU": true,
+  "scientific_goals": {
+    "throughput_above_locked_strong": false,
+    "ttft_p95_below_locked_strong": false,
+    "jct_p95_below_locked_strong": false,
+    "ttft_p50_below_5p3": false,
+    "jct_p50_below_15": true,
+    "branch_span_not_worse:session-0-r12": false,
+    "branch_span_not_worse:session-1-r9": false,
+    "branch_span_not_worse:session-2-r8": false
+  },
+  "public_entrypoint_purpose": "development",
+  "old_formal_qualification_pass_invented": false,
+  "original_development_result": {
+    "requests": 220,
+    "output_tokens": 120009,
+    "ttft_mean_s": 21.030627560663635,
+    "ttft_p50_s": 5.4307740375,
+    "ttft_p95_s": 60.2034068309,
+    "queue_mean_s": 19.131935685132206,
+    "queue_samples": 220,
+    "cache_tokens": {
+      "device": 3269376,
+      "host": 2539776,
+      "storage": 798976
+    },
+    "ssd_fraction_of_adopted_cache_tokens": 0.12090806957734475,
+    "retractions": 0,
+    "all_sse_verified": true,
+    "all_rank_fresh_physical_drain": true,
+    "wire_sha256": "06426b8374ba3b539aacfb866170ee37f9b1277434e6ee1caf1e3246a9fd2076",
+    "formal_qualification_performed": false,
+    "quantile_definition": "linear interpolation over ordered samples"
+  },
+  "measurement_boundaries": [
+    "Mechanism counter totals missing a complete source summary remain unknown.",
+    "Purpose=development is an inherited harness field, not a formal qualification pass.",
+    "Client SSE packet gaps are not per-token GPU timings.",
+    "All first-use compiler costs remain included; no compilation-time subtraction.",
+    "Desired ordering is a goal; one actual run is retained regardless of ordering."
+  ],
+  "ACK_pass": true,
+  "complete_QC_saved_locally_and_published_separately_after_lightweight_results": true
+}
