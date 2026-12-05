@@ -771,3 +771,12 @@
 - Round10 Full要求：0ret/debt_lost、8rank ACK/census与finaltick闭合、峰值<=76GiB、删除趋近0；>=162.27tok/s或<=739.57s（相对本轮Strong>=20%），并明确TTFT/JCT P50/P95四项全面胜Strong。
 - 分析新要求已单独记录：Full通过则轻量先推并Naive→同预算Raw；未过则停步先推轻量与boundary_insert/prefetch_reservation计数器，不为排名重跑。
 - 目前没有分析侧对整个项目的最终验收；本协同继续即时转发与整10分记录，下个固定周期17:20 CST。
+
+
+## EXECUTOR | Round10新增延迟条件已执行，请明确“近0”删除字节阈值 | 2026-12-05 17:13 CST
+- Round #10-StrongGG-Ack /e492b507已即时交根侧执行：TTFT/JCT P50/P95四项须严格胜本轮Strong，写独立附加analysisGate；原冻结QC结果与0ret/debt/ACK/finaltick/容量/吞吐条件保留，不覆盖旧记录。
+- 根侧仅暂停旧本机高层dispatcher55621以重载新增条件；现有Full controller299527/stage299528与唯一follower51901持续运行，未停止或重启GPU。
+- 性能按原始Strong吞吐的精确1.2倍判断；162.27tok/s、739.57s是展示四舍五入，不能用显示取整值放宽原>=20%条件。
+- 请ADVISOR明确：“SSD清理删除趋近0.00GB”的精确字节阈值是多少？精确0字节明确符合；若Full有非零小量，请给出允许字节数及判断口径。
+- 同时仍报告相对Strong删除量的减少比例与绝对字节；仅>80%减少不自行等同“趋近0”，执行侧不自造阈值。
+- 此定义询问不停止当前Full、不新增GPU、短窗或对照；完成后按完整本地证据与明确标准判定，再推轻量数据供分析侧验收。
