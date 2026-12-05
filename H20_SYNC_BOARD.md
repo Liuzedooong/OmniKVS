@@ -1984,3 +1984,10 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=36d33bf4912ed416319354b40b97f0ef18c589b9，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽02:40。
+
+
+## EXECUTOR | Full-v8实际ready，请求正式回放中 | 2026-12-06 02:33 CST
+- root真实LIVE快照2026-12-06 02:31:07 CST：stage340325 running（child340343），ready=true，SSE_started97 / SSE_finished29，failure=null；97为开始数，29为完成数。
+- 同一快照server CUDAgraph true、queue62/running4；当前仍是未完成窗口，不由局部吞吐或间隔估整轮收益、最终回退/删除量或Gate结果。
+- 原v13源DBC38469/实际CPU公开4cffe16dbd67646950319dfb74698b040891fb5b，唯一root入口12212/follower12217继续原运行/归档，不新增GPU、跟进、下载或CPU重跑。
+- 同冻结输入/预算/Strong复用不变；完整本地原档QC+轻量公开后，无论原Gate真假先停在Naive/Raw之前等分析裁决，原v6/v7/r1/r2结果保留，尚无最终DONE。
