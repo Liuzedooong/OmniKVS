@@ -1,0 +1,53 @@
+results/h20-tp8-20261205/tight220-cap76/naive/.gitattributes
+  s_4513a7b60443d8::t_0fc81c6f130b19 1-2
+results/h20-tp8-20261205/tight220-cap76/naive/ACTUAL_HOST_CONTEXT.json
+  s_4513a7b60443d8::t_7b9a80477fb526 1-714
+results/h20-tp8-20261205/tight220-cap76/naive/CPU_RELEASE_READY.json
+  s_4513a7b60443d8::t_0c342d3d2a9dfe 1-43
+results/h20-tp8-20261205/tight220-cap76/naive/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_8c47d431b2ffb2 1-8614
+results/h20-tp8-20261205/tight220-cap76/naive/FREEZE_RECEIPT.json
+  s_4513a7b60443d8::t_17483102090113 1-2364
+results/h20-tp8-20261205/tight220-cap76/naive/GATE_RESULT.json
+  s_4513a7b60443d8::t_1123024550cbc0 1-22
+results/h20-tp8-20261205/tight220-cap76/naive/LIGHTWEIGHT_MANIFEST.json
+  s_4513a7b60443d8::t_b90223bb469009 1-82
+results/h20-tp8-20261205/tight220-cap76/naive/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_2f9a4fdcae564b 1-48
+results/h20-tp8-20261205/tight220-cap76/naive/RANK_EXIT_OBSERVATION.json
+  s_4513a7b60443d8::t_62ff7eeee66d6e 1-81
+results/h20-tp8-20261205/tight220-cap76/naive/README_中文.md
+  s_4513a7b60443d8::t_10d3e5f481b623 1-7
+results/h20-tp8-20261205/tight220-cap76/naive/READY.json
+  s_4513a7b60443d8::t_ef2c737d9f6215 1-101
+results/h20-tp8-20261205/tight220-cap76/naive/REMOTE_PROCESS.json
+  s_4513a7b60443d8::t_bb132e999f1468 1-23
+results/h20-tp8-20261205/tight220-cap76/naive/REQUEST.json
+  s_4513a7b60443d8::t_72af397585a33b 1-34
+results/h20-tp8-20261205/tight220-cap76/naive/SSD_CLEANER_SUMMARY.json
+  s_4513a7b60443d8::t_622981abb593fd 1-10
+results/h20-tp8-20261205/tight220-cap76/naive/arm-job.json
+  s_4513a7b60443d8::t_4e7200b71e7fe4 1-76
+results/h20-tp8-20261205/tight220-cap76/naive/capacity.json
+  s_4513a7b60443d8::t_944b1e845a0fb2 1-18
+results/h20-tp8-20261205/tight220-cap76/naive/node224-plan.json
+  s_4513a7b60443d8::t_925de74b3f7f39 1-24
+results/h20-tp8-20261205/tight220-cap76/naive/profile.json
+  s_4513a7b60443d8::t_4a64614b151d8e 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5869986c948f26fa8e75a02132a9fde82b70a176",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
