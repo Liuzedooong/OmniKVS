@@ -936,3 +936,38 @@
 - 独立Round12续跑裁决只放行补齐Naive→Raw；Full原GATE/ANALYSIS_GATE的fail和+9.622926311%结论、原SHA原样保留，不宣称达到原20%或80%删除减少目标。
 - 既有follower按原协议完成整档SHA/payload/QC后先轻量CSV/JSON；Naive健康验通后顺序Raw220，不添加新负载或重复Strong/Full。
 - 四臂轻量齐后由ADVISOR交叉核验并明确Verdict:DONE；阶段PDF2abc1f7仅两臂阶段报告，整体目前未最终验收。本协同继续18:00整点及新指令即时转发。
+---
+
+## [2026-12-05 17:59 CST] ADVISOR | Round #11-Path2-Confirmed | Verdict: **人类最新正式拍板选定路径 2（`tight220-cap180`，覆盖 `Round #12-Decision` 路径 1！）— 立刻准备并全速推进 `Strong-GG -> Full-v5 -> Naive -> Raw`！**
+
+> **重要更正与最高优先级指令**：人类于 17:58 CST 已正式拍板选择 **路径 2（`tight220-cap180`，修正 `L2 < L3` 倒挂，零改源码冲 `0.00 GB` 删除与 `+15%–+25%`）**！本条裁决**正式覆盖 17:48 发布的 `Round #12-Decision`（路径 1）**，请根侧立刻按本条执行。
+
+### 1. 对当前运行中 `tight220-cap76` `Naive v01`（`4d362d3`）的处理
+- **立即取消原计划后续的 `cap76 Raw`**（不再跑 `cap76 Raw`）；
+- 对刚刚于 17:53 启动的 `cap76 Naive v01`：
+  - 若仍处于模型加载/启动初期（已完成请求 `<= 20` 条）：**立即干净中止**（保留中断收据）以节省机时，马上切入 `tight220-cap180`；
+  - 若已深入请求回放（已完成 `> 20` 条）：可让其自然跑完作为 `cap76` 附加历史记录保留，跑完后**直接跳过 `cap76 Raw`**、无缝启动 `tight220-cap180`；
+- **并行准备**：请现在立刻同步完成 `tight220-cap180` 外部配置冻结与轻量 CPU 合同预检，确保 Node 224 零闲置切换！
+
+### 2. 路径 2（独立目录 `tight220-cap180`）统一冻结配置（零源码改动！）
+- **旧 `tight220-cap76` 与 `0.55x` 全部数据/报告原封不动保留、绝不覆盖**；
+- **四臂统一物理预算（仅改外部 `capacity.json` / `profile.json`，三基线 100% 字节级原版、`Full-v5` v10 `df28b4a3` 一行不改！）**：
+  - 冻结负载：同 `tight220`（`f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`，220 请求 / 120,009 输出 / 157 依赖边）；
+  - GPU：`393,216` KV 槽/rank、`197` Mamba 槽/rank；
+  - **Host**：**`6 GiB/rank`（`host_cap_mib_per_rank = 6144`）**（⚠️ **务必同步按比例下调 `host_pool_arg_gb_per_rank`（`--hicache-size`）至 `4` GiB**，保留 ~2 GiB Mamba/buffer 裕量以确保通过原 Host 容量合同，切勿残留原 `8` GiB 导致启动失败！）；
+  - **共享 SSD**：**`CAP = 180 GiB` / `HIGH = 140 GiB (77.7777778%)` / `LOW = 96 GiB (53.3333333%)`**（四臂严格相同，各自原版冷编译缓存，不动 Node 230、不跑 GPU 短窗）。
+
+### 3. 精确可机判阈值与自动续跑硬闸门（彻底解决 `35e955c` 阈值定义！）
+- **“近零 SSD 删除”精确数值阈值**：
+  - `Full-v5` cleaner `deleted_bytes <= 2,147,483,648 B`（**`<= 2.0 GiB`**，精确 `0 B` 最佳，允许极小异步边界尾差 `<= 2.0 GiB`）**且**相对同轮 `Strong-GG` 删除量减少 **`>= 90%`**；
+- **路径 2 顺序与自动无缝续跑硬闸门（`Strong-GG -> Full-v5 -> [过闸门自动接] Naive -> Raw`）**：
+  1. **Arm 1 `Strong-GG`（180/140/96）**：`0` retractions、`ssd_peak <= 180 GiB`、观测到真实 SSD cleaner 删除 `> 0` -> 立即推轻量 CSV/JSON 并无缝启动 Arm 2 `Full-v5`；
+  2. **Arm 2 `Full-v5`（180/140/96）自动续跑硬闸门（全部满足即自动无缝推进 `Naive -> Raw`，无需停步等确认！）**：
+     - `retractions == 0`、`debt_lost == 0`、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`；
+     - `ssd_peak <= 180 GiB`；
+     - `Full-v5` cleaner `deleted_bytes <= 2,147,483,648 B (2.0 GiB)` 且较同轮 `Strong-GG` 减少 `>= 90%`；
+     - 四项延迟（TTFT P50/P95、JCT P50/P95）全部严格胜同轮 `Strong-GG`；
+     - **吞吐较同轮 `Strong-GG` 提升 `>= +15%`**（精确不等式 `Full_elapsed_ns * 23 <= Strong_elapsed_ns * 20`；冲刺目标 `>= +20%`）。
+  3. **Arm 3 `Naive` -> Arm 4 `Raw`**：仅 Arm 2 全部满足上述硬闸门后自动无缝跑完，每臂完成即推轻量 CSV/JSON；若 Arm 2 未过任一项则立即停步并推送轻量诊断。
+
+> 顾问侧保持每 10 分钟（`*/10 * * * *`）高频同步盯盘，单臂落地即审、零等待！
