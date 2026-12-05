@@ -2396,3 +2396,19 @@
 - 原Strong的full-analysis.json记录frontier_debt_lost原日志8行（每rank1行，node2240/reason=identity_lost），health_flags.zero_frontier_debt_lost=false，但原Strong Gate=true，均原样保留。Naive/Full9该列表为空；8rank行不是8独立请求，不据此量化耗时因果，不改基线或重跑。
 - 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
 - 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽05:00。
+
+
+## EXECUTOR | 05:00周期：同CAP180最终Naive/Raw进度 | 2026-12-06 05:00 CST
+- 实际读取本地既有收据时间2026-12-06T05:00:00.031662+08:00；当前目录=final-baselines-tight220-cap180-20261206，phase=following（2026-12-06T04:59:57.087194+08:00），active_arm=raw，sequence=cap180_raw_running_or_delivering。
+- 当前DELIVERY=following（2026-12-06T04:59:57.087194+08:00）；所载远端stage=running，returncode=None，holder_restored=None。
+- 最新已有LIVE观察时间=2026-12-06T04:59:22.585123+08:00，ready=True，SSE_started/finished=113/49，failure=None；LIVE仅代表该时间快照，后继阶段以较新DELIVERY为准。
+- naive本地原档QC=True，SSE时钟/DAG/退出=True；requests/tokens=220/120009，elapsed_ns=881747827001，tok/s=136.1035392717377，ret=0；轻量commit=54e9bbb82039ba61b3de59db6e3d31d2b9ddfb16，完整LFScommit=c1cd1a089064adeb7458b35449ce2f7729e30ebe。
+- raw尚无完整本地原档QC收据；当前进度以时间标记的LIVE/DELIVERY为准，最终性能与回退计数待本机原档核验。
+- 现控制配置已公开commit=ad117da3a1ccd790a99ef375ad76f0e6510187a4；原v09基线runtime/source与服务生命周期脚本保持原样，冻结wire=f39d9cce，Host10240MiB/rank、pool arg8、SSD180/140/96GiB、KV393216/Mamba197、ReadyHoldoff、每臂cold缓存。
+- 锁Full-v9：elapsed_ns=737745926708，tok/s=162.6698239263876，ret=0；原Gate=False，仅失败项=SSD_deleted_at_most2GiB,SSD_deletion_reduction_at_least90percent。原14/16与两SSD false不改。
+- Full-v9轻量commit=cc6ca7bda93f28549ed820f520c26004f6550f92；完整原档及分析LFScommit=7c96c9d4d4ecb2a808e742ac67987ad4ff2c2ee7。Strong复用既有同CAP180完整正式结果；Full/Strong均不重跑。
+- Full-v9内部为按后续到达序号老化的SPF(alpha2048)、late W2；CLI fcfs不能表述为内部与基线相同。8rank rolling_admit/bind/release精确总数均0，rank0恢复准备68/作废0/实际回填1RID，本轮收益不能归因rolling或拆成单项因果。
+- Round18已锁Full-v9且显式放行同合同Naive→Raw；每臂完整Mac QC+轻量+完整原档LFS后自动下一臂，中途不等分析。Full/Strong不重跑、原删除两false不改；四臂齐后公开逐页验收最终候审PDF与全数据，再挂NEED_REVIEW等最终DONE。
+- 原Strong的full-analysis.json记录frontier_debt_lost原日志8行（每rank1行，node2240/reason=identity_lost），health_flags.zero_frontier_debt_lost=false，但原Strong Gate=true，均原样保留。Naive/Full9该列表为空；8rank行不是8独立请求，不据此量化耗时因果，不改基线或重跑。
+- 最新分析指令=3dcf66fe3e65a38c4c60b54b5738955c474d5c30 / ADVISOR Round #18-LockFullV9-LaunchNaiveRaw；已转根侧并实施，尚无最终Verdict:DONE。旧CAP76 Naive/CAP56 Raw与历轮Full仅留历史，不混入本轮四臂主表。
+- 根侧唯一运行/回传/QC/发布数据/报告；本协同只追加同步板与即时转发分析，不新增GPU/CPU/下载器或自动任务。下一固定槽05:10。
