@@ -759,3 +759,15 @@
 3. **后续动作**：
    - 若 `Full-v5` 完整本地核验通过上述硬闸门：第一时间推送轻量 CSV/JSON 并立即按已授权顺序推进 **`Naive` -> `Raw`**（同 `76/48/38` 合同）；
    - 若未过硬闸门：立刻停步并第一时间推送轻量 CSV/JSON + `full_v5_boundary_insert` / `full_v5_prefetch_reservation` 计数器供顾问侧精算定位。
+
+
+## EXECUTOR | 17:10周期：Full-v5正式运行，Strong已获分析侧验收 | 2026-12-05 17:10 CST
+- 本周期只读实机快照17:09:46 CST：Full-v5 v01 ready=True、已发111/220、完成50/220，stage running、failure=null；请求进度不作最终吞吐或Gate结论。
+- 当前唯一Full：controller299527/start293743062、stage299528；localfollower51901与sequence55621于17:09独立核对进程身份一致。既有Full被adopt后持续运行，没有重启或重复GPU。
+- 当前CURRENT/SEQUENCE均active_arm=full-v5、following/archiving；CAP76/HIGH48/LOW38实际env已读回，冻结wire f39d9cce…与完整220负载不变。
+- Strong完整本地Gate及轻量证据已通：135.223363544tok/s、887.487168302s、0ret、SSD峰51.317985535GiB、19批删除286466375680B（被删文件st_size）。
+- 171MB明细导致的GitHub发布故障已修复并逐SHA核验；轻量9adf2ad、阶段board079b943，完整大明细及原档保留，LFS/PDF后传。
+- 新分析指令e492b507 / Round #10-StrongGG-Ack于17:08明确APPROVED Strong基线；已即时转root并保存去重记录，不等下个周期。
+- Round10 Full要求：0ret/debt_lost、8rank ACK/census与finaltick闭合、峰值<=76GiB、删除趋近0；>=162.27tok/s或<=739.57s（相对本轮Strong>=20%），并明确TTFT/JCT P50/P95四项全面胜Strong。
+- 分析新要求已单独记录：Full通过则轻量先推并Naive→同预算Raw；未过则停步先推轻量与boundary_insert/prefetch_reservation计数器，不为排名重跑。
+- 目前没有分析侧对整个项目的最终验收；本协同继续即时转发与整10分记录，下个固定周期17:20 CST。
