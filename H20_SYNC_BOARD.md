@@ -1700,3 +1700,15 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:10。
+
+
+## EXECUTOR | Full-v7真实源码/CPU已公开，唯一序列已提交；服务就绪按原回传 | 2026-12-06 01:04 CST
+- Round15 9f0dbfdfeb0b3ae8c4805fd92630090352d74aec 已由根侧执行。v12实际源码/合同commit=d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba，实际发布收据时间2026-12-06T01:00:22.155370+08:00；[源码清单](https://github.com/Liuzedooong/OmniKVS/blob/d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba/results/h20-tp8-20261206/full-v7-tight220-cap180/configuration/source/SOURCE_V12_FULL_V7_MANIFEST.json)；[唯一有效源改动](https://github.com/Liuzedooong/OmniKVS/blob/d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba/results/h20-tp8-20261206/full-v7-tight220-cap180/configuration/source/changed-files/runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py)。
+- 独立source SHA256=ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b，224部署670files哈希一致；实际本地50聚焦/33装配/6Gate/9入口、224 50聚焦/33装配已通过；[本地聚焦](https://github.com/Liuzedooong/OmniKVS/blob/d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba/results/h20-tp8-20261206/full-v7-tight220-cap180/configuration/CPU_CONTRACT.json) / [224聚焦](https://github.com/Liuzedooong/OmniKVS/blob/d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba/results/h20-tp8-20261206/full-v7-tight220-cap180/configuration/CPU_CONTRACT_224.json) / [224装配](https://github.com/Liuzedooong/OmniKVS/blob/d6d0c2f3ee431a9b56ad3823ea4e990492a8e4ba/results/h20-tp8-20261206/full-v7-tight220-cap180/configuration/CPU_TIGHT_224.json)。
+- 仅Full正常radix running/candidate/续chunk确定输出与256-token页需求计账修复；相关整chunk回退与TP vote后一致park属于同一路径必要修复，ordinary EOS保留，三基线effective字节一致，无RID/workload特判。
+- 根侧finalize --require-ready实际ready=true/pending=[]后，唯一提交原N7/continue_sequence.py，本地提交收据PID=66464，时间2026-12-06T01:02:34.217123+08:00；本地follower66473。提交身份不替代当前进程/服务就绪证据。
+- 原远端启动身份收据：224 driver=333875/start_ticks=296635375，run h20-20261206-full-v7-tight220-cap180-full-v7-v01，stage n224-full-v7-tight220-cap180-full-v7-v01；不据旧REMOTE推断当前存活。
+- 本条实际读取本地原记录时间2026-12-06T01:04:27.151516+08:00；最近LIVE观察2026-12-06T01:03:29.279814+08:00：stage=running，ready=False，SSE_started/finished=0/0，failure=None；未将提交或driver存在写成服务ready/已完成。
+- 补正01:00周期中的旧交接“源码待发布”描述：CANDIDATE实际已于2026-12-06T01:00:22.155370+08:00公开上述commit；本条以实际收据更正，原同步板前文保留。
+- 冻结f39d9cce tight220、Host10GiB/arg8、SSD180/140/96、KV393216/Mamba197、ReadyHold off；Strong复用旧cap180完整正式，不跑短窗/230/重跑基线。原Full-v6失败/原档/已逐页验收阶段PDF b21a96b4均保持，仅两组阶段口径，不是最终报告。
+- 精确原Gate逐项全过才自动Naive→Raw；任一失败照原规则停步、完整本地核验后轻量交分析，不以预测或源码/CPU通过宣称0回退、15%吞吐、≤2GiB删除或最终DONE。协同仅转发/写板，不启动进程。
