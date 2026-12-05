@@ -1,0 +1,62 @@
+{
+  "epoch": 1796453423.3094108,
+  "node": "224",
+  "holder_live_and_start_verified": true,
+  "holder_source_sha256": "dd136780ebdaf7538eed00788e4abc6b88133e9aed0c23af4506eed8e69af879",
+  "only_original_holder_on_all8": true,
+  "all8_utilization_zero": true,
+  "holder_pid": 290547,
+  "nvml_pid": "307603",
+  "cards": [
+    [
+      "0",
+      "GPU-75597c23-2b45-99a7-3fed-0125e99ce98a",
+      "96990",
+      "0"
+    ],
+    [
+      "1",
+      "GPU-9af063b9-273a-70c9-27f9-58d69512a3b2",
+      "96990",
+      "0"
+    ],
+    [
+      "2",
+      "GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e",
+      "96990",
+      "0"
+    ],
+    [
+      "3",
+      "GPU-be62fe41-1047-eb63-1e04-0242307ac317",
+      "96990",
+      "0"
+    ],
+    [
+      "4",
+      "GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132",
+      "96990",
+      "0"
+    ],
+    [
+      "5",
+      "GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe",
+      "96990",
+      "0"
+    ],
+    [
+      "6",
+      "GPU-452d25de-25de-7e97-1c2a-3215ba67900c",
+      "96990",
+      "0"
+    ],
+    [
+      "7",
+      "GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b",
+      "96990",
+      "0"
+    ]
+  ],
+  "return_confirmed": true,
+  "training_environment_changed": false
+}

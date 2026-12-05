@@ -1,0 +1,98 @@
+{
+  "files": {
+    "RESOURCE_RETURN_NOTIFIED.json": {
+      "bytes": 283,
+      "sha256": "adcffaf24c930676c69c4701e16daee700e5bf54c9cd34fb5496f1d64a75fdfb"
+    },
+    "OmniKVS-H20-tight220-Raw容量失败说明-20261205.pdf": {
+      "bytes": 328579,
+      "sha256": "b60228775691b7336a88a57b3f57d278d53c02ee427bbdca3bf198dba4709567"
+    },
+    "summary_metrics.csv": {
+      "bytes": 285,
+      "sha256": "da948047a5127ba2027dc6da463c82ead2d64955964086fd07914cbf431a6dd4"
+    },
+    "MECHANISM_VALIDATION.json": {
+      "bytes": 9949,
+      "sha256": "b783ba87dcfceaf55ed0146ba0ecda2e8c8e327828b51c57bc5dd9850347fda8"
+    },
+    "SSD实际占用.png": {
+      "bytes": 152667,
+      "sha256": "3b8b3be79a41a6f1b6a4e440af2c039398db106bb71d37c82cfa51775e0f4436"
+    },
+    "PUBLICATION_RECEIPTS.json": {
+      "bytes": 644,
+      "sha256": "905378783c08cfa559e88c36aa7be52494f1bd672b4f962a4d8797bacdd03db8"
+    },
+    "local_data_index.json": {
+      "bytes": 179109,
+      "sha256": "bc7b67a7e37692effca1517f1275e27c77bc55c3e2f54f6aa501de3b6784f89a"
+    },
+    "page-1.png": {
+      "bytes": 253582,
+      "sha256": "99d4e1ae130284f5ed3f58909eb10a291dfb236b83fb07c11f73b6e57609e8ea"
+    },
+    "RESOURCE_RETURN_CONFIRMED.json": {
+      "bytes": 1186,
+      "sha256": "c6eb1d93d6b0abe0c5de267d801de435a37fc4afc59f8ffcfa6c84d806dcbd76"
+    },
+    "page-2.png": {
+      "bytes": 292346,
+      "sha256": "23c495d4ad4ed720f7e954094df10e6c0b58fb73773879a3281af2c5aeb43d9b"
+    },
+    "per_request_metrics.csv": {
+      "bytes": 34908,
+      "sha256": "22c3940a146116bafe2045ad1ebbc2677404d9d89e826be635e3b9ed16e040af"
+    },
+    "PDF_GENERATED.json": {
+      "bytes": 346,
+      "sha256": "c9f8f546f5664afc45737d346becdf8fd494d9bde4f84080cfc81da5110899e9"
+    },
+    "actual_configurations_full.json": {
+      "bytes": 169256,
+      "sha256": "552193b4d0f1d6959bba53ee02413f55e23ab5ffaebf5e3659d8ba0291388a67"
+    },
+    "SOURCE_EVIDENCE.txt": {
+      "bytes": 8921,
+      "sha256": "050799c6a50e3c019e21a76e5b110581a6e2822375ae08ac17b8149e4bdcc9a1"
+    },
+    "RAW_V03_SSD_FAILURE_DIAGNOSIS.json": {
+      "bytes": 9949,
+      "sha256": "b783ba87dcfceaf55ed0146ba0ecda2e8c8e327828b51c57bc5dd9850347fda8"
+    },
+    "REPORT_ACCEPTANCE.json": {
+      "bytes": 457,
+      "sha256": "705e5e6035bf38f5bbf1e5469f8510774ae5830bf1a0436d03e34a30925ff22c"
+    },
+    "RESOURCE_RETURN_OBSERVATION.json": {
+      "bytes": 5276,
+      "sha256": "34561b9f803b5dfbdb3897b15c348290e133ac5a3684914d6a00f358a987ef40"
+    },
+    "CPU_RELEASE_READY.json": {
+      "bytes": 902,
+      "sha256": "0b6e87811dff035ba6d6c01301971c4af01457edf8c2d422ad41043f482799ce"
+    },
+    "branch_join_metrics.csv": {
+      "bytes": 326,
+      "sha256": "b643a5ee951be2802581aa3953ca8a12cdea4b9e1fd695e7277237e01306d511"
+    },
+    "build_failure_report.py": {
+      "bytes": 11005,
+      "sha256": "a6536800cc104100b92c61096fc5500831a312666990d0f7800009b23691b8e4"
+    },
+    "待确认的公共SSD修复范围.txt": {
+      "bytes": 1605,
+      "sha256": "fe1b6d1f14d2289dd037e753dab18219a7042c43935baf1a5de85c8f79efb68a"
+    },
+    "RAW_V03_SSD_TIMELINE.csv": {
+      "bytes": 114483,
+      "sha256": "8132e4e862319ec8ee12f1f858e6913c8ccc1d113441ce198b4efc30424d2856"
+    },
+    "RAW_MEASUREMENT_DIAGNOSTIC.json": {
+      "bytes": 277477,
+      "sha256": "7678f73bba233da76a9bd4733a6abe49cfa10b13b31eed1a8d4846df28c55e75"
+    }
+  },
+  "report_scope": "actual capacity failure only",
+  "experiment_admitted": false
+}

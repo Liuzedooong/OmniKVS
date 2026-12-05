@@ -1,0 +1,15 @@
+{
+  "PDF_sha256": "b60228775691b7336a88a57b3f57d278d53c02ee427bbdca3bf198dba4709567",
+  "pages": 2,
+  "root_visual_pages": [
+    1,
+    2
+  ],
+  "root_visual_review_complete": true,
+  "document_accepted": true,
+  "experiment_admitted": false,
+  "scope": "failed Raw physical budget only; no Full performance verdict",
+  "all_figures_and_tables_visible": true,
+  "stage_names_and_failure_distinction_checked": true,
+  "acceptance_epoch": 1796453593.592549
+}

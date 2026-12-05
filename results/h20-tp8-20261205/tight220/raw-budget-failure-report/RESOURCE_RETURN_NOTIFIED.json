@@ -1,0 +1,7 @@
+{
+  "epoch": 1796453533.8406668,
+  "thread_id": "01a1962b-0eab-7330-a3e1-2ee9f6d27e7e",
+  "node": "224",
+  "explicit_prior_user_authorization": true,
+  "reason": "actual physical SSD gate failed; no subsequent GPU work started; original holder restored and independently verified"
+}

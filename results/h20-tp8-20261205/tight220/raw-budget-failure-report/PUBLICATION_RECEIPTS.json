@@ -1,0 +1,20 @@
+{
+  "light": {
+    "commit": "f3aab27c716828f6fcbf0c939289d37b50994a91",
+    "epoch": 1796453242.665846,
+    "formal_budget_pass": false,
+    "archive_sha256": "2a0af2d127338eb0aef7c8269a7c51acd017e45da219585239b6f17611534240"
+  },
+  "original_archives": {
+    "commit": "6446924e1b85d2ac51b45202c472a9c8bafbb819",
+    "epoch": 1796453572.076843,
+    "formal_budget_pass": false,
+    "archive_sha256": "2a0af2d127338eb0aef7c8269a7c51acd017e45da219585239b6f17611534240"
+  },
+  "board": {
+    "commit": "522bad7e6b46d6b13ca336312dec73b89a60b026",
+    "file": "H20_SYNC_BOARD.md",
+    "append_lines": 12,
+    "original_bytes_retained": true
+  }
+}

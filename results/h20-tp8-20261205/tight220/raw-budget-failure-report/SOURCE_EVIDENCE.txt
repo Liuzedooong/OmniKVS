@@ -1,0 +1,186 @@
+SOURCE runtime/shared/bench/observability/rev18_ssd.py SHA256 936bd86f257956aaba2cbe1b29167a8f2f4d72393b9b5858cfc05745794bcae6
+10: 
+11: CACHE_ROOT = "/ssd/cache"
+12: GIB = 1024**3
+13: HIGH = int(os.environ["OSDI_SSD_HIGH_GIB"]) * GIB
+14: LOW = int(os.environ["OSDI_SSD_LOW_GIB"]) * GIB
+15: CEILING = int(os.environ["OSDI_SSD_CAP_GIB"]) * GIB
+16: if not 0 < LOW < HIGH < CEILING:
+17:     raise ValueError("SSD watermarks must satisfy 0 < low < high < cap")
+43: 
+44: def allocated_bytes(path):
+45:     if os.path.realpath(path) != CACHE_ROOT:
+46:         raise ValueError(f"unexpected SSD cache root: {path}")
+47:     raw = subprocess.check_output(
+48:         ["du", "--summarize", "--one-file-system", "--block-size=1", "--", path],
+49:         stderr=subprocess.STDOUT, timeout=4, text=True)
+50:     fields = raw.split(maxsplit=1)
+51:     if not fields or not fields[0].isdigit():
+52:         raise ValueError("du returned no allocated byte count")
+53:     return int(fields[0])
+69:     @functools.wraps(old_init)
+70:     def init(self, *args, **kwargs):
+71:         old_init(self, *args, **kwargs)
+72:         if len(self.storage_dirs) != 1 or os.path.realpath(self.storage_dirs[0]) != CACHE_ROOT:
+73:             raise ValueError(f"Rev18 requires a single owned SSD cache: {self.storage_dirs}")
+74:         self.high_watermark = 100 * HIGH / CEILING
+75:         self.low_watermark = 100 * LOW / CEILING
+76: 
+77:     def usage(self, path):
+78:         try:
+79:             allocated = allocated_bytes(path)
+80:         except Exception as exc:
+81:             emit("rev18_ssd_measurement_error", path=path, error=repr(exc))
+82:             raise
+83:         fields = {"path": path, "allocated_bytes": allocated, "high_bytes": HIGH,
+84:                   "low_bytes": LOW, "ceiling_bytes": CEILING}
+85:         emit("rev18_ssd_measure", **fields)
+86:         if allocated >= CEILING:
+87:             emit("rev18_ssd_breach", **fields)
+88:         return 100 * allocated / CEILING
+89: 
+91:     def loop(self):
+92:         try:
+93:             requested = set(cpus(os.environ["REV15_CODEC_CPUS"]))
+94:             os.sched_setaffinity(0, requested)
+95:             if set(os.sched_getaffinity(0)) != requested:
+96:                 raise RuntimeError("SSD cleaner affinity mismatch")
+97:             emit("rev18_ssd_cleaner_ready", path=CACHE_ROOT, cpus=sorted(requested),
+98:                  high_bytes=HIGH, low_bytes=LOW, ceiling_bytes=CEILING)
+99:         except Exception as exc:
+100:             emit("rev18_ssd_measurement_error", path=CACHE_ROOT, error=repr(exc))
+101:             return
+SOURCE runtime/shared/rev15/backend-a3/experimental/rev2_raw_nixl.py SHA256 1b132db2b120d17b3682b44e09e8a6be07ebb2238eda85e5b717b5ad0108cbf6
+8: class Rev2RawNixl(E1ContextNixl):
+9:     def __init__(self, config, factory_kwargs=None):
+10:         extra = dict(config.extra_config or {})
+11:         for field in ('backend_name', 'module_path', 'class_name', 'interface_v1'):
+12:             extra.pop(field, None)
+13:         allowed = {'use_direct_io', 'l3_cleaner_enabled',
+14:                    'l3_cleaner_high_watermark', 'l3_cleaner_low_watermark'}
+15:         if set(extra) - allowed or extra.get('use_direct_io') is not True:
+16:             raise ValueError(f'unexpected rev2 raw configuration: {extra}')
+17:         install()
+18:         install_endpoint_guard()
+19:         HiCacheNixl.__init__(self, dataclasses.replace(config, extra_config=extra))
+20:         self._rank = config.tp_rank
+21:         if self._l3_cleaner is not None:
+22:             self._l3_cleaner.interval_sec = 5.0
+SOURCE run.py SHA256 8f44b46141bb1696cf14327a2f4d10e11d98824c69dba5897fbc461ebe8c1c3e
+258: 
+259: 
+260: def new_ssd(args, name):
+261:     root = Path(tempfile.mkdtemp(prefix=f"osdi122b-{name}-", dir=args.ssd))
+262:     (root / "cache").mkdir()
+263:     return root
+264: 
+265: 
+266: def init_run(run, lane, profile, arm):
+394:     check_port(args.port)
+395:     free_ssd = shutil.disk_usage(args.ssd).free
+396:     require(free_ssd >= budget["ssd_cap_bytes"] + 4 * GIB,
+397:             f"insufficient fresh SSD space for {lane}; earlier lane namespaces may be retained")
+398:     try:
+399:         argv, env = materialize(run, arm, profile, budget, info["cpu_affinity"], args.port,
+400:                                 independent, replay=bool(args.workload))
+401:         ssd = new_ssd(args, lane)
+402:         init_run(run, lane, profile, arm)
+403:         if arm == "full" and args.prices:
+404:             shutil.copyfile(args.prices, run / "prices.json")
+SOURCE vendor/sglang-runtime.tar.gz::engine/sglang/srt/mem_cache/storage/nixl/nixl_cleaner.py SHA256 c3d0f83d2195ad15eeef7a2435b4417f637451958bea454ce4b4ddf78f78f44d
+159:     def _loop(self) -> None:
+160:         while not self._stop.is_set():
+161:             try:
+162:                 self._tick()
+163:             except Exception:
+164:                 logger.warning("NIXL L3 cleaner tick failed", exc_info=True)
+165:             if self._stop.wait(self.interval_sec):
+166:                 break
+167: 
+168:     def _tick(self) -> bool:
+169:         initial_pcts = {path: self._disk_usage_pct(path) for path in self.storage_dirs}
+170:         hot_dirs = {
+171:             path for path, pct in initial_pcts.items() if pct >= self.high_watermark
+172:         }
+173:         if not hot_dirs:
+174:             return False
+176:         scan_start = time.perf_counter()
+177:         groups: dict[str, _GroupInfo] = {}
+178:         for base_dir in self.storage_dirs:
+179:             self._scan_base_dir(base_dir, groups)
+180: 
+181:         ordered = sorted(
+182:             (group for group in groups.values() if group.base_dirs & hot_dirs),
+183:             key=lambda group: group.mtime,
+184:         )
+185:         if not ordered:
+186:             return False
+187: 
+188:         deleted_groups = 0
+189:         deleted_files = 0
+190:         bytes_deleted = 0
+191: 
+192:         with concurrent.futures.ThreadPoolExecutor(
+193:             max_workers=self.unlink_workers,
+194:             thread_name_prefix="hicache-l3-unlink",
+195:         ) as pool:
+196:             idx = 0
+197:             while idx < len(ordered) and not self._stop.is_set():
+198:                 batch = ordered[idx : idx + self.recheck_groups]
+199:                 paths = list(self._iter_group_paths(batch))
+200:                 for removed, removed_bytes in pool.map(_safe_unlink, paths):
+201:                     if removed:
+202:                         deleted_files += 1
+203:                         bytes_deleted += removed_bytes
+204:                 deleted_groups += len(batch)
+205:                 idx += len(batch)
+206: 
+207:                 if all(
+208:                     self._disk_usage_pct(path) < self.low_watermark for path in hot_dirs
+209:                 ):
+210:                     break
+SOURCE vendor/sglang-runtime.tar.gz::engine/sglang/srt/mem_cache/storage/nixl/hicache_nixl.py SHA256 8d9109990e4bbb2fd0ad60dc676c4369fabbd946ab84cd32c6a093af5125797f
+167:         cleaner_config = nixlconfig.get_l3_cleaner_config()
+168:         self._l3_cleaner: Optional[HiCacheL3Cleaner] = (
+169:             HiCacheL3Cleaner(
+170:                 cleanup_dirs,
+171:                 tp_rank,
+172:                 high_watermark=cleaner_config["high_watermark"],
+173:                 low_watermark=cleaner_config["low_watermark"],
+174:             )
+175:             if (
+176:                 cleanup_dirs
+177:                 and self.file_manager is not None
+178:                 and cleaner_config["enabled"]
+179:             )
+180:             else None
+984:     def batch_set_v2(
+985:         self,
+986:         transfers: List[PoolTransfer],
+987:         extra_info: Optional[HiCacheStorageExtraInfo] = None,
+988:     ) -> dict[str, List[bool]]:
+989:         results: dict[str, List[bool]] = {}
+990:         for transfer in transfers:
+991:             _, key_strs, host_buffers, _, key_multiplier = self._prepare_pool_transfer(
+992:                 transfer, for_write=True
+993:             )
+994:             if not key_strs:
+995:                 results[transfer.name] = [False] * len(transfer.keys or [])
+996:                 continue
+997: 
+998:             start_time = time.perf_counter()
+999:             transfer_results = self._batch_xfer(
+1000:                 key_strs, key_strs, host_buffers, "WRITE"
+1001:             )
+1002:             elapsed_ms = (time.perf_counter() - start_time) * 1000
+1003:             self._log_xfer_stats(
+1004:                 f"batch_set_v2[{transfer.name}]",
+1005:                 len(transfer.keys or []),
+1006:                 transfer.host_indices,
+1007:                 [size for _, size in host_buffers],
+1008:                 elapsed_ms,
+1009:             )
+1010:             results[transfer.name] = self._page_results(
+1011:                 transfer_results, key_multiplier
+1012:             )
+1013:         return results
