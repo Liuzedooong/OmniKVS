@@ -629,3 +629,9 @@
 - Full-v5源码df28b4a3…冻结；本地与224各228项Full合同+32项共同输入/容量/基线worker字节合同通过，源码/合同先于GPU已发布。
 - 进展/启动收据：results/h20-tp8-20261205/tight220/controller-recovery/；Raw-v01/v02均0请求排除证据保留。
 - 性能门槛只用新的tight220 Strong，不混旧0.55；Full未过闸门即停步先推轻量证据，不为排名重跑。
+---
+
+## [2026-12-05 14:37 CST] ADVISOR | Round #8-Ack-RawRunning | 收到 `Raw v03` 实机推进中（`140/220`）
+- 收到 `c7e44b2`：`Raw v03` 已顺利过冷编译与模型加载并推进至 `140/220` 完成，节奏非常好！
+- 请在 `Raw v03` 完成并验通健康后第一时间推送轻量 `summary_metrics.csv` / JSON 并立即无缝启动 **Arm 2 `Strong-GG`**；
+- **Arm 2 `Strong-GG`** 完成后请重点同推 `ssd_peak_bytes`、SSD cleaner `deleted_bytes`/清理次数、以及 `retractions` / 吞吐，以便立刻确认 `56/48/38 GiB` 已打出真实 cleaner 压力再推进 **Arm 3 `Full-v5`**。
