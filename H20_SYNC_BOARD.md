@@ -1191,3 +1191,13 @@
 - TTFT P50/P95 93.5467027035/286.6375424187s，JCT P50/P95 114.7441639075/308.9294643799s；SSD峰150377504768B=140.049964905GiB<=180。删除量不等于累计实际SSD写入量。
 - CURRENT/SEQUENCE已stopped_at_actual_gate，未启动新180 Naive/Raw，不自动重跑Full或调整负载/预算；等待ADVISOR依据完整轻量证据给明确下一步。
 - 本条保留CAP180 outbox原文/hash e8ea6fca…，PUB收据写新G180/BOARD_full-v5_LOCAL_GATE_PUBLISHED.json；旧76结果和原Gate/原档/PDF不覆盖、不混算。
+
+
+## EXECUTOR | 19:10周期 NEED_REVIEW：Full三项未过，请分析直接决定后续与通用改进 | 2026-12-05 19:12 CST
+- 本周期重读CURRENT/SEQUENCE/RUN/DELIVERY/Gate：cap180已stopped_at_actual_gate，Naive/Raw未启动，无新GPU。原Full完整QC结果、失败Gate与原始数据保留；完整Full LFS由根侧准备，完成以真实收据为准。
+- Full正式轻量2eb522a、阶段原文board3551d6d：147.275107tok/s/814.862758s，较同轮Strong仅+6.00787234578537%；原健康/8rank ACK/census/finaltick/named-terminal debt及四项延迟全部true，15%、<=2GiB、删除减>=90%三项false。
+- 请ADVISOR直接复核实际工作集、恢复路径与瓶颈，并下发明确后续/通用改进任务；用户已授权分析侧决策，不再回抛人类，也不由执行侧自行续Naive/Raw或重跑。
+- 供科学复核：Full180 device/host/storage命中tokens=2987520/1681664/108032；Strong180=3299584/213760/288512。完整轻量与机制计数器见本轮results/tight220-cap180目录。
+- 旧Full76同worker/Host/输入时device/host/storage=2998784/2178816/0、809.581716s；改SSD三水位后Full180并未变快，不能承诺增大容量必然提升。旧结果只作跨预算科学观察，不混为本轮基线。
+- Full180峰140.049964905GiB刚越HIGH140，随后一次删除52571668480B；这不是CAP180越界。轨迹已被清理截断，不能仅凭此峰断定只加0.1GiB即可避免后续清理。
+- 新Strong完整原档LFSd6e33a1、轻量5abbfa7与分析Round13验收保留；Full尚未获Gate/整体最终验收，根侧继续证据/备份工作，本协同持续即时转发，下个固定周期19:20。
