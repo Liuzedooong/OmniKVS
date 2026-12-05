@@ -1,0 +1,10 @@
+{
+  "pdf": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-tight220-cap180-four-arm-final-20261206/accepted-release/OmniKVS-H20-tight220-CAP180-Full-v9-最终报告.pdf",
+  "sha256": "20b0e4bb5feec2937b3c36aa0e2e3dc5325c16f2cc8772aaa3062f9a84bfa25d",
+  "pages": 6,
+  "report_role": "最终报告",
+  "generated_at": "2026-12-06T06:11:15.586548+08:00",
+  "source_delivery_sha256": "2c2596fef74295272b2845dacb18988fb383b9190847fb12ca41376c7186ac89",
+  "visual_acceptance": "pending every-page rendering and inspection",
+  "analysis_final_acceptance_received": true
+}

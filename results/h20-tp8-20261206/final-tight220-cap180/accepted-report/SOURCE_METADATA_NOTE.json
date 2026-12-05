@@ -1,0 +1,28 @@
+{
+  "original_authority_record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v9-tight220-cap180/ANALYSIS_FULL_V9_DECISION.json",
+  "original_authority_record_sha256": "6e991aca10b6577aeeb4a8826b9120dace356c044b07db1dae2b5f841281c61e",
+  "historical_display_field": "v13 / Full-v8",
+  "historical_display_field_is_stale": true,
+  "actual_Full_source_version": "v14 / Full-v9",
+  "actual_Full_source_archive_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8",
+  "actual_Full_candidate_publication": {
+    "published_before_GPU": true,
+    "candidate_manifest_sha256": "3d23e07919045bb3d48cc43698df3bbb14e60ff8de3d4232c3133182c8d7f458",
+    "local_CPU_sha256": "7bb895c3057130010dd611b51197c178e0559ea77955e568191fc8763dafa190",
+    "CPU224_sha256": "4ea6babe2127cbac1be5c5685ab3734866a9396a94e1e0acbb31f3274a773ff0",
+    "focused_CPU224_sha256": "503472a50c12e10d94f662c0e575d9532b76019a38bf7659bfa146994f143072",
+    "source_archive_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8",
+    "code_commit": "db33fb37b99c10cbc6299a31974c3d38cb4600c7",
+    "evidence_commit": "db33fb37b99c10cbc6299a31974c3d38cb4600c7",
+    "epoch": 1796498542.6924548,
+    "focused_CPU_checks": 64,
+    "common_CPU_checks": 38,
+    "gate_CPU_checks": 6,
+    "entry_CPU_checks": 14,
+    "baseline_GPU_reruns": 0,
+    "optional_ReadyHold_enabled": false,
+    "repository_path": "results/h20-tp8-20261206/full-v9-tight220-cap180/configuration"
+  },
+  "explanation": "The old decision JSON retains a copied v13/Full-v8 display field. Actual READY, source archive, CPU publication and mounted-source validation bind v14/Full-v9. The original metadata and measurement/QC records are unchanged.",
+  "additional_GPU_runs": 0
+}

@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "effective_prefetch_policy": "late",
+    "prefetch_window": 2,
+    "internal_scheduler": "original baseline FCFS",
+    "CLI_schedule_policy": "fcfs",
+    "GG_slab_MiB": "0",
+    "original_baseline_runtime_source_modified": false
+  },
+  "naive": {
+    "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "effective_prefetch_policy": "early",
+    "prefetch_window": 2,
+    "internal_scheduler": "original baseline FCFS",
+    "CLI_schedule_policy": "fcfs",
+    "GG_slab_MiB": "0",
+    "original_baseline_runtime_source_modified": false
+  },
+  "strong-gg": {
+    "source_archive_sha256": "7e2c8b41c19b305c87629ef4b237e1726360a1d13ac39fd6e9bb34052982f75b",
+    "effective_prefetch_policy": "early",
+    "prefetch_window": 2,
+    "internal_scheduler": "original baseline FCFS",
+    "CLI_schedule_policy": "fcfs",
+    "GG_slab_MiB": "512",
+    "original_baseline_runtime_source_modified": false
+  },
+  "full-v9": {
+    "source_archive_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8",
+    "effective_prefetch_policy": "late",
+    "prefetch_window": 2,
+    "internal_scheduler": "AGED-SPF",
+    "CLI_schedule_policy": "fcfs",
+    "GG_slab_MiB": "384",
+    "original_baseline_runtime_source_modified": null
+  }
+}

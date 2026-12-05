@@ -1,0 +1,38 @@
+{
+  "epoch": 1796500292.864762,
+  "measured_formal_requests": 220,
+  "Full_v9_queue_new_enqueues": 221,
+  "scope": "Queue lifecycle counters and measured frozen workload count different populations.",
+  "observations": {
+    "Full-v9": {
+      "log": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261206-full-v9-tight220-cap180-full-v9-v01--full-v9-tight220-cap180-full-v9-v01/runs/h20-20261206-full-v9-tight220-cap180-full-v9-v01/full-v9-replay/server.log",
+      "first_logged_nonformal_request": {
+        "line": 3390,
+        "rid": "b6e98b1de9394372b44e466a267c9143",
+        "prefix": "[2026-12-05 19:28:42] Receive: obj=GenerateReqInput(rid='b6e98b1de9394372b44e466a267c9143'"
+      },
+      "first_logged_formal_request": {
+        "line": 3423,
+        "rid": "smoke-session-3-r8",
+        "prefix": "[2026-12-05 19:28:54] Receive: obj=GenerateReqInput(rid='smoke-session-3-r8', session_id=N"
+      }
+    },
+    "Strong-GG": {
+      "log": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/receipts/h20-20261205-tight220-cap180-strong-gg-v01--tight220-cap180-strong-gg-v01/runs/h20-20261205-tight220-cap180-strong-gg-v01/strong-gg-replay/server.log",
+      "first_logged_nonformal_request": {
+        "line": 3390,
+        "rid": "343a41641e17499f987ac4c436d1eeca",
+        "prefix": "[2026-12-05 10:22:46] Receive: obj=GenerateReqInput(rid='343a41641e17499f987ac4c436d1eeca'"
+      },
+      "first_logged_formal_request": {
+        "line": 3407,
+        "rid": "smoke-session-3-r8",
+        "prefix": "[2026-12-05 10:22:58] Receive: obj=GenerateReqInput(rid='smoke-session-3-r8', session_id=N"
+      }
+    }
+  },
+  "conclusion": "The Full-v9 log contains one UUID request before the first formal smoke-session request; Strong-GG also logs a UUID request before formal requests. Do not count the 221 queue entries as 221 formal benchmark requests.",
+  "purpose_of_UUID_request": "Startup phase; exact caller is not inferred solely from these log lines.",
+  "new_GPU_runs": 0,
+  "logs_and_QC_unchanged": true
+}

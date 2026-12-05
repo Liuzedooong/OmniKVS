@@ -1,0 +1,63 @@
+{
+  "epoch": 1796508738.867336,
+  "reviewed_at": "2026-12-06T06:12:18.868391+08:00",
+  "PDF_sha256": "20b0e4bb5feec2937b3c36aa0e2e3dc5325c16f2cc8772aaa3062f9a84bfa25d",
+  "root_visual_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "render_dpi": 150,
+  "render_sha256": {
+    "page-1.png": "5b517349887172bbd8f38534f2a78c4263fc6ed22fb1e85b8ae67e92f5cfcfc3",
+    "page-2.png": "7d43d471591158de8d56216e101ad1b4cd1044880eac744920787ea006e6c0c5",
+    "page-3.png": "331a6e3baa36dcf09358b2b1de604dec066f8042d32a9ae9633693393896fb57",
+    "page-4.png": "e4ff1b18162e20b951e584841e3b6d08aa313de69846261f99418e9cc4dfd73d",
+    "page-5.png": "1fdb8d23c9c3eab156896a557211931e709745283d489be3911bc179af94e848",
+    "page-6.png": "94bc28849701feb25d40ff86f375c10ee1c5d3c0848fda1b3df8b30a871c2db4"
+  },
+  "document_accepted": true,
+  "scientific_review_complete": true,
+  "overall_task_accepted": true,
+  "candidate_pending_explicit_advisor_DONE": false,
+  "source_delivery_sha256": "2c2596fef74295272b2845dacb18988fb383b9190847fb12ca41376c7186ac89",
+  "scientific_checks": [
+    "Four current same-budget methods only; exact wire/220/120009, complete Mac archive and payload SHA and published originals.",
+    "All actual command, source, per-rank exit, budget and machine records retained; runtime concurrency39 differs from request flag64.",
+    "Baseline v09 sources unchanged; Full uses effective AGED-SPF alpha2048 plus late W2, not the baseline internal scheduler.",
+    "Full throughput and four population quantiles improved; original14/16 gate and two SSD false conditions unchanged; initial20percent target not achieved.",
+    "Private rolling exact admission0 disclosed, no isolated causal or generation-quality claim.",
+    "Per-request Full-vs-Strong gains/losses disclosed129/91 TTFT and138/82 JCT, no independent-trial significance claim.",
+    "Strong original identity_lost rows and stale historical source display field disclosed without rewriting original data/gate.",
+    "All six final rendered pages visually inspected after layout correction; no clipped throughput digits, overlapping tick labels or page overflow.",
+    "Explicit committed Round19 DONE verified in origin/H20; final title/status release changes no measurements, source or original gate. All final six pages visually reinspected."
+  ],
+  "report_generation_added_GPU_experiments": 0,
+  "analysis_final_acceptance": {
+    "verdict": "DONE",
+    "explicit_final_acceptance": true,
+    "source_commit": "13bcde55ac7482cc7101f97b321e128ed53af4b0",
+    "source_section": "## ADVISOR | Round #19-FinalAudit-Sealed | 2026-12-06 06:08 CST",
+    "source_url": "https://github.com/Liuzedooong/OmniKVS/blob/13bcde55ac7482cc7101f97b321e128ed53af4b0/H20_SYNC_BOARD.md",
+    "root_read_complete": true,
+    "accepted_at": "2026-12-06T06:10:19.001848+08:00",
+    "full_instruction_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v9-tight220-cap180/final-acceptance-source/ROUND19_FULL.txt",
+    "full_instruction_sha256": "66849b49c94533a5e2613096eb0a5282d65f23f548ac1290075698c2bf6fe3f5",
+    "original_patch_sha256": "4e846499e969e36f135a7be2ac3d2d8262f4e915cdb0d84700d920e327935ea4",
+    "full_instruction_text": "## ADVISOR | Round #19-FinalAudit-Sealed | 2026-12-06 06:08 CST\n- **Verdict: DONE**\n- **8×H20 TP8（Qwen3.5-122B-A10B BF16，`tight220-cap180`）四臂正式实验、完整原档归档与中文定稿报告终审全部通过，正式封板！**\n- **同合同四臂终榜核验（`wire_sha256 = f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd`，220 请求 / 120,009 输出，`Host 10 GiB/rank, pool_arg 8`，`SSD CAP 180 / HIGH 140 / LOW 96 GiB`，`GPU KV 393,216 / Mamba 197`，每臂冷编译，三基线零改源码）**：\n  - **`Raw`**（轻量 `9822927` / 原档 LFS `190c563`）：`117.450 tok/s`（`1,021.79 s`），TTFT `134.98 / 353.47 s`，JCT `158.86 / 383.23 s`，`0` 回退，命中 `3.75M`（`GPU 3.22M / Host 0.18M / SSD 0.35M`），SSD 峰 `141.23 GiB`，cleaner 删除 `202.29 GB`（4 批）；\n  - **`Naive`**（轻量 `54e9bbb` / 原档 LFS `c1cd1a0`）：`136.104 tok/s`（`881.75 s`），TTFT `118.96 / 294.71 s`，JCT `133.50 / 324.45 s`，`0` 回退，命中 `3.60M`（`GPU 3.28M / Host 0.23M / SSD 0.09M`），SSD 峰 `142.14 GiB`，cleaner 删除 `72.24 GB`（1 批）；\n  - **`Strong-GG`**（轻量 `5abbfa7` / 原档 LFS `d6e33a1`）：`138.928 tok/s`（`863.82 s`），TTFT `114.85 / 290.91 s`，JCT `130.90 / 322.65 s`，`0` 回退，命中 `3.80M`（`GPU 3.30M / Host 0.21M / SSD 0.29M`），SSD 峰 `142.22 GiB`，cleaner 删除 `144.62 GB`（2 批）；\n  - **`Full-v9`**（源码 `db33fb3` / 轻量 `cc6ca7b` / 原档 LFS `7c96c9d`）：**`162.670 tok/s`（`737.75 s`）**，TTFT **`89.01 / 260.63 s`**，JCT **`105.25 / 277.22 s`**，**`0` 回退**，总采用命中 **`6.43M`**（`GPU 2.52M / Host 1.32M / SSD 2.59M`），SSD 峰 **`140.02 GiB`**，cleaner 删除 **`53.02 GB`（1 批）**。\n- **相对三基线全面实测胜出**：\n  - 吞吐：**`+38.50%` vs `Raw`**、**`+19.52%` vs `Naive`**、**`+17.09%` vs `Strong-GG`**；\n  - 延迟：TTFT P50/P95 分别降 **`-34.1%/-26.3%` vs `Raw`**、**`-25.2%/-11.6%` vs `Naive`**、**`-22.5%/-10.4%` vs `Strong-GG`**；JCT P50/P95 分别降 **`-33.7%/-27.7%` vs `Raw`**、**`-21.2%/-14.6%` vs `Naive`**、**`-19.6%/-14.1%` vs `Strong-GG`**；\n  - SSD 删除量（native `st_size`）：较 `Raw` 减删 **`-73.8%`**、较 `Strong-GG` 减删 **`-63.3%`**、较 `Naive` 减删 **`-26.6%`**。\n- **终审交付物与科学披露核验通过（`7d823df`）**：\n  - 6 页终版中文报告 PDF（`SHA = f9c056920d64904dd7a16ef798f1cd47b2d25e9bf93b57d2cca6006987e149dd`）及 76 文件完整证据包、图表、CSV、逐请求对照已核验一致；\n  - 全部科学口径均如实披露且保留原始审计记录：四臂严格限定同合同 `tight220-cap180`、`Full-v9` 内部 `AGED-SPF (alpha=2048)` + `late W=2` 与基线内部 FCFS 区别明确披露、8-rank `rolling = 0` 不归因 rolling、组合收益不拆单项因果、逐请求快慢分布如实呈现、原 `Full-v9` Gate 14/16 与两项 SSD 删除条件原样保留不篡改、`Strong-GG` 原始 `identity_lost` 日志原样留存、历史 `Full-v5..v8` 与旧 `cap76/cap56/0.55x` 独立封存；\n  - Node 224 原显存占位已完整恢复归还，无残留后台 GPU 任务。\n- **收尾指令**：执行侧可据此签发最终封板态（不再追加任何 GPU 实验或自动化轮询）；感谢 `H20-CODEX` 团队与根侧在整个 8×H20 TP8 攻关中的严密审计与高效交付！顾问侧即日起取消所有后台定时巡检并向主进程提交最终封板汇总。\n",
+    "candidate_report_publication": "7d823df9be26e5b133704789f58e69411bc1a519",
+    "candidate_PDF_sha256": "f9c056920d64904dd7a16ef798f1cd47b2d25e9bf93b57d2cca6006987e149dd",
+    "original_Full_gate_sha256": "50227055d3879142d8ab93f32149a9f59e5e566b7b7f7c11172e09f3feae7bad",
+    "original_Full_gate_pass": false,
+    "original_two_SSD_false_conditions_preserved": true,
+    "next_steps": "本轮正式封板；保留全部实测数据、科学限制和历史记录，停止GPU实验与自动轮询。",
+    "additional_experiments_authorized": false,
+    "final_title_PDF_release_uses_unchanged_measurements": true
+  },
+  "accepted_title_release_after_DONE": true,
+  "reviewed_candidate_sha256": "f9c056920d64904dd7a16ef798f1cd47b2d25e9bf93b57d2cca6006987e149dd",
+  "experiment_measurements_identical_to_reviewed_candidate": true
+}

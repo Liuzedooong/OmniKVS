@@ -1,0 +1,48 @@
+{
+  "arm": "naive",
+  "Full_only_ACK_and_census": "not applicable",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    352249
+  ],
+  "SSD_deleted_bytes": 72237973504,
+  "SSD_deleted_GB": 72.237973504,
+  "SSD_deleted_files": 152448,
+  "SSD_peak_allocated_bytes": 152617693184,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 152448,
+    "local_complete_json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/arms/naive/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 45027781,
+      "sha256": "720f479960d902ecd27e5f3a06c5951f8e0b5ea5a337a53f48d38d2476d5832a",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261206-final-baselines-tight220-cap180-naive-v01/naive-replay/rev18-ssd.jsonl",
+      "bytes": 37474966,
+      "sha256": "c62ce11440c981318196cded66513ee5d451ac44a162c397e97df505da7b47a7",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261206-final-baselines-tight220-cap180-naive-v01--final-baselines-tight220-cap180-naive-v01-receipts-v01.tar.gz",
+      "bytes": 147529753,
+      "sha256": "d680d21fcc712786666e8f9eca027842e846509c1f4b4f5b730b4a36758ea384",
+      "payload_verified_locally": true,
+      "publication_status": "published",
+      "publication_commit": "c1cd1a089064adeb7458b35449ce2f7729e30ebe"
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "720f479960d902ecd27e5f3a06c5951f8e0b5ea5a337a53f48d38d2476d5832a",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

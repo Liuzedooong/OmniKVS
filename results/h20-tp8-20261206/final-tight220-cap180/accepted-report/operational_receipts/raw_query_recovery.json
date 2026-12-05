@@ -1,0 +1,48 @@
+{
+  "epoch": 1796504602.0293791,
+  "classification": "transient API timeout; existing follower query automatically recovered",
+  "original_incident_reported_CST": "2026-12-06 05:01:37",
+  "original_error": "framed EOF; 8.133.196.114:6443 i/o timeout",
+  "original_error_source": "root actual DELIVERY_STATUS report; original follower log retained",
+  "recovery_CST": "2026-12-06T05:03:02.702629+08:00",
+  "delivery_phase": "following",
+  "remote_controller": {
+    "phase": "running",
+    "node": "224",
+    "pid": 357398,
+    "epoch": 1796504576.326671,
+    "stage": "n224-final-baselines-tight220-cap180-raw-v01",
+    "stage_pid": 357399
+  },
+  "remote_stage": {
+    "phase": "running",
+    "pid": 357399,
+    "time": "2026-12-05T20:49:13.909400+00:00",
+    "child_pid": 357411,
+    "argv": [
+      "/home/shared/moccl/task38/migration-2_9-to-224-20261125/snapshot/home/shared/moccl/envs/mep-ncclep030/bin/python",
+      "-B",
+      "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261206-final-baselines-tight220-cap180-raw-v01/formal_arm224.py",
+      "/home/shared/moccl/omnikvs-h20-20261202/controllers/h20-20261206-final-baselines-tight220-cap180-raw-v01/arm-job.json"
+    ]
+  },
+  "original_follower_receipt_PID": 84428,
+  "original_remote_start_ticks": "297994416",
+  "latest_LIVE_snapshot_CST": "2026-12-06T04:59:22.585123+08:00",
+  "latest_LIVE_snapshot": {
+    "ready": true,
+    "SSE_started": 113,
+    "SSE_finished": 49,
+    "failure": null
+  },
+  "SSE_snapshot_is_older_than_recovered_query": true,
+  "delivery_snapshot_sha256": "a7211282ef10744fae4720ba17667fdcb650a4dcb25a98fae21abe66bc1b1d43",
+  "active_network_probes": 0,
+  "new_processes": 0,
+  "GPU_actions": 0,
+  "download_actions": 0,
+  "source_or_frozen_controller_changes": false,
+  "persistent_network_or_credentials_changes": false,
+  "action": "Keep original sequence68822/follower84428 and remote357398; root resumes existing monitoring. No recovery restart is needed.",
+  "limits": "A successful original follower query establishes recovered API communication at that time, not continuous network availability or fresher SSE counts. Separate Git SSH timeout does not establish a shared cause."
+}
