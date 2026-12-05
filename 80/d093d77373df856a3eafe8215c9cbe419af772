@@ -1,0 +1,26 @@
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/ANALYSIS_PATH2_DECISION.json
+  h_949bc2aaaebf3c 1-42
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/HOST_GEOMETRY_CPU.json
+  h_949bc2aaaebf3c 1-1243
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/HOST_GEOMETRY_SUMMARY.json
+  h_949bc2aaaebf3c 1-165
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/PREPARATION_STATUS.json
+  h_949bc2aaaebf3c 1-10
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/REQUESTED_CAPACITY.json
+  h_949bc2aaaebf3c 1-20
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/REQUESTED_PROFILE_6G_ARG4.json
+  h_949bc2aaaebf3c 1-12
+results/h20-tp8-20261205/tight220-cap180/host-geometry-review/check_host_geometry.py
+  h_949bc2aaaebf3c 1-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "80d093d77373df856a3eafe8215c9cbe419af772",
+  "prompts": {},
+  "humans": {
+    "h_949bc2aaaebf3c": {
+      "author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
