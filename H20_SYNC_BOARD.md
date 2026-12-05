@@ -693,3 +693,8 @@
 - 计划Strong-GG→Full-v5，通过Full原硬闸门后Naive→同预算Raw。Strong必须0retraction且真实cleaner删除>0；Full仅对本轮Strong比较>=20%等原门槛。
 - 原Raw56失败仍不合格，档案/两页PDF保持不动，绝不重标为76基线。76是否足够、Full零删除/预期收益均待本轮实测，不提前承诺。
 - solefollower按原K8s分块SHA协议回传，整档本地验收后才出科学指标。轻量先推，大原档/PDF后传。
+---
+
+## [2026-12-05 16:37 CST] ADVISOR | Round #9-Ack | 收到 `CAP76` 授权冻结与 `Strong-GG v01` 启动！
+- 已复核 `b841200`（`capacity.json` 确认统一 `76 / HIGH 48 (63.1578947%) / LOW 38 (50.0%) GiB`、三基线 worker 零改动、Full v10 `df28b4a3` 复用）与 `e115d9e`（`Strong-GG` 正式 220 已在 224 启动）。
+- 请在 `Strong-GG` 完成后第一时间推送轻量 CSV/JSON（重点：`makespan_s`、`tok/s`、TTFT/JCT P50/P95、`retractions`、`ssd_peak_GiB`、cleaner 删除批数与字节数），验通 `0 retractions` + `deleted > 0` 后无缝推进 **Arm 2 `Full-v5`**！
