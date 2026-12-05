@@ -1,0 +1,1846 @@
+{
+  "arm": "full-v5",
+  "Full_only_ACK_and_census": "pass",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    299631
+  ],
+  "SSD_deleted_bytes": 187536900096,
+  "SSD_deleted_GB": 187.536900096,
+  "SSD_deleted_files": 450352,
+  "SSD_peak_allocated_bytes": 55046758400,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "ACK_pass": true,
+  "census_problems": [],
+  "final_tick_by_rank": {
+    "0": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269940144776126,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993267817,
+        "monotonic_ns": 3269940144793012,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299631,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375764310418,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36636,
+      "last_census_line": 36636,
+      "last_non_census_monotonic_ns": 3269917993283360,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "1": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269940144229721,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993256641,
+        "monotonic_ns": 3269940144241923,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299632,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375763759228,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36635,
+      "last_census_line": 36635,
+      "last_non_census_monotonic_ns": 3269917993271743,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "2": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269940144499146,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993296213,
+        "monotonic_ns": 3269940144510433,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299633,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375764027934,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36633,
+      "last_census_line": 36633,
+      "last_non_census_monotonic_ns": 3269917993310537,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "3": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269940143950691,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993335378,
+        "monotonic_ns": 3269940143962261,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299634,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375763479697,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36634,
+      "last_census_line": 36634,
+      "last_non_census_monotonic_ns": 3269917993352487,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "4": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269939931423229,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993334639,
+        "monotonic_ns": 3269939931434595,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299635,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375550952135,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36631,
+      "last_census_line": 36631,
+      "last_non_census_monotonic_ns": 3269917993350554,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "5": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269939931093762,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993328829,
+        "monotonic_ns": 3269939931106375,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299636,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375550623837,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36630,
+      "last_census_line": 36630,
+      "last_non_census_monotonic_ns": 3269917993344164,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "6": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269939930821428,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993298952,
+        "monotonic_ns": 3269939930833328,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299637,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375550350705,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36629,
+      "last_census_line": 36629,
+      "last_non_census_monotonic_ns": 3269917993314877,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    },
+    "7": {
+      "raw": {
+        "timing_adder_break": 503,
+        "timing_head_bypass_opportunity": 145
+      },
+      "repeat": {
+        "timing_head_bypass_opportunity": 86
+      },
+      "final": {
+        "buffer_commit": "flush+fsync+close",
+        "complete": true,
+        "coverage_through_monotonic_ns": 3269939931871614,
+        "covered_events": [
+          "timing_adder_break",
+          "timing_head_bypass_opportunity"
+        ],
+        "event": "timing_tick_census",
+        "last_event_monotonic_ns": 3269917993284377,
+        "monotonic_ns": 3269939931892244,
+        "observed_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 231
+        },
+        "pending_suppressed": 0,
+        "pid": 299638,
+        "raw_written_counts": {
+          "timing_adder_break": 503,
+          "timing_head_bypass_opportunity": 145
+        },
+        "reason": "shutdown",
+        "reported_suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "suppressed_counts": {
+          "timing_head_bypass_opportunity": 86
+        },
+        "trace_sequence": 4469,
+        "wall_ns": 1796462375551409530,
+        "write_errors": 0
+      },
+      "max_sequence": 4469,
+      "last_row_line": 36632,
+      "last_census_line": 36632,
+      "last_non_census_monotonic_ns": 3269917993299786,
+      "problems": [],
+      "checks": {
+        "latest_census_complete": true,
+        "reason_shutdown": true,
+        "buffer_durable_closed": true,
+        "zero_pending": true,
+        "zero_write_errors": true,
+        "declared_events": true,
+        "sequence_covers_last": true,
+        "no_rows_after_latest_census": true,
+        "coverage_after_outputs": true,
+        "coverage_after_last_event": true,
+        "coverage_after_observed_activity": true,
+        "actual_clean_drain": true,
+        "valid_raw_rows": true,
+        "timing_adder_break_exact_counts": true,
+        "timing_head_bypass_opportunity_exact_counts": true
+      },
+      "complete": true
+    }
+  },
+  "final_tick_coverage_complete": true,
+  "named_and_terminal_debt_zero": true,
+  "Full_v5_source_backed_mechanism_pass": true,
+  "Full_v5_summary": {
+    "activation_checked": true,
+    "source_binding_checked": true,
+    "rank_agreement": {
+      "boundary": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 2484,
+          "1": 2484,
+          "2": 2484,
+          "3": 2484,
+          "4": 2484,
+          "5": 2484,
+          "6": 2484,
+          "7": 2484
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "1": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "2": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "3": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "4": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "5": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "6": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207",
+          "7": "d3ee4778f3103b136c3f09f195286f059fe69725c254018d53178816723fa207"
+        }
+      },
+      "Host_reservation": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 1440,
+          "1": 1440,
+          "2": 1440,
+          "3": 1440,
+          "4": 1440,
+          "5": 1440,
+          "6": 1440,
+          "7": 1440
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "1": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "2": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "3": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "4": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "5": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "6": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5",
+          "7": "54d6fc0179bac022dd4645087f4e307b707ffb7669fcbd6087940b99534305d5"
+        }
+      },
+      "Host_allowed_equals_all_rank_local_allowed": true
+    },
+    "by_rank": {
+      "0": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "1": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "2": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "3": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "4": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "5": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "6": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "7": {
+        "boundary_event_count": 2484,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 12124,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 10276
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 12294,
+            "state_specs_kept": 1858,
+            "state_specs_pruned": 10436
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2398,
+          "observed_state_part_mentions": 368
+        },
+        "host_reservation": {
+          "event_count": 1440,
+          "allowed": 1413,
+          "rejected": 27,
+          "head": 64,
+          "non_head": 1376,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      }
+    },
+    "validation_pass": true,
+    "physical_state_writes": null,
+    "SSD_saved_GB_from_probes": null,
+    "units": {
+      "boundary": "logical insert events per rank",
+      "planner": "planner probes, not physical copies/writes",
+      "Host": "reservation decisions and native anchor Host-pool token slots, not total Host physical bytes",
+      "native_escape": "observed unissued-endpoint decisions, not consumed cache hits"
+    }
+  },
+  "groups": {
+    "rolling_admit": {
+      "events": [
+        "missing_suffix_admitted"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 0,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "rolling_bind": {
+      "events": [
+        "missing_suffix_bound"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 0,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "cpu_prepare": {
+      "events": [
+        "rev15_restore_prepare_queued"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 312,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-2",
+        "smoke-session-0-r10-3",
+        "smoke-session-0-r11-1",
+        "smoke-session-0-r11-2",
+        "smoke-session-0-r11-3",
+        "smoke-session-0-r11-4",
+        "smoke-session-0-r11-5",
+        "smoke-session-1-r9",
+        "smoke-session-15-r5",
+        "smoke-session-17-r19",
+        "smoke-session-18-r8",
+        "smoke-session-2-r5",
+        "smoke-session-2-r6-1",
+        "smoke-session-2-r6-2",
+        "smoke-session-2-r6-3",
+        "smoke-session-2-r6-4",
+        "smoke-session-2-r8",
+        "smoke-session-20-r46",
+        "smoke-session-25-r20",
+        "smoke-session-28-r2",
+        "smoke-session-29-r7",
+        "smoke-session-4-r2",
+        "smoke-session-43-r429",
+        "smoke-session-45-r15",
+        "smoke-session-46-r8",
+        "smoke-session-48-r1",
+        "smoke-session-5-r3",
+        "smoke-session-50-r13",
+        "smoke-session-53-r11",
+        "smoke-session-56-r52",
+        "smoke-session-57-r7",
+        "smoke-session-59-r36",
+        "smoke-session-6-r36",
+        "smoke-session-65-r12",
+        "smoke-session-66-r4",
+        "smoke-session-69-r143",
+        "smoke-session-7-r32",
+        "smoke-session-8-r8",
+        "smoke-session-9-r4"
+      ],
+      "observed_unique_RID_count": 39,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "restore_queued": {
+      "events": [
+        "tp2_native_restore_queued"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 39,
+          "exact_total": 39,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 312,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-2",
+        "smoke-session-0-r10-3",
+        "smoke-session-0-r11-1",
+        "smoke-session-0-r11-2",
+        "smoke-session-0-r11-3",
+        "smoke-session-0-r11-4",
+        "smoke-session-0-r11-5",
+        "smoke-session-1-r9",
+        "smoke-session-15-r5",
+        "smoke-session-17-r19",
+        "smoke-session-18-r8",
+        "smoke-session-2-r5",
+        "smoke-session-2-r6-1",
+        "smoke-session-2-r6-2",
+        "smoke-session-2-r6-3",
+        "smoke-session-2-r6-4",
+        "smoke-session-2-r8",
+        "smoke-session-20-r46",
+        "smoke-session-25-r20",
+        "smoke-session-28-r2",
+        "smoke-session-29-r7",
+        "smoke-session-4-r2",
+        "smoke-session-43-r429",
+        "smoke-session-45-r15",
+        "smoke-session-46-r8",
+        "smoke-session-48-r1",
+        "smoke-session-5-r3",
+        "smoke-session-50-r13",
+        "smoke-session-53-r11",
+        "smoke-session-56-r52",
+        "smoke-session-57-r7",
+        "smoke-session-59-r36",
+        "smoke-session-6-r36",
+        "smoke-session-65-r12",
+        "smoke-session-66-r4",
+        "smoke-session-69-r143",
+        "smoke-session-7-r32",
+        "smoke-session-8-r8",
+        "smoke-session-9-r4"
+      ],
+      "observed_unique_RID_count": 39,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "abandoned": {
+      "events": [
+        "rev9_restore_abandoned"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 0,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "credit_deferred": {
+      "events": [
+        "rev15_restore_deferred"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 0,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "debt_lost": {
+      "events": [
+        "osdi_frontier_debt_lost"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": null,
+          "status": "unknown_total"
+        }
+      },
+      "all_rank_exact_total": null,
+      "exact_coverage_complete": false,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "backfill_admitted": {
+      "events": [
+        "full_v2_backfill_counted"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 15,
+          "exact_total": 15,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 120,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-0",
+        "smoke-session-0-r11-0",
+        "smoke-session-0-r11-1",
+        "smoke-session-0-r11-2",
+        "smoke-session-0-r11-3",
+        "smoke-session-0-r11-4",
+        "smoke-session-18-r8",
+        "smoke-session-2-r6-0",
+        "smoke-session-2-r6-1",
+        "smoke-session-2-r6-2",
+        "smoke-session-2-r6-3",
+        "smoke-session-25-r20",
+        "smoke-session-28-r2",
+        "smoke-session-4-r2",
+        "smoke-session-57-r7"
+      ],
+      "observed_unique_RID_count": 15,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "rolling_release": {
+      "events": [
+        "missing_suffix_released"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 0,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 0,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "restore_credit_parked": {
+      "events": [
+        "full_v2_restore_credit_parked"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 34,
+          "exact_total": 34,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 31,
+          "exact_total": 31,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 37,
+          "exact_total": 37,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 37,
+          "exact_total": 37,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 36,
+          "exact_total": 36,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 280,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-2",
+        "smoke-session-0-r10-3",
+        "smoke-session-0-r11-1",
+        "smoke-session-0-r11-2",
+        "smoke-session-0-r11-3",
+        "smoke-session-0-r11-4",
+        "smoke-session-0-r11-5",
+        "smoke-session-15-r5",
+        "smoke-session-17-r19",
+        "smoke-session-18-r8",
+        "smoke-session-2-r6-1",
+        "smoke-session-2-r6-2",
+        "smoke-session-2-r6-3",
+        "smoke-session-2-r6-4",
+        "smoke-session-2-r8",
+        "smoke-session-20-r46",
+        "smoke-session-25-r20",
+        "smoke-session-28-r2",
+        "smoke-session-29-r7",
+        "smoke-session-4-r2",
+        "smoke-session-43-r429",
+        "smoke-session-45-r15",
+        "smoke-session-46-r8",
+        "smoke-session-50-r13",
+        "smoke-session-53-r11",
+        "smoke-session-56-r52",
+        "smoke-session-57-r7",
+        "smoke-session-59-r36",
+        "smoke-session-6-r36",
+        "smoke-session-65-r12",
+        "smoke-session-66-r4",
+        "smoke-session-69-r143",
+        "smoke-session-7-r32"
+      ],
+      "observed_unique_RID_count": 33,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "restore_credit_reacquired": {
+      "events": [
+        "full_v2_restore_credit_reacquired"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 34,
+          "exact_total": 34,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 35,
+          "exact_total": 35,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 31,
+          "exact_total": 31,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 37,
+          "exact_total": 37,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 37,
+          "exact_total": 37,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 36,
+          "exact_total": 36,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 280,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-2",
+        "smoke-session-0-r10-3",
+        "smoke-session-0-r11-1",
+        "smoke-session-0-r11-2",
+        "smoke-session-0-r11-3",
+        "smoke-session-0-r11-4",
+        "smoke-session-0-r11-5",
+        "smoke-session-15-r5",
+        "smoke-session-17-r19",
+        "smoke-session-18-r8",
+        "smoke-session-2-r6-1",
+        "smoke-session-2-r6-2",
+        "smoke-session-2-r6-3",
+        "smoke-session-2-r6-4",
+        "smoke-session-2-r8",
+        "smoke-session-20-r46",
+        "smoke-session-25-r20",
+        "smoke-session-28-r2",
+        "smoke-session-29-r7",
+        "smoke-session-4-r2",
+        "smoke-session-43-r429",
+        "smoke-session-45-r15",
+        "smoke-session-46-r8",
+        "smoke-session-50-r13",
+        "smoke-session-53-r11",
+        "smoke-session-56-r52",
+        "smoke-session-57-r7",
+        "smoke-session-59-r36",
+        "smoke-session-6-r36",
+        "smoke-session-65-r12",
+        "smoke-session-66-r4",
+        "smoke-session-69-r143",
+        "smoke-session-7-r32"
+      ],
+      "observed_unique_RID_count": 33,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "CPU_frame_submission": {
+      "events": [
+        "rev15_cpu_job_submitted"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 0,
+          "exact_total": 70932,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 567456,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [],
+      "observed_unique_RID_count": 0,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    },
+    "head_drain": {
+      "events": [
+        "full_v2_drain_for_head"
+      ],
+      "by_rank": {
+        "0": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "1": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "2": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "3": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "4": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "5": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "6": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        },
+        "7": {
+          "raw_rows": 63,
+          "exact_total": 63,
+          "status": "exact"
+        }
+      },
+      "all_rank_exact_total": 504,
+      "exact_coverage_complete": true,
+      "observed_unique_RIDs": [
+        "smoke-session-0-r10-3",
+        "smoke-session-0-r11-5",
+        "smoke-session-0-r8",
+        "smoke-session-12-r6",
+        "smoke-session-12-r7",
+        "smoke-session-13-r13",
+        "smoke-session-15-r5",
+        "smoke-session-17-r18",
+        "smoke-session-17-r19",
+        "smoke-session-19-r29",
+        "smoke-session-2-r4",
+        "smoke-session-2-r5",
+        "smoke-session-20-r45",
+        "smoke-session-20-r46",
+        "smoke-session-22-r18",
+        "smoke-session-26-r11",
+        "smoke-session-26-r12",
+        "smoke-session-29-r7",
+        "smoke-session-31-r19",
+        "smoke-session-32-r10",
+        "smoke-session-33-r4",
+        "smoke-session-34-r27",
+        "smoke-session-34-r28",
+        "smoke-session-35-r16",
+        "smoke-session-36-r5",
+        "smoke-session-37-r5",
+        "smoke-session-38-r25",
+        "smoke-session-40-r4",
+        "smoke-session-41-r14",
+        "smoke-session-41-r15",
+        "smoke-session-42-r834",
+        "smoke-session-43-r429",
+        "smoke-session-45-r14",
+        "smoke-session-45-r15",
+        "smoke-session-46-r8",
+        "smoke-session-48-r1",
+        "smoke-session-49-r26",
+        "smoke-session-5-r3",
+        "smoke-session-50-r13",
+        "smoke-session-51-r20",
+        "smoke-session-53-r10",
+        "smoke-session-54-r13",
+        "smoke-session-54-r14",
+        "smoke-session-56-r51",
+        "smoke-session-56-r52",
+        "smoke-session-58-r22",
+        "smoke-session-59-r35",
+        "smoke-session-59-r36",
+        "smoke-session-6-r36",
+        "smoke-session-60-r156",
+        "smoke-session-60-r157",
+        "smoke-session-61-r8",
+        "smoke-session-62-r3",
+        "smoke-session-63-r15",
+        "smoke-session-65-r12",
+        "smoke-session-66-r3",
+        "smoke-session-66-r4",
+        "smoke-session-69-r142",
+        "smoke-session-69-r143",
+        "smoke-session-7-r32",
+        "smoke-session-8-r7",
+        "smoke-session-8-r8",
+        "smoke-session-9-r4"
+      ],
+      "observed_unique_RID_count": 63,
+      "unit": "8-rank event rows and unique observed RID witnesses reported separately"
+    }
+  },
+  "limits": [
+    "Do not add inclusive source counters to raw rows.",
+    "Census applies only to the two named Host writers, not residency/prefetch.",
+    "Completeness requires current ready PID, snapshot after final response, zero write errors/pending compact phases, actual drain and raw-vs-census comparison.",
+    "final_exit=false is expected under normal SIGTERM; do not call a stale snapshot complete merely because its reason matches.",
+    "Absent key can mean zero only for the explicitly named covered Host events after completeness checks; unrelated absent events remain unknown.",
+    "Raw full-file rolling/head counts are observed records; untriggered paths are disclosed.",
+    "The separate timing tick census covers only its two listed diagnostics. Missing final census does not mean zero ticks; do not extend Host ACK/census coverage to timing or vice versa.",
+    "Graph eligibility uses admission-time unfinished running_bs+1 only; it does not prove later native arrivals cannot grow the batch beyond captured sizes. Retain actual mixed-step batch and graph evidence.",
+    "Full-v5 boundary probe counters are not physical state copies or SSD saved bytes. A missing activation/mechanism record is unknown, never zero. Original eight-rank ACK, Host census, timing final census and physical drain remain mandatory under the root run contract."
+  ],
+  "throughput_over_tight_Strong_percent": 9.622926310972169,
+  "SSD_vs_tight_Strong_reduction_percent": 34.534411010425224,
+  "latency_targets": {
+    "ttft_p50_s": true,
+    "ttft_p95_s": true,
+    "jct_p50_s": true,
+    "jct_p95_s": true
+  },
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 450352,
+    "local_complete_json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/full-v5/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 132924582,
+      "sha256": "bc06d226706fc28c735627bdd10ace210556e755fad7f766a5b2c7c8f0db3942",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261205-tight220-cap76-full-v5-v01/full-v5-replay/rev18-ssd.jsonl",
+      "bytes": 110500191,
+      "sha256": "e00ab99963423d75cea3efe69afeba4a1d8a5874e1229cec7ec3b7ec1cf9cf5c",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261205-tight220-cap76-full-v5-v01--tight220-cap76-full-v5-v01-receipts-v01.tar.gz",
+      "bytes": 193084829,
+      "sha256": "022190ac497cb2a85aa80230935a79b3e2d083b6446a7a3d3426f17f18c9bd9d",
+      "payload_verified_locally": true,
+      "publication_status": "pending_LFS_upload",
+      "publication_commit": null
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "bc06d226706fc28c735627bdd10ace210556e755fad7f766a5b2c7c8f0db3942",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

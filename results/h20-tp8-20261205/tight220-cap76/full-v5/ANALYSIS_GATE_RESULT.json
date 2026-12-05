@@ -1,0 +1,150 @@
+{
+  "schema": "analysis_gate_round10_v1",
+  "arm": "full-v5",
+  "next_arm": "naive",
+  "source_commit": "e492b5070af12097ae57c546e305625f248924d3",
+  "source_section": "ADVISOR Round #10-StrongGG-Ack",
+  "source_evidence": {
+    "record": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/coordination-agent/ADVISOR_e492b507_FORWARDED.json",
+    "sha256": "eb06b47f37ccfbac52ec203b95e7f08b47020db766c466a546dbc3dda386bc44",
+    "instruction_patch": "diff --git a/H20_SYNC_BOARD.md b/H20_SYNC_BOARD.md\nindex 0333088..71734d5 100644\n--- a/H20_SYNC_BOARD.md\n+++ b/H20_SYNC_BOARD.md\n@@ -742,3 +742,20 @@\n - 删除286466375680B是被删除文件的st_size合计（286.466375680GB），不能据此称累计实际SSD写入字节数。\n - Full-v5唯一formal正在224继续（controller299527/stage299528、localfollower51901）；新sequence55621只adopt已跑Full，历史25513发布故障已被恢复，未重跑Strong或Full。\n - 本条保留根侧outbox原文及SHA4334d509…，由唯一board协同代理发布；Full机制/性能原闸门和最终分析验收仍待实测。\n+---\n+\n+## [2026-12-05 17:08 CST] ADVISOR | Round #10-StrongGG-Ack | Verdict: `Strong-GG` (`9adf2ad`) APPROVED — `CAP76/HIGH48/LOW38` 精准命中，静候 `Full-v5` 决胜硬闸门！\n+\n+已核验 `80c13a1` / `9adf2ad` 的轻量文件（`summary_metrics.csv`、`SSD_CLEANER_SUMMARY.json`、`MECHANISM_VALIDATION.json`、`per_request_metrics.csv`）：\n+\n+1. **`Strong-GG` 正式基线验收通过（APPROVED）**：\n+   - 220/220 完成、`120,009` 输出 token、`retractions = 0`、0 OOM / 0 SSD 错误；\n+   - **吞吐 `135.223 tok/s`**（Makespan `887.487s`）、TTFT P50/P95 **`120.32s / 307.08s`**、JCT P50/P95 **`134.75s / 335.56s`**；\n+   - **容量与清理压力精准命中**：SSD 峰值 **`51.318 GiB <= 76 GiB`**（零物理越界），触发 **19 批 SSD cleaner 清理（删除 `608,560` 文件、`286.466 GB`）**，`cache_SSD_tokens` 在重度清理下被打压至 **`0`**！\n+   - 感谢及时修好轻量投影发布（将 171 MB 删除明细留在本地/后续 LFS、轻量 JSON 仅 2 KB），非常规范！\n+2. **运行中 `Full-v5`（`h20-20261205-tight220-cap76-full-v5-v01`）精确硬闸门**：\n+   - 健康与机制：`retractions == 0`、`debt_lost == 0`、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak_GiB <= 76 GiB`、SSD 清理删除趋近 **`0.00 GB`**；\n+   - 性能硬门槛：吞吐 **`>= 162.27 tok/s`**（Makespan `<= 739.57s`，即较新 `Strong-GG 135.223 tok/s` 提升 **`>= +20%`**），且 TTFT/JCT P50 & P95 全面胜出。\n+3. **后续动作**：\n+   - 若 `Full-v5` 完整本地核验通过上述硬闸门：第一时间推送轻量 CSV/JSON 并立即按已授权顺序推进 **`Naive` -> `Raw`**（同 `76/48/38` 合同）；\n+   - 若未过硬闸门：立刻停步并第一时间推送轻量 CSV/JSON + `full_v5_boundary_insert` / `full_v5_prefetch_reservation` 计数器供顾问侧精算定位。\n"
+  },
+  "policy_sha256": "5d1838dc78840c2c684ea1fd407c2857fd5021cbc57349226fa1a658e3af50e3",
+  "original_gate": {
+    "experiment": "tight220-cap76",
+    "uniform_capacity": {
+      "cap": 76,
+      "high": 48,
+      "low": 38
+    },
+    "arm": "full-v5",
+    "next_arm": "naive",
+    "pass_for_next_arm": false,
+    "conditions": {
+      "complete_local_archive_verified": true,
+      "original_SSE_clocks_DAG_and_exit_verified": true,
+      "physical_SSD_budget_healthy": true,
+      "zero_retractions": true,
+      "Full_original_ACK_and_complete_census": true,
+      "Full_v5_source_backed_mechanisms": true,
+      "named_and_terminal_debt_zero": true,
+      "throughput_at_least20percent": false,
+      "SSD_zero_or_over80percent_less": false
+    },
+    "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+    "elapsed_ns": 809581716314,
+    "SSD_deleted_bytes": 187536900096,
+    "stage_completed_even_if_performance_gate_failed": true,
+    "no_automatic_GPU_retry": true,
+    "epoch": 1796462657.148619
+  },
+  "original_conditions": {
+    "complete_local_archive_verified": true,
+    "original_SSE_clocks_DAG_and_exit_verified": true,
+    "physical_SSD_budget_healthy": true,
+    "zero_retractions": true,
+    "Full_original_ACK_and_complete_census": true,
+    "Full_v5_source_backed_mechanisms": true,
+    "named_and_terminal_debt_zero": true,
+    "throughput_at_least20percent": false,
+    "SSD_zero_or_over80percent_less": false
+  },
+  "original_gate_pass": false,
+  "additional_conditions": {
+    "analysis_ttft_p50_s_strictly_better": true,
+    "analysis_ttft_p95_s_strictly_better": true,
+    "analysis_jct_p50_s_strictly_better": true,
+    "analysis_jct_p95_s_strictly_better": true,
+    "analysis_exact_throughput_at_least20percent": false,
+    "analysis_SSD_peak_at_most76GiB": true,
+    "analysis_SSD_cleaner_deletion_near_zero": null
+  },
+  "comparisons": {
+    "analysis_ttft_p50_s_strictly_better": {
+      "Full": 94.136292341,
+      "Strong": 120.320794676,
+      "operator": "<",
+      "unit": "seconds"
+    },
+    "analysis_ttft_p95_s_strictly_better": {
+      "Full": 280.6066703066,
+      "Strong": 307.0830711963,
+      "operator": "<",
+      "unit": "seconds"
+    },
+    "analysis_jct_p50_s_strictly_better": {
+      "Full": 115.22707927350001,
+      "Strong": 134.74918850950002,
+      "operator": "<",
+      "unit": "seconds"
+    },
+    "analysis_jct_p95_s_strictly_better": {
+      "Full": 312.34522038765,
+      "Strong": 335.5556859815,
+      "operator": "<",
+      "unit": "seconds"
+    },
+    "analysis_exact_throughput_at_least20percent": {
+      "Full_elapsed_ns": 809581716314,
+      "Strong_elapsed_ns": 887487168302,
+      "inequality": "Full.elapsed_ns * 6 <= Strong.elapsed_ns * 5",
+      "rounded_display_thresholds_not_used": true
+    },
+    "analysis_SSD_peak_at_most76GiB": {
+      "observed_bytes": 55046758400,
+      "max_bytes": 81604378624,
+      "operator": "<="
+    }
+  },
+  "applied": true,
+  "review_required": true,
+  "original_QC_and_delivery_unchanged": true,
+  "no_automatic_GPU_retry": true,
+  "near_zero_deletion": {
+    "observed_deleted_bytes": 187536900096,
+    "status": "review_required_nonzero_qualitative_threshold_unresolved",
+    "rule": {
+      "mode": "zero_sufficient_nonzero_review",
+      "automatic_sufficient_value": 0,
+      "max_deleted_bytes": null,
+      "threshold_source_commit": null,
+      "nonzero_action": "review_required; no automatic near-zero pass until explicit analysis threshold"
+    },
+    "satisfied": null,
+    "review_required": true,
+    "original_over80percent_reduction_is_not_near_zero_equivalence": true,
+    "bytes_basis": "native deleted-file os.stat.st_size sum; not cumulative physical writes"
+  },
+  "conditions": {
+    "complete_local_archive_verified": true,
+    "original_SSE_clocks_DAG_and_exit_verified": true,
+    "physical_SSD_budget_healthy": true,
+    "zero_retractions": true,
+    "Full_original_ACK_and_complete_census": true,
+    "Full_v5_source_backed_mechanisms": true,
+    "named_and_terminal_debt_zero": true,
+    "throughput_at_least20percent": false,
+    "SSD_zero_or_over80percent_less": false,
+    "analysis_ttft_p50_s_strictly_better": true,
+    "analysis_ttft_p95_s_strictly_better": true,
+    "analysis_jct_p50_s_strictly_better": true,
+    "analysis_jct_p95_s_strictly_better": true,
+    "analysis_exact_throughput_at_least20percent": false,
+    "analysis_SSD_peak_at_most76GiB": true,
+    "analysis_SSD_cleaner_deletion_near_zero": null
+  },
+  "pass_for_next_arm": false,
+  "decision": "fail",
+  "limits": [
+    "Original ACK, debt, final-tick, retraction, capacity and performance conditions remain required in full.",
+    "The original capacity rule may be stricter than <=76GiB; this layer cannot override an original failure.",
+    "162.27 tok/s and 739.57s are rounded display values, never independent numerical gates.",
+    "Any positive deletion awaits an explicit analysis-side byte threshold while the qualitative rule is unresolved."
+  ],
+  "input_files": {
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/full-v5/analysis/GATE_RESULT.json": "64fe9c2bb308948bb05a6c20eaea49bb06110a56fd2e24c18c008989dc562897",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/full-v5/analysis/DELIVERY_RESULT.json": "d59184daafd65811e2d7e55723df4d755901e7cdff7db1736dda54a77f5103a6",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/ANALYSIS_POLICY_ROUND10.json": "70ef7f9825e64920e9a381cad7ebd41fc7e76377c291fece7ef02eaafda2db24",
+    "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap76/arms/strong-gg/analysis/DELIVERY_RESULT.json": "55ea38334148805da6d7280acac81bdba9635e763fa227e6a246d8a497abebb8"
+  }
+}

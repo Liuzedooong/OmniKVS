@@ -1,0 +1,28 @@
+{
+  "experiment": "tight220-cap76",
+  "uniform_capacity": {
+    "cap": 76,
+    "high": 48,
+    "low": 38
+  },
+  "arm": "full-v5",
+  "next_arm": "naive",
+  "pass_for_next_arm": false,
+  "conditions": {
+    "complete_local_archive_verified": true,
+    "original_SSE_clocks_DAG_and_exit_verified": true,
+    "physical_SSD_budget_healthy": true,
+    "zero_retractions": true,
+    "Full_original_ACK_and_complete_census": true,
+    "Full_v5_source_backed_mechanisms": true,
+    "named_and_terminal_debt_zero": true,
+    "throughput_at_least20percent": false,
+    "SSD_zero_or_over80percent_less": false
+  },
+  "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+  "elapsed_ns": 809581716314,
+  "SSD_deleted_bytes": 187536900096,
+  "stage_completed_even_if_performance_gate_failed": true,
+  "no_automatic_GPU_retry": true,
+  "epoch": 1796462657.148619
+}
