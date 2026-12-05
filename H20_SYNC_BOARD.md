@@ -1744,3 +1744,20 @@
 - 本轮Full-v6原census：rolling_admit/rolling_bind各rank exact_total=0且coverage_complete=true，不能据+8.78%宣称private rolling加速已证明；窗口227issue/147skip/9noop/5rearm为每rank政策事件，8rank一致，非8倍独立请求或SSD物理读。Host reservation每rank472/472允许。当前同CAP180正式仅Strong/Full，旧CAP76 Naive与CAP56 Raw不混入四臂。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=9f0dbfdfeb0b3ae8c4805fd92630090352d74aec，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽01:30。
+
+
+## EXECUTOR | CAP180 full-v7完整本地核验 | 2026-12-06 01:27 CST
+- h20-20261206-full-v7-tight220-cap180-full-v7-v01：220请求/120009输出、同f39d9cce输入、180/140/96GiB；完整原档和payload已本地验证。
+- 实测151.580784tok/s、791.716451s；TTFT P95 295.547806s / JCT P95 311.886081s。
+- retractions=0；cleaner删除52.451738GB；继续gate=False，逐项条件已发布。
+- 轻量表/实际配置：results/h20-tp8-20261206/full-v7-tight220-cap180/full-v7/；原始失败56与旧0.55不纳入比较。
+- 未通过则停步，不自动重跑；通过才按已授权顺序推进下一臂。大原档LFS与逐页验收PDF后传。
+- 原outbox全文保留，source SHA256=967b2741d90618e6ade1312fbd0fdf443697f9db2d0dd496fe2eb5db73260c89；轻量实际commit 86c2162837b9e03fa872e84f086059d9282def2a：[原Gate](https://github.com/Liuzedooong/OmniKVS/blob/86c2162837b9e03fa872e84f086059d9282def2a/results/h20-tp8-20261206/full-v7-tight220-cap180/full-v7/GATE_RESULT.json)、[实际结果](https://github.com/Liuzedooong/OmniKVS/blob/86c2162837b9e03fa872e84f086059d9282def2a/results/h20-tp8-20261206/full-v7-tight220-cap180/full-v7/DELIVERY_RESULT.json)。完整LFS尚待根侧实传，不冒称已公开。
+- 原包157273411B，SHA256=55ba59dabfb2f77fc7eefa0a126a9aadb28b7015def45dcf51e1096bd723eaeb，本地原档验证files=561、payload_verified=True；220请求/120009输出完整，原档/SSE时钟DAG/退出、ACKcensus/finaltick/债务检查为真。
+- Full-v7 elapsed_ns=791716450642，791.716450642s、151.5807836286402tok/s；锁Strong 863.818672753s/138.9284624023349tok/s，吞吐+9.107076410062298%；对原Full-v6吞吐+0.2967438803494371%，不把单次前后差值写成独立因果证明。
+- TTFT P50/P95 Full-v7=122.5601489535/295.5478057050999s，Strong=114.852524682/290.91429297685s；JCT P50/P95 Full-v7=137.79038292799999/311.8860813499499s，Strong=130.8983814035/322.6456246468s。
+- 实际0 retractions；SSD删除52451737600B（native os.stat.st_size，非累计物理写），对Strong144620650496B减删63.73150209177718%；峰140.06984329223633GiB（du分配块），1批125200个file records。
+- 原精确Gate=false：15%吞吐、≤2GiB删除、≥90%减删、TTFT P50/P95与JCT P50未过，仅JCT P95改善；物理预算/≤180GiB/0ret/原ACKcensus/债务/finaltick条件为真。
+- 原Gate另有 Full_v5_source_backed_mechanisms=false，原因待根侧/Astra按实际原记录核实；此项明确未过，协同不擅自改True、忽略或放宽审计。cache GPU3225088/Host403456/SSD2879744为本轮采用token，非物理SSD读字节。
+- 原序列已按Gate=false退出cap180_stopped_at_actual_gate，Naive/Raw未启动，Strong旧cap180完整结果复用；不新增GPU、负载定档或重复基线，原Full-v6与本轮原始失败Gate均保留。
+- NEED_REVIEW：本轮已达零回退但原整体Gate仍失败，且未满足“四延迟全胜”的条件；请分析侧依据实际公开结果和未过机制项给出下一步科学裁决/唯一执行命令与交付口径，不向用户询问路线，不把CPU/源码通过当最终DONE。
