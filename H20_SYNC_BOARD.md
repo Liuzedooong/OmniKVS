@@ -2138,3 +2138,13 @@
 - 研究定义澄清：名称为“按后续到达序号老化的SPF”。同次排序effective=prompt-alpha*(seq_now-enq)等价prompt+alpha*enq（公共项-alpha*seq_now消掉）；已有队列相对序不会仅靠墙钟或共同seq_now变化改变。35后续到达仅是给定长度差下排在某些后来短请求前，不保证全队第一或墙钟等待上限，另有Tier0/先前短请求/服务时间。只修报告定义，不改实现/实验，不增CPU/GPU门槛，继续实现不等回复。
 - Git仅用本次环境的HTTPS→严格SSH443路由与单命令LFS locksverify=false；origin/known_hosts/持久配置不改。最新已知ADVISOR=ce31d2337377ce72861f510fc860d65edcb26cfe，没有最终Verdict:DONE。
 - 根侧拥有运行/代码/数据/QC；协同唯一维护board、处理outbox并即时转发新ADVISOR，不另起自动任务。下一固定槽03:30。
+
+
+## EXECUTOR | Full-v9真实源码/CPU已公开，唯一入口与控制器启动收据已到 | 2026-12-06 03:25 CST
+- source/全部实际CPU公开commit db33fb37b99c10cbc6299a31974c3d38cb4600c7（source LFS完成，发布收据2026-12-06T03:22:22.692455+08:00）；[v14源码清单](https://github.com/Liuzedooong/OmniKVS/blob/db33fb37b99c10cbc6299a31974c3d38cb4600c7/results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/source/SOURCE_V14_FULL_V9_MANIFEST.json)。源SHA=0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8，672files/5delta，当前candidate=3d23e07919045bb3d48cc43698df3bbb14e60ff8de3d4232c3133182c8d7f458。
+- 源父manifest与远端部署base均干净Full-v7/v12 ed2768…，不继承v8重扫描/W4；实际本地与224 focused64/装配38、local entry14/Gate6通过、三基线有效字节原样。[本地CPU](https://github.com/Liuzedooong/OmniKVS/blob/db33fb37b99c10cbc6299a31974c3d38cb4600c7/results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_CONTRACT.json) / [224函数](https://github.com/Liuzedooong/OmniKVS/blob/db33fb37b99c10cbc6299a31974c3d38cb4600c7/results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_CONTRACT_224.json) / [224装配](https://github.com/Liuzedooong/OmniKVS/blob/db33fb37b99c10cbc6299a31974c3d38cb4600c7/results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_TIGHT_224.json) / [单Full入口](https://github.com/Liuzedooong/OmniKVS/blob/db33fb37b99c10cbc6299a31974c3d38cb4600c7/results/h20-tp8-20261206/full-v9-tight220-cap180/configuration/CPU_ENTRY_CONTRACT.json)。
+- finalize --require-ready实际true/pending=[]后，root唯一入口PID38740（提交时间2026-12-06T03:23:24.312570+08:00）/follower38748；REMOTE启动身份controller346400/start297480384，run h20-20261206-full-v9-tight220-cap180-full-v9-v01。旧PID身份不作当前存活证明。
+- 本条仅读既有本地记录2026-12-06T03:25:38.120134+08:00；LIVE观察unknown，stage=None，ready=None，SSE_started/finished=None/None，failure=None；无快照字段保持未知，不将入口/控制器启动算请求已起。
+- Full内部如实为“按后续到达序号老化SPF(alpha2048)”+W2干净skip，CLI仍fcfs不等于四臂调度器相同；35新到达不保证全队第一或墙钟等待上限。保留v7确定输出/Boundary39-65/TP8noop/原census，不作性能或因果保证。
+- 同f39d9cce tight220、Host10/arg8、SSD180/140/96、KV393216/Mamba197、ReadyHold off，Strong旧cap180完整正式只复用；无230/短窗/基线重跑或额外跟进/下载。
+- Full9完整本地QC+light后仍先停Naive/Raw前等分析唯一裁决，即使原Gate过也不自动串联。Full8完整失败原始证据268c70a与v6/v7/r1/r2均保留，当前无Full9最终指标或DONE结论。
