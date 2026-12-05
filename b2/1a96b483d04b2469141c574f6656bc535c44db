@@ -1,0 +1,39 @@
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/.gitattributes
+  s_4513a7b60443d8::t_0c610bad345fec 1-2
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/DELIVERY_RESULT.json
+  s_4513a7b60443d8::t_4bfbde010528ce 1-17729
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/MECHANISM_VALIDATION.json
+  s_4513a7b60443d8::t_49c130c31850c7 1-1997
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/OmniKVS-H20-tight220-CAP180-Full-v6-阶段报告.pdf
+  s_4513a7b60443d8::t_38885a7a1d166e 1-3
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/PDF_GENERATED.json
+  s_4513a7b60443d8::t_bd207f67f19bc3 1-9
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/PDF_REVIEW.json
+  s_4513a7b60443d8::t_cd9663b68b0347 1-25
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/README_中文.txt
+  s_4513a7b60443d8::t_3e439c58f240d0 1
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/actual_configurations_full.json
+  s_4513a7b60443d8::t_11e7bbdf70bf9e 1-18127
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/local_data_index.json
+  s_4513a7b60443d8::t_69b68892c56654 1-2597
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/report-source/assemble_verified_results.py
+  s_4513a7b60443d8::t_1a96cf920dde78 1-182
+results/h20-tp8-20261205/full-v6-tight220-cap180/phase-report-v6/report-source/build_phase_report.py
+  s_4513a7b60443d8::t_9a5efa46ec85e4 1-174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b21a96b483d04b2469141c574f6656bc535c44db",
+  "prompts": {},
+  "sessions": {
+    "s_4513a7b60443d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a02c-5c6e-7111-ad84-62ebaa73d29a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "码头 <matou.lxc@antgroup.com>"
+    }
+  }
+}
