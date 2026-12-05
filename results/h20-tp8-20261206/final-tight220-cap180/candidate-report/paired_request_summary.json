@@ -1,0 +1,258 @@
+{
+  "baselines": {
+    "raw": {
+      "ttft": {
+        "requests": 220,
+        "Full_faster": 170,
+        "Full_slower": 50,
+        "equal": 0,
+        "mean_change_s": -55.14460128234091,
+        "median_change_s": -31.00292417049998,
+        "worst_Full_regression_s": 71.854507498,
+        "best_Full_improvement_s": -292.214906042
+      },
+      "jct": {
+        "requests": 220,
+        "Full_faster": 172,
+        "Full_slower": 48,
+        "equal": 0,
+        "mean_change_s": -59.52409465252273,
+        "median_change_s": -34.571180424999994,
+        "worst_Full_regression_s": 65.41416898400001,
+        "best_Full_improvement_s": -290.282793673
+      },
+      "worst_Full_JCT_regressions": [
+        {
+          "baseline": "raw",
+          "rid": "session-13-r13",
+          "prompt_tokens": 94080,
+          "output_tokens": 114,
+          "baseline_ttft_s": 211.80336512,
+          "full_ttft_s": 283.657872618,
+          "ttft_change_s": 71.854507498,
+          "baseline_jct_s": 219.923288394,
+          "full_jct_s": 285.337457378,
+          "jct_change_s": 65.41416898400001
+        },
+        {
+          "baseline": "raw",
+          "rid": "session-0-r8",
+          "prompt_tokens": 108224,
+          "output_tokens": 189,
+          "baseline_ttft_s": 36.576067306,
+          "full_ttft_s": 97.721332733,
+          "ttft_change_s": 61.145265427,
+          "baseline_jct_s": 42.102485623,
+          "full_jct_s": 104.468957072,
+          "jct_change_s": 62.366471448999995
+        },
+        {
+          "baseline": "raw",
+          "rid": "session-8-r8",
+          "prompt_tokens": 86080,
+          "output_tokens": 870,
+          "baseline_ttft_s": 103.020927106,
+          "full_ttft_s": 142.839904398,
+          "ttft_change_s": 39.818977291999985,
+          "baseline_jct_s": 148.29981534,
+          "full_jct_s": 186.826156448,
+          "jct_change_s": 38.526341108
+        },
+        {
+          "baseline": "raw",
+          "rid": "session-13-r12",
+          "prompt_tokens": 94464,
+          "output_tokens": 14,
+          "baseline_ttft_s": 50.561245103,
+          "full_ttft_s": 84.357682023,
+          "ttft_change_s": 33.79643692,
+          "baseline_jct_s": 50.714648537,
+          "full_jct_s": 84.974561596,
+          "jct_change_s": 34.259913059
+        },
+        {
+          "baseline": "raw",
+          "rid": "session-8-r7",
+          "prompt_tokens": 86144,
+          "output_tokens": 84,
+          "baseline_ttft_s": 21.438821191,
+          "full_ttft_s": 47.724885836,
+          "ttft_change_s": 26.286064645,
+          "baseline_jct_s": 24.867193522,
+          "full_jct_s": 52.051013102,
+          "jct_change_s": 27.183819579999998
+        }
+      ]
+    },
+    "naive": {
+      "ttft": {
+        "requests": 220,
+        "Full_faster": 142,
+        "Full_slower": 78,
+        "equal": 0,
+        "mean_change_s": -30.95546647095909,
+        "median_change_s": -5.828438765500008,
+        "worst_Full_regression_s": 121.15897679,
+        "best_Full_improvement_s": -231.966642818
+      },
+      "jct": {
+        "requests": 220,
+        "Full_faster": 140,
+        "Full_slower": 80,
+        "equal": 0,
+        "mean_change_s": -32.80921248563182,
+        "median_change_s": -7.468293544999988,
+        "worst_Full_regression_s": 111.44996492500002,
+        "best_Full_improvement_s": -232.343705596
+      },
+      "worst_Full_JCT_regressions": [
+        {
+          "baseline": "naive",
+          "rid": "session-13-r13",
+          "prompt_tokens": 94080,
+          "output_tokens": 114,
+          "baseline_ttft_s": 162.498895828,
+          "full_ttft_s": 283.657872618,
+          "ttft_change_s": 121.15897679,
+          "baseline_jct_s": 173.887492453,
+          "full_jct_s": 285.337457378,
+          "jct_change_s": 111.44996492500002
+        },
+        {
+          "baseline": "naive",
+          "rid": "session-0-r8",
+          "prompt_tokens": 108224,
+          "output_tokens": 189,
+          "baseline_ttft_s": 36.886067696,
+          "full_ttft_s": 97.721332733,
+          "ttft_change_s": 60.835265037,
+          "baseline_jct_s": 39.737986515,
+          "full_jct_s": 104.468957072,
+          "jct_change_s": 64.73097055699999
+        },
+        {
+          "baseline": "naive",
+          "rid": "session-20-r46",
+          "prompt_tokens": 97920,
+          "output_tokens": 133,
+          "baseline_ttft_s": 232.355166906,
+          "full_ttft_s": 297.681276154,
+          "ttft_change_s": 65.326109248,
+          "baseline_jct_s": 239.433781801,
+          "full_jct_s": 301.005042849,
+          "jct_change_s": 61.571261048
+        },
+        {
+          "baseline": "naive",
+          "rid": "session-12-r7",
+          "prompt_tokens": 85568,
+          "output_tokens": 222,
+          "baseline_ttft_s": 135.692775496,
+          "full_ttft_s": 192.376402436,
+          "ttft_change_s": 56.68362694000001,
+          "baseline_jct_s": 138.568392107,
+          "full_jct_s": 197.355359849,
+          "jct_change_s": 58.786967742
+        },
+        {
+          "baseline": "naive",
+          "rid": "session-8-r8",
+          "prompt_tokens": 86080,
+          "output_tokens": 870,
+          "baseline_ttft_s": 89.746465611,
+          "full_ttft_s": 142.839904398,
+          "ttft_change_s": 53.09343878699998,
+          "baseline_jct_s": 129.672772247,
+          "full_jct_s": 186.826156448,
+          "jct_change_s": 57.153384200999994
+        }
+      ]
+    },
+    "strong-gg": {
+      "ttft": {
+        "requests": 220,
+        "Full_faster": 129,
+        "Full_slower": 91,
+        "equal": 0,
+        "mean_change_s": -28.793754744245454,
+        "median_change_s": -5.156157602999996,
+        "worst_Full_regression_s": 128.054586791,
+        "best_Full_improvement_s": -227.12197494300003
+      },
+      "jct": {
+        "requests": 220,
+        "Full_faster": 138,
+        "Full_slower": 82,
+        "equal": 0,
+        "mean_change_s": -30.441845359068182,
+        "median_change_s": -8.362659364999995,
+        "worst_Full_regression_s": 125.54166677500001,
+        "best_Full_improvement_s": -213.88461635700003
+      },
+      "worst_Full_JCT_regressions": [
+        {
+          "baseline": "strong-gg",
+          "rid": "session-13-r13",
+          "prompt_tokens": 94080,
+          "output_tokens": 114,
+          "baseline_ttft_s": 155.603285827,
+          "full_ttft_s": 283.657872618,
+          "ttft_change_s": 128.054586791,
+          "baseline_jct_s": 159.795790603,
+          "full_jct_s": 285.337457378,
+          "jct_change_s": 125.54166677500001
+        },
+        {
+          "baseline": "strong-gg",
+          "rid": "session-0-r8",
+          "prompt_tokens": 108224,
+          "output_tokens": 189,
+          "baseline_ttft_s": 34.675120986,
+          "full_ttft_s": 97.721332733,
+          "ttft_change_s": 63.046211746999994,
+          "baseline_jct_s": 37.741213849,
+          "full_jct_s": 104.468957072,
+          "jct_change_s": 66.727743223
+        },
+        {
+          "baseline": "strong-gg",
+          "rid": "session-8-r8",
+          "prompt_tokens": 86080,
+          "output_tokens": 870,
+          "baseline_ttft_s": 85.664715361,
+          "full_ttft_s": 142.839904398,
+          "ttft_change_s": 57.17518903699998,
+          "baseline_jct_s": 122.917266085,
+          "full_jct_s": 186.826156448,
+          "jct_change_s": 63.90889036300001
+        },
+        {
+          "baseline": "strong-gg",
+          "rid": "session-12-r7",
+          "prompt_tokens": 85568,
+          "output_tokens": 222,
+          "baseline_ttft_s": 129.830790535,
+          "full_ttft_s": 192.376402436,
+          "ttft_change_s": 62.545611901,
+          "baseline_jct_s": 142.059713452,
+          "full_jct_s": 197.355359849,
+          "jct_change_s": 55.295646396999985
+        },
+        {
+          "baseline": "strong-gg",
+          "rid": "session-1-r5",
+          "prompt_tokens": 102144,
+          "output_tokens": 1052,
+          "baseline_ttft_s": 145.117830081,
+          "full_ttft_s": 196.02618444,
+          "ttft_change_s": 50.908354359000015,
+          "baseline_jct_s": 198.009079069,
+          "full_jct_s": 245.985566832,
+          "jct_change_s": 47.976487762999994
+        }
+      ]
+    }
+  },
+  "definition": "Same frozen request identity compared once per implementation. Negative delta means Full is faster. Quantiles of paired changes differ from differences of population quantiles.",
+  "limits": "Descriptive comparisons within one dependent replay per method, not independent repeated trials or significance tests."
+}

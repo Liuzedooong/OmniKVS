@@ -1,0 +1,27 @@
+{
+  "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-tight220-cap180-four-arm-final-20261206/DELIVERY_RESULT.json",
+  "source_sha256": "7fe3185f01a23ac83dc69fc32e696c922c29252e2e1423741b7e026fef47c045",
+  "measured_methods": [
+    "raw",
+    "naive",
+    "strong-gg",
+    "full-v9"
+  ],
+  "report_role": "four-arm measurements",
+  "final_acceptance": false,
+  "definitions": {
+    "cache": "Sum of adopted cached token positions across requests; repeated history counted per request.",
+    "cleaner": "Native removed-file logical bytes, not cumulative SSD physical writes.",
+    "branch": "First branch request start to join completion; separate from join request latency."
+  },
+  "files": {
+    "01_throughput_and_latency.png": "7276f2ed77cc34fd7ddb3eadf28b9d96586f31c0523e9274c3dd0419a44aae05",
+    "01_throughput_and_latency.svg": "3bff06a60fee4b43d81d6cc0cf27f2f9d1e9d65f0fbdc96e4b8df4b005c75e92",
+    "02_cache_and_cleaner.png": "1013882e67b17bc3c1fa59fe7324925e5daa0526e951f3bc8a4921020037cfee",
+    "02_cache_and_cleaner.svg": "8e59c7764ffa51839fe60e0284039f1bdaaf03ab3c5022c3a0561f15bc488925",
+    "03_branch_groups.png": "80bd76d33bfe036afedcc697fdb239218fcddd8e763147b95a393391f44a4348",
+    "03_branch_groups.svg": "3986e282901dad0debb7655b0921806bab3285b051a82609ba8c8723f9910f67",
+    "04_full_vs_strong_paired_requests.png": "27a7cca1056141207343135c345487ad677847101d117e910ab2b380ba9ec8a2",
+    "04_full_vs_strong_paired_requests.svg": "6e5148e0d87625687fdcc70a69a870599bcc2c9b5d64fd8fd455be8fb56f6950"
+  }
+}

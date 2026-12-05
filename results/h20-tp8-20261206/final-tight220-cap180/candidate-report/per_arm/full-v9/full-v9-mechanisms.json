@@ -1,0 +1,1368 @@
+{
+  "by_rank": {
+    "0": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "1": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "2": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "3": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "4": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "5": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "6": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    },
+    "7": {
+      "boundary_event_count": 2175,
+      "planner_probes": {
+        "insert_window_sums": {
+          "spec_calls": 10555,
+          "state_specs_kept": 1838,
+          "state_specs_pruned": 8717
+        },
+        "last_observed_cumulative": {
+          "spec_calls": 10725,
+          "state_specs_kept": 1848,
+          "state_specs_pruned": 8877
+        },
+        "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+        "final_background_probe_total": null
+      },
+      "frontier": {
+        "observed_step_count": 2077,
+        "observed_state_part_mentions": 366
+      },
+      "host_reservation": {
+        "event_count": 539,
+        "allowed": 539,
+        "rejected": 0,
+        "head": 98,
+        "non_head": 441,
+        "empty_exception_eligible": 0,
+        "empty_exception_allowed": 0
+      },
+      "native_escape": {
+        "observed_event_count": null,
+        "observed_unissued_endpoint_abandoned": null,
+        "status": "not_observed_unknown_total"
+      },
+      "problems": []
+    }
+  },
+  "rank_agreement": {
+    "boundary": {
+      "pass_": true,
+      "status": "agree",
+      "counts_by_rank": {
+        "0": 2175,
+        "1": 2175,
+        "2": 2175,
+        "3": 2175,
+        "4": 2175,
+        "5": 2175,
+        "6": 2175,
+        "7": 2175
+      },
+      "ordered_identity_sha256_by_rank": {
+        "0": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "1": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "2": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "3": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "4": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "5": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "6": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+        "7": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4"
+      }
+    },
+    "Host_reservation": {
+      "pass_": true,
+      "status": "agree",
+      "counts_by_rank": {
+        "0": 539,
+        "1": 539,
+        "2": 539,
+        "3": 539,
+        "4": 539,
+        "5": 539,
+        "6": 539,
+        "7": 539
+      },
+      "ordered_identity_sha256_by_rank": {
+        "0": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "1": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "2": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "3": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "4": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "5": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "6": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+        "7": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760"
+      }
+    },
+    "Host_allowed_equals_all_rank_local_allowed": true
+  },
+  "validation_pass": true,
+  "problems": [],
+  "schema": "full_v5_mechanism_validation_v1",
+  "activation": {
+    "OSDI_FULL_V5_BOUNDARY_MAMBA": {
+      "expected": "1",
+      "actual": "1",
+      "pass_": true
+    },
+    "OSDI_FULL_V5_PREFETCH_PERCENT": {
+      "expected": "39",
+      "actual": "39",
+      "pass_": true
+    },
+    "OSDI_FULL_V5_PREFETCH_HEAD_PERCENT": {
+      "expected": "65",
+      "actual": "65",
+      "pass_": true
+    },
+    "OSDI_PREFETCH_TIMING": {
+      "expected": "late",
+      "actual": "late",
+      "pass_": true
+    },
+    "READY_HOLD_MODE": {
+      "expected": "off",
+      "actual": "off",
+      "pass_": true
+    }
+  },
+  "source_binding": {
+    "pass_": true,
+    "problems": [],
+    "files": {
+      "backend_integration.py": {
+        "expected": "a80340030b1316dd3b641aa46625d51508f872c06001543d09ef1b5b283f2b22",
+        "actual": "a80340030b1316dd3b641aa46625d51508f872c06001543d09ef1b5b283f2b22",
+        "pass_": true
+      },
+      "full_v9_patches.py": {
+        "expected": "1e96a656c1abb30c4ed2f1e7f6f948e9ab034df222660101dd0c33daca25bff9",
+        "actual": "1e96a656c1abb30c4ed2f1e7f6f948e9ab034df222660101dd0c33daca25bff9",
+        "pass_": true
+      },
+      "runtime/arms/full/environment.json": {
+        "expected": "af78e40b0d596b72d7594f2ae1fdbe70ff1c6a6a2bc09612cbcf07b9c0b53ac0",
+        "actual": "af78e40b0d596b72d7594f2ae1fdbe70ff1c6a6a2bc09612cbcf07b9c0b53ac0",
+        "pass_": true
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py": {
+        "expected": "01677280c20b04fa3d300251975f68bf7da94ec6f7898502c4c38b2f34cd28ef",
+        "actual": "01677280c20b04fa3d300251975f68bf7da94ec6f7898502c4c38b2f34cd28ef",
+        "pass_": true,
+        "expected_mounted_sha256": "01677280c20b04fa3d300251975f68bf7da94ec6f7898502c4c38b2f34cd28ef",
+        "mounted_sha256": "01677280c20b04fa3d300251975f68bf7da94ec6f7898502c4c38b2f34cd28ef"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/full_v9_aged_spf.py": {
+        "expected": "3d09b12f3b21143399c1b27c19ad27ce65e4e196cd96c6e6b3c9c669b5899abf",
+        "actual": "3d09b12f3b21143399c1b27c19ad27ce65e4e196cd96c6e6b3c9c669b5899abf",
+        "pass_": true,
+        "expected_mounted_sha256": "3d09b12f3b21143399c1b27c19ad27ce65e4e196cd96c6e6b3c9c669b5899abf",
+        "mounted_sha256": "3d09b12f3b21143399c1b27c19ad27ce65e4e196cd96c6e6b3c9c669b5899abf"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": {
+        "expected": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+        "actual": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+        "pass_": true,
+        "expected_mounted_sha256": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6",
+        "mounted_sha256": "d31bcf35e0475d9cbe0eb13161de72e10455ad83cf9e485f585b884d4238a1e6"
+      },
+      "backend-study/fa3-flashinfer/patch_worker.py": {
+        "expected": "7f79d9b1f3cf007e5e3145f5cae9ce391e77a48409df20986ca9b08e27e00791",
+        "actual": "7f79d9b1f3cf007e5e3145f5cae9ce391e77a48409df20986ca9b08e27e00791",
+        "pass_": true
+      },
+      "h20_tuning.py": {
+        "expected": "5a42faca6830a0c1ae49e910cf63225276a3a522e37301e19f8d1675ef9eccd9",
+        "actual": "5a42faca6830a0c1ae49e910cf63225276a3a522e37301e19f8d1675ef9eccd9",
+        "pass_": true
+      },
+      "full_v2_patches.py": {
+        "expected": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837",
+        "actual": "0a6c78ec148020092f2049f68d181ccdd70ecd4c36efe0c92b5626e985a35837",
+        "pass_": true
+      },
+      "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py": {
+        "expected": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+        "actual": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+        "pass_": true,
+        "replayed_transforms": [
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "patch_worker.patch_full_scheduler",
+            "before_sha256": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+            "after_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b"
+          },
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "full_v2_patches.patch_scheduler",
+            "before_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b",
+            "after_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be"
+          },
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "full_v9_patches.patch_scheduler",
+            "before_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be",
+            "after_sha256": "a224b1846c4b27ce7fd9211c5490f2a54ada183b4734b2ef4cdddaf2da72125f"
+          }
+        ],
+        "recorded_transforms": [
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "patch_worker.patch_full_scheduler",
+            "before_sha256": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+            "after_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b"
+          },
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "full_v2_patches.patch_scheduler",
+            "before_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b",
+            "after_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be"
+          },
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+            "patcher": "full_v9_patches.patch_scheduler",
+            "before_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be",
+            "after_sha256": "a224b1846c4b27ce7fd9211c5490f2a54ada183b4734b2ef4cdddaf2da72125f"
+          }
+        ],
+        "expected_mounted_sha256": "a224b1846c4b27ce7fd9211c5490f2a54ada183b4734b2ef4cdddaf2da72125f",
+        "mounted_sha256": "a224b1846c4b27ce7fd9211c5490f2a54ada183b4734b2ef4cdddaf2da72125f"
+      },
+      "runtime/arms/full/overlay/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py": {
+        "expected": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+        "actual": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+        "pass_": true,
+        "replayed_transforms": [
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+            "patcher": "full_v2_patches.patch_schedule_policy",
+            "before_sha256": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+            "after_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334"
+          }
+        ],
+        "recorded_transforms": [
+          {
+            "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/schedule_policy.py",
+            "patcher": "full_v2_patches.patch_schedule_policy",
+            "before_sha256": "800ebfbfcc51b1d32650e162ea597428772d0f493bb8c7c7ec93337e75ed8fa8",
+            "after_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334"
+          }
+        ],
+        "expected_mounted_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334",
+        "mounted_sha256": "1b66227f7aabdc6b72e2950df65273be83ef3c7c76a7132c414f2d07d77bf334"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/ceiling_guard.py": {
+        "expected": "bcd7020175ca71256b80139ba8cd38134e1e1867789222f89a059a4f32b8e019",
+        "actual": "bcd7020175ca71256b80139ba8cd38134e1e1867789222f89a059a4f32b8e019",
+        "pass_": true,
+        "replayed_transforms": [
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "patch_worker.patch_full_ceiling_guard",
+            "before_sha256": "bcd7020175ca71256b80139ba8cd38134e1e1867789222f89a059a4f32b8e019",
+            "after_sha256": "5cb48c1a121b1f6283c22034140024848fce17908fac8ea91d4f6df50464df36"
+          },
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "h20_tuning.patch_ceiling_guard",
+            "before_sha256": "5cb48c1a121b1f6283c22034140024848fce17908fac8ea91d4f6df50464df36",
+            "after_sha256": "b00669c01df413fc08c7bb0d2b62129981e9573b1c846ef73c1b95c27b8ec05d"
+          },
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "full_v2_patches.patch_ceiling",
+            "before_sha256": "b00669c01df413fc08c7bb0d2b62129981e9573b1c846ef73c1b95c27b8ec05d",
+            "after_sha256": "57c2608418d99f1adc140021cafc99b5ff37d843f384b709e96dff14574a2427"
+          }
+        ],
+        "recorded_transforms": [
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "patch_worker.patch_full_ceiling_guard",
+            "before_sha256": "bcd7020175ca71256b80139ba8cd38134e1e1867789222f89a059a4f32b8e019",
+            "after_sha256": "5cb48c1a121b1f6283c22034140024848fce17908fac8ea91d4f6df50464df36"
+          },
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "h20_tuning.patch_ceiling_guard",
+            "before_sha256": "5cb48c1a121b1f6283c22034140024848fce17908fac8ea91d4f6df50464df36",
+            "after_sha256": "b00669c01df413fc08c7bb0d2b62129981e9573b1c846ef73c1b95c27b8ec05d"
+          },
+          {
+            "path": "worker/launch-sources/ceiling_guard.py",
+            "patcher": "full_v2_patches.patch_ceiling",
+            "before_sha256": "b00669c01df413fc08c7bb0d2b62129981e9573b1c846ef73c1b95c27b8ec05d",
+            "after_sha256": "57c2608418d99f1adc140021cafc99b5ff37d843f384b709e96dff14574a2427"
+          }
+        ],
+        "expected_mounted_sha256": "57c2608418d99f1adc140021cafc99b5ff37d843f384b709e96dff14574a2427",
+        "mounted_sha256": "57c2608418d99f1adc140021cafc99b5ff37d843f384b709e96dff14574a2427"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/tp2-storage/publish_frontier.py": {
+        "expected": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "actual": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "pass_": true,
+        "expected_mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+      },
+      "runtime/arms/full/overlay/worker/launch-sources/bench/observability/publish_frontier.py": {
+        "expected": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "actual": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "pass_": true,
+        "expected_mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979",
+        "mounted_sha256": "5252559be6d1fca3daf565a1ec127a811ea7a99a3c848ce6c4c1d267c6ca8979"
+      }
+    },
+    "function_lines": {
+      "runtime/arms/full/overlay/worker/launch-sources/full_v5_policy.py": {
+        "BoundaryState": 13,
+        "BoundaryStates": 20,
+        "handle_identity": 99,
+        "prefetch_reservation": 103,
+        "observe_prefetch": 148,
+        "record_prefetch_decision": 154,
+        "releaser_state": 168,
+        "deferred_retry_ready": 184,
+        "deferred_admission_wait": 204,
+        "__init__": 22,
+        "register": 26,
+        "finish": 60,
+        "wrap_spec": 76,
+        "reset": 95,
+        "build": 78
+      },
+      "full_v2_patches.py": {
+        "replace": 5,
+        "function": 11,
+        "patch_ceiling": 22,
+        "patch_price_receipt": 57,
+        "patch_scheduler": 94,
+        "patch_schedule_policy": 213,
+        "patch_rev9_restore": 223,
+        "patch_rev15_restore": 247,
+        "patch_host_trace": 270,
+        "patch_observability_trace": 289,
+        "patch_full_v5_scheduler": 328
+      },
+      "full_v9_patches.py": {
+        "patch_scheduler": 5
+      }
+    },
+    "scheduler_transform": [
+      {
+        "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+        "patcher": "patch_worker.patch_full_scheduler",
+        "before_sha256": "8d721e62fa1e160466e93125e738bf8d26ad13d164e03d2093a74ac83ea8fdc8",
+        "after_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b"
+      },
+      {
+        "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+        "patcher": "full_v2_patches.patch_scheduler",
+        "before_sha256": "e85909ce15859599cd282fee8ef26e3832499a876347408c8834f7acc0d7478b",
+        "after_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be"
+      },
+      {
+        "path": "env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py",
+        "patcher": "full_v9_patches.patch_scheduler",
+        "before_sha256": "5a81aacb8fefd96f7c80e1aaa1be2b012de7ea7126dbf5c664a76063537c47be",
+        "after_sha256": "a224b1846c4b27ce7fd9211c5490f2a54ada183b4734b2ef4cdddaf2da72125f"
+      }
+    ],
+    "source_archive_sha256": "0aab6840411280d1ed5001d3cc1eb71d096439761305ede69751ca5797c026d8"
+  },
+  "page_tokens": 256,
+  "summary": {
+    "activation_checked": true,
+    "source_binding_checked": true,
+    "rank_agreement": {
+      "boundary": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 2175,
+          "1": 2175,
+          "2": 2175,
+          "3": 2175,
+          "4": 2175,
+          "5": 2175,
+          "6": 2175,
+          "7": 2175
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "1": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "2": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "3": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "4": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "5": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "6": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4",
+          "7": "d50c22b80ec2d062d1984038e4066838794cbbd85479db40e92bd342ba4e52e4"
+        }
+      },
+      "Host_reservation": {
+        "pass_": true,
+        "status": "agree",
+        "counts_by_rank": {
+          "0": 539,
+          "1": 539,
+          "2": 539,
+          "3": 539,
+          "4": 539,
+          "5": 539,
+          "6": 539,
+          "7": 539
+        },
+        "ordered_identity_sha256_by_rank": {
+          "0": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "1": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "2": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "3": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "4": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "5": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "6": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760",
+          "7": "b444719fd0f8dca82f47c80ce443066d696315621d360c950b5a3e8f91a75760"
+        }
+      },
+      "Host_allowed_equals_all_rank_local_allowed": true
+    },
+    "by_rank": {
+      "0": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "1": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "2": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "3": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "4": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "5": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "6": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      },
+      "7": {
+        "boundary_event_count": 2175,
+        "planner_probes": {
+          "insert_window_sums": {
+            "spec_calls": 10555,
+            "state_specs_kept": 1838,
+            "state_specs_pruned": 8717
+          },
+          "last_observed_cumulative": {
+            "spec_calls": 10725,
+            "state_specs_kept": 1848,
+            "state_specs_pruned": 8877
+          },
+          "unit": "planner probes per rank; windows and inclusive cumulative must not be added",
+          "final_background_probe_total": null
+        },
+        "frontier": {
+          "observed_step_count": 2077,
+          "observed_state_part_mentions": 366
+        },
+        "host_reservation": {
+          "event_count": 539,
+          "allowed": 539,
+          "rejected": 0,
+          "head": 98,
+          "non_head": 441,
+          "empty_exception_eligible": 0,
+          "empty_exception_allowed": 0
+        },
+        "native_escape": {
+          "observed_event_count": null,
+          "observed_unissued_endpoint_abandoned": null,
+          "status": "not_observed_unknown_total"
+        },
+        "problems": []
+      }
+    },
+    "validation_pass": true,
+    "physical_state_writes": null,
+    "SSD_saved_GB_from_probes": null,
+    "units": {
+      "boundary": "logical insert events per rank",
+      "planner": "planner probes, not physical copies/writes",
+      "Host": "reservation decisions and native anchor Host-pool token slots, not total Host physical bytes",
+      "native_escape": "observed unissued-endpoint decisions, not consumed cache hits"
+    },
+    "Full_v9_timing": {
+      "aged_spf_counter_agreement": true,
+      "schema": "full_v9_timing_observation_v1",
+      "validation_pass": true,
+      "problems": [],
+      "rank_agreement": true,
+      "summary": {
+        "0": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346503,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "1": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346504,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "2": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346505,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "3": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346506,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "4": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346507,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "5": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346508,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "6": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346509,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        },
+        "7": {
+          "aged_spf": {
+            "alpha": 2048,
+            "enqueue_calls": 221,
+            "first_seq": 1,
+            "last_seq": 221,
+            "max_tier0": 2,
+            "max_waiting": 63,
+            "new_enqueues": 221,
+            "order_changes": 134,
+            "policy": "AGED-SPF",
+            "reorder_calls": 441,
+            "retracted_enqueues": 0,
+            "seq_now": 221,
+            "tier0_observations": 297
+          },
+          "current_pid": 346510,
+          "observed_policy_issues": 223,
+          "observed_window_skips": 0,
+          "observed_noop_outcomes": 5,
+          "observed_epoch_rearms": 2
+        }
+      },
+      "ready_hold_enabled": false,
+      "units": "Observed lifecycle rows per rank, not independent requests or physical SSD reads/hits/saved bytes.",
+      "limits": [
+        "Final tick/Host census completeness is separately mandatory in original QC.",
+        "Only policy candidate issue sites are window observations; original native retry/ownership paths remain native-owned.",
+        "AGED-SPF counters are per rank; summed Tier0 observations are not unique pinned requests or runtime saved. No wall-clock wait guarantee.",
+        "Zero observed rearms is not evidence that an epoch-change opportunity occurred. No positive event quota is required."
+      ]
+    }
+  },
+  "limits": [
+    "Activation env is a declaration; frozen source/mounted hashes and observed eight-rank mechanism records are checked separately.",
+    "The boundary registry is synchronized by content identity; historical real endpoints stay eligible. A frontier depth alone cannot prove its content identity or actual state bytes.",
+    "Insert probe windows omit intervening/background calls; last observed cumulative is not a final whole-run physical-write census. Never add windows to inclusive cumulative or convert probes to saved GB.",
+    "39%/65% are page-aligned anchor Host token-slot reservations. Ready holds + inflight occupancy + requested span and the 3/4 request window are included. Empty occupancy may allow a larger single request, subject to native physical allocation.",
+    "Native escape abandons only an unissued endpoint with no forward releaser; it is not a lossless consumed cache hit. No owned prefetch frames are dropped according to this event.",
+    "The frozen retry path uses release epoch/priority and strictly earlier releasers. These control-flow properties are source-backed; escape records alone do not reconstruct every retry or releaser state.",
+    "A missing mechanism event is unknown, not zero. Allowed/rejected and exception subcounts are known within observed reservation rows; no positive-exception/escape/pruning quota is imposed.",
+    "Eight rank rows are not independent requests. This analysis adds no GPU numerical proof and does not replace original ACK, Host/tick census, debt or physical drain checks."
+  ],
+  "full_v9_timing": {
+    "aged_spf_counter_agreement": true,
+    "schema": "full_v9_timing_observation_v1",
+    "validation_pass": true,
+    "problems": [],
+    "rank_agreement": true,
+    "summary": {
+      "0": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346503,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "1": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346504,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "2": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346505,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "3": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346506,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "4": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346507,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "5": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346508,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "6": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346509,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      },
+      "7": {
+        "aged_spf": {
+          "alpha": 2048,
+          "enqueue_calls": 221,
+          "first_seq": 1,
+          "last_seq": 221,
+          "max_tier0": 2,
+          "max_waiting": 63,
+          "new_enqueues": 221,
+          "order_changes": 134,
+          "policy": "AGED-SPF",
+          "reorder_calls": 441,
+          "retracted_enqueues": 0,
+          "seq_now": 221,
+          "tier0_observations": 297
+        },
+        "current_pid": 346510,
+        "observed_policy_issues": 223,
+        "observed_window_skips": 0,
+        "observed_noop_outcomes": 5,
+        "observed_epoch_rearms": 2
+      }
+    },
+    "ready_hold_enabled": false,
+    "units": "Observed lifecycle rows per rank, not independent requests or physical SSD reads/hits/saved bytes.",
+    "limits": [
+      "Final tick/Host census completeness is separately mandatory in original QC.",
+      "Only policy candidate issue sites are window observations; original native retry/ownership paths remain native-owned.",
+      "AGED-SPF counters are per rank; summed Tier0 observations are not unique pinned requests or runtime saved. No wall-clock wait guarantee.",
+      "Zero observed rearms is not evidence that an epoch-change opportunity occurred. No positive event quota is required."
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "arm": "strong-gg",
+  "Full_only_ACK_and_census": "not applicable",
+  "cleaner_owner_rank": 0,
+  "cleaner_PIDs": [
+    311949
+  ],
+  "SSD_deleted_bytes": 144620650496,
+  "SSD_deleted_GB": 144.620650496,
+  "SSD_deleted_files": 302736,
+  "SSD_peak_allocated_bytes": 152706691072,
+  "SSD_errors": [],
+  "CUDA_OOM_witnesses": [],
+  "SSD_deletion_records_detail": {
+    "omitted_from_lightweight": true,
+    "record_count": 302736,
+    "local_complete_json": {
+      "path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg/analysis/MECHANISM_VALIDATION.json",
+      "bytes": 89423819,
+      "sha256": "b01ecd697ba98cdcf8bfcfe85bfdab9d588094fd56c261e7bba2d7f25db3186c",
+      "published_in_this_lightweight_commit": false
+    },
+    "original_log": {
+      "path": "runs/h20-20261205-tight220-cap180-strong-gg-v01/strong-gg-replay/rev18-ssd.jsonl",
+      "bytes": 74389539,
+      "sha256": "19e17d657896e5f3353227dbe453eb4bcb8e1201e89fa56c79cdc0f9a974774d",
+      "location_inside_original_receipt_archive": true
+    },
+    "original_archive": {
+      "path": "archives/h20-20261205-tight220-cap180-strong-gg-v01--tight220-cap180-strong-gg-v01-receipts-v01.tar.gz",
+      "bytes": 247942273,
+      "sha256": "178e37223640ddcc5a2e76abad1e759b5ab0c436a99dfcc7967ba3570504c93b",
+      "payload_verified_locally": true,
+      "publication_status": "published",
+      "publication_commit": "d6e33a1bc99f06a2ecb82fd32ea6d302949b0633"
+    },
+    "bytes_basis": "native _safe_unlink os.stat.st_size; not cumulative physical SSD writes"
+  },
+  "publication_view": {
+    "kind": "lightweight_exact_judgement_and_counts",
+    "original_local_sha256": "b01ecd697ba98cdcf8bfcfe85bfdab9d588094fd56c261e7bba2d7f25db3186c",
+    "omitted_fields": [
+      "SSD_deletion_records"
+    ],
+    "all_other_original_fields_preserved": true,
+    "limits": "Raw deletion details remain in the SHA-verified local original log/archive. Pending LFS is not an upload-complete claim."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "analysis_commit": "3dcf66fe3e65a38c4c60b54b5738955c474d5c30",
+  "request_path": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/REQUEST.json",
+  "request_sha256": "98ee62f73ab91242e7e80a07788d1162b89ee90394988ff7e3bf7017a81a6b3f",
+  "source_instruction_sha256": "9531e701b71e919ae069e44e9a4f6f3492dc6fcf675d4c45be4b59525e6f22b4",
+  "scope": "Generate and publish complete four-arm report for final review, then await explicit DONE.",
+  "Full_original_gate_preserved": true
+}

@@ -1,0 +1,227 @@
+{
+  "raw": {
+    "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/arms/raw/analysis/full-analysis.json",
+    "source_sha256": "831b1fa1fe2cabb6bffd1b7db8025928bc8ec360a9e37be02e026691d7d853a0",
+    "retained_log_health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": true
+    },
+    "observed_frontier_debt_lost_rows": [],
+    "observed_frontier_debt_lost_row_count": 0,
+    "units": "Retained original log rows across ranks; not independent requests or isolated causal time savings.",
+    "original_gate_unchanged": {
+      "experiment": "final-baselines-tight220-cap180",
+      "uniform_capacity": {
+        "cap": 180,
+        "high": 140,
+        "low": 96
+      },
+      "arm": "raw",
+      "next_arm": null,
+      "pass_for_next_arm": true,
+      "conditions": {
+        "complete_local_archive_verified": true,
+        "original_SSE_clocks_DAG_and_exit_verified": true,
+        "physical_SSD_budget_healthy": true,
+        "physical_SSD_peak_at_most180GiB": true
+      },
+      "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+      "elapsed_ns": 1021791812098,
+      "SSD_deleted_bytes": 202292822016,
+      "stage_completed_even_if_performance_gate_failed": true,
+      "no_automatic_GPU_retry": true,
+      "epoch": 1796505380.426186
+    }
+  },
+  "naive": {
+    "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/final-baselines-tight220-cap180-20261206/arms/naive/analysis/full-analysis.json",
+    "source_sha256": "e9805d552ecda95f45ffaac3d9a3895df5ad0e60b81932a09d0d2db1a0e378f3",
+    "retained_log_health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": true
+    },
+    "observed_frontier_debt_lost_rows": [],
+    "observed_frontier_debt_lost_row_count": 0,
+    "units": "Retained original log rows across ranks; not independent requests or isolated causal time savings.",
+    "original_gate_unchanged": {
+      "experiment": "final-baselines-tight220-cap180",
+      "uniform_capacity": {
+        "cap": 180,
+        "high": 140,
+        "low": 96
+      },
+      "arm": "naive",
+      "next_arm": "raw",
+      "pass_for_next_arm": true,
+      "conditions": {
+        "complete_local_archive_verified": true,
+        "original_SSE_clocks_DAG_and_exit_verified": true,
+        "physical_SSD_budget_healthy": true,
+        "physical_SSD_peak_at_most180GiB": true
+      },
+      "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+      "elapsed_ns": 881747827001,
+      "SSD_deleted_bytes": 72237973504,
+      "stage_completed_even_if_performance_gate_failed": true,
+      "no_automatic_GPU_retry": true,
+      "epoch": 1796503392.734097
+    }
+  },
+  "strong-gg": {
+    "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v5-tight220-cap180/arms/strong-gg/analysis/full-analysis.json",
+    "source_sha256": "e46d0e1c8a8f2c76954d8545cd90293bd93e932cec4be7dabd777961686a823d",
+    "retained_log_health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": false
+    },
+    "observed_frontier_debt_lost_rows": [
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3232272,
+        "pid": 311949,
+        "tp_rank": 0,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3232374,
+        "pid": 311956,
+        "tp_rank": 7,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3232424,
+        "pid": 311950,
+        "tp_rank": 1,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.323269,
+        "pid": 311955,
+        "tp_rank": 6,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3235989,
+        "pid": 311951,
+        "tp_rank": 2,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.323626,
+        "pid": 311954,
+        "tp_rank": 5,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3236418,
+        "pid": 311952,
+        "tp_rank": 3,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      },
+      {
+        "event": "osdi_frontier_debt_lost",
+        "time_unix": 1796466771.3236547,
+        "pid": 311953,
+        "tp_rank": 4,
+        "tp_size": 8,
+        "node": 2240,
+        "reason": "identity_lost"
+      }
+    ],
+    "observed_frontier_debt_lost_row_count": 8,
+    "units": "Retained original log rows across ranks; not independent requests or isolated causal time savings.",
+    "original_gate_unchanged": {
+      "experiment": "tight220-cap180",
+      "uniform_capacity": {
+        "cap": 180,
+        "high": 140,
+        "low": 96
+      },
+      "arm": "strong-gg",
+      "next_arm": "full-v5",
+      "pass_for_next_arm": true,
+      "conditions": {
+        "complete_local_archive_verified": true,
+        "original_SSE_clocks_DAG_and_exit_verified": true,
+        "physical_SSD_budget_healthy": true,
+        "zero_retractions": true,
+        "actual_cleaner_deleted_positive": true,
+        "physical_SSD_peak_at_most180GiB": true
+      },
+      "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+      "elapsed_ns": 863818672753,
+      "SSD_deleted_bytes": 144620650496,
+      "stage_completed_even_if_performance_gate_failed": true,
+      "no_automatic_GPU_retry": true,
+      "epoch": 1796467373.349525
+    }
+  },
+  "full-v9": {
+    "source": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v9-tight220-cap180/arms/full-v9/analysis/full-analysis.json",
+    "source_sha256": "4698771afc4e9255ee9b7b6a1c7c3a7629dd096ef17555eee1a450e3cb991b2f",
+    "retained_log_health_flags": {
+      "zero_retractions": true,
+      "zero_frontier_debt_lost": true
+    },
+    "observed_frontier_debt_lost_rows": [],
+    "observed_frontier_debt_lost_row_count": 0,
+    "units": "Retained original log rows across ranks; not independent requests or isolated causal time savings.",
+    "original_gate_unchanged": {
+      "experiment": "full-v9-tight220-cap180",
+      "uniform_capacity": {
+        "cap": 180,
+        "high": 140,
+        "low": 96
+      },
+      "arm": "full-v9",
+      "next_arm": null,
+      "pass_for_next_arm": false,
+      "conditions": {
+        "complete_local_archive_verified": true,
+        "original_SSE_clocks_DAG_and_exit_verified": true,
+        "physical_SSD_budget_healthy": true,
+        "zero_retractions": true,
+        "Full_original_ACK_and_complete_census": true,
+        "Full_v5_source_backed_mechanisms": true,
+        "named_and_terminal_debt_zero": true,
+        "final_tick_coverage_complete": true,
+        "physical_SSD_peak_at_most180GiB": true,
+        "throughput_at_least15percent": true,
+        "SSD_deleted_at_most2GiB": false,
+        "SSD_deletion_reduction_at_least90percent": false,
+        "ttft_p50_s_strictly_better": true,
+        "ttft_p95_s_strictly_better": true,
+        "jct_p50_s_strictly_better": true,
+        "jct_p95_s_strictly_better": true
+      },
+      "wire_sha256": "f39d9ccec0ac1ad47dd8b6eb06d3af0255d0a5db206820f08fdf3f594ba856bd",
+      "elapsed_ns": 737745926708,
+      "SSD_deleted_bytes": 53023080448,
+      "stage_completed_even_if_performance_gate_failed": true,
+      "no_automatic_GPU_retry": true,
+      "automatic_next_arm_authorized": false,
+      "analysis_decision_required": true,
+      "epoch": 1796499943.4791858
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "node": "224",
+  "run": "h20-20261206-full-v7-tight220-cap180-full-v7-v01",
+  "epoch": 1796491055.4083915,
+  "hostname": "gpulingjun010013003224.et117",
+  "rootfs": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404",
+  "image_id": "isolated-rootfs-sha256:bc0d715ab5f7a889c574c9b0d45f3e928369d02edc23ce969e5ddb969069ea01",
+  "devices": [
+    {
+      "uuid": "GPU-75597c23-2b45-99a7-3fed-0125e99ce98a",
+      "name": "NVIDIA H20",
+      "pci": "00000000:08:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-9af063b9-273a-70c9-27f9-58d69512a3b2",
+      "name": "NVIDIA H20",
+      "pci": "00000000:7E:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-eec5cf65-c787-072c-4a7d-aaf317875e9e",
+      "name": "NVIDIA H20",
+      "pci": "00000000:A2:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-be62fe41-1047-eb63-1e04-0242307ac317",
+      "name": "NVIDIA H20",
+      "pci": "00000000:C6:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-ee47b0fa-c71e-b3e1-573c-2e8a4d20c132",
+      "name": "NVIDIA H20",
+      "pci": "00000001:09:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-fef3a6f5-a864-3f23-485d-0d1ecbd51fbe",
+      "name": "NVIDIA H20",
+      "pci": "00000001:7F:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-452d25de-25de-7e97-1c2a-3215ba67900c",
+      "name": "NVIDIA H20",
+      "pci": "00000001:A3:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    },
+    {
+      "uuid": "GPU-a1ddb9f9-763b-91ac-2d00-0433ddc1401b",
+      "name": "NVIDIA H20",
+      "pci": "00000001:C7:00.0",
+      "total_mib": 97871,
+      "free_mib": 97502,
+      "sm": "9.0"
+    }
+  ],
+  "ssd": {
+    "mount": "/dev/mapper/vgdata-data[/nas/moyun.zty] ext4   rw,noatime,nodiratime,prjquota,stripe=96,data=writeback",
+    "topology": "{\"leaves\": [{\"device\": \"nvme2n1p1\", \"disk\": \"/sys/devices/pci0001:7b/0001:7b:01.0/0001:7c:00.0/0001:7d:02.0/0001:80:00.0/nvme/nvme2/nvme2n1\", \"kernel_path\": \"/sys/devices/pci0001:7b/0001:7b:01.0/0001:7c:00.0/0001:7d:02.0/0001:80:00.0/nvme/nvme2/nvme2n1/nvme2n1p1\", \"rotational\": \"0\", \"transport\": \"nvme\"}, {\"device\": \"nvme1n1p1\", \"disk\": \"/sys/devices/pci0000:c3/0000:c3:01.0/0000:c4:00.0/0000:c5:02.0/0000:c8:00.0/nvme/nvme1/nvme1n1\", \"kernel_path\": \"/sys/devices/pci0000:c3/0000:c3:01.0/0000:c4:00.0/0000:c5:02.0/0000:c8:00.0/nvme/nvme1/nvme1n1/nvme1n1p1\", \"rotational\": \"0\", \"transport\": \"nvme\"}, {\"device\": \"nvme0n1p1\", \"disk\": \"/sys/devices/pci0000:7b/0000:7b:01.0/0000:7c:00.0/0000:7d:02.0/0000:80:00.0/nvme/nvme0/nvme0n1\", \"kernel_path\": \"/sys/devices/pci0000:7b/0000:7b:01.0/0000:7c:00.0/0000:7d:02.0/0000:80:00.0/nvme/nvme0/nvme0n1/nvme0n1p1\", \"rotational\": \"0\", \"transport\": \"nvme\"}], \"major_minor\": \"252:0\", \"method\": \"kernel major:minor and sysfs slaves\"}",
+    "free_bytes": 914524176384
+  },
+  "package_root": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/omnikvs-h20-20261202/lib/python3.12/site-packages",
+  "package_versions": {
+    "torchaudio": {
+      "version": "2.11.0",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torchaudio-2.11.0.dist-info/METADATA",
+      "metadata_sha256": "1ac77b6a77750febc5fe4921ac29d43b3cebf5b191d03c0e1413cab7e343ac31"
+    },
+    "torch_c_dlpack_ext": {
+      "version": "0.1.5",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torch_c_dlpack_ext-0.1.5.dist-info/METADATA",
+      "metadata_sha256": "7b320b8b0f9a541a2a6b20aa73088a0ec667515399a3b2725e26c4ca1eacb18d"
+    },
+    "torchvision": {
+      "version": "0.28.0",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torchvision-0.28.0.dist-info/METADATA",
+      "metadata_sha256": "ae92651b9b70a45a22f299c355a779d75e7705089cb33164a35722e7a73dc581"
+    },
+    "torchcodec": {
+      "version": "0.15.0",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torchcodec-0.15.0.dist-info/METADATA",
+      "metadata_sha256": "4c1f6abcf3d575d5ae0132ddcb5b04abc967ed0b00ff6a667ca71de99e4993c1"
+    },
+    "torch": {
+      "version": "2.13.0",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torch-2.13.0.dist-info/METADATA",
+      "metadata_sha256": "63e791c950d477e7107e22f186e91ae81fbca5beec545c013a71edbde72f6c00"
+    },
+    "torch_memory_saver": {
+      "version": "0.0.10",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torch_memory_saver-0.0.10.dist-info/METADATA",
+      "metadata_sha256": "b3b10943ba03512035823e018654a3f45f1873dffe7f980179e6a55e0d2891ad"
+    },
+    "sglang-kernel": {
+      "version": "0.4.7",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/sglang_kernel-0.4.7.dist-info/METADATA",
+      "metadata_sha256": "8a3dbf1074df0c6b08c362590e351aadad064c018a9ebd967a4ca81a4c746f88"
+    },
+    "sglang": {
+      "version": "0.5.21",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/sglang-0.5.21.dist-info/METADATA",
+      "metadata_sha256": "a18cb6efd3b876dca2d032e8d8202498a908fe49873013eff858367431d42695"
+    },
+    "flashinfer-python": {
+      "version": "0.6.18",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/flashinfer_python-0.6.18.dist-info/METADATA",
+      "metadata_sha256": "db17e2849d2b8a7a5c3ca45f13f2d39fb63ae196378f570f8703b4e58f065a41"
+    },
+    "triton": {
+      "version": "3.7.1",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/triton-3.7.1.dist-info/METADATA",
+      "metadata_sha256": "c0067ae183ac3e221330fc16dd9539a4bc7f2e56a34245cca63335e9da14a8ce"
+    },
+    "nvidia-cuda-runtime": {
+      "version": "13.0.96",
+      "metadata_path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/nvidia_cuda_runtime-13.0.96.dist-info/METADATA",
+      "metadata_sha256": "30699e3ca76f6f41f5252e7a0fce2c2d303c465b86c1b022e03a2799bd15098b"
+    }
+  },
+  "source_archive_sha256": "ed276832d8c260ad92cf9567a21ebc179e06076a450dfc40c32dfd4d993e434b",
+  "purpose": "read-only actual environment metadata; no GPU operation or experiment/config modification",
+  "nvidia_kernel_driver": "NVRM version: NVIDIA UNIX x86_64 Kernel Module  550.127.08  Fri Oct 25 22:14:46 UTC 2024\nGCC version:  gcc version 10.2.1 20200825 (Alibaba 10.2.1-3 2.32) (GCC) \n",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.3 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "python_venv_version_lines": [
+    "version = 3.12.3"
+  ],
+  "torch_version": {
+    "__version__": "2.13.0+cu130",
+    "debug": false,
+    "cuda": "13.0",
+    "git_version": "cf30153c4c131c8164ee7798e5022d810682e2cb",
+    "hip": null
+  },
+  "host_MemTotal_line": "MemTotal:       1258291200 kB",
+  "host_CPU_model": "Intel(R) Xeon(R) Platinum 8469C",
+  "host_logical_CPUs": 192,
+  "version_reference": "Actual configured /runtime venv metadata and a current rank0 process library mapping; no GPU work or environment modification.",
+  "initial_empty_package_lookup": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/env/sglang/lib/python3.12/site-packages",
+  "runtime_env": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/omnikvs-h20-20261202",
+  "package_root_exists": true,
+  "effective_CUDA_library_paths": [
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/usr/local/cuda-13.0/compat/libcuda.so.580.95.05",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96"
+  ],
+  "library_observation_rank": 0,
+  "library_observation_pid": 333984,
+  "observed_package_roots": [
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/omnikvs-h20-20261202/lib/python3.12/site-packages",
+    "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages"
+  ],
+  "torch_version_sources": [
+    {
+      "path": "/home/shared/moccl/sglang-0521-isolated-20261201/rootfs-cu130-ubuntu2404/opt/sglang-0521/lib/python3.12/site-packages/torch/version.py",
+      "sha256": "d7662da37d4b8b037c81e7ae20381a43893b379facf17988a6d4f17a93265140"
+    }
+  ],
+  "package_location_basis": "Actual rank0 mapped CUDA-library site-packages plus configured runtime venv; effective method code separately pinned by source/runtime manifest."
+}
