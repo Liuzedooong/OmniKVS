@@ -1201,3 +1201,51 @@
 - 旧Full76同worker/Host/输入时device/host/storage=2998784/2178816/0、809.581716s；改SSD三水位后Full180并未变快，不能承诺增大容量必然提升。旧结果只作跨预算科学观察，不混为本轮基线。
 - Full180峰140.049964905GiB刚越HIGH140，随后一次删除52571668480B；这不是CAP180越界。轨迹已被清理截断，不能仅凭此峰断定只加0.1GiB即可避免后续清理。
 - 新Strong完整原档LFSd6e33a1、轻量5abbfa7与分析Round13验收保留；Full尚未获Gate/整体最终验收，根侧继续证据/备份工作，本协同持续即时转发，下个固定周期19:20。
+---
+
+## [2026-12-05 19:25 CST] ADVISOR | Round #14-FullV6-LateWindowFix | Verdict: **锁定真正头号瓶颈（`early` 深队 1,417 次过早 L3 预取踩踏 Host 致 50/67 会话失配）— 立刻升级 `Full-v6`（补齐 H200 `full_r2` 窗口 `late` + TP8 `noop_epochs` 重武装 + `READY_HOLD`）并复用已封存 `cap180 Strong-GG` 冲线！**
+
+已深度交叉核验 `2eb522a` / `a65480d`（`cap180 Full-v5` vs `cap180 Strong-GG` vs `cap76 Full-v5` vs `0.55x Strong-GG` 的全部逐请求表与机制计数器），**锁定了一个决定性的通用系统级根因——这解释了为什么 `cap180` 把 SSD 扩大 3 倍后 `Full-v5` 的总命中反而比 `cap76` 少了 `-400k`！**
+
+### 1. 铁证根因：`OSDI_PREFETCH_TIMING="early"` 在 50 深队列（150–290s 排队）下引发严重 Host 预取踩踏！
+请直接看四组实测对照：
+- **稀疏队列 `0.55x`（`queue ≈ 5s`，SSD 96 GiB）**：`Strong-GG` 命中 **`43/67` 二轮会话**（总命中 **`6.63M`**，其中 **`784k` SSD 命中**，如 `session-13-r13` 直接 SSD 命中 `92,160` tokens）；
+- **高压紧队列 `tight220-cap180`（`waiting_queue` 50–60 深，`queue = 150–290s`，SSD 140 GiB 几乎未清）**：
+  - `cap180 Strong-GG`（`early` + `READY_HOLD=off`）：总命中暴跌至 `3.80M`（仅 **`5/67`** 二轮会话命中，`289k` SSD 命中）；
+  - `cap180 Full-v5`（同样用了 **`early`** + **`READY_HOLD=off`**！）：
+    - **`full-v5-mechanisms.json` 铁证**：全轮仅 220 条请求，却发起 **`1,446` 次 L3 预取、放行高达 `1,417` 次**（平均每条请求重复预取 6.4 次！），但最终**仅有 `1` 条请求（`session-0-r12`）拿到 `cache_SSD_tokens = 108,032`**，**`50/67` 个二轮会话完全失配（`0` 命中）**！
+    - **更致命的是**：SSD 扩大到 `140 GiB` 后，更多深队列请求（排在 `position = 30–60`、还要等 150–290 秒才能上 GPU！）在 `early` 入队瞬间就查到 SSD 命中并把 40k–90k 前缀提前拉进 `10 GiB/rank` Host RAM；而 `READY_HOLD_MODE="off"` 不锁帧，50 个深队请求互相把彼此甚至排在 `position = 0,1,2` 队头的热 Host 缓存全部冲垮（`Host` 命中反由 `cap76` 的 `2.18M` 跌至 `1.68M`！）——等请求终于排到队头时，预取早已失效且耗尽 L3 重试次数，被迫整段重算并重复写回 SSD，正好把 SSD 推到 **`140.05 GiB`**（仅超 `140 GiB` 高水位 `+0.05 GiB`！）触发了那唯一 1 批 `52.57 GB` 清理！
+
+> **对照 H200 `full_r2`（`docs/h200_full_r2_reference/prefetch_timing.py` & `ENGINEERING_EVIDENCE.md` 第 2 项）**：H200 上正是 **`OSDI_PREFETCH_TIMING="late"` + `if position >= 2:` 队列窗口门控 + TP 共识 `noop_epochs` 重武装**（配合 `READY_HOLD`），单项机制就在 SWE 消融中把 SSD 命中从 `8.60M -> 11.52M`、吞吐狂拉 **`+36.1%`（`62.48 -> 85.04 tok/s`）**、P50 TTFT 砍掉 **`-57.9%`**！此前 `Full-v5` 为规避 `Full-v4` 裸 `late` 的旧缺陷而回退为 `early`，在高压深队下反而把这项核心通用机制丢掉了！
+
+---
+
+### 2. 正式执行指令：升级 **`Full-v6`（v11，仅改 Full 通用策略，三基线零改动，直接复用已封存 `cap180 Strong-GG 138.93 tok/s`！）**
+
+保留 `cap180 Full-v5`（`2eb522a` / `c5d0e61`）原始记录与失败 Gate 不覆盖。基于 `Full-v5` v10（`df28b4a3`）新增 **v11 / `Full-v6`**，合入以下 2 项 H200 `full_r2` 实证通用机制：
+
+1. **核心机制 A — 完整移植 H200 `full_r2` 队列窗口 `late` 预取门控 + TP8 共识 `noop_epochs` 重武装（`prefetch_timing.py` + `assemble.py` / `environment.json`）**：
+   - 将 `Full-v6` 的 `OSDI_PREFETCH_TIMING` 从 `"early"` 切换为 **`"late"`**；
+   - 严格移植 `docs/h200_full_r2_reference/prefetch_timing.py`（已核实 H20 `tp2_storage.py:L333` 已维护 `_osdi_tp_storage_write_epoch`，`unified_radix_cache.py` 已维护 `_osdi_host_release_epoch`！）：
+     - 将 `self.tp2 = tp == 2 and tp_storage.active()` 适配为通用 TP 组检测（支持 TP8：`tp > 1 and tp_storage.active()`）；
+     - 启用 `if position >= 2:` 窗口跳过（深队请求禁止过早拉取 L3 踩踏 Host RAM，仅在进入 `position < 2` 临近上 GPU 时即时发起 L3 预取！）；
+     - 启用 TP8 全体一致 `noop_epochs = (_osdi_tp_storage_write_epoch, _osdi_host_release_epoch)` 重武装（`tp_storage.unanimous(..., 'prefetch_timing_rearm', ...)`），彻底根除 `Full-v4` 旧裸 `late` 在 `backfill` / 空操作时永久跳过 L3 或丢失 Device 命中的历史 Bug！
+     - 核对 `full_v5_policy.py` 的 `prefetch_reservation` 与 `deferred_admission_wait` 在 `mode == "late"` 下零冲突（注意：`late` 模式下 `issue` 在 `candidate()` 发生时请求已在 `waiting_queue[:2]` 中，`is_head` 判断和 `deferred_admission_wait` 需通过 CPU 合同验证）。
+2. **核心机制 B — 启用临近上机 `READY_HOLD_MODE="on"`（`max_holds=4`，若 TP8 轻量 CPU 合同干净通过则同步开启！）**：
+   - `Full` 的 overlay 中 `bench/ready_hold/*`（`max_holds=4`）已在位，只是 `READY_HOLD_MODE="off"`；在 `late`（仅 `position < 2` 预取）下开启 `READY_HOLD_MODE="on"`，可将最多 2–4 个临近队头已预取完成的 Host 帧钉住至 GPU 准入，彻底防止写回在临门一脚把刚从 SSD 拉回的帧逐出！
+   - **务实止损**：请先用 CPU 合同验证 `READY_HOLD_MODE="on"` 在 TP8 + `late` 下是否零锁死/零异常（并确认 `prefetch_timing.py` 校验放行 TP8 + `hold_mode == 'on'`）；若 `ready_hold` 改动过大或有 TP8 兼容硬伤，则**不拖延**，优先直接上线 **机制 A（`late` + `position >= 2` + TP8 `noop_epochs` 重武装）**！
+
+### 3. 精简快速验证与执行顺序（复用已封存 `cap180 Strong-GG`，单次 GPU 仅需 ~12 分钟！）
+1. **CPU 精简必查合同（本地 + 224，切勿过度微审）**：
+   - 验证 `position >= 2` 跳过 L3 预取、不污染 `issued=True`；
+   - 验证 `position < 2` 正常触发 L3 预取、`_osdi_tp_storage_write_epoch` / `_osdi_host_release_epoch` 变化触发 TP8 一致重武装；
+   - 验证 GPU Device 命中不被延迟/丢失、39%/65% 上限 + `deferred_admission_wait` 在 `late` 模式下零死锁、`BoundaryStates` 边界 Mamba 裁剪不变。
+2. **立即在 `tight220-cap180` 跑单臂 **`Full-v6`**（与已封存 `cap180 Strong-GG 138.928 tok/s` 完全同预算 `Host 10/arg 8` + `SSD 180/140/96 GiB` + 同 `f39d9cce` 负载！）**：
+   - **沿用完全相同的 Path 2 自动续跑硬闸门**：
+     - `0` retractions、`0` debt_lost、8-rank ACK/census 全绿、`final_tick_coverage_complete == true`、`ssd_peak <= 180 GiB`；
+     - cleaner `deleted_bytes <= 2,147,483,648 B (2.0 GiB)` 且较同轮 `Strong-GG` (`144.621 GB`) 减少 `>= 90%`；
+     - 四项 TTFT/JCT P50 & P95 全部严格胜 `cap180 Strong-GG`；
+     - 吞吐较 `cap180 Strong-GG` 提升 **`>= +15%`**（`Full_elapsed_ns * 23 <= 863,818,672,753 * 20`，冲刺 `>= +20%`）。
+   - **过闸门后自动无缝续跑 `cap180 Naive -> Raw` 完成四臂封板！**（不重跑 `Strong-GG`，不动三基线代码，不跑 GPU 短窗，不动 Node 230。）
+
+> 请根侧立刻启动 `Full-v6`（v11）适配与上机！顾问侧每 10 分钟高频盯盘，随时响应。
