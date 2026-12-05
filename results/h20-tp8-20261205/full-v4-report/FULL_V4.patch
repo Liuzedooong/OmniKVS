@@ -1,0 +1,600 @@
+--- a/assemble.py
++++ b/assemble.py
+@@ -26,7 +26,7 @@
+ REPLAY_ENV = {"GPU_TIMING": "1", "OSDI_PRIVATE_TRITON_MODE": "cold",
+               "OSDI_TP8_REPLAY_PREFILL_ONLY": "1", "OSDI_TP_STORAGE_PROFILE_VOTES": "0",
+               "OSDI_TP8_SHARED_NUMERICS": "0", "OSDI_DECODE_PAGE_EPOCHS": ""}
+-PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "early"}
++PREFETCH = {"raw": "late", "naive": "early", "strong-gg": "early", "full": "late"}
+ 
+ 
+ def digest(path):
+@@ -114,7 +114,12 @@
+         env.update(OSDI_FULL_V2="1", OSDI_BACKFILL_NS="16000000000",
+                    OSDI_HOLD_S="12", OSDI_MAX_HOLD_S="12",
+                    OSDI_ROLLING_MAX_EXTRA_S="6.0", OSDI_ROLLING_MAX_OUTPUT_TOKENS="256",
+-                   OSDI_HEAD_MAX_WAIT_S="18", OSDI_HEAD_MAX_BYPASSES="3")
++                   OSDI_ROLLING_EAGER_FIXED_S="0.075", OSDI_ROLLING_MAX_EAGER_WALL_S="1.5",
++                   OSDI_ROLLING_MAX_BATCH_EXTRA_S="2.5",
++                   OSDI_HEAD_HOT_CACHE_TOKENS="16384",
++                   OSDI_HEAD_MAX_WAIT_S="6", OSDI_HEAD_MAX_BYPASSES="1",
++                   OSDI_BYPASS_MAX_UNCACHED_TOKENS="32768", OSDI_BYPASS_MAX_INPUT_TOKENS="49152",
++                   OSDI_BYPASS_MAX_OUTPUT_TOKENS="512")
+     if arm in {"full", "strong-gg"}:
+         env.update(OSDI_PLACEMENT_OBSERVATION="timing", OSDI_H20_TIMING_DIR=RUN,
+                    OSDI_H20_STORAGE_DIAGNOSTIC="1")
+--- a/backend_integration.py
++++ b/backend_integration.py
+@@ -48,6 +48,7 @@
+         edits += [
+             (launch / "ceiling_guard.py", v2.patch_ceiling),
+             (site / "managers/scheduler.py", v2.patch_scheduler),
++            (site / "managers/schedule_policy.py", v2.patch_schedule_policy),
+             (work / "rev15/backend-a3/experimental/rev9_async_host.py", v2.patch_rev9_restore),
+             (launch / "tp2-storage/rev9_async_host.py", v2.patch_rev9_restore),
+             (work / "rev15/backend-a3/experimental/rev15_restore.py", v2.patch_rev15_restore),
+--- a/full_v2_patches.py
++++ b/full_v2_patches.py
+@@ -31,10 +31,12 @@
+     import full_tp
+     from full_v2_runtime import rolling_fit
+     cap = slab_rolling_max_tokens()
+-    allowed, detail = rolling_fit(req, shape, cap, WAIT_PRICES)
++    running_bs = sum(not r.finished() for r in adder.running_batch.reqs)
++    full_tp.agreed("full_v4_rolling_running_bs", full_tp.request(req), running_bs)
++    allowed, detail = rolling_fit(req, shape, cap, WAIT_PRICES, running_bs=running_bs)
+     if full_tp.unanimous("ceiling_slab_rolling_fit", full_tp.request(req), allowed):
+         stamp = (req.cache_request_handle, shape.head, shape.missing,
+-                 detail["remaining_output_tokens"])
++                 detail["remaining_output_tokens"], running_bs)
+         if getattr(req, "_full_v2_rolling_fit_receipt", None) != stamp:
+             req._full_v2_rolling_fit_receipt = stamp
+             emit("full_v2_rolling_shape_eligible", rid=req.rid,
+@@ -66,7 +68,7 @@
+     return dict(source_path=str(path) if path else None,
+                 sha256=sha256(raw).hexdigest() if raw is not None else None,
+                 loaded=prices is not None, coefficients=prices,
+-                rolling_policy="full_v2_physical_slab_online_remaining_cost",
++                rolling_policy="full_v4_graph_aware_online_remaining_cost",
+                 rolling_cap_tokens=cap, hard_cap_tokens=None,
+                 extra_step_ratio_limit=None, extra_step_ratio_at_cap=None,
+                 slab_bytes=GG_SLAB_BYTES, resident_fraction_numerator=7,
+@@ -74,6 +76,14 @@
+                 page_tokens=PAGE,
+                 max_remaining_output_tokens=int(os.environ["OSDI_ROLLING_MAX_OUTPUT_TOKENS"]),
+                 max_extra_s=float(os.environ["OSDI_ROLLING_MAX_EXTRA_S"]),
++                graph_batches=[int(x) for x in os.environ.get("OSDI_NATIVE_DECODE_PAGE_BATCHES", "1,2").split(",") if x.strip()],
++                eager_fixed_s=float(os.environ["OSDI_ROLLING_EAGER_FIXED_S"]),
++                max_eager_wall_s=float(os.environ["OSDI_ROLLING_MAX_EAGER_WALL_S"]),
++                max_batch_extra_s=float(os.environ["OSDI_ROLLING_MAX_BATCH_EXTRA_S"]),
++                hot_cache_tokens=int(os.environ["OSDI_HEAD_HOT_CACHE_TOKENS"]),
++                bypass_max_uncached_tokens=int(os.environ["OSDI_BYPASS_MAX_UNCACHED_TOKENS"]),
++                bypass_max_input_tokens=int(os.environ["OSDI_BYPASS_MAX_INPUT_TOKENS"]),
++                bypass_max_output_tokens=int(os.environ["OSDI_BYPASS_MAX_OUTPUT_TOKENS"]),
+                 backfill_ns=ceiling_guard.BACKFILL_NS,
+                 head_max_wait_s=float(os.environ["OSDI_HEAD_MAX_WAIT_S"]),
+                 head_max_admitted_bypasses=int(os.environ["OSDI_HEAD_MAX_BYPASSES"]),
+@@ -88,6 +98,8 @@
+             self.tree_cache.check_hicache_events()
+             from full_v2_trace import flush as flush_full_v2_trace
+             flush_full_v2_trace()
++            from prefetch_timing import tick_trace_heartbeat
++            tick_trace_heartbeat()
+ ''')
+     source = replace(source,
+         '''        tp2_head_before_deadline = True
+@@ -147,10 +159,61 @@
+         '''                    from full_v2_runtime import head_allows_backfill
+                     before_deadline = head_allows_backfill(self, head)
+ ''')
+-    return replace(source,
++    source = replace(source,
+         "                if (tp2_active(self.tree_cache) and not enable_tp2_bypass\n",
+         "                if (tp2_active(self.tree_cache) and (not enable_tp2_bypass or\n"
+         "                        not head_allows_backfill(self, tp2_head, time.monotonic_ns()))\n")
++    source = replace(source,
++        "            req.init_next_round_input(self.tree_cache)\n",
++        '''            req.init_next_round_input(self.tree_cache)
++            if enable_tp2_bypass and timing_position > 0 and tp2_head not in adder.can_run_list:
++                from full_v2_runtime import follower_fit
++                fits_follower, follower_bill = follower_fit(req)
++                fits_follower = tp2_unanimous(self.tree_cache, "full_v4_follower_limits",
++                    (req.rid, req.cache_request_handle.attempt_id, timing_position), fits_follower)
++                if not fits_follower:
++                    mark = (req.cache_request_handle, tp2_head_handle, tuple(follower_bill.values()))
++                    if mark != getattr(req, "_full_v4_follower_limit_mark", None):
++                        req._full_v4_follower_limit_mark = mark
++                        self._osdi_prefetch_timing.emit(req, "full_v4_follower_limits_deferred",
++                                                       queue_head=tp2_head.rid, **follower_bill)
++                    continue
++''')
++    source = replace(source,
++        "                    backfill=enable_tp2_bypass and (tp2_head_before_deadline or tp2_shadow_active) and not _osdi_chunked_active,\n",
++        "                    backfill=(enable_tp2_bypass and timing_position > 0\n"
++        "                              and tp2_head not in adder.can_run_list\n"
++        "                              and (tp2_head_before_deadline or tp2_shadow_active) and not _osdi_chunked_active),\n")
++    source = replace(source,
++        "            permit_tp2_bypass = False\n",
++        '''            if enable_tp2_bypass and timing_position == 0 and req not in adder.can_run_list:
++                state = head_state(self, tp2_head)
++                fair = tp2_unanimous(self.tree_cache, "full_v4_head_after_probe_budget",
++                    (tp2_head.rid, tp2_head_handle.attempt_id, state["bypasses"]),
++                    head_allows_backfill(self, tp2_head))
++                if not fair:
++                    timing = self._osdi_prefetch_timing
++                    record_head_drain(self, tp2_head, timing.emit if timing is not None else None)
++            permit_tp2_bypass = False
++''')
++    return replace(source,
++        "                scheduler.release_host_resources()\n",
++        '''                scheduler.release_host_resources()
++                from prefetch_timing import flush_tick_trace
++                from full_v4_trace_io import flush_all
++                flush_tick_trace(final=True, reason="shutdown")
++                flush_all(durable=True, close=True)
++''')
++
++
++def patch_schedule_policy(source):
++    return replace(source,
++        "        if osdi_observe_native:\n            from observe_native_capacity import prefill_budget as observe_natural_budget\n",
++        '''        if osdi_observe_native:
++            req._full_v4_native_budget = ((req.cache_request_handle, len(req.prefix_indices),
++                req.host_hit_length, len(req.full_untruncated_fill_ids)), bool(can_admit))
++            from observe_native_capacity import prefill_budget as observe_natural_budget
++''')
+ 
+ 
+ def patch_rev9_restore(source):
+@@ -201,12 +264,21 @@
+ 
+ 
+ def patch_host_trace(source):
+-    return replace(source, "    if not _TRACE:\n        return\n",
++    source = replace(source, "    if not _TRACE:\n        return\n",
+         '''    if not _TRACE:
+         return
+     from full_v2_trace import record
+     if not record(row.get("event"), row, "rev3_host_compressed_pool"):
+         return
++''')
++    return replace(source,
++        '''    with _TRACE_LOCK:
++        fd=os.open(_TRACE,os.O_CREAT|os.O_APPEND|os.O_WRONLY,0o644)
++        try:os.write(fd,line.encode())
++        finally:os.close(fd)
++''',
++        '''    from full_v2_trace import append_raw
++    append_raw(_TRACE, line.encode())
+ ''')
+ 
+ 
+@@ -219,9 +291,31 @@
+         return
+     from tp2_storage import rank
+ ''')
+-    return replace(source,
++    source = replace(source,
+         "        row=snapshot(tree,mode)\n",
+         '''        row=snapshot(tree,mode)
+         from full_v2_trace import flush
+-        flush(force=True, reason="quiescence_snapshot")
+-''')
++        from full_v2_runtime import clean_timing_drain
++        clean = clean_timing_drain(tree, row)
++        flush(force=True, reason="quiescence_snapshot", durable=clean)
++        if clean:
++            from prefetch_timing import flush_tick_trace
++            from full_v4_trace_io import flush_all
++            flush_tick_trace(final=True, reason="shutdown")
++            flush_all(durable=True)
++            row["full_v4_timing_clean_drain"] = True
++''')
++    return replace(source,
++        '''        fd = _TRACE_FILES.get((pid, path))
++        if fd is None:
++            with _TRACE_LOCK:
++                fd = _TRACE_FILES.get((pid, path))
++                if fd is None:
++                    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_CLOEXEC, 0o644)
++                    _TRACE_FILES[pid, path] = fd
++        if os.write(fd, data) != len(data):
++            raise OSError("incomplete append to TP2 metric log")
++''',
++        '''        from full_v2_trace import append_raw
++        append_raw(path, data)
++''')
+--- a/runtime/arms/full/environment.json
++++ b/runtime/arms/full/environment.json
+@@ -47,7 +47,7 @@
+   "OSDI_PLACEMENT_STATIC": "default",
+   "OSDI_PLACEMENT_TRACE": "/run/osdi/placement-policy.jsonl",
+   "OSDI_POOL_OBSERVER_MANIFEST": "{\"base_derivation\":{\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"sha256\":\"ff6fb43aad8b4f5c064eb0461291d6eeea3eee42b6187e791c20e8c34695e3c4\",\"source\":\"bench/checkpoint_pool/unified_radix_cache.py\"},\"base_sha256\":\"8969b36f0e56fc6604551f98c5bcfbb4aac16ac301b008cee8774155dcd3945c\",\"bind_read_only\":true,\"container_target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/mem_cache/unified_radix_cache.py\",\"effective_sha256\":\"caa4b5488519ffbef376938b01ba96c6e8773e42b13ecb47b86fe4a7d2de1bbf\",\"effective_source\":\"bench/ready_hold/cache.py\",\"helper_sha256\":\"eaf2a0f844cd20ecd1f7d93f83eabc181a5565202114c4df7609c1e4e9f9dbf5\",\"helper_source\":\"bench/checkpoint_pool/pool_observe.py\",\"helper_target\":\"/work/worker/launch-sources/bench/checkpoint_pool/pool_observe.py\",\"patch_sha256\":\"1c5f681c967fed4d9e8d3de1a26aee7ece492ef1a6fd339ee66d7bd574c6808d\",\"policy\":\"on\",\"tp2_storage_base_sha256\":\"da8ddf5db468caf064c108a1d8c66d7b8d23303deb9b12e2119eef7acdb58b01\"}",
+-  "OSDI_PREFETCH_TIMING": "early",
++  "OSDI_PREFETCH_TIMING": "late",
+   "OSDI_PREFETCH_TIMING_MANIFEST": "{\"active_overlay\":true,\"base_sha256\":\"f86d98b2d05a3d790a64d79a6dd14ac884c51d8415fdc499e703e0119e90d623\",\"base_source\":\"bench/ready_hold/scheduler.py\",\"bind_read_only\":true,\"effective_sha256\":\"1c4ae8aab4a87eb59355dc2a93d23f55de712e3e34495e2b2a6d3ff14c502f5e\",\"effective_source\":\"bench/prefetch_timing/scheduler.py\",\"helper_sha256\":\"9093ca267e4f5cd8a1df6fcf12f28b4d2144a71a7a8ffe9e07ccec39948a0e3e\",\"helper_source\":\"bench/prefetch_timing/prefetch_timing.py\",\"helper_target\":\"/work/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py\",\"lookahead_per_batch\":0,\"patch_sha256\":\"1a56a3097fe088ff1c32b6e42aca622f8db617711151347189d4f835871b6a19\",\"policy\":\"late\",\"target\":\"/work/env/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\",\"window\":2}",
+   "OSDI_PREFETCH_TIMING_TRACE": "/run/osdi/prefetch-timing.jsonl",
+   "OSDI_PREFILL_PLAN": "eager",
+--- a/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/bench/prefetch_timing/prefetch_timing.py
+@@ -10,6 +10,7 @@
+ import os
+ import time
+ import tp2_storage as tp_storage
++from full_v4_trace_io import append as _append, flush as _flush_io
+ 
+ LOG = logging.getLogger(__name__)
+ _TICK_EVENTS = frozenset(('timing_adder_break', 'timing_head_bypass_opportunity'))
+@@ -21,6 +22,9 @@
+ _TICK_REPORTED = Counter()
+ _TICK_WRITE_ERRORS = 0
+ _TICK_LAST_FLUSH_NS = 0
++_TRACE_SEQUENCE = 0
++_TRACE_LAST_EVENT_NS = None
++_TICK_COMPLETE = False
+ 
+ 
+ def _write_trace(event, **fields):
+@@ -30,14 +34,10 @@
+         if not path:
+             return False
+         row = {'event': event, 'wall_ns': time.time_ns(),
++               'trace_sequence': _TRACE_SEQUENCE,
+                'monotonic_ns': time.monotonic_ns(), 'pid': os.getpid(), **fields}
+         payload = (json.dumps(row, allow_nan=False, sort_keys=True) + '\n').encode()
+-        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+-        try:
+-            if os.write(fd, payload) != len(payload):
+-                raise OSError('short timing trace write')
+-        finally:
+-            os.close(fd)
++        _append(path, payload)
+         return True
+     except BaseException:
+         _TICK_WRITE_ERRORS += 1
+@@ -60,25 +60,48 @@
+ 
+ 
+ def flush_tick_trace(*, final=False, reason='periodic'):
+-    global _TICK_LAST_FLUSH_NS
+-    if not os.environ.get('OSDI_PREFETCH_TIMING_TRACE'):
++    global _TICK_LAST_FLUSH_NS, _TICK_COMPLETE, _TICK_WRITE_ERRORS
++    path = os.environ.get('OSDI_PREFETCH_TIMING_TRACE')
++    if not path:
+         return
+     for state in _TICK_STATES.values():
+         _flush_tick(state)
+     _TICK_LAST_FLUSH_NS = time.monotonic_ns()
+-    _write_trace('timing_tick_census', covered_events=sorted(_TICK_EVENTS),
++    pending = sum(s['pending'] for s in _TICK_STATES.values())
++    complete = bool(final and not pending and not _TICK_WRITE_ERRORS)
++    written = _write_trace('timing_tick_census', covered_events=sorted(_TICK_EVENTS),
+                  observed_counts=dict(_TICK_SEEN), raw_written_counts=dict(_TICK_RAW),
+                  suppressed_counts=dict(_TICK_SUPPRESSED),
+                  reported_suppressed_counts=dict(_TICK_REPORTED),
+-                 pending_suppressed=sum(s['pending'] for s in _TICK_STATES.values()),
+-                 write_errors=_TICK_WRITE_ERRORS, complete=final, reason=reason,
++                 pending_suppressed=pending, trace_sequence=_TRACE_SEQUENCE,
++                 last_event_monotonic_ns=_TRACE_LAST_EVENT_NS,
++                 write_errors=_TICK_WRITE_ERRORS, complete=complete, reason=reason,
++                 buffer_commit='flush+fsync+close' if final else 'flush',
+                  coverage_through_monotonic_ns=_TICK_LAST_FLUSH_NS)
++    try:
++        _flush_io(path, durable=final, close=final)
++        _TICK_COMPLETE = written and complete
++    except OSError:
++        _TICK_WRITE_ERRORS += 1
++        _TICK_COMPLETE = False
++        LOG.exception('prefetch timing flush failed')
++
++
++def tick_trace_heartbeat():
++    if time.monotonic_ns() - _TICK_LAST_FLUSH_NS >= 5_000_000_000 and not _TICK_COMPLETE:
++        flush_tick_trace()
+ 
+ 
+ def _trace(event, **fields):
+-    global _TICK_HEAD
++    global _TICK_HEAD, _TRACE_SEQUENCE, _TRACE_LAST_EVENT_NS
+     if not os.environ.get('OSDI_PREFETCH_TIMING_TRACE'):
+         return
++    # A previously final journal is explicitly reopened before any later
++    # event, even if that event is coalesced. Old complete rows are not final.
++    if _TICK_COMPLETE:
++        flush_tick_trace(final=False, reason='activity_resumed')
++    _TRACE_SEQUENCE += 1
++    _TRACE_LAST_EVENT_NS = time.monotonic_ns()
+     # Only these two tick diagnostics are coalesced. Real lifecycle records,
+     # admission/drain and every error remain individual rows and end a run.
+     error = any(value for key, value in fields.items()
+@@ -92,6 +115,7 @@
+         written = _write_trace(event, **fields)
+         if event in _TICK_EVENTS and written:
+             _TICK_RAW[event] += 1
++        tick_trace_heartbeat()
+         return
+     now = time.monotonic_ns()
+     head = fields.get('queue_head')
+@@ -122,7 +146,7 @@
+                                  first_scan=fields.get('scan'), last_scan=fields.get('scan'))
+         if _write_trace(event, **fields):
+             _TICK_RAW[event] += 1
+-    if now - _TICK_LAST_FLUSH_NS >= 1_000_000_000:
++    if now - _TICK_LAST_FLUSH_NS >= 5_000_000_000:
+         flush_tick_trace()
+ 
+ 
+@@ -144,7 +168,7 @@
+         self.mode = mode
+         _trace('timing_startup', policy=mode, window=2, scheduler_pid=os.getpid(),
+                coalesced_tick_events=sorted(_TICK_EVENTS), ignored_tick_fields=['scan'],
+-               repeat_heartbeat_s=1.0,
++               repeat_heartbeat_s=5.0, buffered_append_bytes=128*1024,
+                tick_count_semantics='raw rows plus reported suppressed_count; '
+                'missing final census or write errors leave the unseen tail unknown')
+ 
+--- a/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v2_runtime.py
+@@ -14,23 +14,42 @@
+     return ((slab_bytes * 7 // 10) // (2 * frame_bytes)) * page
+ 
+ 
+-def rolling_fit(req, shape, cap, prices):
++def rolling_fit(req, shape, cap, prices, *, running_bs):
+     remaining = max(0, req.sampling_params.max_new_tokens - len(req.output_ids))
+     max_output = int(os.environ.get("OSDI_ROLLING_MAX_OUTPUT_TOKENS", "256"))
+     max_extra = float(os.environ.get("OSDI_ROLLING_MAX_EXTRA_S", "6.0"))
+-    if max_output <= 0 or not isfinite(max_extra) or max_extra <= 0:
++    graph_batches = frozenset(int(x.strip()) for x in os.environ.get(
++        "OSDI_NATIVE_DECODE_PAGE_BATCHES", "1,2").split(",") if x.strip())
++    eager_fixed = float(os.environ.get("OSDI_ROLLING_EAGER_FIXED_S", "0.075"))
++    eager_wall_limit = float(os.environ.get("OSDI_ROLLING_MAX_EAGER_WALL_S", "1.5"))
++    batch_limit = float(os.environ.get("OSDI_ROLLING_MAX_BATCH_EXTRA_S", "2.5"))
++    if (max_output <= 0 or not isfinite(max_extra) or max_extra <= 0
++            or running_bs < 0 or any(x <= 0 for x in graph_batches)
++            or any(not isfinite(x) or x < 0 for x in (eager_fixed, eager_wall_limit, batch_limit))):
+         raise ValueError("invalid Full-v2 online rolling limits")
+     price = None if prices is None else prices["mapped_extra_s_per_token"]
+     known = price is not None and isfinite(price) and price > 0
+     extra = remaining * shape.missing * price if known else None
+-    allowed = bool(known and shape.missing <= cap and remaining <= max_output and extra <= max_extra)
++    batch_size = running_bs + 1
++    graph = batch_size in graph_batches
++    wall_extra = extra if graph else remaining * (eager_fixed + shape.missing * price) if known else None
++    batch_extra = None if wall_extra is None else wall_extra * max(1, batch_size)
++    cost_ok = (extra <= max_extra if graph else
++               wall_extra <= eager_wall_limit and batch_extra <= batch_limit) if known else False
++    allowed = bool(known and shape.missing <= cap and remaining <= max_output and cost_ok)
+     reason = ("eligible" if allowed else "missing_loaded_price" if not known else
+               "physical_slab_capacity" if shape.missing > cap else
+-              "remaining_output_limit" if remaining > max_output else "extra_decode_time_limit")
++              "remaining_output_limit" if remaining > max_output else
++              "extra_decode_time_limit" if graph else "eager_graph_break_cost")
+     return allowed, dict(reason=reason, remaining_output_tokens=remaining,
+                          max_remaining_output_tokens=max_output,
+                          mapped_extra_s_per_token=price, estimated_extra_s=extra,
+-                         max_extra_s=max_extra, physical_slab_cap_tokens=cap)
++                         max_extra_s=max_extra, physical_slab_cap_tokens=cap,
++                         running_bs=running_bs, candidate_batch_size=batch_size,
++                         graph_batches=sorted(graph_batches), graph_preserved=graph,
++                         eager_fixed_s=eager_fixed, wall_extra_s=wall_extra,
++                         batch_extra_s=batch_extra, max_eager_wall_s=eager_wall_limit,
++                         max_batch_extra_s=batch_limit)
+ 
+ 
+ def match_signature(req):
+@@ -39,6 +58,7 @@
+ 
+ 
+ def sync_waiters(scheduler):
++    scheduler.tree_cache._full_v4_scheduler = scheduler
+     cc = getattr(scheduler.tree_cache, "cache_controller", None)
+     engine = getattr(cc, "l2_transfer_engine", None)
+     restore = getattr(engine, "rev9_restore", None)
+@@ -133,13 +153,49 @@
+     return state
+ 
+ 
++def head_wait_detail(scheduler, head):
++    """Read the exact current attempt; do not start or consume any I/O."""
++    if head is None:
++        return dict(hot=False, waiting_gpu_kv=False, io_pending=False, ready_ticket=False)
++    tree = scheduler.tree_cache
++    handle = head.cache_request_handle
++    cached = len(head.prefix_indices) + int(getattr(head, 'host_hit_length', 0))
++    ongoing = getattr(tree, 'ongoing_prefetch', {})
++    retry = getattr(tree, 'storage_prefetch_retries', None)
++    io_pending = handle in ongoing or head.rid in getattr(retry, '_pending', {})
++    cc = getattr(tree, 'cache_controller', None)
++    restore = getattr(getattr(cc, 'l2_transfer_engine', None), 'rev9_restore', None)
++    ready_ticket = False
++    for key, ticket in getattr(restore, 'pending', {}).items():
++        if key[3] != handle or ticket.touched_at == float('-inf'):
++            continue
++        if getattr(ticket, 'full_v2_match', None) != match_signature(head):
++            continue
++        if not ticket.future.done():
++            io_pending = True
++        elif not ticket.future.cancelled() and ticket.future.exception() is None:
++            ready_ticket = True  # bytes==0 is a valid parked, verified Host plan.
++        else:
++            io_pending = True  # Let the existing restore path handle retry/error.
++    stamp = (handle, len(head.prefix_indices), head.host_hit_length,
++             len(head.full_untruncated_fill_ids))
++    probe = getattr(head, '_full_v4_native_budget', None)
++    waiting_gpu_kv = probe is not None and probe[0] == stamp and not probe[1]
++    return dict(cached_tokens=cached, ready_ticket=ready_ticket,
++                hot=cached >= int(os.environ.get('OSDI_HEAD_HOT_CACHE_TOKENS', '16384')) or ready_ticket,
++                waiting_gpu_kv=waiting_gpu_kv, io_pending=io_pending)
++
++
+ def head_allows_backfill(scheduler, head, now=None):
+     now = time.monotonic_ns() if now is None else now
+     state = head_state(scheduler, head, now)
+-    wait_s = float(os.environ.get("OSDI_HEAD_MAX_WAIT_S", "18"))
+-    bypasses = int(os.environ.get("OSDI_HEAD_MAX_BYPASSES", "3"))
+-    if not 15 <= wait_s <= 20 or not 2 <= bypasses <= 3:
++    wait_s = float(os.environ.get("OSDI_HEAD_MAX_WAIT_S", "6"))
++    bypasses = int(os.environ.get("OSDI_HEAD_MAX_BYPASSES", "1"))
++    if not 1 <= wait_s <= 20 or not 0 <= bypasses <= 3:
+         raise ValueError("Full-v2 head fairness configuration outside requested bounds")
++    detail = head_wait_detail(scheduler, head)
++    if detail['hot'] and detail['waiting_gpu_kv'] and not detail['io_pending']:
++        return False
+     return (not state["draining"] and now - state["since_ns"] < wait_s * 1e9
+             and state["bypasses"] < bypasses)
+ 
+@@ -151,7 +207,7 @@
+         state["draining"] = True
+         if emit is not None:
+             emit(head, "full_v2_drain_for_head", waited_s=(now-state["since_ns"])/1e9,
+-                 admitted_bypasses=state["bypasses"])
++                 admitted_bypasses=state["bypasses"], **head_wait_detail(scheduler, head))
+ 
+ 
+ def record_backfill(scheduler, head, req, emit, now=None):
+@@ -160,3 +216,31 @@
+     if emit is not None:
+         emit(req, "full_v2_backfill_counted", queue_head=head.rid,
+              admitted_bypasses=state["bypasses"])
++
++
++def follower_fit(req):
++    total = len(req.full_untruncated_fill_ids)
++    cached = len(req.prefix_indices) + int(getattr(req, 'host_hit_length', 0))
++    uncached = max(0, total - cached)
++    remaining = max(0, req.sampling_params.max_new_tokens - len(req.output_ids))
++    limits = (int(os.environ.get('OSDI_BYPASS_MAX_UNCACHED_TOKENS', '32768')),
++              int(os.environ.get('OSDI_BYPASS_MAX_INPUT_TOKENS', '49152')),
++              int(os.environ.get('OSDI_BYPASS_MAX_OUTPUT_TOKENS', '512')))
++    if min(limits) < 0:
++        raise ValueError('negative Full follower limit')
++    return all(n <= limit for n, limit in zip((uncached, total, remaining), limits)), dict(
++        uncached_tokens=uncached, total_input_tokens=total, remaining_output_tokens=remaining,
++        max_uncached_tokens=limits[0], max_input_tokens=limits[1], max_output_tokens=limits[2])
++
++
++def clean_timing_drain(tree, snapshot):
++    """Use the existing full physical-drain predicate plus no serving work."""
++    scheduler = getattr(tree, '_full_v4_scheduler', None)
++    if scheduler is None or scheduler.waiting_queue or scheduler.chunked_req is not None:
++        return False
++    for name in ('running_batch', 'last_batch', 'cur_batch'):
++        batch = getattr(scheduler, name, None)
++        if batch is not None and any(not req.finished() for req in batch.reqs):
++            return False
++    from evidence import drain_ok
++    return drain_ok(snapshot)
+--- a/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v2_trace.py
+@@ -11,6 +11,7 @@
+ from threading import Lock
+ import time
+ from full_v2_trace_format import EVENT, SCHEMA, PHASES, OWNER_FIELDS
++from full_v4_trace_io import append as _append, flush as _flush_io
+ 
+ AGGREGATED = frozenset(("rev15_frame_enqueued", "rev15_frame_captured",
+                        "rev15_cpu_job_submitted", "rev15_frame_sealed"))
+@@ -41,17 +42,22 @@
+                            for (key, generation), phases in batch["frames"].items()])
+         data = (json.dumps(row, separators=(",", ":"), allow_nan=False)+"\n").encode()
+         try:
+-            fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY | os.O_CLOEXEC, 0o644)
+-            try:
+-                if os.write(fd, data) != len(data):
+-                    raise OSError("incomplete Full-v2 frame phase append")
+-            finally:
+-                os.close(fd)
++            _append(path, data)
+         except OSError:
+             _WRITE_ERRORS += 1
+             continue
+         _COMPACT_WRITTEN += batch["count"]
+         del _FRAME_BATCHES[sequence]
++
++
++def append_raw(path, data):
++    global _WRITE_ERRORS
++    with _LOCK:
++        try:
++            _append(path, data)
++        except OSError:
++            _WRITE_ERRORS += 1
++            raise
+ 
+ 
+ def record(event, fields, source):
+@@ -101,7 +107,7 @@
+     return not aggregate
+ 
+ 
+-def flush(*, force=False, reason="scheduler_tick", final_exit=False):
++def flush(*, force=False, reason="scheduler_tick", final_exit=False, durable=False):
+     global _LAST, _WRITES, _WRITE_ERRORS
+     path = os.environ.get("REV15_TRACE")
+     if not path:
+@@ -113,6 +119,10 @@
+         if not _COUNTS:
+             return
+         _write_frame_batches_locked(path)
++        try:
++            _flush_io(path, durable=durable or final_exit)
++        except OSError:
++            _WRITE_ERRORS += 1
+         row = {"schema": "full_v2_host_trace_census_v1", "pid": os.getpid(),
+                "monotonic_ns": now, "last_event_monotonic_ns": _LAST_EVENT,
+                "reason": reason, "final_exit": final_exit,
+--- /dev/null
++++ b/runtime/arms/full/overlay/worker/launch-sources/full_v4_trace_io.py
+@@ -0,0 +1,38 @@
++"""Full-only buffered append journals; one writer per process/path."""
++import os
++from threading import RLock
++
++_LOCK = RLock()
++_FILES = {}
++
++
++def append(path, payload):
++    key = (os.getpid(), os.fspath(path))
++    with _LOCK:
++        stream = _FILES.get(key)
++        if stream is None:
++            stream = open(path, 'ab', buffering=128 * 1024)
++            _FILES[key] = stream
++        if stream.write(payload) != len(payload):
++            raise OSError('incomplete Full buffered trace append')
++
++
++def flush(path, *, durable=False, close=False):
++    key = (os.getpid(), os.fspath(path))
++    with _LOCK:
++        stream = _FILES.get(key)
++        if stream is None:
++            return
++        stream.flush()
++        if durable:
++            os.fsync(stream.fileno())
++        if close:
++            stream.close()
++            del _FILES[key]
++
++
++def flush_all(*, durable=False, close=False):
++    with _LOCK:
++        for pid, path in tuple(_FILES):
++            if pid == os.getpid():
++                flush(path, durable=durable, close=close)
+--- a/runtime/arms/full/overlay/worker/launch-sources/native_affine.py
++++ b/runtime/arms/full/overlay/worker/launch-sources/native_affine.py
+@@ -36,8 +36,8 @@
+ 
+ def emit(event, **fields):
+     fields.update(trace_fields())
+-    with TRACE.open("a") as out:
+-        print(json.dumps(dict(event=event, monotonic_ns=monotonic_ns(), **fields)), file=out)
++    from full_v4_trace_io import append
++    append(TRACE, (json.dumps(dict(event=event, monotonic_ns=monotonic_ns(), **fields)) + '\n').encode())
+ 
+ 
+ def prepare(backend, batch):

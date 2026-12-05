@@ -1,0 +1,13 @@
+{
+  "PDF": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/outputs/omnikvs-h20-full-v4-review-20261205/OmniKVS-H20-Full-v4正式复测报告-20261205.pdf",
+  "pages": 4,
+  "source_results": "/Users/maomaohpp/Documents/Codex/2026-10-29/new-chat-6/work/omnikvs-h20-20261204/full-v4-formal/analysis/DELIVERY_RESULT.json",
+  "PDF_sha256": "29287f2c71b56071cf576e488a3901e1f924c4acd68a2caa9bd4be3e9d3975b0",
+  "visual_review_pending": false,
+  "root_visual_pages": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

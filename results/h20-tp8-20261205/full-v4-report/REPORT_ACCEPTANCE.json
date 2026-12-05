@@ -1,0 +1,50 @@
+{
+  "document_accepted": true,
+  "epoch": 1796444259.372108,
+  "PDF_sha256": "29287f2c71b56071cf576e488a3901e1f924c4acd68a2caa9bd4be3e9d3975b0",
+  "root_visual_pages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "latest_all_pages_independently_viewed": true,
+  "no_clipped_or_overlapping_content": true,
+  "six_method_CSV_and_1320_requests_and_18_branch_rows_checked": true,
+  "main_four_methods_only": true,
+  "current_archive_and_561_payloads_verified": true,
+  "previous21_verified_archives_reused_plus_current1_indexed": true,
+  "source_and_input_and_physical_budget_verified": true,
+  "local_and_224_CPU_checks": 132,
+  "source_and_CPU_published_before_GPU": true,
+  "formal_runs": 1,
+  "GPU_short_runs": 0,
+  "baseline_GPU_runs": 0,
+  "node230_used": false,
+  "resource_restored_and_execution_chat_notified": true,
+  "original_ACK_all8_pass": true,
+  "final_tick_census_all8_complete": true,
+  "zero_retractions": true,
+  "zero_named_frontier_debt_lost": true,
+  "zero_terminal_debt": true,
+  "rolling_admissions": 0,
+  "rejected_candidate_RIDs_per_rank": 16,
+  "rejection_cost_checks": 128,
+  "performance_goals": {
+    "throughput_above_locked_strong": false,
+    "ttft_p95_below_locked_strong": false,
+    "jct_p95_below_locked_strong": false,
+    "ttft_p50_below_5p3": false,
+    "jct_p50_below_15": true,
+    "branch_span_not_worse:session-0-r12": false,
+    "branch_span_not_worse:session-1-r9": false,
+    "branch_span_not_worse:session-2-r8": false
+  },
+  "all_performance_goals_met": false,
+  "limitations": [
+    "No private-rolling execution occurred in this run; CPU tests do not replace missing GPU execution evidence.",
+    "The configured75ms estimate was not independently recalibrated in this run.",
+    "Generic fallback remains unknown.",
+    "Single combined run does not isolate individual changes or provide statistical significance."
+  ]
+}
